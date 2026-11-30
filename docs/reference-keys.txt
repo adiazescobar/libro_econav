@@ -1,2 +1,2 @@
 mco-simple
-leer-regresion
+formas-funcionales

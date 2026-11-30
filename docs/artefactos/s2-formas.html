@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>La forma cambia la lectura</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: mismo sistema visual del libro (papel, tinta, óxido, cajas azul/naranja). Fila de formas arriba; gráfica a la izquierda, derivación y lectura a la derecha. */
+:root{
+  --paper:#FCFCFB; --ink:#17181A; --muted:#6A6C70; --line:#E7E7E3; --accent:#C0562F;
+  --azul:#007ACC; --azul-bg:#eef6fb; --naranja:#e67e22; --naranja-bg:#fff6e6; --verde:#2ecc71; --verde-bg:#e8f8f5;
+  --grid:#F0F0EC; --head:#F6F6F3; --pt:rgba(23,24,26,.22);
+  --display:"Fraunces",Georgia,serif; --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#16181b; --ink:#ECECEA; --muted:#A3A5A9; --line:#2D3035; --accent:#E07A52;
+  --azul:#4FA8E8; --azul-bg:#15283a; --naranja:#F0A050; --naranja-bg:#33261a; --verde:#4ED08A; --verde-bg:#163126;
+  --grid:#212428; --head:#1d2024; --pt:rgba(236,236,234,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#16181b; --ink:#ECECEA; --muted:#A3A5A9; --line:#2D3035; --accent:#E07A52;
+  --azul:#4FA8E8; --azul-bg:#15283a; --naranja:#F0A050; --naranja-bg:#33261a; --verde:#4ED08A; --verde-bg:#163126;
+  --grid:#212428; --head:#1d2024; --pt:rgba(236,236,234,.25); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:500;font-size:1.6rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.formas{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:14px}
+.grupo{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.grupo>span{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:2px}
+.formas button{font:500 .84rem var(--body);padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.formas button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.formas button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{min-width:0}
+h2{font-family:var(--display);font-weight:500;font-size:1.15rem;margin:0 0 4px}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+p{margin:0 0 8px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.lbl{fill:var(--ink);font:600 12px var(--body)}
+.val{fill:var(--ink);font:500 12px var(--mono)}
+.gridl{stroke:var(--grid)} .axl{stroke:var(--muted)}
+.pt{fill:var(--pt)}
+.bin{fill:var(--ink)}
+.l-azul{stroke:var(--azul);stroke-width:2.5;fill:none}
+.l-nar{stroke:var(--naranja);stroke-width:2.5;fill:none}
+.l-tan{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4;fill:none}
+.l-ref{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 4;fill:none}
+.p-azul{fill:var(--azul);fill-opacity:.35} .p-nar{fill:var(--naranja);fill-opacity:.45}
+.bar-azul{fill:var(--azul)} .bar-nar{fill:var(--naranja)} .bar-gris{fill:var(--muted)}
+.brack{stroke:var(--accent);stroke-width:2;fill:none}
+.mark{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3}
+.dot-acc{fill:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted);margin-top:6px;min-height:1.2em}
+.box{border-left:5px solid;border-radius:5px;padding:.7em 1em;margin:10px 0}
+.box.key{border-color:var(--azul);background:var(--azul-bg)}
+.box.ej{border-color:var(--naranja);background:var(--naranja-bg)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.math{font-family:var(--mono);font-size:.88rem;line-height:1.75;overflow-x:auto}
+.math b{font-weight:500;color:var(--azul)}
+.coefs{width:100%;border-collapse:collapse;font:13px var(--mono);font-variant-numeric:tabular-nums}
+.coefs td{border:1px solid var(--line);padding:3px 8px}
+.coefs td:last-child{text-align:right}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:.9rem}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--naranja)}
+.ctrl output{font:500 14px var(--mono)}
+select{font:500 .88rem var(--body);padding:4px 8px;border-radius:5px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.frase{font-size:.98rem}
+.trampa{font-size:.9rem}
+</style>
+
+<div class="wrap">
+  <h1>La forma cambia la lectura</h1>
+  <p class="sub">Fundamentos · Sesión 2 · Base ficticia de 600 personas inscritas en un programa de empleo. Los coeficientes se estiman aquí mismo y coinciden con Stata.</p>
+  <div class="formas" id="formas"></div>
+  <div class="grid">
+    <div class="col">
+      <svg id="plot" viewBox="0 0 520 360" role="img" aria-label="Gráfica de la forma funcional"></svg>
+      <div class="legend" id="leyenda"></div>
+    </div>
+    <div class="col">
+      <h2 id="titulo"></h2>
+      <div class="box key math" id="modelo"></div>
+      <h3>Estimación</h3>
+      <table class="coefs" id="coefs"></table>
+      <div class="box ej" id="control"></div>
+      <div class="box ok frase" id="frase" aria-live="polite"></div>
+      <p class="trampa" id="trampa"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const D = {"meses":[14,9,10,13,11,24,15,11,11,4,4,9,22,16,15,15,9,4,20,14,7,18,11,23,13,13,7,11,5,11,7,2,4,23,2,6,23,3,12,16,21,19,17,21,22,13,22,10,13,6,15,7,9,6,14,8,7,12,18,4,22,1,19,5,12,15,14,6,1,9,9,14,7,10,16,23,9,24,15,17,8,20,22,20,21,11,1,24,4,2,24,14,12,6,10,21,7,22,14,1,17,9,15,21,2,4,10,15,5,19,9,9,10,6,18,13,10,19,20,4,17,7,20,13,14,22,14,9,6,21,21,16,7,9,4,3,17,7,19,17,5,22,10,6,9,11,6,10,21,4,24,16,19,2,9,1,5,24,11,20,19,7,4,22,10,24,16,23,11,13,23,18,15,13,23,18,10,16,1,19,5,21,3,10,17,6,5,15,21,6,22,2,1,18,21,22,14,14,12,13,6,10,17,11,12,16,12,8,15,13,18,19,9,20,18,13,8,12,3,3,9,20,17,24,17,1,20,22,9,3,12,12,5,4,15,17,12,19,14,19,20,13,5,24,15,3,24,6,2,14,18,17,21,12,10,6,7,22,13,22,9,5,19,17,7,4,2,9,21,9,22,17,1,20,9,2,6,3,14,12,13,1,20,2,13,7,11,12,23,17,4,17,12,15,9,2,2,16,10,11,15,1,16,24,4,5,3,5,20,1,2,22,11,7,14,11,5,13,20,20,21,23,17,6,8,20,11,3,5,14,3,21,23,13,17,17,20,2,14,3,5,23,23,15,15,5,19,18,13,2,7,4,19,18,7,5,15,3,14,2,3,18,16,9,12,16,13,22,15,6,12,9,7,5,13,11,13,22,11,14,18,9,10,19,6,4,21,21,9,20,9,23,20,18,5,11,1,15,16,6,10,10,20,19,14,5,22,7,8,12,4,5,19,1,17,2,9,3,24,1,1,16,7,21,14,20,6,16,12,21,18,17,9,6,6,22,7,1,16,22,17,16,9,20,19,11,4,23,17,3,23,24,2,14,7,12,21,19,23,14,11,23,21,6,17,8,12,15,19,15,5,8,12,9,22,20,10,5,7,5,14,15,21,4,14,20,11,18,1,21,14,17,24,17,14,18,11,20,11,17,22,16,22,4,24,15,18,4,14,11,23,10,6,14,2,13,19,8,11,10,3,22,23,3,1,12,1,11,16,13,5,20,24,21,5,15,15,13,22,8,5,16,16,11,19,4,4,1,14,7,19,9,14,1,16,5,3,16,3,21,18,7,6,19,6,24,19,4,9,22,9,4,19,23,18,5,1,16,20,21,1,16,14,18,5,8,9,20,7,6,14,7,6,13,23,8,14,8,21,1],"edad":[32,20,21,46,40,29,20,47,53,42,37,24,21,54,19,35,40,55,48,45,20,44,25,31,55,53,23,18,33,46,30,49,20,32,34,30,55,19,19,33,21,25,29,41,20,32,37,50,19,47,27,37,53,51,28,27,18,47,45,41,21,33,37,54,44,49,38,54,39,52,18,38,47,54,39,27,43,36,18,20,26,34,18,24,21,55,46,44,44,18,22,31,19,42,30,36,28,28,36,45,54,18,47,50,37,51,45,31,34,30,47,23,19,25,48,39,55,38,20,43,23,36,22,42,44,34,27,39,55,27,49,22,36,35,30,41,44,52,30,34,19,45,27,54,48,28,19,55,19,32,51,27,26,41,29,28,34,21,48,25,40,22,49,46,47,22,28,51,23,53,38,21,51,44,47,49,26,55,55,28,33,25,26,24,25,44,35,44,53,30,40,55,47,47,44,46,25,48,52,48,31,22,50,34,36,21,30,22,49,27,39,45,41,27,55,23,37,49,41,26,29,29,50,22,23,19,37,42,46,20,34,54,28,41,22,41,26,21,41,43,44,18,36,49,52,20,55,30,51,54,44,31,55,50,55,22,37,47,39,34,48,35,48,28,46,22,42,48,19,25,38,54,42,47,26,37,52,21,19,44,36,27,23,43,24,28,43,27,54,34,28,25,19,24,53,23,32,29,50,39,33,49,29,47,26,38,34,50,19,39,33,24,37,45,48,31,41,20,20,20,42,52,27,49,48,23,36,55,32,35,35,25,36,42,54,22,44,54,18,31,19,55,19,42,32,23,41,50,38,33,38,35,46,55,36,30,19,54,40,31,22,20,18,22,33,19,21,31,54,21,28,50,41,55,49,21,21,36,43,37,44,33,36,54,37,41,50,32,39,34,33,54,55,19,34,24,24,32,34,34,46,24,53,50,28,21,20,34,50,27,36,24,43,26,26,37,31,30,45,22,55,45,27,26,34,38,18,20,19,42,46,38,44,27,48,25,25,48,42,40,52,55,54,18,20,20,33,28,48,46,34,47,55,28,45,36,34,55,46,43,25,41,19,34,26,26,50,53,33,53,55,25,51,37,28,50,43,43,44,51,55,36,46,22,51,40,54,47,25,33,49,41,47,21,53,43,30,24,52,46,42,43,28,45,47,26,33,51,29,24,40,38,44,19,25,21,29,54,38,54,26,18,32,32,53,28,19,39,37,32,30,33,40,31,23,53,46,23,48,36,18,18,43,25,25,52,30,44,46,50,50,53,36,27,32,53,44,29,48,54,30,30,39,20,42,24,50,22,53,34,50,21,38,49,18,53,28,29,21,46,27,34,38,31,18,19,52,55,47,36,18,24,43,42,45,23,38,31,37,18],"mujer":[1,0,1,1,1,0,0,1,1,1,0,0,1,1,0,1,1,1,0,0,1,0,1,0,1,1,1,1,0,0,1,0,1,1,1,1,1,1,1,1,0,1,1,0,1,0,1,1,1,1,0,0,1,0,1,0,0,1,1,1,0,1,1,1,1,1,1,0,0,0,1,1,0,0,1,0,0,0,1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,1,1,0,0,1,1,1,0,1,0,1,1,1,0,1,0,1,1,0,1,0,1,0,1,1,0,1,0,1,1,0,1,1,1,1,1,1,0,1,0,0,1,1,1,1,1,0,1,0,0,1,0,1,1,1,0,1,0,1,1,1,0,0,0,0,1,1,1,0,0,1,0,1,1,1,1,1,0,0,1,0,1,0,0,0,1,0,1,1,0,0,1,0,1,1,1,0,0,1,0,0,0,1,1,0,1,0,0,0,1,1,0,0,1,1,0,1,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,0,1,1,0,0,1,1,1,0,1,1,1,1,1,0,1,0,1,0,1,1,0,1,1,1,1,1,0,1,0,1,1,0,1,1,0,1,0,1,0,0,1,0,1,0,1,1,1,0,1,0,1,1,1,0,0,0,0,0,1,0,0,1,0,0,0,0,1,1,1,0,0,0,1,1,0,1,1,0,1,1,1,1,0,1,0,1,1,0,0,1,1,0,1,0,0,1,0,1,1,1,1,0,1,0,1,1,0,1,1,1,0,1,1,0,1,1,1,0,1,1,1,0,1,0,0,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,0,1,1,1,0,0,1,1,0,1,0,1,0,1,0,0,0,1,1,1,0,1,1,1,1,0,1,1,0,0,0,0,0,0,1,0,1,0,1,0,0,1,1,0,1,0,1,0,1,1,1,1,0,0,1,1,0,1,0,1,0,1,1,1,1,1,0,0,1,1,0,1,1,1,1,1,1,0,0,1,0,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,1,0,1,0,0,1,1,1,1,0,1,0,0,1,1,1,0,1,0,1,0,1,1,1,1,0,1,1,1,1,1,0,1,0,1,1,0,0,1,0,0,0,0,0,1,1,1,1,0,0,1,1,1,0,0,0,0,1,0,1,1,1,0,1,0,0,1,1,1,1,1,0,0,0,1,0,0,0,1,0,1,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,1,1,1,0,1,0,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,1,1,0,1,1,1,1,1,0,1,1,0,1,0,0,0],"hijos5":[1,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,1,1,0,0,1,1,0,0,0,1,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,1,1,0,0,0,1,1,0,1,0,0,0,1,1,1,0,0,0,1,1,1,0,0,1,0,0,0,1,0,0,0,1,0,0,1,1,1,0,0,0,1,0,1,0,0,0,1,1,0,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0,1,0,0,1,1,0,1,1,0,1,1,0,0,0,0,0,0,0,1,1,0,1,1,1,0,0,1,1,0,0,1,0,1,1,0,1,0,1,0,0,0,1,1,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,1,1,1,0,1,1,1,0,1,0,0,0,0,1,0,1,1,1,0,0,1,0,0,1,0,0,1,1,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,1,1,0,0,0,1,0,1,0,0,1,1,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,1,0,0,0,1,1,1,0,0,1,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,0,1,0,0,1,0,1,0,0,0,1,1,0,1,0,0,1,0,1,1,0,0,1,1,0,1,0,1,0,0,0,1,0,1,1,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,0,1,1,0,1,0,0,0,1,0,0,1,0,1,0,0,1,1,0,1,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0,1,0,0,1,1,0,0,0,1,0,0,1,1,1,0,0,0,1,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,0,1,0,0],"empleo":[0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,1,0,1,1,1,0,1,1,0,0,0,0,1,0,0,0,1,1,0,0,0,0,1,0,1,1,0,1,0,1,0,0,0,0,1,0,1,0,0,1,0,1,0,1,0,1,1,1,0,0,0,0,1,1,1,0,0,0,0,1,0,1,0,0,1,0,0,0,1,0,0,1,1,1,1,1,1,0,1,0,0,0,0,1,1,0,1,0,0,1,0,1,0,1,1,0,1,0,1,1,0,0,0,1,0,1,0,1,0,1,1,0,0,0,0,1,1,0,1,0,1,1,0,0,1,0,0,0,0,1,1,0,1,0,0,0,0,0,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,1,0,1,0,0,1,0,1,0,1,1,0,0,0,0,1,0,0,1,1,0,0,1,1,0,0,0,0,1,0,0,1,1,0,0,1,0,0,1,0,0,0,0,1,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,1,0,1,1,0,1,0,0,1,0,0,1,0,1,1,0,0,0,0,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,0,0,0,1,1,0,1,0,0,1,0,0,1,1,0,0,0,0,1,1,0,0,1,0,1,1,1,1,0,1,1,0,1,0,0,0,1,0,1,1,0,0,1,0,1,0,0,0,1,0,1,1,0,0,0,0,0,1,0,0,0,0,1,1,0,0,1,0,0,1,0,1,1,0,1,0,1,0,0,0,0,0,1,1,1,1,1,0,1,1,1,0,0,0,1,1,0,0,0,1,0,0,0,0,1,0,0,1,1,0,0,1,0,1,0,0,1,0,1,0,0,1,1,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,1,0,1,0,1,1,0,1,0,1,0,0,0,0,0,0,0,0,1,0,1,0,1,1,0,0,0,0,1,0,0,1,0,1,0,1,1,1,0,1,0,0,0,1,0,1,0,1,0,0,1,0,1,0,0,1,1,0,1,1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,1,0,0,0,1,0,0,1,0,1,0,0,1,0,1,1,0,0,1,0,0,0,1,0,1,1,0,1,1,0,0,1,1,1,1,1,0,0,1,0,0,0,0,1,0,1,1,1,1,0,1,0,0,1,0,0,1,0,1,0,0,0,1,0,1,0,0,0,0,0,0,1,1,1,1,1,0,1,1,0,1,0,1,0,0,0,1,0,0,0,0,0],"horas":[0,36,0,0,38,0,0,0,0,0,0,26,0,0,0,44,0,37,49,38,0,52,45,0,0,0,0,40,0,0,0,58,41,0,0,0,0,42,0,35,40,0,45,0,44,0,0,0,0,49,0,39,0,0,43,0,45,0,43,0,43,42,38,0,0,0,0,44,39,41,0,0,0,0,45,0,42,0,0,33,0,0,0,54,0,0,37,46,28,35,29,34,0,43,0,0,0,0,38,41,0,30,0,0,54,0,37,0,37,46,0,43,0,38,31,0,0,0,44,0,32,0,49,0,26,41,0,0,0,0,48,40,0,37,0,45,41,0,0,18,0,0,0,0,43,42,0,21,0,0,0,0,0,21,26,49,0,45,37,0,0,0,0,0,0,0,0,0,0,0,0,0,41,0,0,0,52,0,33,0,24,0,38,0,43,0,0,43,0,50,0,48,35,0,0,0,0,39,0,0,40,45,0,0,29,30,0,0,0,0,38,0,0,37,45,0,0,35,0,0,46,0,0,0,0,47,0,35,0,0,0,0,45,0,0,0,0,42,0,0,0,0,48,39,0,31,49,0,33,0,0,36,0,0,37,0,24,55,0,0,0,0,0,0,47,0,0,34,0,44,0,0,33,0,0,32,0,0,0,0,60,51,0,42,0,0,54,0,0,45,45,0,0,0,0,57,39,0,0,33,0,43,34,47,41,0,40,50,0,37,0,0,0,31,0,31,45,0,0,30,0,36,0,0,0,56,0,52,45,0,0,0,0,0,36,0,0,0,0,19,50,0,0,42,0,0,45,0,45,39,0,44,0,32,0,0,0,0,0,42,50,36,40,36,0,36,46,29,0,0,0,38,40,0,0,0,46,0,0,0,0,44,0,0,40,50,0,0,34,0,38,0,0,47,0,38,0,0,49,34,0,0,0,39,0,49,0,0,0,0,0,0,0,35,0,34,0,0,0,0,0,0,0,43,49,0,36,0,34,44,0,48,0,53,0,0,0,0,0,0,0,0,36,0,40,0,49,45,0,0,0,0,42,0,0,50,0,48,0,39,33,53,0,43,0,0,0,30,0,35,0,32,0,0,44,0,45,0,0,42,54,0,24,38,0,0,0,41,0,0,0,0,0,0,0,31,0,0,39,0,0,0,0,0,0,51,0,0,49,0,0,0,38,0,0,30,0,47,0,0,43,0,51,40,0,0,51,0,0,0,43,0,32,42,0,43,39,0,0,33,51,46,29,51,0,0,49,0,0,0,0,37,0,43,42,33,30,0,46,0,0,38,0,0,31,0,51,0,0,0,49,0,32,0,0,0,0,0,0,52,43,43,40,42,0,34,31,0,40,0,27,0,0,0,28,0,0,0,0,0],"ingreso":[0,445,0,0,1249,0,0,0,0,0,0,746,0,0,0,393,0,1767,1469,1521,0,1149,713,0,0,0,0,870,0,0,0,779,637,0,0,0,0,848,0,883,383,0,722,0,327,0,0,0,0,722,0,738,0,0,507,0,709,0,449,0,619,1076,641,0,0,0,0,1189,1142,983,0,0,0,0,929,0,1036,0,0,659,0,0,0,508,0,0,828,977,814,1013,414,798,0,1499,0,0,0,0,921,2442,0,443,0,0,1228,0,724,0,1134,630,0,850,0,1314,625,0,0,0,510,0,556,0,417,0,896,554,0,0,0,0,998,894,0,1105,0,1222,792,0,0,1239,0,0,0,0,898,706,0,650,0,0,0,0,0,1022,1000,1117,0,790,1993,0,0,0,0,0,0,0,0,0,0,0,0,0,920,0,0,0,481,0,609,0,727,0,857,0,552,0,0,876,0,1247,0,1157,1109,0,0,0,0,1422,0,0,884,722,0,0,819,525,0,0,0,0,965,0,0,446,908,0,0,617,0,0,789,0,0,0,0,510,0,612,0,0,0,0,703,0,0,0,0,351,0,0,0,0,785,1013,0,943,1383,0,898,0,0,468,0,0,1049,0,1180,499,0,0,0,0,0,0,883,0,0,689,0,720,0,0,1099,0,0,1290,0,0,0,0,810,1427,0,1954,0,0,1826,0,0,1229,1066,0,0,0,0,875,1495,0,0,880,0,1046,577,426,648,0,1384,1324,0,1650,0,0,0,1754,0,580,1099,0,0,324,0,721,0,0,0,452,0,1105,1368,0,0,0,0,0,861,0,0,0,0,716,794,0,0,1065,0,0,811,0,1196,872,0,1695,0,599,0,0,0,0,0,1420,723,608,403,745,0,425,494,601,0,0,0,488,922,0,0,0,689,0,0,0,0,818,0,0,1368,780,0,0,703,0,807,0,0,789,0,1069,0,0,609,1069,0,0,0,1698,0,870,0,0,0,0,0,0,0,853,0,1462,0,0,0,0,0,0,0,1056,841,0,695,0,1010,602,0,374,0,567,0,0,0,0,0,0,0,0,1016,0,475,0,906,547,0,0,0,0,1765,0,0,653,0,1239,0,630,1245,552,0,852,0,0,0,1481,0,1065,0,707,0,0,474,0,1135,0,0,876,872,0,1118,735,0,0,0,796,0,0,0,0,0,0,0,767,0,0,590,0,0,0,0,0,0,1115,0,0,668,0,0,0,1052,0,0,565,0,617,0,0,895,0,446,769,0,0,546,0,0,0,790,0,420,653,0,381,1143,0,0,1055,667,543,1000,698,0,0,719,0,0,0,0,1181,0,909,676,981,1281,0,680,0,0,1385,0,0,1359,0,373,0,0,0,1551,0,1006,0,0,0,0,0,0,1725,659,641,724,1163,0,616,965,0,1171,0,430,0,0,0,546,0,0,0,0,0],"ciudad":[2,2,2,3,2,2,3,2,2,3,2,2,2,2,2,1,2,2,2,2,1,2,1,2,1,3,1,2,2,2,1,2,2,1,2,2,2,1,1,2,1,3,1,3,2,3,2,3,2,2,2,1,2,3,2,3,3,3,2,2,2,1,1,1,1,3,2,1,2,3,2,1,2,2,2,1,1,1,1,3,2,1,1,2,1,3,2,1,1,1,2,2,1,2,2,3,2,2,2,2,1,1,2,2,3,2,3,3,1,1,2,2,1,2,2,2,1,2,2,2,2,1,2,2,1,1,1,1,1,2,2,1,2,1,2,2,2,3,3,1,1,1,1,3,2,2,2,2,3,1,2,1,1,3,2,3,2,3,2,2,3,1,1,2,2,2,2,2,3,2,1,2,2,2,1,2,3,2,1,2,1,2,2,1,1,1,3,2,2,1,3,1,2,2,2,2,2,1,1,3,1,3,2,1,2,2,1,2,3,2,2,2,2,2,1,1,1,2,2,2,1,2,1,2,3,2,2,3,3,1,2,2,3,1,1,2,2,2,2,2,1,1,2,2,2,2,1,1,2,2,2,2,1,1,1,2,2,2,3,2,2,2,3,1,3,1,1,2,2,2,2,2,1,1,2,1,1,2,2,1,2,2,2,2,3,1,1,2,1,1,2,3,1,2,2,2,1,2,1,1,2,1,2,2,2,1,2,2,2,2,3,2,2,2,2,2,1,1,1,1,2,3,1,2,3,3,1,2,3,2,2,1,2,1,2,2,2,3,2,1,2,3,3,2,2,2,2,2,2,1,3,1,3,3,2,2,3,1,2,3,1,3,1,3,3,2,3,2,3,2,2,3,3,1,3,2,2,3,1,2,3,2,2,2,3,2,2,2,2,2,2,3,3,2,3,2,2,2,2,3,1,2,2,1,2,1,1,3,2,2,3,3,2,3,1,1,1,1,2,2,1,1,3,3,1,1,2,2,2,2,3,1,1,1,2,2,2,2,2,2,2,2,2,3,3,1,2,2,3,2,2,3,2,2,1,2,2,1,1,1,2,1,1,2,2,1,1,1,2,2,1,1,2,1,2,2,2,2,2,2,2,2,3,1,3,2,2,1,3,1,2,2,2,1,2,1,2,1,2,3,1,2,2,3,2,2,3,2,1,3,1,1,1,2,2,2,2,1,3,1,1,1,2,2,2,3,2,2,1,2,2,1,3,2,2,2,1,2,2,1,2,2,2,2,1,3,2,1,2,2,1,3,2,3,2,3,1,1,1,1,2,2,2,1,2,2,2,2,2,1,2,3,1,2,1,2,2,1,2,1,2,2,2,1,2,2,1,1,3,2,3,3,3,2,3,2,1,2,2,3]};
+const N = D.meses.length, idx = [...Array(N).keys()], emp = idx.filter(i => D.empleo[i] === 1);
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => { if (!isFinite(v)) return "—"; let s = (+v).toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, cls = "tick", anchor = "middle") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, p); t.textContent = s; return t; };
+const ln = Math.log, ex = Math.exp, mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const jit = i => ((i * 2654435761) % 1000) / 1000 - .5;
+
+function ols(rows, X, y) {
+  const k = X.length, A = Array.from({ length: k }, () => Array(k + 1).fill(0));
+  for (const i of rows) { const xi = X.map(f => f(i)), yi = y(i); for (let a = 0; a < k; a++) { for (let b = 0; b < k; b++) A[a][b] += xi[a] * xi[b]; A[a][k] += xi[a] * yi; } }
+  for (let c = 0; c < k; c++) { let p = c; for (let r = c + 1; r < k; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]];
+    for (let r = 0; r < k; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let j = c; j <= k; j++) A[r][j] -= f * A[c][j]; } }
+  return A.map((r, i) => r[k] / r[i]);
+}
+const W = 520, H = 360, M = { l: 52, r: 16, t: 20, b: 38 };
+function frame(xr, yr, xt, yt, lx, ly, yfmt = v => fmt(v, 0)) {
+  const svg = $("plot"); svg.innerHTML = "";
+  const sx = x => M.l + (x - xr[0]) / (xr[1] - xr[0]) * (W - M.l - M.r), sy = y => H - M.b - (y - yr[0]) / (yr[1] - yr[0]) * (H - M.t - M.b);
+  xt.forEach(t => { el("line", { x1: sx(t), x2: sx(t), y1: M.t, y2: H - M.b, class: "gridl" }, svg); txt(svg, sx(t), H - M.b + 15, String(t)); });
+  yt.forEach(t => { el("line", { x1: M.l, x2: W - M.r, y1: sy(t), y2: sy(t), class: "gridl" }, svg); txt(svg, M.l - 6, sy(t) + 4, yfmt(t), "tick", "end"); });
+  el("line", { x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, class: "axl" }, svg); el("line", { x1: M.l, x2: M.l, y1: M.t, y2: H - M.b, class: "axl" }, svg);
+  txt(svg, W - M.r, H - 4, lx, "tick", "end"); txt(svg, 6, M.t - 7, ly, "tick", "start");
+  const cp = el("clipPath", { id: "cl" }, svg); el("rect", { x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b }, cp);
+  return { svg, sx, sy, g: el("g", { "clip-path": "url(#cl)" }, svg) };
+}
+function curve(F, f, x0, x1, cls) { let d = ""; for (let k = 0; k <= 80; k++) { const x = x0 + (x1 - x0) * k / 80; d += (k ? "L" : "M") + F.sx(x).toFixed(1) + "," + F.sy(f(x)).toFixed(1); } el("path", { d, class: cls }, F.g); }
+function bars(items, ymax, yt, ly, yfmt) {
+  const svg = $("plot"); svg.innerHTML = "";
+  const sy = y => H - M.b - y / ymax * (H - M.t - M.b), bw = Math.min(90, (W - M.l - M.r) / items.length * .55);
+  yt.forEach(t => { el("line", { x1: M.l, x2: W - M.r, y1: sy(t), y2: sy(t), class: "gridl" }, svg); txt(svg, M.l - 6, sy(t) + 4, yfmt(t), "tick", "end"); });
+  el("line", { x1: M.l, x2: W - M.r, y1: sy(0), y2: sy(0), class: "axl" }, svg); txt(svg, 6, M.t - 7, ly, "tick", "start");
+  const xs = items.map((_, k) => M.l + (W - M.l - M.r) * (k + .5) / items.length);
+  items.forEach((it, k) => { el("rect", { x: xs[k] - bw / 2, y: sy(it.v), width: bw, height: sy(0) - sy(it.v), class: it.cls || "bar-azul", rx: 3 }, svg);
+    txt(svg, xs[k], sy(it.v) - 6, it.vlab, "val"); txt(svg, xs[k], H - M.b + 16, it.lab, "lbl"); if (it.lab2) txt(svg, xs[k], H - M.b + 30, it.lab2, "tick"); });
+  return { svg, sy, xs, bw };
+}
+function bracket(B, k0, k1, v0, v1, lab) {
+  const x = (B.xs[k0] + B.xs[k1]) / 2, y0 = B.sy(v0), y1 = B.sy(v1);
+  el("line", { x1: B.xs[k0] + B.bw / 2, x2: x + 8, y1: y0, y2: y0, class: "mark" }, B.svg);
+  el("path", { d: `M${x},${y0} L${x},${y1}`, class: "brack" }, B.svg);
+  txt(B.svg, x + 6, (y0 + y1) / 2 + 4, lab, "val", "start");
+}
+const binned = (rows, xk, yf) => { const m = {}; rows.forEach(i => { const x = D[xk][i]; (m[x] = m[x] || []).push(yf(i)); }); return Object.keys(m).map(Number).sort((a, b) => a - b).map(x => [x, mean(m[x]), m[x].length]); };
+const pp = v => fmt(100 * v, 1) + " pp", pc = v => fmt(100 * v, 1) + "%";
+const tabla = rows => $("coefs").innerHTML = rows.map(([n, v]) => `<tr><td>${n}</td><td>${fmt(v, 4)}</td></tr>`).join("");
+const LY = i => ln(D.ingreso[i]);
+
+const FORMAS = [
+ { g: "Básicas", id: "dummy", n: "Dummy",
+   modelo: "empleo = β₀ + β₁·mujer + u<br>E[y|mujer=0] = β₀ &nbsp; E[y|mujer=1] = β₀ + β₁<br>⇒ <b>β₁ = ȳ₁ − ȳ₀</b>",
+   fit() { return ols(idx, [i => 1, i => D.mujer[i]], i => D.empleo[i]); },
+   draw(b) { const B = bars([{ lab: "Hombres", v: b[0], vlab: pc(b[0]) }, { lab: "Mujeres", v: b[0] + b[1], vlab: pc(b[0] + b[1]), cls: "bar-nar" }], .6, [0, .1, .2, .3, .4, .5, .6], "tasa de empleo", v => fmt(100 * v, 0) + "%");
+     bracket(B, 0, 1, b[0], b[0] + b[1], "β₁ = " + pp(b[1])); },
+   coefs: b => [["mujer", b[1]], ["_cons", b[0]]],
+   frase: b => `Las mujeres inscritas tienen, en promedio, una tasa de empleo <b>${fmt(Math.abs(100 * b[1]), 1)} puntos porcentuales</b> ${b[1] < 0 ? "menor" : "mayor"} que los hombres (${pc(b[0] + b[1])} frente a ${pc(b[0])}).`,
+   trampa: "Trampa: decir «4,9% menos». Es una resta de tasas, en puntos porcentuales." },
+ { g: "Básicas", id: "mpl", n: "Prob. lineal",
+   modelo: "P(empleo=1|meses) = β₀ + β₁·meses<br>E[y|x] = 1·P(y=1|x) + 0·P(y=0|x)<br>⇒ <b>β₁ = ΔP(y=1|x) / Δx</b>",
+   ctrl: { t: "range", lab: "Meses de búsqueda", min: 1, max: 24, step: 1, v: 12 },
+   fit() { return ols(idx, [i => 1, i => D.meses[i]], i => D.empleo[i]); },
+   draw(b, m) { const F = frame([0, 25], [-.05, 1.05], [0, 4, 8, 12, 16, 20, 24], [0, .25, .5, .75, 1], "meses", "empleo (0/1) y probabilidad", v => fmt(100 * v, 0) + "%");
+     idx.forEach(i => el("circle", { cx: F.sx(D.meses[i] + jit(i) * .6), cy: F.sy(D.empleo[i] + jit(i * 7) * .06), r: 1.8, class: "pt" }, F.g));
+     binned(idx, "meses", i => D.empleo[i]).forEach(([x, y]) => el("circle", { cx: F.sx(x), cy: F.sy(y), r: 3.5, class: "bin" }, F.g));
+     curve(F, x => b[0] + b[1] * x, 0, 25, "l-azul");
+     el("line", { x1: F.sx(m), x2: F.sx(m), y1: F.sy(0), y2: F.sy(b[0] + b[1] * m), class: "mark" }, F.g); el("circle", { cx: F.sx(m), cy: F.sy(b[0] + b[1] * m), r: 5, class: "dot-acc" }, F.g);
+     $("leyenda").innerHTML = "Puntos grises: cada persona (0 o 1). Puntos negros: proporción empleada por mes. Línea: MPL."; },
+   coefs: b => [["meses", b[1]], ["_cons", b[0]]],
+   frase: (b, m) => `Cada mes adicional se asocia con una probabilidad de empleo <b>${fmt(Math.abs(100 * b[1]), 2)} pp</b> ${b[1] < 0 ? "menor" : "mayor"}. Con ${m} meses, la probabilidad predicha es <b>${pc(b[0] + b[1] * m)}</b>.`,
+   trampa: "Trampa: leer −0,0118 como «1,18% menos». Frente a la tasa promedio de 39%, 1,18 pp es una caída relativa cercana a 3%." },
+ { g: "Básicas", id: "cat", n: "Categorías",
+   modelo: "empleo = β₀ + β_B·B + β_C·C + u &nbsp;(base A)<br>Σû = 0, Σ<sub>B</sub>û = 0, Σ<sub>C</sub>û = 0 ⇒ ŷ = promedio de cada grupo<br>⇒ <b>β₀ = ȳ_A, β_B = ȳ_B − ȳ_A, β_C = ȳ_C − ȳ_A</b>",
+   ctrl: { t: "select", lab: "Ciudad base", opts: ["A", "B", "C"], v: "A" },
+   fit(base) { const o = ["A", "B", "C"].filter(c => c !== base), code = { A: 1, B: 2, C: 3 };
+     return ols(idx, [i => 1, i => +(D.ciudad[i] === code[o[0]]), i => +(D.ciudad[i] === code[o[1]])], i => D.empleo[i]).concat([o]); },
+   draw(b, base) { const o = b[3], v = { [base]: b[0], [o[0]]: b[0] + b[1], [o[1]]: b[0] + b[2] };
+     bars(["A", "B", "C"].map(c => ({ lab: "Ciudad " + c, lab2: c === base ? "base" : "β = " + pp(v[c] - b[0]), v: v[c], vlab: pc(v[c]), cls: c === base ? "bar-gris" : "bar-azul" })), .6, [0, .1, .2, .3, .4, .5, .6], "tasa de empleo", v => fmt(100 * v, 0) + "%");
+     $("leyenda").textContent = "Cambie la base: los coeficientes cambian, las barras (predicciones) no."; },
+   coefs: (b, base) => [[b[3][0], b[1]], [b[3][1], b[2]], ["_cons (" + base + ")", b[0]]],
+   frase: (b, base) => `Cada coeficiente se lee frente a la ciudad ${base}. La ciudad ${b[3][0]} tiene <b>${fmt(100 * b[1], 2)} pp</b> y la ciudad ${b[3][1]} <b>${fmt(100 * b[2], 2)} pp</b> frente a ${base}. La diferencia entre ${b[3][1]} y ${b[3][0]} no es un coeficiente: ${fmt(100 * (b[2] - b[1]), 2)} pp.`,
+   trampa: "Trampa: incluir las tres dummies con constante. A + B + C = 1 repite la constante y MCO no tiene solución única." },
+ { g: "Logaritmos", id: "lognivel", n: "Log-nivel",
+   modelo: "ln(ingreso) = β₀ + β₁·meses + u<br>Δln y = β₁·Δx ⇒ y₁/y₀ = e^(β₁Δx)<br>⇒ <b>%Δy ≈ 100·β₁·Δx</b> &nbsp; exacto 100·(e^(β₁Δx) − 1)",
+   ctrl: { t: "range", lab: "Meses adicionales (Δx)", min: 1, max: 24, step: 1, v: 1 },
+   fit() { return ols(emp, [i => 1, i => D.meses[i]], LY); },
+   draw(b, dx) { const F = frame([0, 25], [0, 2500], [0, 4, 8, 12, 16, 20, 24], [0, 500, 1000, 1500, 2000, 2500], "meses", "ingreso (miles)");
+     emp.forEach(i => el("circle", { cx: F.sx(D.meses[i] + jit(i) * .5), cy: F.sy(D.ingreso[i]), r: 2.2, class: "pt" }, F.g));
+     curve(F, x => ex(b[0] + b[1] * x), 0, 25, "l-azul");
+     const x0 = 6, x1 = Math.min(24, 6 + dx); [x0, x1].forEach(x => el("circle", { cx: F.sx(x), cy: F.sy(ex(b[0] + b[1] * x)), r: 5, class: "dot-acc" }, F.g));
+     $("leyenda").textContent = "Curva: ingreso típico predicho, e^(β₀ + β₁·meses). Puntos rojos: de 6 meses a 6 + Δx."; },
+   coefs: b => [["meses", b[1]], ["_cons", b[0]]],
+   frase: (b, dx) => `${dx} ${dx === 1 ? "mes adicional" : "meses adicionales"} se ${dx === 1 ? "asocia" : "asocian"} con un ingreso típico <b>${fmt(100 * b[1] * dx, 1)}%</b> (aproximado) o <b>${fmt(100 * (ex(b[1] * dx) - 1), 1)}%</b> (exacto). Diferencia: ${fmt(Math.abs(100 * b[1] * dx - 100 * (ex(b[1] * dx) - 1)), 1)} puntos.`,
+   trampa: "Mueva Δx: con cambios grandes, la aproximación 100·β·Δx se aleja del cálculo exacto." },
+ { g: "Logaritmos", id: "dlog", n: "Dummy con log",
+   modelo: "ln(ingreso) = β₀ + β₁·mujer + u<br>β₁ = diferencia de promedios de ln y<br>⇒ <b>y_M / y_H = e^β₁ ⇒ %Δy = 100·(e^β₁ − 1)</b>",
+   fit() { return ols(emp, [i => 1, i => D.mujer[i]], LY); },
+   draw(b) { const B = bars([{ lab: "Hombres", v: ex(b[0]), vlab: fmt(ex(b[0]), 0) }, { lab: "Mujeres", v: ex(b[0] + b[1]), vlab: fmt(ex(b[0] + b[1]), 0), cls: "bar-nar" }], 1200, [0, 300, 600, 900, 1200], "ingreso típico (miles, media geométrica)", v => fmt(v, 0));
+     bracket(B, 0, 1, ex(b[0]), ex(b[0] + b[1]), fmt(100 * (ex(b[1]) - 1), 1) + "%"); $("leyenda").textContent = "Solo quienes trabajan (234 personas)."; },
+   coefs: b => [["mujer", b[1]], ["_cons", b[0]]],
+   frase: b => `El ingreso típico de las mujeres es <b>${fmt(100 * (ex(b[1]) - 1), 1)}%</b> frente al de los hombres. Leer 100·β₁ = ${fmt(100 * b[1], 1)}% exagera la brecha en ${fmt(Math.abs(100 * b[1] - 100 * (ex(b[1]) - 1)), 1)} puntos.`,
+   trampa: "Una dummy salta de 0 a 1: no es un cambio pequeño. Use siempre e^β − 1." },
+ { g: "Logaritmos", id: "nivellog", n: "Nivel-log",
+   modelo: "horas = β₀ + β₁·ln(meses) + u<br>dy/dx = β₁/x ⇒ Δy ≈ β₁·(Δx/x)<br>⇒ <b>x sube 1% ⇒ y cambia β₁/100</b> &nbsp; exacto β₁·ln(1+g)",
+   ctrl: { t: "range", lab: "Aumento de los meses (g, %)", min: 1, max: 100, step: 1, v: 10 },
+   fit() { return ols(idx, [i => 1, i => ln(D.meses[i])], i => D.horas[i]); },
+   draw(b, g) { const F = frame([0, 25], [0, 40], [0, 4, 8, 12, 16, 20, 24], [0, 10, 20, 30, 40], "meses", "horas por semana (promedio)");
+     binned(idx, "meses", i => D.horas[i]).forEach(([x, y]) => el("circle", { cx: F.sx(x), cy: F.sy(y), r: 3.5, class: "bin" }, F.g));
+     curve(F, x => b[0] + b[1] * ln(x), .6, 25, "l-azul");
+     [4, 16].forEach(x0 => { const x1 = x0 * (1 + g / 100); [x0, x1].forEach(x => x <= 25 && el("circle", { cx: F.sx(x), cy: F.sy(b[0] + b[1] * ln(x)), r: 4.5, class: "dot-acc" }, F.g)); });
+     $("leyenda").textContent = `Puntos negros: horas promedio por mes. El mismo ${g}% más pesa igual en horas con 4 o con 16 meses (puntos rojos).`; },
+   coefs: b => [["ln(meses)", b[1]], ["_cons", b[0]]],
+   frase: (b, g) => `Un <b>${g}%</b> más de meses de búsqueda se asocia con <b>${fmt(b[1] * g / 100, 2)}</b> horas semanales (aproximado) o <b>${fmt(b[1] * ln(1 + g / 100), 2)}</b> (exacto).`,
+   trampa: "La pendiente en horas por mes, β₁/x, cambia con x: un mes más pesa mucho a los 2 meses y poco a los 20." },
+ { g: "Logaritmos", id: "loglog", n: "Log-log",
+   modelo: "ln(ingreso) = β₀ + β₁·ln(meses) + u<br>β₁ = d ln y / d ln x = (dy/y)/(dx/x)<br>⇒ <b>elasticidad: x sube 1% ⇒ y cambia β₁%</b> &nbsp; exacto 100·[(1+g)^β₁ − 1]",
+   ctrl: { t: "range", lab: "Aumento de los meses (g, %)", min: 1, max: 100, step: 1, v: 10 },
+   fit() { return ols(emp, [i => 1, i => ln(D.meses[i])], LY); },
+   draw(b, g) { const F = frame([0, 25], [0, 2500], [0, 4, 8, 12, 16, 20, 24], [0, 500, 1000, 1500, 2000, 2500], "meses", "ingreso (miles)");
+     emp.forEach(i => el("circle", { cx: F.sx(D.meses[i] + jit(i) * .5), cy: F.sy(D.ingreso[i]), r: 2.2, class: "pt" }, F.g));
+     curve(F, x => ex(b[0]) * Math.pow(x, b[1]), .6, 25, "l-azul");
+     $("leyenda").textContent = "Curva: ingreso típico predicho, e^β₀ · meses^β₁."; },
+   coefs: b => [["ln(meses)", b[1]], ["_cons", b[0]]],
+   frase: (b, g) => `Un <b>${g}%</b> más de meses se asocia con un ingreso típico <b>${fmt(b[1] * g, 1)}%</b> (aproximado) o <b>${fmt(100 * (Math.pow(1 + g / 100, b[1]) - 1), 1)}%</b> (exacto). La elasticidad es ${fmt(b[1], 3)}.`,
+   trampa: "Trampa: leer β₁ como cambio por mes. Aquí todo se mide en cambios porcentuales de las dos variables." },
+ { g: "Curvas", id: "cuad", n: "Cuadrático",
+   modelo: "ln(ingreso) = β₀ + β₁·edad + β₂·edad² + u<br>d ln y / d edad = <b>β₁ + 2β₂·edad</b><br>máximo: β₁ + 2β₂·edad* = 0 ⇒ <b>edad* = −β₁ / (2β₂)</b>",
+   ctrl: { t: "range", lab: "Edad en la que se mide la pendiente", min: 18, max: 55, step: 1, v: 25 },
+   fit() { return ols(emp, [i => 1, i => D.edad[i], i => D.edad[i] ** 2], LY); },
+   draw(b, a) { const F = frame([16, 57], [5.6, 8], [20, 25, 30, 35, 40, 45, 50, 55], [6, 6.5, 7, 7.5, 8], "edad", "ln(ingreso)", v => fmt(v, 1));
+     emp.forEach(i => el("circle", { cx: F.sx(D.edad[i] + jit(i) * .5), cy: F.sy(LY(i)), r: 2.2, class: "pt" }, F.g));
+     const f = x => b[0] + b[1] * x + b[2] * x * x, s = b[1] + 2 * b[2] * a, pk = -b[1] / (2 * b[2]);
+     curve(F, f, 16, 57, "l-azul"); curve(F, x => f(a) + s * (x - a), a - 9, a + 9, "l-tan");
+     el("circle", { cx: F.sx(a), cy: F.sy(f(a)), r: 5, class: "dot-acc" }, F.g);
+     el("line", { x1: F.sx(pk), x2: F.sx(pk), y1: F.sy(5.6), y2: F.sy(f(pk)), class: "mark" }, F.g); txt(F.g, F.sx(pk), F.sy(f(pk)) - 8, "máximo " + fmt(pk, 1), "val");
+     $("leyenda").textContent = "Línea punteada roja: la pendiente (tangente) en la edad elegida."; },
+   coefs: b => [["edad", b[1]], ["edad²", b[2]], ["_cons", b[0]]],
+   frase: (b, a) => { const s = b[1] + 2 * b[2] * a; return `A los ${a} años, la pendiente es ${fmt(b[1], 4)} + 2(${fmt(b[2], 5)})(${a}) = <b>${fmt(s, 4)}</b>: un año más se asocia con un ingreso típico cerca de <b>${fmt(100 * s, 1)}%</b>. El máximo está en ${fmt(-b[1] / (2 * b[2]), 1)} años.`; },
+   trampa: "Trampa: leer β₁ = 0,06 como «6% por año». Esa es la pendiente a los cero años." },
+ { g: "Interacciones", id: "dxd", n: "Dummy × dummy",
+   modelo: "empleo = β₀ + β₁·mujer + β₂·hijos5 + β₃·mujer·hijos5 + u<br>4 grupos, 4 coeficientes ⇒ reproduce los 4 promedios<br>⇒ <b>β₃ = (ȳ_M1 − ȳ_H1) − (ȳ_M0 − ȳ_H0)</b>",
+   fit() { return ols(idx, [i => 1, i => D.mujer[i], i => D.hijos5[i], i => D.mujer[i] * D.hijos5[i]], i => D.empleo[i]); },
+   draw(b) { const c = [b[0], b[0] + b[1], b[0] + b[2], b[0] + b[1] + b[2] + b[3]];
+     const B = bars([{ lab: "Hombres", lab2: "sin hijos <5", v: c[0], vlab: pc(c[0]) }, { lab: "Mujeres", lab2: "sin hijos <5", v: c[1], vlab: pc(c[1]), cls: "bar-nar" },
+       { lab: "Hombres", lab2: "con hijos <5", v: c[2], vlab: pc(c[2]) }, { lab: "Mujeres", lab2: "con hijos <5", v: c[3], vlab: pc(c[3]), cls: "bar-nar" }], .6, [0, .1, .2, .3, .4, .5, .6], "tasa de empleo", v => fmt(100 * v, 0) + "%");
+     bracket(B, 2, 3, c[2], c[3], "brecha " + pp(c[3] - c[2])); $("leyenda").textContent = "Brecha sin hijos ≈ 0; brecha con hijos = la interacción."; },
+   coefs: b => [["mujer", b[1]], ["hijos5", b[2]], ["mujer × hijos5", b[3]], ["_cons", b[0]]],
+   frase: b => `Brecha con hijos pequeños: ${pp(b[1] + b[3])}. Brecha sin hijos: ${pp(b[1])}. La interacción es la resta: <b>${pp(b[3])}</b>, una diferencia de diferencias.`,
+   trampa: "Trampa: leer β₁ como «la brecha entre mujeres y hombres». Es la brecha solo cuando hijos5 = 0." },
+ { g: "Interacciones", id: "dxc", n: "Dummy × continua",
+   modelo: "ln y = β₀ + β₁·meses + β₂·mujer + β₃·meses·mujer + u<br>Hombres: β₀ + β₁·meses &nbsp; Mujeres: (β₀+β₂) + (β₁+β₃)·meses<br>⇒ <b>β₃ = diferencia de pendientes; brecha = β₂ + β₃·meses</b>",
+   ctrl: { t: "range", lab: "Meses en los que se mide la brecha", min: 0, max: 24, step: 1, v: 11 },
+   fit() { return ols(emp, [i => 1, i => D.meses[i], i => D.mujer[i], i => D.meses[i] * D.mujer[i]], LY); },
+   draw(b, m) { const F = frame([-1, 25], [5.6, 8], [0, 4, 8, 12, 16, 20, 24], [6, 6.5, 7, 7.5, 8], "meses", "ln(ingreso)", v => fmt(v, 1));
+     emp.forEach(i => el("circle", { cx: F.sx(D.meses[i] + jit(i) * .5), cy: F.sy(LY(i)), r: 2.2, class: D.mujer[i] ? "p-nar" : "p-azul" }, F.g));
+     curve(F, x => b[0] + b[1] * x, -1, 25, "l-azul"); curve(F, x => b[0] + b[2] + (b[1] + b[3]) * x, -1, 25, "l-nar");
+     el("path", { d: `M${F.sx(m)},${F.sy(b[0] + b[1] * m)} L${F.sx(m)},${F.sy(b[0] + b[2] + (b[1] + b[3]) * m)}`, class: "brack" }, F.g);
+     $("leyenda").innerHTML = "<span style='color:var(--azul)'>━ Hombres</span> &nbsp; <span style='color:var(--naranja)'>━ Mujeres</span> &nbsp; Línea roja: la brecha en los meses elegidos."; },
+   coefs: b => [["meses", b[1]], ["mujer", b[2]], ["meses × mujer", b[3]], ["_cons", b[0]]],
+   frase: (b, m) => { const br = b[2] + b[3] * m; return `Pendiente: hombres <b>${pc(b[1])}</b> por mes, mujeres <b>${pc(b[1] + b[3])}</b>. Con ${m} meses la brecha es ${fmt(b[2], 4)} + (${fmt(b[3], 4)})(${m}) = ${fmt(br, 3)}, es decir <b>${fmt(100 * (ex(br) - 1), 1)}%</b> exacto.${m === 0 ? " Ese es β₂: la brecha con cero meses, que nadie tiene." : ""}`; },
+   trampa: "Ponga los meses en 0: ahí la brecha es β₂. Nadie en la base tiene cero meses, por eso β₂ solo no se lee como «la brecha»." },
+ { g: "Interacciones", id: "cxc", n: "Continua × continua",
+   modelo: "ln y = β₀ + β₁·meses + β₂·edad + β₃·meses·edad + u<br>∂/∂meses = <b>β₁ + β₃·edad</b> &nbsp; ∂/∂edad = <b>β₂ + β₃·meses</b><br>∂²/∂meses∂edad = <b>β₃</b>",
+   ctrl: { t: "range", lab: "Edad en la que se mide la pendiente de los meses", min: 0, max: 55, step: 1, v: 36 },
+   fit() { return ols(emp, [i => 1, i => D.meses[i], i => D.edad[i], i => D.meses[i] * D.edad[i]], LY); },
+   draw(b, a) { const F = frame([0, 25], [5.6, 8], [0, 4, 8, 12, 16, 20, 24], [6, 6.5, 7, 7.5, 8], "meses", "ln(ingreso)", v => fmt(v, 1));
+     emp.forEach(i => el("circle", { cx: F.sx(D.meses[i] + jit(i) * .5), cy: F.sy(LY(i)), r: 2.2, class: "pt" }, F.g));
+     [25, 50].forEach(e => curve(F, x => b[0] + b[1] * x + b[2] * e + b[3] * x * e, 0, 25, "l-ref"));
+     curve(F, x => b[0] + b[1] * x + b[2] * a + b[3] * x * a, 0, 25, "l-azul");
+     $("leyenda").textContent = "Línea azul: la recta de los meses a la edad elegida. Grises punteadas: 25 y 50 años."; },
+   coefs: b => [["meses", b[1]], ["edad", b[2]], ["meses × edad", b[3]], ["_cons", b[0]]],
+   frase: (b, a) => { const s = b[1] + b[3] * a; return `A los ${a} años, la pendiente de los meses es ${fmt(b[1], 4)} + (${fmt(b[3], 5)})(${a}) = <b>${fmt(s, 4)}</b>: cada mes adicional se asocia con un ingreso típico cerca de <b>${fmt(100 * s, 1)}%</b>.${a === 0 ? " Ese es β₁: la pendiente a los cero años, que no tiene sentido." : ""}`; },
+   trampa: "Trampa: leer β₁ como «la pendiente de los meses». Es la pendiente a los cero años. Centrar las variables lo arregla." },
+];
+
+let actual = FORMAS[0], valor = null;
+function render() {
+  const f = actual, v = valor;
+  const b = f.fit(v); $("titulo").textContent = f.n; $("modelo").innerHTML = f.modelo; $("leyenda").textContent = "";
+  f.draw(b, v); tabla(f.coefs(b, v)); $("frase").innerHTML = f.frase(b, v); $("trampa").textContent = f.trampa;
+  if (f.ctrl && f.ctrl.t === "range") $("o-ctrl").textContent = v;
+}
+function elegir(f) {
+  actual = f; valor = f.ctrl ? f.ctrl.v : null;
+  document.querySelectorAll(".formas button").forEach(bt => bt.setAttribute("aria-pressed", bt.dataset.id === f.id));
+  const c = $("control");
+  if (!f.ctrl) { c.hidden = true; } else {
+    c.hidden = false;
+    c.innerHTML = f.ctrl.t === "range"
+      ? `<div class="ctrl"><label for="ctrl">${f.ctrl.lab}</label><output id="o-ctrl"></output><input type="range" id="ctrl" min="${f.ctrl.min}" max="${f.ctrl.max}" step="${f.ctrl.step}" value="${f.ctrl.v}"></div>`
+      : `<div class="ctrl"><label for="ctrl">${f.ctrl.lab}</label><select id="ctrl">${f.ctrl.opts.map(o => `<option${o === f.ctrl.v ? " selected" : ""}>${o}</option>`).join("")}</select></div>`;
+    $("ctrl").addEventListener("input", e => { valor = f.ctrl.t === "range" ? +e.target.value : e.target.value; render(); });
+  }
+  try { history.replaceState(null, "", "#" + f.id); } catch (e) {}
+  render();
+}
+const cont = $("formas"), grupos = {};
+FORMAS.forEach(f => { if (!grupos[f.g]) { grupos[f.g] = document.createElement("div"); grupos[f.g].className = "grupo"; grupos[f.g].innerHTML = `<span>${f.g}</span>`; cont.appendChild(grupos[f.g]); }
+  const bt = document.createElement("button"); bt.textContent = f.n; bt.dataset.id = f.id; bt.addEventListener("click", () => elegir(f)); grupos[f.g].appendChild(bt); });
+const inicial = FORMAS.find(f => "#" + f.id === location.hash) || FORMAS[0];
+addEventListener("hashchange", () => { const f = FORMAS.find(f => "#" + f.id === location.hash); if (f && f !== actual) elegir(f); });
+elegir(inicial);
+})();
+</script>
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: document.documentElement.scrollHeight}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>

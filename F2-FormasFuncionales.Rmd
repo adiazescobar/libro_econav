@@ -1,0 +1,641 @@
+# Leer cada forma de regresión {#formas-funcionales}
+
+*Fundamentos · Sesión 2*
+
+## Objetivos y lecturas {-}
+
+En la sesión 1 la regresión era una recta entre dos variables continuas. Las regresiones de las evaluaciones casi nunca se ven así. El resultado es binario, el regresor es una dummy, hay logaritmos, cuadrados o productos de variables. Cada forma cambia lo que significa el coeficiente.
+
+Al terminar esta clase usted podrá, para cada forma, **derivar** qué es \(\beta\) y **leerlo** en una frase con sus cuatro piezas: cuánto cambia \(x\), cuánto cambia \(y\), en qué unidades y «se asocia, en promedio».
+
+::: {.boxinfo}
+**Lecturas**
+
+- Wooldridge, *Introducción a la econometría*, secciones 2.4 (logaritmos), 6.2 (cuadráticos e interacciones), 7.2 a 7.5 (variables binarias y modelo de probabilidad lineal).
+- [Cunningham — capítulo 2: Probability and Regression Review](https://mixtape.scunning.com/02-probability_and_regression)
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todas las salidas salen de una base ficticia de 600 personas inscritas en un programa de empleo. Puede descargar la [base en CSV](dofile/F1_leer_regresion/F1_inscritos.csv) y el código en [Stata](dofile/F1_leer_regresion/F1_datos_y_salidas.do), [R](dofile/F1_leer_regresion/F2_formas_funcionales.R) o [Python](dofile/F1_leer_regresion/F2_formas_funcionales.py). Los tres dan los mismos coeficientes. Es opcional: en clase no se usa computador.
+:::
+
+| Variable | Qué mide |
+|---|---|
+| `meses` | Meses que llevaba buscando empleo al inscribirse (1 a 24) |
+| `edad` | Edad al inscribirse (18 a 55) |
+| `mujer` | 1 si es mujer, 0 si es hombre |
+| `hijos5` | 1 si tiene hijos menores de 5 años |
+| `ciudad` | Ciudad A, B o C |
+| `empleo` | 1 si tiene empleo a los 12 meses, 0 si no |
+| `horas` | Horas trabajadas por semana a los 12 meses (0 si no trabaja) |
+| `ingreso` | Ingreso laboral mensual en miles de pesos, solo para quienes trabajan |
+
+## El método de todo el capítulo {-}
+
+Para cada forma seguimos los mismos cinco pasos.
+
+1. **El modelo.** Qué se escribe en la regresión.
+2. **Qué es \(\beta\).** Se deriva. Casi siempre es una derivada o una resta de dos predicciones.
+3. **La salida.** Lo que muestra Stata.
+4. **La frase.** El coeficiente en palabras, con sus cuatro piezas.
+5. **La trampa.** El error de lectura más común.
+
+::: {.boxkey}
+**La herramienta para todo el capítulo.** Si el modelo es \(E[y\mid x]=f(x)\), el cambio en el promedio de \(y\) cuando \(x\) cambia un poco es la derivada,
+
+\[
+\Delta E[y\mid x]\approx f'(x)\,\Delta x .
+\]
+
+Cuando \(x\) es una dummy no hay derivada: se restan las dos predicciones, \(f(1)-f(0)\). Con esas dos operaciones se leen todas las formas del capítulo.
+:::
+
+## 1. Una variable dummy {-}
+
+**El modelo.** \(y_i=\beta_0+\beta_1D_i+u_i\), donde \(D_i\) vale 1 o 0.
+
+**Qué es \(\beta_1\).** Hay solo dos valores de \(D\), así que el modelo hace solo dos predicciones,
+
+\[
+E[y\mid D=0]=\beta_0,\qquad E[y\mid D=1]=\beta_0+\beta_1
+\quad\Longrightarrow\quad
+\beta_1=E[y\mid D=1]-E[y\mid D=0].
+\]
+
+Lo mismo sale de la fórmula de MCO de la sesión 1. Hay \(n_1\) personas con \(D=1\) y \(n_0\) con \(D=0\). Llamamos \(\bar y_1\) y \(\bar y_0\) a los promedios de cada grupo y \(p=n_1/n\), así que \(\bar D=p\).
+
+*Numerador.* Como \(\sum(D_i-\bar D)=0\), basta con \(\sum(D_i-\bar D)y_i\). Separamos por grupos.
+
+\[
+\sum_{i=1}^{n}(D_i-\bar D)y_i=\sum_{D_i=1}(1-p)\,y_i+\sum_{D_i=0}(-p)\,y_i=(1-p)\,n_1\bar y_1-p\,n_0\bar y_0=\frac{n_0n_1}{n}\big(\bar y_1-\bar y_0\big)
+\]
+
+*Denominador.*
+
+\[
+\sum_{i=1}^{n}(D_i-\bar D)^2=n_1(1-p)^2+n_0p^2=\frac{n_1n_0^2+n_0n_1^2}{n^2}=\frac{n_0n_1}{n}
+\]
+
+Dividiendo,
+
+\[
+\boxed{\hat\beta_1=\bar y_1-\bar y_0}
+\qquad\text{y}\qquad
+\hat\beta_0=\bar y-\hat\beta_1p=\bar y_0 .
+\]
+
+La última igualdad usa \(\bar y=p\,\bar y_1+(1-p)\,\bar y_0\).
+
+**La salida.**
+
+```
+. reg empleo mujer
+------------------------------------------------------------------------------
+      empleo | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       mujer |   -.048893   .0401829    -1.22   0.224    -.1278096    .0300237
+       _cons |   .4176245    .030204    13.83   0.000     .3583056    .4769434
+------------------------------------------------------------------------------
+
+. tabstat empleo, by(mujer)
+   mujer |  Mean of empleo
+---------+----------------
+       0 |  .4176245
+       1 |  .3687316
+```
+
+**La frase.** La constante es el promedio de los hombres, 41,8%. El coeficiente es la diferencia entre mujeres y hombres: \(36{,}9-41{,}8=-4{,}9\) puntos porcentuales. Las mujeres inscritas tienen, en promedio, una tasa de empleo 4,9 puntos porcentuales menor que los hombres inscritos.
+
+::: {.boxwarning}
+**Por qué esta demostración importa para todo el curso.** Cuando \(D\) es una dummy de tratamiento, la regresión \(y=\beta_0+\beta_1D+u\) no hace nada más que comparar promedios de tratados y no tratados. Si esa comparación es un efecto depende de cómo se llegó a ser tratado, no de la regresión.
+:::
+
+## 2. Resultado binario. El modelo de probabilidad lineal {-}
+
+**El modelo.** \(\text{empleo}_i=\beta_0+\beta_1\,\text{meses}_i+u_i\), donde `empleo` vale 1 o 0.
+
+**Qué es \(\beta_1\).** El promedio de una variable 0/1 es una proporción,
+
+\[
+E[y\mid x]=1\cdot P(y=1\mid x)+0\cdot P(y=0\mid x)=P(y=1\mid x).
+\]
+
+Con \(E[u\mid x]=0\), el modelo lineal es un modelo para la probabilidad,
+
+\[
+P(y=1\mid x)=\beta_0+\beta_1x
+\qquad\Longrightarrow\qquad
+\beta_1=\frac{\Delta P(y=1\mid x)}{\Delta x}.
+\]
+
+\(\beta_1\) es un cambio en una probabilidad. Multiplicado por 100 queda en **puntos porcentuales**.
+
+**La salida.**
+
+```
+. reg empleo meses
+------------------------------------------------------------------------------
+      empleo | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.0118296   .0029325    -4.03   0.000    -.0175888   -.0060705
+       _cons |   .5377523   .0415787    12.93   0.000     .4560942    .6194104
+------------------------------------------------------------------------------
+```
+
+**La frase.** Cada mes adicional de búsqueda se asocia, en promedio, con una probabilidad de empleo 1,18 puntos porcentuales menor. Para alguien con 24 meses la probabilidad predicha es \(0{,}538-0{,}0118\times24\approx0{,}254\), es decir 25,4%.
+
+::: {.boxwarning}
+**Puntos porcentuales no son porcentajes.** La tasa promedio de empleo es 39%. Bajar 1,18 puntos la lleva a 37,8%. Como cambio relativo es \(1{,}18/39\approx3\%\). Las dos cifras son correctas y dicen cosas distintas. «El empleo cae 1,18%» es un error que aparece en informes de consultoría.
+:::
+
+**Lo que hay que saber del MPL.**
+
+- **Puede predecir fuera de \([0,1]\).** Esas predicciones no son probabilidades. En esta base todas quedan entre 25% y 53%, pero conviene mirar dónde ocurren.
+- **El error es heterocedástico por construcción.** Si \(P(y=1\mid x)=p(x)\), el error vale \(1-p\) con probabilidad \(p\) y \(-p\) con probabilidad \(1-p\). Entonces
+\[
+\operatorname{Var}(u\mid x)=(1-p)^2p+p^2(1-p)=p(1-p)\,[(1-p)+p]=p(1-p),
+\]
+que depende de \(x\). No sesga \(\hat\beta_1\), pero los errores estándar clásicos están mal y se usan robustos (sesión 5).
+- **Logit y probit** obligan la predicción a quedarse en \((0,1)\), pero sus coeficientes no se leen como cambios de probabilidad. En el curso los usamos solo para el puntaje de propensión.
+
+## 3. Una variable con varias categorías {-}
+
+**El modelo.** `ciudad` tiene tres categorías, A, B y C. Se crea una dummy por categoría y se deja una por fuera, la **base**. Con A como base,
+
+\[
+y_i=\beta_0+\beta_B B_i+\beta_C C_i+u_i .
+\]
+
+**Qué es cada \(\beta\).** Usamos la propiedad de la sesión 1: las condiciones de primer orden dicen que los residuos no están correlacionados con ningún regresor. Hay una condición por cada columna.
+
+\[
+\text{constante: }\sum_{i}\hat u_i=0,\qquad
+B:\ \sum_{i}B_i\hat u_i=\sum_{i\in B}\hat u_i=0,\qquad
+C:\ \sum_{i}C_i\hat u_i=\sum_{i\in C}\hat u_i=0 .
+\]
+
+Los residuos suman cero dentro de B y dentro de C. Como también suman cero en total, suman cero dentro de A. Dentro de cada ciudad la predicción es una constante, y la única constante cuyos residuos suman cero es el promedio del grupo. Por eso
+
+\[
+\hat\beta_0=\bar y_A,\qquad \hat\beta_0+\hat\beta_B=\bar y_B,\qquad \hat\beta_0+\hat\beta_C=\bar y_C
+\quad\Longrightarrow\quad
+\hat\beta_B=\bar y_B-\bar y_A,\qquad \hat\beta_C=\bar y_C-\bar y_A .
+\]
+
+**Por qué no caben las tres dummies.** \(A_i+B_i+C_i=1\) para todas las personas, que es exactamente la columna de la constante. Hay infinitas combinaciones de coeficientes que dan las mismas predicciones, así que MCO no tiene una solución única. Stata elimina una categoría y hay que revisar cuál.
+
+**La salida.**
+
+```
+. reg empleo i.ciudad
+------------------------------------------------------------------------------
+      empleo | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      ciudad |
+          B  |  -.0047583   .0456771    -0.10   0.917    -.0944656     .084949
+          C  |  -.0560808    .060237    -0.93   0.352     -.174383    .0622214
+             |
+       _cons |   .4022346   .0365163    11.02   0.000     .3305186    .4739507
+------------------------------------------------------------------------------
+
+ciudad |  Mean of empleo
+-------+----------------
+     A |  .4022346
+     B |  .3974763
+     C |  .3461538
+```
+
+**La frase.** La ciudad C tiene, en promedio, una tasa de empleo 5,6 puntos porcentuales menor que la ciudad A. Cada coeficiente se lee **frente a la base**.
+
+::: {.boxwarning}
+**La comparación que no aparece.** La diferencia entre C y B no es un coeficiente. Se calcula, \(\hat\beta_C-\hat\beta_B=-5{,}61-(-0{,}48)=-5{,}13\) puntos. Cambiar la base cambia los coeficientes, pero no la predicción de ningún grupo.
+:::
+
+## 4. Logaritmos {-}
+
+### La herramienta: una diferencia de logaritmos es casi un cambio porcentual {-}
+
+Si \(y\) pasa de \(y_0\) a \(y_1=y_0(1+g)\), donde \(g\) es el cambio proporcional,
+
+\[
+\ln y_1-\ln y_0=\ln\frac{y_1}{y_0}=\ln(1+g).
+\]
+
+Para \(g\) pequeño, \(\ln(1+g)\approx g\). Sale de la expansión de Taylor alrededor de cero, \(\ln(1+g)=g-\tfrac{g^2}{2}+\tfrac{g^3}{3}-\cdots\): cuando \(g\) es pequeño, los términos al cuadrado y al cubo casi no pesan. En la otra dirección, si \(\Delta\ln y=c\), el cambio exacto es \(g=e^{c}-1\).
+
+| Cambio verdadero \(g\) | \(\ln(1+g)\) | Error de la aproximación |
+|:-:|:-:|:-:|
+| 1% | 0,00995 | casi nada |
+| 10% | 0,0953 | 0,5 puntos |
+| 25% | 0,223 | 2,7 puntos |
+| 50% | 0,405 | 9,5 puntos |
+
+Regla práctica. Hasta 10% la aproximación es buena. Por encima de 20% se usa la fórmula exacta.
+
+Hay cuatro combinaciones, según dónde esté el logaritmo.
+
+### 4.1 Logaritmo en \(y\) (log-nivel) {-}
+
+**El modelo.** \(\ln y_i=\beta_0+\beta_1x_i+u_i\).
+
+**Qué es \(\beta_1\).** Si \(x\) sube \(\Delta x\), el logaritmo de \(y\) sube \(\beta_1\Delta x\),
+
+\[
+\ln y_1-\ln y_0=\beta_1\Delta x
+\;\Longrightarrow\;
+\frac{y_1}{y_0}=e^{\beta_1\Delta x}
+\;\Longrightarrow\;
+\%\Delta y=100\big(e^{\beta_1\Delta x}-1\big)\approx100\,\beta_1\Delta x .
+\]
+
+Con derivadas: \(\dfrac{d\ln y}{dx}=\dfrac{1}{y}\dfrac{dy}{dx}=\beta_1\), es decir, \(\beta_1\) es el cambio **proporcional** de \(y\) por unidad de \(x\).
+
+**La salida.** Solo las 234 personas que trabajan, porque el ingreso solo existe para ellas.
+
+```
+. reg lingreso meses
+------------------------------------------------------------------------------
+    lingreso | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.0236811   .0034136    -6.94   0.000    -.0304067   -.0169554
+       _cons |   6.976383   .0446639   156.20   0.000     6.888384    7.064382
+------------------------------------------------------------------------------
+```
+
+**La frase.** Cada mes adicional de búsqueda se asocia, en promedio, con un ingreso cerca de 2,4% menor. Para un mes el cálculo exacto da \(100(e^{-0{,}0237}-1)=-2{,}34\%\), casi igual. Para doce meses la aproximación da \(-28{,}4\%\) y el cálculo exacto \(100(e^{-0{,}284}-1)=-24{,}7\%\). Con cambios grandes, la diferencia ya importa.
+
+### 4.2 Una dummy con \(y\) en logaritmo {-}
+
+**El modelo.** \(\ln y_i=\beta_0+\beta_1D_i+u_i\).
+
+**Qué es \(\beta_1\).** Como en la sección 1, \(\beta_1\) es la diferencia de los promedios de \(\ln y\) entre los dos grupos. Una dummy no cambia «un poco»: salta de 0 a 1. La aproximación de la derivada no aplica y hay que usar la fórmula exacta,
+
+\[
+\frac{y_{D=1}}{y_{D=0}}=e^{\beta_1}
+\qquad\Longrightarrow\qquad
+\%\Delta y=100\big(e^{\beta_1}-1\big).
+\]
+
+**La salida.**
+
+```
+. reg lingreso mujer
+------------------------------------------------------------------------------
+    lingreso | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       mujer |  -.2115403   .0499016    -4.24   0.000    -.3098586   -.1132221
+       _cons |   6.825959   .0364722   187.16   0.000       6.7541    6.897818
+------------------------------------------------------------------------------
+```
+
+**La frase.** Entre quienes trabajan, el ingreso típico de las mujeres es \(100(e^{-0{,}2115}-1)=-19{,}1\%\) menor que el de los hombres. Leer «21,2% menos» exagera la brecha en dos puntos.
+
+::: {.boxwarning}
+**«Típico» y no «promedio».** Un promedio de logaritmos, al devolverse con la exponencial, da la media geométrica, no el promedio en pesos. Por eso decimos «ingreso típico». Para cambios pequeños la diferencia rara vez importa.
+:::
+
+### 4.3 Logaritmo en \(x\) (nivel-log) {-}
+
+**El modelo.** \(y_i=\beta_0+\beta_1\ln x_i+u_i\).
+
+**Qué es \(\beta_1\).** Derivando,
+
+\[
+\frac{dy}{dx}=\frac{\beta_1}{x}
+\qquad\Longrightarrow\qquad
+\Delta y\approx\beta_1\,\frac{\Delta x}{x}.
+\]
+
+\(\Delta x/x\) es el cambio proporcional de \(x\). Si \(x\) sube 1%, \(\Delta x/x=0{,}01\) y \(y\) cambia cerca de \(\beta_1/100\) unidades. Si \(x\) sube 10%, cerca de \(\beta_1/10\). El cálculo exacto para un cambio \(g\) es \(\Delta y=\beta_1\ln(1+g)\).
+
+Note que la pendiente \(\beta_1/x\) cambia con \(x\): el mismo mes adicional pesa mucho cuando se llevan 2 meses y poco cuando se llevan 20.
+
+**La salida.**
+
+```
+. reg horas lmeses
+------------------------------------------------------------------------------
+       horas | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      lmeses |  -4.759386   1.035792    -4.59   0.000    -6.793617   -2.725154
+       _cons |   26.73124   2.515425    10.63   0.000      21.7911    31.67138
+------------------------------------------------------------------------------
+```
+
+**La frase.** Un 10% más de meses de búsqueda se asocia, en promedio, con \(4{,}76/10\approx0{,}48\) horas semanales menos (exacto \(4{,}76\times\ln1{,}1=0{,}45\)). Duplicar los meses, de 6 a 12 o de 12 a 24, se asocia con \(4{,}76\times\ln2=3{,}3\) horas menos.
+
+### 4.4 Logaritmo en los dos lados (log-log) {-}
+
+**El modelo.** \(\ln y_i=\beta_0+\beta_1\ln x_i+u_i\).
+
+**Qué es \(\beta_1\).** Derivando el logaritmo de \(y\) respecto al logaritmo de \(x\),
+
+\[
+\beta_1=\frac{d\ln y}{d\ln x}=\frac{dy/y}{dx/x}=\frac{dy}{dx}\cdot\frac{x}{y}.
+\]
+
+Es el cambio porcentual de \(y\) dividido por el cambio porcentual de \(x\): una **elasticidad**. Si \(x\) sube 1%, \(y\) cambia cerca de \(\beta_1\%\). El cálculo exacto para un cambio \(g\) en \(x\) es \(\%\Delta y=100\big[(1+g)^{\beta_1}-1\big]\), porque \(y_1/y_0=(x_1/x_0)^{\beta_1}\).
+
+**La salida.**
+
+```
+. reg lingreso lmeses
+------------------------------------------------------------------------------
+    lingreso | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      lmeses |  -.1668391   .0268112    -6.22   0.000    -.2196635   -.1140146
+       _cons |   7.065264   .0614615   114.95   0.000      6.94417    7.186358
+------------------------------------------------------------------------------
+```
+
+**La frase.** Un 10% más de meses de búsqueda se asocia, en promedio, con un ingreso típico cerca de 1,7% menor (exacto \(100(1{,}1^{-0{,}167}-1)=-1{,}6\%\)). Duplicar los meses se asocia con \(100(2^{-0{,}167}-1)=-10{,}9\%\) de ingreso.
+
+### Resumen de los logaritmos {-}
+
+| Modelo | \(\beta_1\) es | Se lee (aproximado) | Exacto |
+|---|---|---|---|
+| \(y=\beta_0+\beta_1x\) | \(dy/dx\) | \(x\) +1 ⇒ \(y\) cambia \(\beta_1\) unidades | igual |
+| \(\ln y=\beta_0+\beta_1x\) | \(\dfrac{dy/y}{dx}\) | \(x\) +1 ⇒ \(y\) cambia \(100\beta_1\)% | \(100(e^{\beta_1}-1)\) |
+| \(\ln y=\beta_0+\beta_1D\) | diferencia de \(\ln y\) | \(D\) de 0 a 1 ⇒ \(y\) cambia \(100(e^{\beta_1}-1)\)% | solo exacto |
+| \(y=\beta_0+\beta_1\ln x\) | \(\dfrac{dy}{dx/x}\) | \(x\) +1% ⇒ \(y\) cambia \(\beta_1/100\) unidades | \(\beta_1\ln(1+g)\) |
+| \(\ln y=\beta_0+\beta_1\ln x\) | \(\dfrac{dy/y}{dx/x}\) | \(x\) +1% ⇒ \(y\) cambia \(\beta_1\)% | \(100[(1+g)^{\beta_1}-1]\) |
+
+::: {.boxwarning}
+**Dos trampas de los logaritmos.**
+
+- **El logaritmo de cero no existe.** Las horas de quien no trabaja son cero, así que \(\ln(\text{horas})\) deja por fuera a todos los que no trabajan. Cambiar la forma funcional cambió la muestra sin avisar.
+- **Selección de la muestra.** El ingreso solo existe para quien trabaja. Si los meses de búsqueda cambian quién consigue trabajo, los ocupados con muchos y con pocos meses no son comparables. Vuelve en la unidad del sorteo.
+:::
+
+## 5. Un término cuadrático {-}
+
+**El modelo.** \(\ln y_i=\beta_0+\beta_1\,\text{edad}_i+\beta_2\,\text{edad}_i^2+u_i\).
+
+**Qué es cada \(\beta\).** Ya no hay un único coeficiente para la edad. El cambio depende de la edad en que se mida,
+
+\[
+\frac{d\ln y}{d\,\text{edad}}=\beta_1+2\beta_2\,\text{edad}.
+\]
+
+- \(\beta_1\) **solo** es la pendiente cuando la edad es cero. Nadie tiene cero años en la base.
+- Si \(\beta_2<0\), la pendiente va bajando con la edad. El ingreso sube, se aplana y luego baja: una U invertida.
+- El máximo está donde la derivada vale cero,
+\[
+\beta_1+2\beta_2\,\text{edad}^*=0
+\quad\Longrightarrow\quad
+\text{edad}^*=-\frac{\beta_1}{2\beta_2}.
+\]
+Es un máximo porque la segunda derivada, \(2\beta_2\), es negativa.
+
+**La salida.**
+
+```
+. reg lingreso c.edad##c.edad
+------------------------------------------------------------------------------
+    lingreso | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        edad |    .059847   .0149158     4.01   0.000     .0304587    .0892354
+             |
+      c.edad#|
+      c.edad |  -.0006409   .0002043    -3.14   0.002    -.0010434   -.0002385
+             |
+       _cons |    5.47564   .2530084    21.64   0.000     4.977141    5.974139
+------------------------------------------------------------------------------
+```
+
+**La frase.** La pendiente es \(0{,}0598-2(0{,}00064)\,\text{edad}\).
+
+| Edad | Pendiente | Se lee |
+|:-:|:-:|---|
+| 25 | 0,0278 | un año más se asocia con cerca de 2,8% más de ingreso |
+| 35 | 0,0150 | cerca de 1,5% más |
+| 45 | 0,0022 | casi nada |
+| 50 | −0,0042 | cerca de 0,4% menos |
+
+El ingreso típico alcanza su máximo a los \(0{,}0598/(2\times0{,}00064)\approx46{,}7\) años.
+
+::: {.boxwarning}
+**Dos trampas del cuadrático.**
+
+- Leer \(\hat\beta_1=0{,}06\) como «cada año más, 6% más de ingreso». Eso solo vale a los cero años.
+- Reportar un máximo fuera de los datos. Aquí 46,7 está dentro del rango (18 a 55). Si diera 80 años, la curva nunca llega a bajar en la muestra y el «máximo» es una extrapolación.
+:::
+
+## 6. Interacciones {-}
+
+Una interacción es el producto de dos regresores. Responde preguntas como «¿la asociación entre \(x\) y \(y\) es distinta para mujeres y hombres?». Hay tres casos según el tipo de variables.
+
+### 6.1 Dummy por dummy {-}
+
+**El modelo.**
+
+\[
+y_i=\beta_0+\beta_1\,\text{mujer}_i+\beta_2\,\text{hijos5}_i+\beta_3\,(\text{mujer}_i\times\text{hijos5}_i)+u_i .
+\]
+
+**Qué es cada \(\beta\).** Reemplazamos los ceros y unos. Hay cuatro grupos y cuatro coeficientes.
+
+| | `hijos5` = 0 | `hijos5` = 1 |
+|---|:-:|:-:|
+| Hombre | \(\beta_0\) | \(\beta_0+\beta_2\) |
+| Mujer | \(\beta_0+\beta_1\) | \(\beta_0+\beta_1+\beta_2+\beta_3\) |
+
+Con tantos parámetros como grupos, MCO reproduce exactamente los cuatro promedios (el mismo argumento de la sección 3). Restando celdas,
+
+\[
+\beta_1=\bar y_{M,0}-\bar y_{H,0},\qquad
+\beta_2=\bar y_{H,1}-\bar y_{H,0},\qquad
+\beta_3=\underbrace{\big(\bar y_{M,1}-\bar y_{H,1}\big)}_{\text{brecha con hijos}}-\underbrace{\big(\bar y_{M,0}-\bar y_{H,0}\big)}_{\text{brecha sin hijos}} .
+\]
+
+\(\beta_3\) es una **diferencia de diferencias**. La misma resta vuelve en la unidad de DiD.
+
+**La salida.**
+
+```
+. reg empleo i.mujer##i.hijos5
+------------------------------------------------------------------------------
+      empleo | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     1.mujer |  -.0000489   .0484855    -0.00   0.999     -.095272    .0951743
+    1.hijos5 |  -.0199242   .0632606    -0.31   0.753     -.144165    .1043166
+             |
+mujer#hijos5 |
+        1 1  |  -.1668218   .0855105    -1.95   0.052    -.3347602    .0011167
+             |
+       _cons |   .4244186   .0369409    11.49   0.000     .3518683    .4969689
+------------------------------------------------------------------------------
+
+Promedio de empleo
+        |    hijos5
+mujer   |      0       1
+--------+---------------
+  0     |  0.424   0.404
+  1     |  0.424   0.238
+```
+
+**La frase.** Sin hijos pequeños, mujeres y hombres tienen la misma tasa de empleo. Con hijos pequeños, las mujeres tienen \(23{,}8-40{,}4=-16{,}7\) puntos porcentuales menos. La interacción dice que la brecha entre mujeres y hombres es 16,7 puntos más negativa cuando hay hijos menores de 5 años.
+
+### 6.2 Dummy por variable continua {-}
+
+**El modelo.**
+
+\[
+\ln y_i=\beta_0+\beta_1\,\text{meses}_i+\beta_2\,\text{mujer}_i+\beta_3\,(\text{meses}_i\times\text{mujer}_i)+u_i .
+\]
+
+**Qué es cada \(\beta\).** Escribimos la recta de cada grupo.
+
+\[
+\text{Hombres: }E[\ln y]=\beta_0+\beta_1\,\text{meses},
+\qquad
+\text{Mujeres: }E[\ln y]=(\beta_0+\beta_2)+(\beta_1+\beta_3)\,\text{meses}.
+\]
+
+Son dos rectas con constante y pendiente propias.
+
+- La pendiente de los hombres es \(\beta_1\). La de las mujeres es \(\beta_1+\beta_3\). Entonces \(\beta_3\) es la **diferencia de pendientes**.
+- La brecha entre mujeres y hombres depende de los meses: \(\beta_2+\beta_3\,\text{meses}\). Entonces \(\beta_2\) es la brecha **cuando meses vale cero**.
+
+**La salida.**
+
+```
+. reg lingreso c.meses##i.mujer
+------------------------------------------------------------------------------
+    lingreso | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.0173563   .0048739    -3.56   0.000    -.0269595   -.0077531
+     1.mujer |     -.0827   .0858537    -0.96   0.336    -.2518602    .0864602
+             |
+       mujer#|
+     c.meses |
+          1  |   -.010601   .0065832    -1.61   0.109     -.023572      .00237
+             |
+       _cons |    7.01449   .0624096   112.39   0.000     6.891522    7.137457
+------------------------------------------------------------------------------
+```
+
+**La frase.** Entre los hombres, cada mes adicional de búsqueda se asocia con un ingreso típico cerca de 1,7% menor. Entre las mujeres, cerca de \(1{,}74+1{,}06=2{,}8\%\) menor. La brecha de ingreso entre mujeres y hombres crece con los meses.
+
+| Meses | Brecha \(\hat\beta_2+\hat\beta_3\,\text{meses}\) | Exacto, \(100(e^{\cdot}-1)\) |
+|:-:|:-:|:-:|
+| 1 | −0,093 | −8,9% |
+| 11 (promedio) | −0,200 | −18,2% |
+| 24 | −0,337 | −28,6% |
+
+::: {.boxwarning}
+**La trampa.** Leer \(\hat\beta_2=-0{,}083\) como «la brecha entre mujeres y hombres». Es la brecha con cero meses de búsqueda, y nadie tiene cero meses. Por eso es común **centrar** la variable continua: si se usa \(\text{meses}-11\) en lugar de \(\text{meses}\), el coeficiente de `mujer` pasa a ser la brecha en el promedio de meses (−0,200), y la interacción no cambia.
+:::
+
+### 6.3 Variable continua por variable continua {-}
+
+**El modelo.**
+
+\[
+\ln y_i=\beta_0+\beta_1\,\text{meses}_i+\beta_2\,\text{edad}_i+\beta_3\,(\text{meses}_i\times\text{edad}_i)+u_i .
+\]
+
+**Qué es cada \(\beta\).** Ahora hay una derivada para cada variable, y cada una depende de la otra,
+
+\[
+\frac{\partial E[\ln y]}{\partial\,\text{meses}}=\beta_1+\beta_3\,\text{edad},
+\qquad
+\frac{\partial E[\ln y]}{\partial\,\text{edad}}=\beta_2+\beta_3\,\text{meses},
+\qquad
+\frac{\partial^2E[\ln y]}{\partial\,\text{meses}\,\partial\,\text{edad}}=\beta_3 .
+\]
+
+- \(\beta_1\) es la pendiente de los meses **para alguien de cero años**.
+- \(\beta_2\) es la pendiente de la edad **para alguien con cero meses**.
+- \(\beta_3\) dice cuánto cambia la pendiente de una variable cuando la otra sube en uno.
+
+**La salida.**
+
+```
+. reg lingreso c.meses##c.edad
+------------------------------------------------------------------------------
+    lingreso | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.0405142    .010286    -3.94   0.000     -.060781   -.0202474
+        edad |   .0083002   .0036309     2.29   0.023     .0011461    .0154542
+             |
+     c.meses#|
+      c.edad |   .0004653   .0002736     1.70   0.090    -.0000737    .0010044
+             |
+       _cons |   6.682693   .1359242    49.16   0.000     6.414877    6.950509
+------------------------------------------------------------------------------
+```
+
+**La frase.** La pendiente de los meses es \(-0{,}0405+0{,}000465\,\text{edad}\).
+
+| Edad | Pendiente de los meses | Se lee |
+|:-:|:-:|---|
+| 25 | −0,0289 | un mes más se asocia con cerca de 2,9% menos de ingreso |
+| 36 | −0,0238 | cerca de 2,4% menos |
+| 50 | −0,0172 | cerca de 1,7% menos |
+
+La penalidad de cada mes de búsqueda es menor entre las personas mayores. Cada año de edad reduce la penalidad por mes en 0,05 puntos porcentuales.
+
+::: {.boxwarning}
+**La trampa.** Leer \(\hat\beta_1=-0{,}041\) como «cada mes, 4,1% menos». Es la pendiente a los cero años. Con las dos variables centradas en su promedio, \(\beta_1\) y \(\beta_2\) pasan a ser las pendientes para la persona promedio, y \(\beta_3\) no cambia.
+:::
+
+## Resumen: qué es \(\beta\) en cada forma {-}
+
+| Forma | Qué es el coeficiente | Cómo se obtiene |
+|---|---|---|
+| Lineal | cambio en \(y\) por unidad de \(x\) | derivada |
+| Dummy | diferencia de promedios | resta de dos predicciones |
+| MPL | cambio en la probabilidad, en puntos porcentuales | derivada de \(P(y=1\mid x)\) |
+| Categorías | diferencia frente a la base | residuos suman cero en cada grupo |
+| Log-nivel | cambio proporcional de \(y\) por unidad de \(x\) | \(d\ln y/dx\) |
+| Dummy con log | \(100(e^{\beta}-1)\)% | resta exacta |
+| Nivel-log | cambio en \(y\) cuando \(x\) sube 1%, \(\beta/100\) | \(dy/(dx/x)\) |
+| Log-log | elasticidad | \(d\ln y/d\ln x\) |
+| Cuadrático | pendiente \(\beta_1+2\beta_2x\), máximo en \(-\beta_1/2\beta_2\) | derivada |
+| Dummy × dummy | diferencia de diferencias | resta de cuatro celdas |
+| Dummy × continua | diferencia de pendientes | dos rectas |
+| Continua × continua | cambio de una pendiente cuando la otra variable sube 1 | derivada cruzada |
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s2-formas.html" title="La forma cambia la lectura" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s2-formas.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas.** Use solo las salidas de este capítulo.
+
+1. Con \(D=(0,0,1,1,1)\) y \(y=(4,6,7,9,8)\), calcule \(\hat\beta_1\) con la fórmula de la sesión 1 y compruebe que es \(\bar y_1-\bar y_0\).
+2. Un informe dice «las mujeres tienen 4,9% menos empleo que los hombres». Corrija la frase.
+3. ¿Cuántos puntos porcentuales de empleo tiene la ciudad B por encima de la C? Si la base fuera la ciudad C, ¿cuánto sería la constante?
+4. Con la regresión de `lingreso` contra `meses`, ¿qué cambio porcentual se asocia a 10 meses más de búsqueda? Dé el aproximado y el exacto.
+5. ¿A qué edad la pendiente del cuadrático es la mitad de lo que es a los 25 años?
+6. Con la regresión de `lingreso` contra `meses` × `mujer`, ¿cuál es la brecha exacta entre mujeres y hombres con 6 meses de búsqueda?
+7. Escriba en una frase qué significa \(\hat\beta_3\) de la interacción `mujer` × `hijos5` sin usar la palabra «efecto».
+
+Las respuestas numéricas se ingresan en la app de clase.
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- Para leer cualquier coeficiente, escriba la predicción y derive. Si la variable es una dummy, reste las dos predicciones.
+- Con una dummy, \(\hat\beta_1=\bar y_1-\bar y_0\). Con categorías, cada coeficiente es la diferencia frente a la base.
+- En un MPL, el coeficiente es un cambio de probabilidad en **puntos porcentuales**, no en porcentaje.
+- Logaritmo en \(y\): cambio porcentual de \(y\). Logaritmo en \(x\): \(x\) sube 1%. En los dos: elasticidad. Con dummies o cambios grandes, use \(e^{\beta}-1\).
+- Con un cuadrático o una interacción, el coeficiente solo ya no es «la» pendiente: la pendiente depende del valor de otra variable, y el coeficiente principal es la pendiente donde la otra vale cero.
+:::
+
+::: {.boxnote}
+**Para la sesión 3.** Hasta ahora cada regresión tuvo un regresor, o dummies que reproducen promedios. ¿Qué hace MCO cuando hay varios regresores continuos a la vez, y qué le pasa a \(\hat\beta_1\) si dejamos por fuera una variable que importa?
+:::

@@ -16,8 +16,14 @@ gen p = .55 - .010*meses + .06*(ciudad==2) - .05*(ciudad==3) - .03*mujer ///
         - .02*hijos5 - .15*mujer*hijos5 + rnormal(0, .05)
 gen empleo = runiform() < max(min(p, .97), .03)
 gen horas  = cond(empleo, max(8, round(42 + rnormal(0, 8) - 6*mujer*hijos5)), 0)
-gen ingreso = cond(empleo, round(exp(log(1100) - .015*meses + rnormal(0, .30))), .)
+* Ingreso: perfil por edad con maximo cerca de 43 anos (370 deja el ingreso mediano cerca de 820 mil pesos),
+* penalidad por mes mayor para mujeres y menor a mayor edad (edad centrada en 36).
+gen ingreso = cond(empleo, round(exp(log(370) - .02*meses ///
+      + .06*edad - .0007*edad^2 ///
+      - .10*mujer - .012*mujer*meses ///
+      + .0006*meses*(edad - 36) + rnormal(0, .30))), .)
 gen lingreso = ln(ingreso)
+label var edad "Edad en linea base"
 label var meses "Meses buscando empleo en linea base"
 label var empleo "Tiene empleo a los 12 meses (0/1)"
 label var horas "Horas trabajadas por semana"
@@ -43,3 +49,19 @@ reg empleo i.mujer##i.hijos5
 table mujer hijos5, statistic(mean empleo) nformat(%5.3f)
 * 6. Varios regresores sin interaccion
 reg empleo meses mujer i.ciudad
+
+* ---- Sesion 2: formas funcionales ----
+gen lmeses = ln(meses)
+* 7. Nivel-log
+reg horas lmeses
+* 8. Log-log, solo quienes trabajan
+reg lingreso lmeses
+* 9. Dummy con resultado en logaritmo
+reg lingreso mujer
+* 10. Cuadratico en edad
+reg lingreso c.edad##c.edad
+* 11. Interaccion dummy x continua
+reg lingreso c.meses##i.mujer
+* 12. Interaccion continua x continua
+reg lingreso c.meses##c.edad
+sum meses edad if empleo
