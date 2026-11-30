@@ -1,6 +1,6 @@
-# La regresión simple y cómo se encuentra MCO {#mco-simple}
+# (PART) Fundamentos {-}
 
-*Fundamentos · Sesión 1*
+# La regresión simple y cómo se encuentra MCO {#mco-simple}
 
 ## Objetivos y lecturas {-}
 

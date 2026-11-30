@@ -4,7 +4,7 @@ delete_merged_file: true
 new_session: true
 language:
   ui:
-    chapter_name: "Capitulo "
+    chapter_name: "Sesión "
 
 rmd_files:
   - index.Rmd

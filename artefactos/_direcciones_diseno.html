@@ -1,0 +1,178 @@
+<title>Tres caras para el libro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&family=Gloock&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Brygada+1918:wght@500;600&family=Spectral:wght@500;600&family=Libre+Caslon+Display&family=Marcellus&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+/* Comparación deliberadamente clara (el libro se proyecta en un salón iluminado). Pestañas arriba; cada variante ocupa el ancho completo: menú + página. */
+:root{ --chrome-bg:#f2f3f5; --chrome-ink:#111418; --chrome-mut:#4b5260; --chrome-line:#d9dce2; color-scheme:light }
+*{box-sizing:border-box}
+body{background:var(--chrome-bg);color:var(--chrome-ink);font:15px/1.5 "Public Sans",system-ui,sans-serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 28px}
+.top{max-width:1180px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between}
+.top h1{font:700 1.35rem "Public Sans",sans-serif;margin:0}
+.top p{margin:2px 0 0;color:var(--chrome-mut);font-size:.9rem;max-width:62ch}
+.selectores{max-width:1180px;margin:0 auto 12px;display:grid;gap:8px}
+.grupo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grupo span{font:600 .8rem "Public Sans",sans-serif;color:var(--chrome-mut);width:4.5em}
+.grupo button{font:600 .86rem "Public Sans",sans-serif;color:var(--chrome-ink);padding:6px 12px;border:1px solid var(--chrome-line);border-radius:999px;background:#fff;cursor:pointer}
+.grupo button[aria-pressed="true"]{background:var(--chrome-ink);color:#fff;border-color:var(--chrome-ink)}
+.grupo button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+nav a{font:600 .88rem "Public Sans",sans-serif;text-decoration:none;color:var(--chrome-ink);padding:7px 13px;border:1px solid var(--chrome-line);border-radius:999px;background:#fff}
+nav a[aria-current="page"]{background:var(--chrome-ink);color:#fff;border-color:var(--chrome-ink)}
+nav a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.nota{max-width:1180px;margin:0 auto 12px;background:#fff;border:1px solid var(--chrome-line);border-radius:10px;padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 22px;font-size:.9rem}
+.nota b{display:block;font-size:.8rem;color:var(--chrome-mut);font-weight:600}
+.sw{display:flex;gap:6px;margin-top:6px}.sw i{width:26px;height:26px;border-radius:5px;border:1px solid rgba(0,0,0,.12)}
+.frame{max-width:1180px;margin:0 auto;border:1px solid var(--chrome-line);border-radius:10px;overflow:hidden}
+
+/* ---- estructura común de la variante C ---- */
+.libro{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:640px;background:var(--fondo);color:var(--ink)}
+@media (max-width:760px){.libro{grid-template-columns:minmax(0,1fr)} .libro aside{display:none}}
+aside{padding:24px 16px;min-width:0;background:var(--menu);color:var(--menu-ink);font-family:var(--f-body)}
+aside .t{margin:0 0 4px;font:var(--w-disp) 1.15rem/1.15 var(--f-disp);color:var(--menu-tit)}
+aside .s{margin:0 0 20px;font-size:.82rem;color:var(--menu-mut)}
+aside ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+aside li{padding:8px 10px;border-radius:6px;font-size:.95rem;line-height:1.3;display:grid;grid-template-columns:1.6em 1fr}
+aside li b{font-weight:700;color:var(--menu-num)}
+aside li.on{background:var(--menu-on);color:var(--menu-on-ink);font-weight:700}
+aside li.on b{color:inherit}
+main{padding:36px clamp(18px,4vw,60px) 48px;min-width:0;font:19px/1.62 var(--f-body)}
+.cuerpo{max-width:66ch}
+main p{margin:0}
+main h2{margin:0 0 22px} main h3{margin:36px 0 10px}
+main p+p{margin-top:12px}
+.cap{display:inline-flex;gap:.5em;align-items:center;font:700 .9rem var(--f-body);color:var(--acento-ink);margin-bottom:10px}
+.cap::before{content:"";width:22px;height:3px;background:var(--acento);border-radius:2px}
+h2{font:var(--w-disp) 2.5rem/1.08 var(--f-disp);letter-spacing:var(--ls-disp);color:var(--titulo);text-wrap:balance;margin-bottom:20px}
+h3{font:var(--w-disp) 1.45rem/1.2 var(--f-disp);letter-spacing:var(--ls-disp);color:var(--titulo);margin:34px 0 10px}
+mark{background:var(--marca);color:var(--ink);padding:.02em .2em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+math{font-size:1.04em}
+.eq{margin:14px 0;text-align:center;overflow-x:auto}
+.def{background:var(--caja);border:2px solid var(--caja-borde);padding:16px 20px;margin:20px 0;border-radius:8px}
+.def .l{font:700 1rem var(--f-body);color:var(--caja-tit)}
+.def .eq{background:var(--marca);border-radius:6px;padding:8px}
+.ojo{background:var(--ojo);padding:14px 18px;margin:20px 0;border-radius:8px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.ojo .ic{width:30px;height:30px;border-radius:50%;background:var(--ojo-ic);color:#fff;display:grid;place-items:center;font:800 1rem var(--f-body)}
+.ojo .l{font-weight:700;color:var(--ojo-tit)}
+pre{margin:18px 0;overflow-x:auto;white-space:pre;font:15px/1.55 "Geist Mono",ui-monospace,monospace;background:var(--consola);color:var(--consola-ink);padding:16px 18px;border-radius:8px}
+pre .k{color:var(--consola-dest);font-weight:500}
+.ej{margin-top:26px;border-top:2px solid var(--linea);padding-top:14px}
+.ej .l{font:var(--w-disp) 1.15rem var(--f-disp);color:var(--titulo);margin-bottom:6px}
+code{font:.9em "Geist Mono",monospace;background:var(--code-bg);padding:.05em .35em;border-radius:4px}
+
+/* ---- C1 · Pizarra ---- */
+.C1{--f-disp:"Bricolage Grotesque",sans-serif;--w-disp:800;--ls-disp:-.02em;--f-body:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --fondo:#fff;--ink:oklch(0.22 0.02 160);--titulo:oklch(0.30 0.07 165);
+  --menu:oklch(0.30 0.06 165);--menu-ink:oklch(0.90 0.02 165);--menu-tit:#fff;--menu-mut:oklch(0.78 0.03 165);--menu-num:oklch(0.86 0.14 95);--menu-on:oklch(0.86 0.14 95);--menu-on-ink:oklch(0.22 0.04 165);
+  --acento:oklch(0.80 0.15 90);--acento-ink:oklch(0.40 0.08 165);--marca:oklch(0.93 0.11 98);
+  --caja:oklch(0.97 0.015 165);--caja-borde:oklch(0.40 0.07 165);--caja-tit:oklch(0.34 0.07 165);
+  --ojo:oklch(0.96 0.03 45);--ojo-ic:oklch(0.60 0.17 40);--ojo-tit:oklch(0.48 0.15 40);
+  --consola:oklch(0.25 0.04 165);--consola-ink:oklch(0.93 0.02 165);--consola-dest:oklch(0.88 0.14 95);--linea:oklch(0.88 0.02 165);--code-bg:oklch(0.95 0.015 165)}
+/* ---- C2 · Tinta y marcador ---- */
+.C2{--f-disp:"Schibsted Grotesk",sans-serif;--w-disp:800;--ls-disp:-.025em;--f-body:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --fondo:oklch(0.995 0.003 275);--ink:oklch(0.21 0.03 275);--titulo:oklch(0.30 0.14 275);
+  --menu:oklch(0.97 0.012 275);--menu-ink:oklch(0.38 0.04 275);--menu-tit:oklch(0.30 0.14 275);--menu-mut:oklch(0.50 0.04 275);--menu-num:oklch(0.62 0.19 25);--menu-on:oklch(0.30 0.14 275);--menu-on-ink:#fff;
+  --acento:oklch(0.66 0.19 25);--acento-ink:oklch(0.52 0.19 25);--marca:oklch(0.90 0.08 25);
+  --caja:oklch(0.97 0.015 275);--caja-borde:oklch(0.30 0.14 275);--caja-tit:oklch(0.30 0.14 275);
+  --ojo:oklch(0.96 0.025 25);--ojo-ic:oklch(0.60 0.20 25);--ojo-tit:oklch(0.48 0.19 25);
+  --consola:oklch(0.22 0.05 275);--consola-ink:oklch(0.93 0.02 275);--consola-dest:oklch(0.82 0.12 25);--linea:oklch(0.90 0.02 275);--code-bg:oklch(0.95 0.015 275)}
+.C2 aside{border-right:1px solid oklch(0.90 0.02 275)}
+/* ---- C3 · Javeriana ---- */
+.C3{--f-disp:"Familjen Grotesk",sans-serif;--w-disp:700;--ls-disp:-.015em;--f-body:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --fondo:#fff;--ink:oklch(0.22 0.03 255);--titulo:oklch(0.34 0.11 258);
+  --menu:oklch(0.34 0.11 258);--menu-ink:oklch(0.90 0.03 258);--menu-tit:#fff;--menu-mut:oklch(0.80 0.05 258);--menu-num:oklch(0.85 0.15 88);--menu-on:#fff;--menu-on-ink:oklch(0.30 0.11 258);
+  --acento:oklch(0.80 0.16 85);--acento-ink:oklch(0.40 0.10 258);--marca:oklch(0.92 0.12 92);
+  --caja:oklch(0.97 0.015 258);--caja-borde:oklch(0.40 0.11 258);--caja-tit:oklch(0.34 0.11 258);
+  --ojo:oklch(0.97 0.04 85);--ojo-ic:oklch(0.62 0.15 60);--ojo-tit:oklch(0.45 0.12 60);
+  --consola:oklch(0.24 0.06 258);--consola-ink:oklch(0.93 0.02 258);--consola-dest:oklch(0.86 0.15 88);--linea:oklch(0.90 0.02 258);--code-bg:oklch(0.95 0.015 258)}
+</style>
+
+<div class="top">
+  <div>
+    <h1>C2 · Tinta y marcador · títulos elegantes</h1>
+    <p>Paleta de la C2 y texto en Figtree. Seis letras con remates para los títulos; todas evitan las fuentes «elegantes» más gastadas. El texto todavía se puede cambiar abajo.</p>
+  </div>
+</div>
+<div class="selectores">
+  <div class="grupo" role="group" aria-label="Letra de los títulos"><span>Títulos</span>
+    <button data-t="gloock">Gloock</button><button data-t="bodoni">Bodoni Moda</button><button data-t="brygada">Brygada 1918</button><button data-t="spectral">Spectral</button><button data-t="caslon">Libre Caslon Display</button><button data-t="marcellus">Marcellus</button>
+  </div>
+  <div class="grupo" role="group" aria-label="Letra del texto"><span>Texto</span>
+    <button data-c="atkinson">Atkinson Hyperlegible Next</button><button data-c="figtree">Figtree</button><button data-c="source">Source Sans 3</button>
+  </div>
+</div>
+
+<div class="nota" id="nota"></div>
+
+<div class="frame">
+  <div class="libro" id="libro">
+    <aside>
+      <p class="t">Econometría Avanzada</p>
+      <p class="s">Pontificia Universidad Javeriana</p>
+      <ol>
+        <li><b></b>Cómo usar este libro</li>
+        <li><b></b>Prueba de entrada</li>
+        <li><b>1</b>La regresión simple y MCO</li>
+        <li class="on"><b>2</b>Leer cada forma de regresión</li>
+        <li><b>3</b>Regresión múltiple y variable omitida</li>
+      </ol>
+    </aside>
+    <main>
+      <div class="cuerpo">
+        <p class="cap">Fundamentos · Sesión 2</p>
+        <h2>Leer cada forma de regresión</h2>
+        <p>En la sesión 1 la regresión era una recta entre dos variables continuas. Las regresiones de las evaluaciones casi nunca se ven así: el resultado es binario, hay logaritmos, cuadrados o productos de variables. <mark>Cada forma cambia lo que significa el coeficiente.</mark></p>
+
+        <div class="def">
+          <span class="l">La herramienta de todo el capítulo.</span>
+          Si el modelo es <math><mi>E</mi><mo>[</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo>]</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>, el cambio en el promedio de <math><mi>y</mi></math> cuando <math><mi>x</mi></math> cambia un poco es la derivada:
+          <div class="eq"><math display="block"><mi>Δ</mi><mi>E</mi><mo>[</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo>]</mo><mo>≈</mo><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mspace width="0.2em"/><mi>Δ</mi><mi>x</mi></math></div>
+          Si <math><mi>x</mi></math> es una dummy, se restan las dos predicciones.
+        </div>
+
+        <h3>4.2 Una dummy con <math><mi>y</mi></math> en logaritmo</h3>
+        <p>Una dummy no cambia «un poco»: salta de 0 a 1. Por eso se usa la fórmula exacta.</p>
+        <div class="eq"><math display="block"><mfrac><msub><mi>y</mi><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow></msub><msub><mi>y</mi><mrow><mi>D</mi><mo>=</mo><mn>0</mn></mrow></msub></mfrac><mo>=</mo><msup><mi>e</mi><msub><mi>β</mi><mn>1</mn></msub></msup><mspace width="1em"/><mo>⟹</mo><mspace width="1em"/><mi>%</mi><mi>Δ</mi><mi>y</mi><mo>=</mo><mn>100</mn><mo>(</mo><msup><mi>e</mi><msub><mi>β</mi><mn>1</mn></msub></msup><mo>−</mo><mn>1</mn><mo>)</mo></math></div>
+<pre>. reg lingreso mujer
+------------------------------------------------------------
+    lingreso | Coefficient  Std. err.      t    P>|t|
+-------------+----------------------------------------------
+       mujer |  <span class="k">-.2115403</span>   .0499016    -4.24   0.000
+       _cons |   6.825959   .0364722   187.16   0.000
+------------------------------------------------------------</pre>
+        <p>Entre quienes trabajan, el ingreso típico de las mujeres es <math><mn>100</mn><mo>(</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>0,2115</mn></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>19,1</mn><mi>%</mi></math> menor que el de los hombres.</p>
+
+        <div class="ojo"><span class="ic" aria-hidden="true">!</span><div><span class="l">La trampa.</span> Leer «21,2% menos» exagera la brecha en dos puntos. Con una dummy en un modelo en logaritmos, use siempre <math><msup><mi>e</mi><mi>β</mi></msup><mo>−</mo><mn>1</mn></math>.</div></div>
+
+        <div class="ej"><p class="l">Ejercicio 2.4</p><p>Con la regresión de <code>lingreso</code> contra <code>meses</code>, ¿qué cambio porcentual se asocia a 10 meses más de búsqueda? Dé el aproximado y el exacto.</p></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const T = {
+  gloock: ['"Gloock",Georgia,serif', 400, "0em", "Serifa de alto contraste con trazos finos muy marcados; elegante y con personalidad, sin ser anticuada."],
+  bodoni: ['"Bodoni Moda",Georgia,serif', 600, "-.005em", "La Bodoni clásica (italiana, siglo XVIII) en versión para pantalla: la más «de revista de lujo». Sus trazos finos pueden perderse en un proyector débil."],
+  brygada: ['"Brygada 1918",Georgia,serif', 600, "0em", "Serifa de libro de los años veinte, recuperada de una imprenta polaca: elegante y robusta a la vez; la que mejor resiste el proyector."],
+  spectral: ['"Spectral",Georgia,serif', 600, "0em", "Serifa fina hecha para pantallas, de aire académico y sereno."],
+  caslon: ['"Libre Caslon Display",Georgia,serif', 400, "0em", "Caslon para títulos grandes: la tradición de los libros ingleses; muy fina y refinada, mejor en tamaños grandes."],
+  marcellus: ['"Marcellus",Georgia,serif', 400, ".01em", "Inspirada en las inscripciones romanas talladas en piedra: solemne y clásica, de diploma o fachada universitaria."]
+};
+const C = {
+  atkinson: ['"Atkinson Hyperlegible Next",system-ui,sans-serif', "Diseñada para baja visión: letras muy distintas entre sí (I, l, 1; O, 0). La más legible al proyectar."],
+  figtree: ['"Figtree",system-ui,sans-serif', "Geométrica amable y abierta; se ve más moderna y liviana."],
+  source: ['"Source Sans 3",system-ui,sans-serif', "Humanista clásica, de lectura larga; algo más estrecha, cabe más texto por línea."]
+};
+let t = "brygada", c = "figtree";
+const L = document.getElementById("libro");
+function aplicar() {
+  L.className = "libro C2";
+  L.style.setProperty("--f-disp", T[t][0]); L.style.setProperty("--w-disp", T[t][1]); L.style.setProperty("--ls-disp", T[t][2]); L.style.setProperty("--f-body", C[c][0]);
+  document.querySelectorAll("[data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
+  document.querySelectorAll("[data-c]").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c));
+  document.getElementById("nota").innerHTML = `<div><b>Títulos</b>${T[t][3]}</div><div><b>Texto</b>${C[c][1]}</div><div><b>Paleta C2</b><span class="sw">${["oklch(0.30 0.14 275)", "oklch(0.66 0.19 25)", "oklch(0.90 0.08 25)", "oklch(0.97 0.015 275)", "oklch(0.22 0.05 275)"].map(x => `<i style="background:${x}"></i>`).join("")}</span></div>`;
+}
+document.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => { t = b.dataset.t; aplicar(); }));
+document.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", () => { c = b.dataset.c; aplicar(); }));
+aplicar();
+</script>

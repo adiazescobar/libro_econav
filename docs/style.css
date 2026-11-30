@@ -1,332 +1,309 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap');
 
-/* Ocultar subsecciones pero mantener funcionalidad de enlaces principales */
-.book-summary ul.summary li ul {
-  display: none !important;
-}
-
-/* Asegurar que los enlaces de CAPÍTULOS PRINCIPALES sean clickeables */
-.book .book-summary ul.summary > li > a {
-    cursor: pointer !important;
-    pointer-events: auto !important;
-    display: block !important;
-    padding: 10px 15px;
-}
-
-/* Mejorar la interactividad de capítulos principales */
-.book .book-summary ul.summary > li > a:hover {
-    color: #008cff !important;
-    background-color: rgba(0, 140, 255, 0.1);
-}
-
-.book .book-summary ul.summary > li.active > a {
-    color: #008cff !important;
-    font-weight: bold;
-}
-
-/* Asegurar que los capítulos colapsados sean clickeables */
-.book .book-summary ul.summary > li.chapter > a {
-    display: block !important;
-}
-
-p.caption {
-  color: #777;
-  margin-top: 10px;
-}
-p code {
-  white-space: inherit;
-}
-pre {
-  word-break: normal;
-  word-wrap: normal;
-}
-pre code {
-  white-space: inherit;
-}
-
-.video-box {
-  border: 2px solid #4A90E2;        /* Borde azul */
-  border-radius: 12px;              /* Bordes redondeados */
-  padding: 1em;                     /* Espaciado interno */
-  background-color: #EAF4FD;        /* Azul claro de fondo */
-  margin: 1.5em 0;                  /* Espacio arriba y abajo */
-}
-
-
-.boxinfo {
-  border-left: 5px solid #007ACC;
-  background-color: #eef6fb;
-  padding: 1em;
-  margin: 1em 0;
-  border-radius: 4px;
-}
-
-.boxwarning {
-  border-left: 5px solid #e67e22;
-  background-color: #fff5e6;
-  padding: 1em;
-  margin: 1em 0;
-  border-radius: 4px;
-}
-
-.boxcode,
-.boxoutput,
-.boxkey,
-.boxquestion {
-  border-left: 5px solid var(--accent);
-  border-radius: 5px;
-  margin: 1em 0;
-  padding: 1em;
-}
-
-.boxcode { background-color: #f4ecf7; border-left-color: #9b59b6; }
-.boxoutput { background-color: #e8f8f5; border-left-color: #2ecc71; }
-.boxkey { background-color: #eef6fb; border-left-color: #007ACC; }
-.boxquestion { background-color: #fff6e6; border-left-color: #e67e22; }
-
-.boxsuccess {
-  border-left: 5px solid #2ecc71;
-  background-color: #e8f8f5;
-  padding: 1em;
-  margin: 1em 0;
-  border-radius: 4px;
-}
-
-.boxnote {
-  border-left: 5px solid #9b59b6;
-  background-color: #f4ecf7;
-  padding: 1em;
-  margin: 1em 0;
-  border-radius: 4px;
-}
-
-.boxejercicio {
-  border-left: 5px solid #e67e22;
-  background-color: #fff6e6;
-  padding: 1em;
-  margin: 1em 0;
-  border-radius: 5px;
-  font-size: 0.95em;
-}
-
-.boxvideo {
-  border-left: 5px solid #4A90E2;
-  background-color: #EAF4FD;
-  padding: 1em;
-  margin: 1em 0;
-  border-radius: 5px;
-}
-
-.boxaudio {
-  border: 2px solid #6c5ce7;
-  border-radius: 12px;
-  padding: 1.2em 1.4em;
-  margin: 1.2em 0;
-  background: linear-gradient(135deg, #f3f0ff 0%, #ede9fe 100%);
-  box-shadow: 0 3px 10px rgba(108, 92, 231, 0.12);
-}
-
-.boxaudio p.audio-title {
-  font-size: 1em;
-  font-weight: 700;
-  color: #4c3d9e;
-  margin: 0 0 0.7em 0;
-}
-
-.boxaudio audio {
-  width: 100%;
-  border-radius: 8px;
-  margin-top: 0.3em;
-  accent-color: #6c5ce7;
-}
-
-/* Sistema visual compartido con libro_econometria */
+/* ==========================================================================
+   Econometría Avanzada — «Tinta y marcador»
+   Índigo de tinta de esfero para títulos y navegación, coral de marcador para
+   resaltar y advertir. Títulos en Libre Caslon (Display en grande, Text en
+   pequeño), texto en Figtree, salidas de Stata en Geist Mono sobre consola.
+   Pensado para leerse proyectado en un salón iluminado.
+   ========================================================================== */
 :root {
-  --paper: #FCFCFB;
-  --ink: #17181A;
-  --muted: #6A6C70;
-  --line: #E7E7E3;
-  --accent: #C0562F;
-  --display: "Fraunces", Georgia, serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --fondo: oklch(0.995 0.003 275);
+  --ink: oklch(0.21 0.03 275);
+  --mut: oklch(0.45 0.035 275);
+  --linea: oklch(0.90 0.02 275);
+  --indigo: oklch(0.30 0.14 275);
+  --indigo-tinte: oklch(0.97 0.015 275);
+  --coral: oklch(0.60 0.20 25);
+  --coral-ink: oklch(0.50 0.19 25);
+  --coral-tinte: oklch(0.965 0.025 25);
+  --marca: oklch(0.90 0.08 25);
+  --consola: oklch(0.22 0.05 275);
+  --consola-ink: oklch(0.93 0.02 275);
+  --menu: oklch(0.97 0.012 275);
+  --f-disp: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --f-tit: "Libre Caslon Text", Georgia, serif;
+  --f-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, Menlo, monospace;
 }
 
+/* ---------- base ---------- */
 .book .book-body,
-.book.color-theme-0 .book-body { background: var(--paper) !important; }
+.book.color-theme-0 .book-body { background: var(--fondo) !important; }
 
 .book .book-body,
 .book.font-family-1,
 .book .book-body .page-wrapper .page-inner section.normal {
   color: var(--ink) !important;
-  font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-family: var(--f-body) !important;
 }
 
-.book .book-body .page-inner { max-width: 840px; }
+.book .book-body .page-inner { max-width: 860px; padding: 24px 32px 64px; }
+.book .book-body .page-wrapper .page-inner section.normal { font-size: 17.9px; line-height: 1.66; }
+.book .book-body .page-wrapper .page-inner section.normal p { text-wrap: pretty; }
 
-.book .book-body .page-inner section h1,
-.book .book-body .page-inner section h2,
-.book .book-body .page-inner section h3,
-.book .book-body .page-inner section h4 {
-  color: var(--ink) !important;
-  font-family: var(--display) !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.012em;
+/* ---------- títulos ---------- */
+.book .book-body .page-inner section.normal h1 {
+  font-family: var(--f-disp) !important;
+  font-weight: 400 !important;
+  font-size: clamp(38px, 28px + 2.4vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  color: var(--indigo) !important;
+  text-wrap: balance;
+  margin: 0.4em 0 0.7em;
 }
-
-.book .book-body .page-inner section a { color: var(--accent) !important; }
-
-.book .book-body .page-inner section code,
-.book .book-body pre,
-.book .book-body pre code,
-.book .book-summary { font-family: var(--mono) !important; }
-
-.book .book-summary {
-  background: #FBFAF7 !important;
-  border-right: 1px solid var(--line) !important;
-  font-size: 0.78rem;
+.book .book-body .page-inner section.normal h1 .header-section-number {
+  display: flex; align-items: center; gap: 0.55em;
+  font: 700 14.7px/1 var(--f-body);
+  letter-spacing: 0;
+  color: var(--coral-ink);
+  margin-bottom: 0.9em;
 }
-
-/* Cajas específicas del flujo Stata -> Colab -> verificación */
-.box-stata,
-.box-colab,
-.box-verificacion,
-.box-cuidado,
-.box-resumen,
-.box-ejercicios {
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  border-radius: 10px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-  line-height: 1.65;
-  margin: 1.5em 0;
-  padding: 1em 1.15em;
+.book .book-body .page-inner section.normal h1 .header-section-number::before {
+  content: ""; width: 24px; height: 3px; border-radius: 2px; background: var(--coral);
 }
-
-.box-stata::before,
-.box-colab::before,
-.box-verificacion::before,
-.box-cuidado::before,
-.box-resumen::before,
-.box-ejercicios::before {
-  display: block;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  margin-bottom: 0.55em;
-  text-transform: uppercase;
+.book .book-body .page-inner section.normal h2 {
+  font-family: var(--f-disp) !important;
+  font-weight: 400 !important;
+  font-size: 29.6px;
+  line-height: 1.15;
+  color: var(--indigo) !important;
+  border: 0 !important;
+  margin: 1.9em 0 0.55em;
+  text-wrap: balance;
 }
-
-.box-stata { background: #eef4fb; border-left: 5px solid #3d5a80; }
-.box-stata::before { color: #2e4a6b; content: "STATA"; }
-.box-colab { background: #fff8e8; border-left: 5px solid #f9ab00; }
-.box-colab::before { color: #9a6700; content: "PYTHON / COLAB"; }
-.box-verificacion { background: #eef7f4; border-left: 5px solid #2a9d8f; }
-.box-verificacion::before { color: #1f7a6e; content: "VERIFICACIÓN"; }
-.box-cuidado { background: #fff4ed; border-left: 5px solid #e76f51; }
-.box-cuidado::before { color: #C0562F; content: "CUIDADO"; }
-.box-resumen { background: #f7f3ea; border-left: 5px solid #b8860b; }
-.box-resumen::before { color: #8a6f3d; content: "RESUMEN"; }
-.box-ejercicios { background: #fffbe6; border-left: 5px solid #e6ac00; }
-.box-ejercicios::before { color: #9a7600; content: "EJERCICIOS"; }
-
-.box-colab img {
-  height: 20px;
-  margin: 0.4em 0;
+.book .book-body .page-inner section.normal h3,
+.book .book-body .page-inner section.normal h4 {
+  font-family: var(--f-tit) !important;
+  font-weight: 700 !important;
+  font-size: 19.5px;
+  line-height: 1.25;
+  color: var(--indigo) !important;
+  margin: 1.7em 0 0.5em;
+  text-wrap: balance;
 }
+.book .book-body .page-inner section.normal h4 { font-size: 17.3px; }
 
-.class-materials {
-  background: #f7f3ea;
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--accent);
-  border-radius: 10px;
-  margin: 1.25em 0 1.75em;
-  padding: 1em 1.15em;
+/* ---------- enlaces, énfasis, código ---------- */
+.book .book-body .page-inner section.normal a { color: var(--coral-ink) !important; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.book .book-body .page-inner section.normal a:hover { color: var(--indigo) !important; }
+.book .book-body .page-inner section.normal strong { color: var(--ink); font-weight: 700; }
+.book .book-body .page-inner section.normal mark { background: var(--marca); color: var(--ink); padding: 0.02em 0.2em; border-radius: 3px; }
+
+.book .book-body .page-inner section.normal code {
+  font-family: var(--f-mono) !important;
+  font-size: 0.86em;
+  background: var(--indigo-tinte);
+  color: var(--indigo);
+  padding: 0.08em 0.38em;
+  border-radius: 4px;
 }
-
-.class-materials ul {
-  display: grid;
-  gap: 0.55em 1.2em;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  list-style: none;
-  margin: 0.8em 0;
+.book .book-body .page-inner section.normal pre,
+.book .book-body .page-inner section.normal pre.sourceCode {
+  background: var(--consola) !important;
+  border: 0 !important;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 1.3em 0;
+}
+.book .book-body .page-inner section.normal pre code,
+.book .book-body .page-inner section.normal pre code span {
+  font-family: var(--f-mono) !important;
+  font-size: 13.1px !important;
+  line-height: 1.55;
+  background: transparent !important;
+  color: var(--consola-ink) !important;
   padding: 0;
 }
 
-.class-materials li a {
-  display: block;
-  font-weight: 600;
+/* ---------- tablas ---------- */
+.book .book-body .page-inner section.normal table {
+  border-collapse: collapse;
+  font-size: 15.2px;
+  font-variant-numeric: tabular-nums;
+  margin: 1.4em 0;
 }
+.book .book-body .page-inner section.normal table th,
+.book .book-body .page-inner section.normal table td {
+  border: 0 !important;
+  border-bottom: 1px solid var(--linea) !important;
+  padding: 8px 12px;
+}
+.book .book-body .page-inner section.normal table thead th {
+  border-bottom: 2px solid var(--indigo) !important;
+  color: var(--indigo);
+  font-weight: 700;
+  background: transparent;
+}
+.book .book-body .page-inner section.normal table tr,
+.book .book-body .page-inner section.normal table tr:nth-child(2n) { background: transparent !important; }
 
-.class-materials .colab-link img { height: 20px; }
+/* ---------- recuadros ---------- */
+/* Lecturas, notas y reproducir: discretos */
+.boxinfo, .boxnote {
+  background: var(--indigo-tinte);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  padding: 0.9em 1.15em;
+  margin: 1.3em 0;
+  font-size: 0.97em;
+}
+.boxinfo > p:first-child strong, .boxnote > p:first-child strong { color: var(--indigo); }
+.boxinfo ul { margin-bottom: 0; }
 
-/* Prueba de entrada */
-.diagnostic-intro,
-.quiz-section,
-.question-box,
-.scoring-guide {
-  background: var(--paper);
-  border: 1px solid var(--line);
+/* Lo que hay que saber: supuestos, herramientas */
+.boxkey {
+  background: var(--indigo-tinte);
+  border: 2px solid var(--indigo);
+  border-radius: 8px;
+  padding: 1em 1.25em;
+  margin: 1.5em 0;
+}
+.boxkey > p:first-child strong { color: var(--indigo); }
+
+/* La trampa / ojo */
+.boxwarning, .boxquestion {
+  position: relative;
+  background: var(--coral-tinte);
+  border-radius: 8px;
+  padding: 1em 1.25em 1em 3.6em;
+  margin: 1.5em 0;
+}
+.boxwarning::before, .boxquestion::before {
+  content: "!";
+  position: absolute; left: 1.05em; top: 1.05em;
+  width: 1.75em; height: 1.75em; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--coral); color: #fff;
+  font: 800 15.2px/1 var(--f-body);
+}
+.boxquestion::before { content: "?"; }
+.boxwarning > p:first-child strong, .boxquestion > p:first-child strong { color: var(--coral-ink); }
+
+/* Pruébelo: invitación al artefacto */
+.boxvideo {
+  background: transparent;
+  border: 2px dashed var(--coral);
+  border-radius: 8px;
+  padding: 0.9em 1.2em;
+  margin: 1.5em 0 0.8em;
+}
+.boxvideo > p:first-child strong { color: var(--coral-ink); }
+
+/* Ejercicios en clase */
+.boxejercicio {
+  border-top: 3px solid var(--indigo);
+  border-bottom: 1px solid var(--linea);
+  padding: 1em 0.2em 0.6em;
+  margin: 1.6em 0;
+}
+.boxejercicio > p:first-child strong { font-family: var(--f-tit); font-size: 1.08em; color: var(--indigo); }
+
+/* Lo esencial: el cierre */
+.boxsuccess {
+  background: var(--indigo);
+  color: #f4f4fb;
   border-radius: 10px;
+  padding: 1.2em 1.4em 1.2em 1.2em;
+  margin: 1.6em 0;
+}
+.boxsuccess, .boxsuccess li, .boxsuccess p, .boxsuccess strong, .boxsuccess .MathJax, .boxsuccess mjx-container { color: #f4f4fb !important; }
+.boxsuccess ul { margin: 0; padding-left: 1.2em; }
+.boxsuccess li + li { margin-top: 0.45em; }
+.boxsuccess li::marker { color: oklch(0.80 0.12 25); }
+
+/* Cajas heredadas: mismo lenguaje, sin rayas laterales */
+.boxcode, .box-stata, .box-colab, .box-verificacion, .box-cuidado, .box-resumen, .box-ejercicios,
+.resources-box, .tip-box, .video-box, .boxaudio {
+  background: var(--indigo-tinte);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  padding: 1em 1.2em;
+  margin: 1.4em 0;
+  box-shadow: none;
+}
+.box-cuidado { background: var(--coral-tinte); }
+
+/* ---------- artefactos incrustados ---------- */
+iframe.artefacto { border: 1px solid var(--linea) !important; border-radius: 10px; background: var(--fondo); }
+
+/* ---------- menú lateral ---------- */
+.book .book-summary {
+  background: var(--menu) !important;
+  border-right: 1px solid var(--linea) !important;
+  font-family: var(--f-body) !important;
+  font-size: 14.9px;
+}
+.book .book-summary ul.summary { padding-top: 8px; }
+.book .book-summary ul.summary li a { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+.book .book-summary ul.summary li a,
+.book .book-summary ul.summary li span {
+  color: var(--mut) !important;
+  padding: 8px 14px !important;
+  line-height: 1.35;
+  border-radius: 6px;
+}
+.book .book-summary ul.summary li a:hover { color: var(--indigo) !important; background: oklch(0.94 0.02 275) !important; text-decoration: none; }
+.book .book-summary ul.summary li a b { color: var(--coral-ink); font-weight: 700; margin-right: 0.3em; }
+.book .book-summary ul.summary li a .fa { display: none; }
+.book .book-summary ul.summary > li.active > a {
+  background: var(--indigo) !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+.book .book-summary ul.summary > li.active > a b { color: #fff; }
+.book .book-summary ul.summary li.divider { background: var(--linea) !important; }
+.book .book-summary ul.summary li.part > span { color: var(--indigo) !important; font: 400 16.8px var(--f-disp); padding-top: 14px !important; }
+.book .book-summary .marca-libro { padding: 18px 14px 6px !important; }
+.book .book-summary .marca-libro a { padding: 0 !important; }
+.book .book-summary .marca-libro .t { display: block; font: 400 20.8px/1.1 var(--f-disp); color: var(--indigo) !important; }
+.book .book-summary .marca-libro .s { display: block; font-size: 12.8px; color: var(--mut); margin-top: 4px; }
+
+/* Subsecciones ocultas en el menú, capítulos siempre clicables */
+.book-summary ul.summary li ul { display: none !important; }
+.book .book-summary ul.summary > li > a { cursor: pointer !important; pointer-events: auto !important; display: block !important; }
+
+/* ---------- barra superior ---------- */
+.book .book-header { background: var(--fondo) !important; color: var(--mut) !important; }
+.book .book-header .btn { color: var(--mut) !important; }
+.book .book-header .btn:hover { color: var(--indigo) !important; }
+.book .book-header h1 { font-family: var(--f-body) !important; font-size: 14.4px; color: var(--mut); }
+.book .book-body .navigation { color: var(--linea) !important; }
+.book .book-body .navigation:hover { color: var(--indigo) !important; }
+
+/* ---------- prueba de entrada ---------- */
+.diagnostic-intro, .quiz-section, .question-box, .scoring-guide {
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
   color: var(--ink);
   margin: 1.25em 0;
-  padding: 1em 1.15em;
+  padding: 1em 1.2em;
 }
-
-.diagnostic-intro,
-.quiz-section,
-.scoring-guide {
-  border-left: 5px solid var(--accent);
-}
-
-.question-box {
-  overflow-wrap: anywhere;
-}
-
+.diagnostic-intro, .quiz-section, .scoring-guide { background: var(--indigo-tinte); }
+.question-box { overflow-wrap: anywhere; }
+.question-number { color: var(--coral-ink); font-weight: 700; }
 .scoring-guide .btn-score {
-  background: var(--accent);
-  border-color: var(--accent);
-  border-radius: 8px;
-  color: var(--paper);
-  cursor: pointer;
-  display: inline-block;
-  font-weight: 600;
-  padding: 10px 14px;
+  background: var(--indigo); border: 0; border-radius: 6px; color: #fff;
+  cursor: pointer; display: inline-block; font: 600 16px var(--f-body); padding: 10px 16px;
 }
+.scoring-guide .btn-score:disabled { cursor: not-allowed; opacity: 0.6; }
+#score-result table { border-collapse: collapse; margin-top: 10px; width: 100%; }
+#score-result th, #score-result td { border: 1px solid var(--linea); padding: 8px; text-align: left; }
+.score-recommendation { color: var(--ink); font-weight: 600; }
 
-.scoring-guide .btn-score:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-#score-result table {
-  border-collapse: collapse;
-  margin-top: 10px;
-  width: 100%;
-}
-
-#score-result th,
-#score-result td {
-  border: 1px solid var(--line);
-  padding: 8px;
-  text-align: left;
-}
-
-.score-recommendation {
-  color: var(--ink);
-  font-weight: 600;
-}
+/* ---------- varios ---------- */
+p.caption { color: var(--mut); margin-top: 10px; }
+p code { white-space: inherit; }
+pre { word-break: normal; word-wrap: normal; }
+pre code { white-space: inherit; }
 
 @media (max-width: 700px) {
-  .book .book-body .page-wrapper .page-inner section.normal table {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  .class-materials ul { grid-template-columns: 1fr; }
+  .book .book-body .page-inner { padding: 16px 16px 48px; }
+  .book .book-body .page-wrapper .page-inner section.normal { font-size: 16.6px; }
+  .book .book-body .page-wrapper .page-inner section.normal table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .boxwarning, .boxquestion { padding-left: 1.2em; padding-top: 3em; }
   .scoring-guide .btn-score { width: 100%; }
-  .question-box .webex-radiogroup,
-  .question-box .webex-radiogroup label,
-  .question-box input,
-  .question-box select { max-width: 100%; }
+  .question-box .webex-radiogroup, .question-box .webex-radiogroup label, .question-box input, .question-box select { max-width: 100%; }
 }

@@ -1,4 +1,4 @@
-# Prueba de Entrada {-}
+# Prueba de entrada {-}
 
 ::: {.boxinfo}
 **Lecturas centrales**

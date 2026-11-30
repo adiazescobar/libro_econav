@@ -25,6 +25,6 @@ PIE = """
 """
 
 SALIDA.mkdir(parents=True, exist_ok=True)
-for f in sorted(AQUI.glob("*.html")):
+for f in sorted(p for p in AQUI.glob("*.html") if not p.name.startswith("_")):
     (SALIDA / f.name).write_text(CABEZA + f.read_text(encoding="utf-8") + PIE, encoding="utf-8")
     print("->", SALIDA / f.name)

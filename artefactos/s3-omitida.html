@@ -1,27 +1,27 @@
 <title>El sesgo que no se ve</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: mismo sistema visual del libro (papel, tinta, óxido, cajas azul/naranja). Vistas arriba; gráfica a la izquierda, regresiones y fórmula del sesgo a la derecha. */
 :root{
-  --paper:#FCFCFB; --ink:#17181A; --muted:#6A6C70; --line:#E7E7E3; --accent:#C0562F;
-  --azul:#007ACC; --azul-bg:#eef6fb; --naranja:#e67e22; --naranja-bg:#fff6e6; --verde:#27ae60; --verde-bg:#e8f8f5;
-  --grid:#F0F0EC; --head:#F6F6F3; --e1:#9cc9ec; --e2:#3f95d3; --e3:#0b4f84;
-  --display:"Fraunces",Georgia,serif; --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.30 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#27ae60; --verde-bg:#e8f8f5;
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275); --e1:oklch(0.84 0.06 275); --e2:oklch(0.56 0.13 275); --e3:oklch(0.30 0.14 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#16181b; --ink:#ECECEA; --muted:#A3A5A9; --line:#2D3035; --accent:#E07A52;
-  --azul:#4FA8E8; --azul-bg:#15283a; --naranja:#F0A050; --naranja-bg:#33261a; --verde:#4ED08A; --verde-bg:#163126;
-  --grid:#212428; --head:#1d2024; --e1:#2a4f6e; --e2:#3f8cc8; --e3:#a9d4f5; color-scheme:dark}}
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); --e1:oklch(0.40 0.08 275); --e2:oklch(0.62 0.12 275); --e3:oklch(0.86 0.06 275); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#16181b; --ink:#ECECEA; --muted:#A3A5A9; --line:#2D3035; --accent:#E07A52;
-  --azul:#4FA8E8; --azul-bg:#15283a; --naranja:#F0A050; --naranja-bg:#33261a; --verde:#4ED08A; --verde-bg:#163126;
-  --grid:#212428; --head:#1d2024; --e1:#2a4f6e; --e2:#3f8cc8; --e3:#a9d4f5; color-scheme:dark}
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); --e1:oklch(0.40 0.08 275); --e2:oklch(0.62 0.12 275); --e3:oklch(0.86 0.06 275); color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
 .wrap{max-width:1080px;margin:0 auto}
-h1{font-family:var(--display);font-weight:500;font-size:1.6rem;letter-spacing:-.012em;margin:0 0 2px}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
 .sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
 .vistas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .vistas button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
@@ -30,7 +30,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
 @media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
 .col{min-width:0}
-h2{font-family:var(--display);font-weight:500;font-size:1.12rem;margin:0 0 4px}
+h2{font-family:var(--display);font-weight:400;font-size:1.12rem;margin:0 0 4px}
 h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
 p{margin:0 0 8px}
 svg{display:block;width:100%;height:auto}
@@ -43,8 +43,8 @@ svg{display:block;width:100%;height:auto}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--muted);margin-top:6px}
 .legend i{display:inline-block;width:18px;border-top:3px solid;vertical-align:middle;margin-right:5px}
 .legend b{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:3px}
-.box{border-left:5px solid;border-radius:5px;padding:.7em 1em;margin:10px 0}
-.box.key{border-color:var(--azul);background:var(--azul-bg)}
+.box{border:1px solid;border-radius:8px;padding:.7em 1em;margin:10px 0}
+.box.key{border-width:2px;border-color:var(--azul);background:var(--azul-bg)}
 .box.ej{border-color:var(--naranja);background:var(--naranja-bg)}
 .box.ok{border-color:var(--verde);background:var(--verde-bg)}
 .ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:.9rem;margin-bottom:6px}

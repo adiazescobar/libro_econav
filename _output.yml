@@ -10,15 +10,18 @@ bookdown::gitbook:
       scroll_highlight: yes
       depth: 2
       before: |
-        <li><a href="./">Econometría Avanzada</a></li>
-      after: |
-        <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
-    edit: https://github.com/adiazescobar/libro_econav/edit/main/%s
-    download: ["pdf", "epub"]
+        <li class="marca-libro"><a href="./"><span class="t">Econometría Avanzada</span><span class="s">Pontificia Universidad Javeriana</span></a></li>
+      after: ""
+    edit: null
+    download: null
+    sharing: null
+    fontsettings:
+      theme: white
+      family: sans
+      size: 2
 bookdown::pdf_book:
   includes:
     in_header: preamble.tex
   latex_engine: xelatex
   citation_package: natbib
   keep_tex: yes
-bookdown::epub_book: default
