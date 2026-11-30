@@ -1,0 +1,261 @@
+# Regresión múltiple y sesgo por variable omitida {#regresion-multiple}
+
+*Fundamentos · Sesión 3*
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted escribe MCO como \(\hat\beta=(X'X)^{-1}X'y\) y comprueba, con una matriz de \(2\times2\), que es la misma fórmula de la sesión 1. Sabe que en la regresión múltiple cada coeficiente usa solo la parte de su variable que los demás regresores no explican. Deriva el sesgo por variable omitida y predice su signo.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Wooldridge, *Introducción a la econometría*, capítulo 3 (secciones 3.1 a 3.3) y apéndice D (matrices).
+- [Cunningham — capítulo 2: Probability and Regression Review](https://mixtape.scunning.com/02-probability_and_regression)
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Base ficticia de 800 personas: [CSV](dofile/F3_regresion_multiple/F3_capacitacion.csv), código en [Stata](dofile/F3_regresion_multiple/F3_datos_y_salidas.do), [R](dofile/F3_regresion_multiple/F3_regresion_multiple.R) o [Python](dofile/F3_regresion_multiple/F3_regresion_multiple.py). Los tres dan los mismos coeficientes. Es opcional: en clase no se usa computador.
+:::
+
+## La pregunta {-}
+
+Queremos saber cómo se relaciona el ingreso laboral mensual (\(y\), miles de pesos) con las horas de capacitación tomadas en el último año (\(x_1\)). Las personas con más experiencia laboral (\(x_2\), años) toman más capacitación y además ganan más por su experiencia.
+
+| | (1) `ingreso` | (2) `ingreso` | (3) `exper` |
+|---|:-:|:-:|:-:|
+| `capac` | 3,76 | 13,17 | 0,233 |
+| `exper` | 40,38 | | |
+| Constante | 802,5 | 771,8 | −0,76 |
+| \(R^2\) | 0,489 | 0,397 | 0,687 |
+
+La columna (1) es la regresión **larga**, la (2) la **corta** sin experiencia y la (3) la **auxiliar**, de la omitida contra la incluida. El coeficiente de la capacitación pasa de 13,2 a 3,8 cuando se incluye la experiencia. ¿Cuál es el correcto y de dónde sale la diferencia? Esa es la clase.
+
+## La misma fórmula, escrita con matrices {-}
+
+Con dos o más regresores las sumatorias se vuelven largas. Las matrices son solo una forma corta de escribir las mismas sumas. Empezamos con la regresión simple de la sesión 1, que ya sabemos resolver, para ver que no hay nada nuevo.
+
+### La regresión simple en matrices {-}
+
+Apilamos las \(n\) observaciones. \(X\) tiene una columna de unos para la constante y una columna con \(x\).
+
+\[
+y=\begin{pmatrix}y_1\\ \vdots\\ y_n\end{pmatrix},\qquad
+X=\begin{pmatrix}1&x_1\\ \vdots&\vdots\\ 1&x_n\end{pmatrix},\qquad
+\beta=\begin{pmatrix}\beta_0\\ \beta_1\end{pmatrix},\qquad
+y=X\beta+u .
+\]
+
+Multiplicar \(X'\) por \(X\) y por \(y\) produce exactamente las sumas que usamos en la sesión 1.
+
+\[
+X'X=\begin{pmatrix}n&\sum x_i\\ \sum x_i&\sum x_i^2\end{pmatrix},
+\qquad
+X'y=\begin{pmatrix}\sum y_i\\ \sum x_iy_i\end{pmatrix}
+\]
+
+### Las condiciones de primer orden {-}
+
+MCO minimiza la suma de residuos al cuadrado, que en matrices es \((y-Xb)'(y-Xb)\). Las dos condiciones de primer orden de la sesión 1, \(\sum\hat u_i=0\) y \(\sum x_i\hat u_i=0\), se escriben juntas como
+
+\[
+X'\hat u=X'(y-X\hat\beta)=0
+\quad\Longrightarrow\quad
+X'X\,\hat\beta=X'y
+\quad\Longrightarrow\quad
+\boxed{\hat\beta=(X'X)^{-1}X'y}
+\]
+
+### Comprobación: la inversa de una matriz de \(2\times2\) {-}
+
+\[
+\begin{pmatrix}a&b\\ c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\ -c&a\end{pmatrix}
+\qquad\Longrightarrow\qquad
+(X'X)^{-1}=\frac{1}{n\sum x_i^2-(\sum x_i)^2}\begin{pmatrix}\sum x_i^2&-\sum x_i\\ -\sum x_i&n\end{pmatrix}
+\]
+
+La segunda fila de \((X'X)^{-1}X'y\) da la pendiente.
+
+\[
+\hat\beta_1=\frac{n\sum x_iy_i-\sum x_i\sum y_i}{n\sum x_i^2-(\sum x_i)^2}=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}
+\]
+
+Dividiendo arriba y abajo por \(n\) se llega a la fórmula de la sesión 1. Es la misma.
+
+**Con las cinco personas de la sesión 1.** \(n=5\), \(\sum x=30\), \(\sum x^2=220\), \(\sum y=110\), \(\sum xy=568\).
+
+\[
+X'X=\begin{pmatrix}5&30\\ 30&220\end{pmatrix},\quad
+\det=5\times220-30^2=200,\quad
+\hat\beta=\frac{1}{200}\begin{pmatrix}220&-30\\ -30&5\end{pmatrix}\begin{pmatrix}110\\ 568\end{pmatrix}=\frac{1}{200}\begin{pmatrix}7.160\\ -460\end{pmatrix}=\begin{pmatrix}35{,}8\\ -2{,}3\end{pmatrix}
+\]
+
+Los mismos \(35{,}8\) y \(-2{,}3\) de la sesión 1.
+
+::: {.boxwarning}
+**Cuándo no existe la inversa.** El determinante es \(n\sum x_i^2-(\sum x_i)^2=n\sum(x_i-\bar x)^2\). Es cero si \(x\) no varía, la misma condición de la sesión 1. Con más regresores, la inversa no existe si una columna de \(X\) es combinación exacta de otras, como las tres dummies de ciudad con la constante de la sesión 2. Eso se llama **multicolinealidad perfecta**.
+:::
+
+## Con dos regresores: misma fórmula, una columna más {-}
+
+\[
+y_i=\beta_0+\beta_1x_{1i}+\beta_2x_{2i}+u_i,
+\qquad
+X=\begin{pmatrix}1&x_{11}&x_{21}\\ \vdots&\vdots&\vdots\\ 1&x_{1n}&x_{2n}\end{pmatrix},
+\qquad
+\hat\beta=(X'X)^{-1}X'y
+\]
+
+\(X'X\) ahora es de \(3\times3\) y contiene \(n\), las sumas de cada \(x\), sus cuadrados y la suma de los productos \(\sum x_{1i}x_{2i}\). No la invertimos a mano; eso lo hace Stata. Lo que importa es saber qué calcula.
+
+```
+. reg ingreso capac exper
+------------------------------------------------------------------------------
+     ingreso | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       capac |   3.764928   .9459403     3.98   0.000     1.908099    5.621757
+       exper |    40.3788   3.367646    11.99   0.000     33.76829     46.9893
+       _cons |   802.4897   14.51968    55.27   0.000     773.9883     830.991
+------------------------------------------------------------------------------
+```
+
+### Qué significa \(\hat\beta_1\) en la regresión múltiple {-}
+
+Se puede demostrar (es el teorema de Frisch–Waugh–Lovell) que \(\hat\beta_1\) es igual a hacer dos pasos.
+
+1. Regresar \(x_1\) contra \(x_2\) y guardar el residuo, \(\tilde r_1\). Es la parte de la capacitación que la experiencia no explica.
+2. Regresar \(y\) contra \(\tilde r_1\). La pendiente es \(\hat\beta_1\).
+
+```
+. quietly reg capac exper
+. predict r_capac, resid
+. reg ingreso r_capac
+------------------------------------------------------------------------------
+     ingreso | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     r_capac |   3.764928    1.31584     2.86   0.004     1.182012    6.347843
+       _cons |    1100.13   7.648005   143.85   0.000     1085.117    1115.143
+------------------------------------------------------------------------------
+```
+
+Exactamente el mismo 3,76 de la regresión larga.
+
+::: {.boxkey}
+**Esto es «manteniendo lo demás constante».** \(\hat\beta_1\) no compara a todos los que tomaron más capacitación con todos los que tomaron menos. Usa solo las diferencias de capacitación entre personas con la misma experiencia. Si casi toda la variación de \(x_1\) la explica \(x_2\), queda poca variación en \(\tilde r_1\) y el coeficiente se estima con poca precisión. Lo vemos en la sesión 5.
+:::
+
+**La frase.** Comparando personas con la misma experiencia, cada hora adicional de capacitación se asocia, en promedio, con 3,76 mil pesos más de ingreso mensual.
+
+## El sesgo por variable omitida {-}
+
+Suponga que el modelo verdadero es el largo, pero se estima el corto, sin \(x_2\). Separamos las columnas de \(X\): \(X_1\) tiene la constante y \(x_1\), y \(x_2\) queda aparte.
+
+\[
+\text{Verdadero:}\quad y=X_1\beta+x_2\beta_2+u,
+\qquad
+\beta=\begin{pmatrix}\beta_0\\ \beta_1\end{pmatrix}
+\qquad\qquad
+\text{Estimado:}\quad \tilde\beta=(X_1'X_1)^{-1}X_1'y
+\]
+
+Reemplazamos \(y\) por el modelo verdadero.
+
+\[
+\begin{aligned}
+\tilde\beta&=(X_1'X_1)^{-1}X_1'\big(X_1\beta+x_2\beta_2+u\big)\\
+&=\underbrace{(X_1'X_1)^{-1}X_1'X_1}_{I}\,\beta+\underbrace{(X_1'X_1)^{-1}X_1'x_2}_{\hat\delta}\,\beta_2+(X_1'X_1)^{-1}X_1'u
+\end{aligned}
+\]
+
+\(\hat\delta=(X_1'X_1)^{-1}X_1'x_2\) tiene la misma forma que \(\hat\beta\), pero con \(x_2\) en el lugar de \(y\). Es la regresión auxiliar de la omitida contra la incluida, \(x_2=\delta_0+\delta_1x_1+v\). Si \(E[u\mid x_1,x_2]=0\), el último término tiene media cero y, mirando la segunda fila,
+
+\[
+E[\tilde\beta]=\beta+\hat\delta\,\beta_2
+\qquad\Longrightarrow\qquad
+\boxed{E[\tilde\beta_1]=\beta_1+\underbrace{\beta_2\,\delta_1}_{\text{sesgo}}}
+\]
+
+```
+. reg exper capac
+------------------------------------------------------------------------------
+       exper | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       capac |   .2328364    .005562    41.86   0.000     .2219185    .2437543
+       _cons |  -.7591096    .150242    -5.05   0.000    -1.054026   -.4641933
+------------------------------------------------------------------------------
+```
+
+**En la muestra la igualdad es exacta** con las estimaciones de MCO: \(\tilde\beta_1=\hat\beta_1+\hat\beta_2\hat\delta_1\). En el ejemplo, \(3{,}765+40{,}379\times0{,}2328=3{,}765+9{,}402=13{,}167\), el coeficiente de la regresión corta.
+
+::: {.boxkey}
+**El sesgo existe solo si se cumplen las dos condiciones.**
+
+- La omitida afecta \(y\): \(\beta_2\neq0\).
+- La omitida está relacionada con la incluida: \(\delta_1\neq0\).
+
+Si falta una de las dos, omitirla no sesga.
+:::
+
+### La tabla del signo {-}
+
+| | \(x_2\) sube con \(x_1\) (\(\delta_1>0\)) | \(x_2\) baja con \(x_1\) (\(\delta_1<0\)) |
+|---|:-:|:-:|
+| \(x_2\) sube \(y\) (\(\beta_2>0\)) | sesgo positivo | sesgo negativo |
+| \(x_2\) baja \(y\) (\(\beta_2<0\)) | sesgo negativo | sesgo positivo |
+
+En el ejemplo, la experiencia sube el ingreso y sube con la capacitación. El sesgo es positivo: la regresión corta atribuye a la capacitación parte de lo que es experiencia.
+
+::: {.boxvideo}
+**Pruébelo usted.** Mueva cuánto afecta la experiencia al ingreso y cuánto se relaciona con la capacitación. Mire cómo se separan la regresión corta y la larga, y cómo la fórmula \(\hat\beta_1+\hat\beta_2\hat\delta_1\) predice la corta exactamente. En la segunda vista, vea la partición: la pendiente de \(y\) contra la parte de la capacitación que la experiencia no explica.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s3-omitida.html" title="El sesgo que no se ve" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s3-omitida.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+::: {.boxwarning}
+**El puente con el resto del curso.** En evaluación de impacto, \(x_1\) es el tratamiento y la variable omitida casi nunca se observa, como la motivación o la necesidad. No se puede agregar. Por eso la tabla del signo sirve tanto: permite decir hacia dónde va el error cuando se puede argumentar el signo de \(\beta_2\) y \(\delta_1\), y decir «no se puede determinar» cuando no.
+:::
+
+::: {.boxwarning}
+**Más controles no siempre es mejor.** La fórmula supone que \(x_2\) existe antes que \(x_1\) o al mismo tiempo. Si \(x_2\) es una consecuencia de \(x_1\), como un ascenso que llega gracias a la capacitación, controlar por ella quita parte de lo que queremos medir. Son los **malos controles** y los vemos en la unidad del sorteo.
+:::
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas.**
+
+1. Con los datos del ejercicio de la sesión 1, \(x=(1,3,5)\) y \(y=(10,6,8)\), escriba \(X'X\) y \(X'y\), invierta \(X'X\) y calcule \(\hat\beta\). Compruebe que da lo mismo que con sumatorias.
+2. Con las tres columnas de la tabla, compruebe que el coeficiente corto es el largo más el sesgo.
+3. Escriba la frase de \(\hat\beta_1=3{,}76\) con sus cuatro piezas, incluyendo con quién se compara.
+4. Un estudio regresa el empleo contra haber participado en un programa voluntario y no controla por motivación. La motivación sube el empleo y los más motivados participan más. ¿Signo del sesgo?
+5. Una alcaldía regresa el empleo de las madres contra tener cupo en un jardín infantil. Los cupos se dieron a las madres sin ningún ingreso en el hogar, que tienen menos empleo por otras razones. La variable omitida es «necesidad». ¿Signo del sesgo?
+6. Una regresión de minutos en bicicleta por semana contra tener una ciclorruta a menos de 500 metros omite la pendiente del barrio. Las ciclorrutas se construyen más en barrios planos y en los barrios con más pendiente se monta menos. ¿Signo del sesgo?
+7. Si en la columna (3) el coeficiente fuera cero, ¿qué pasaría con las columnas (1) y (2)?
+8. Un consultor dice que no hay variable omitida porque al agregar tres controles el coeficiente no cambió. ¿Qué responde? Dos líneas.
+
+Las respuestas numéricas y los signos se ingresan en la app de clase.
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- \(\hat\beta=(X'X)^{-1}X'y\) es la fórmula de la sesión 1 escrita para cualquier número de regresores. Sale de \(X'\hat u=0\).
+- La inversa no existe si una columna de \(X\) es combinación exacta de otras (multicolinealidad perfecta).
+- En la regresión múltiple, \(\hat\beta_1\) usa solo la parte de \(x_1\) que los demás regresores no explican. Eso es «manteniendo lo demás constante».
+- Omitir \(x_2\) sesga \(\hat\beta_1\) en \(\beta_2\delta_1\). Hacen falta las dos cosas: que \(x_2\) afecte \(y\) y que esté relacionada con \(x_1\).
+- Con el signo de \(\beta_2\) y de \(\delta_1\) se predice el signo del sesgo, aun si la omitida no se observa.
+:::
+
+::: {.boxnote}
+**Para la sesión 4.** Hemos usado \(E[u\mid x]=0\) todo el tiempo. ¿Qué otros supuestos necesita MCO, qué garantiza cada uno y qué se rompe cuando falla?
+:::

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Capitulo 3 Regresión múltiple y sesgo por variable omitida | Econometría Avanzada</title>
+  <meta name="description" content="Capitulo 3 Regresión múltiple y sesgo por variable omitida | Econometría Avanzada" />
+  <meta name="generator" content="bookdown 0.44 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Capitulo 3 Regresión múltiple y sesgo por variable omitida | Econometría Avanzada" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Capitulo 3 Regresión múltiple y sesgo por variable omitida | Econometría Avanzada" />
+  
+  
+  
+
+<meta name="author" content="Ana María Díaz" />
+
+
+<meta name="date" content="2026-11-30" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="formas-funcionales.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Econometría Avanzada</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-usar-este-libro"><i class="fa fa-check"></i>Cómo usar este libro</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html"><i class="fa fa-check"></i>Prueba de Entrada</a>
+<ul>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#antes-de-comenzar"><i class="fa fa-check"></i>Antes de comenzar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#puntaje-autom%C3%A1tico"><i class="fa fa-check"></i>Puntaje (automático)</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#recursos-para-repasar"><i class="fa fa-check"></i>Recursos para Repasar</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="mco-simple.html"><a href="mco-simple.html"><i class="fa fa-check"></i><b>1</b> La regresión simple y cómo se encuentra MCO</a>
+<ul>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#objetivos-y-lecturas"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#la-pregunta-y-el-modelo"><i class="fa fa-check"></i>La pregunta y el modelo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-se-encuentra-la-recta.-m%C3%ADnimos-cuadrados"><i class="fa fa-check"></i>Cómo se encuentra la recta. Mínimos cuadrados</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#a-mano-con-cinco-personas"><i class="fa fa-check"></i>A mano con cinco personas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cu%C3%A1nto-explica-la-recta.-el-r2"><i class="fa fa-check"></i>Cuánto explica la recta. El <span class="math inline">\(R^2\)</span></a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#leer-la-salida-de-stata"><i class="fa fa-check"></i>Leer la salida de Stata</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#ejercicio-en-clase"><i class="fa fa-check"></i>Ejercicio en clase</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#lo-esencial"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="formas-funcionales.html"><a href="formas-funcionales.html"><i class="fa fa-check"></i><b>2</b> Leer cada forma de regresión</a>
+<ul>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#objetivos-y-lecturas-1"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-m%C3%A9todo-de-todo-el-cap%C3%ADtulo"><i class="fa fa-check"></i>El método de todo el capítulo</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#una-variable-dummy"><i class="fa fa-check"></i>1. Una variable dummy</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#resultado-binario.-el-modelo-de-probabilidad-lineal"><i class="fa fa-check"></i>2. Resultado binario. El modelo de probabilidad lineal</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#una-variable-con-varias-categor%C3%ADas"><i class="fa fa-check"></i>3. Una variable con varias categorías</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#logaritmos"><i class="fa fa-check"></i>4. Logaritmos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-t%C3%A9rmino-cuadr%C3%A1tico"><i class="fa fa-check"></i>5. Un término cuadrático</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#interacciones"><i class="fa fa-check"></i>6. Interacciones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#resumen-qu%C3%A9-es-beta-en-cada-forma"><i class="fa fa-check"></i>Resumen: qué es <span class="math inline">\(\beta\)</span> en cada forma</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#ejercicios-en-clase"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#lo-esencial-1"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="regresion-multiple.html"><a href="regresion-multiple.html"><i class="fa fa-check"></i><b>3</b> Regresión múltiple y sesgo por variable omitida</a>
+<ul>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#objetivos-y-lecturas-2"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#la-pregunta"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-f%C3%B3rmula-escrita-con-matrices"><i class="fa fa-check"></i>La misma fórmula, escrita con matrices</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#con-dos-regresores-misma-f%C3%B3rmula-una-columna-m%C3%A1s"><i class="fa fa-check"></i>Con dos regresores: misma fórmula, una columna más</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#el-sesgo-por-variable-omitida"><i class="fa fa-check"></i>El sesgo por variable omitida</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#ejercicios-en-clase-1"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#lo-esencial-2"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Econometría Avanzada</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="regresion-multiple" class="section level1 hasAnchor" number="3">
+<h1><span class="header-section-number">Capitulo 3</span> Regresión múltiple y sesgo por variable omitida<a href="regresion-multiple.html#regresion-multiple" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><em>Fundamentos · Sesión 3</em></p>
+<div id="objetivos-y-lecturas-2" class="section level2 unnumbered hasAnchor">
+<h2>Objetivos y lecturas<a href="regresion-multiple.html#objetivos-y-lecturas-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Al terminar esta clase usted escribe MCO como <span class="math inline">\(\hat\beta=(X&#39;X)^{-1}X&#39;y\)</span> y comprueba, con una matriz de <span class="math inline">\(2\times2\)</span>, que es la misma fórmula de la sesión 1. Sabe que en la regresión múltiple cada coeficiente usa solo la parte de su variable que los demás regresores no explican. Deriva el sesgo por variable omitida y predice su signo.</p>
+<div class="boxinfo">
+<p><strong>Lecturas</strong></p>
+<ul>
+<li>Wooldridge, <em>Introducción a la econometría</em>, capítulo 3 (secciones 3.1 a 3.3) y apéndice D (matrices).</li>
+<li><a href="https://mixtape.scunning.com/02-probability_and_regression">Cunningham — capítulo 2: Probability and Regression Review</a></li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Reproducir este capítulo.</strong> Base ficticia de 800 personas: <a href="dofile/F3_regresion_multiple/F3_capacitacion.csv">CSV</a>, código en <a href="dofile/F3_regresion_multiple/F3_datos_y_salidas.do">Stata</a>, <a href="dofile/F3_regresion_multiple/F3_regresion_multiple.R">R</a> o <a href="dofile/F3_regresion_multiple/F3_regresion_multiple.py">Python</a>. Los tres dan los mismos coeficientes. Es opcional: en clase no se usa computador.</p>
+</div>
+</div>
+<div id="la-pregunta" class="section level2 unnumbered hasAnchor">
+<h2>La pregunta<a href="regresion-multiple.html#la-pregunta" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Queremos saber cómo se relaciona el ingreso laboral mensual (<span class="math inline">\(y\)</span>, miles de pesos) con las horas de capacitación tomadas en el último año (<span class="math inline">\(x_1\)</span>). Las personas con más experiencia laboral (<span class="math inline">\(x_2\)</span>, años) toman más capacitación y además ganan más por su experiencia.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th align="center">(1) <code>ingreso</code></th>
+<th align="center">(2) <code>ingreso</code></th>
+<th align="center">(3) <code>exper</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>capac</code></td>
+<td align="center">3,76</td>
+<td align="center">13,17</td>
+<td align="center">0,233</td>
+</tr>
+<tr class="even">
+<td><code>exper</code></td>
+<td align="center">40,38</td>
+<td align="center"></td>
+<td align="center"></td>
+</tr>
+<tr class="odd">
+<td>Constante</td>
+<td align="center">802,5</td>
+<td align="center">771,8</td>
+<td align="center">−0,76</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(R^2\)</span></td>
+<td align="center">0,489</td>
+<td align="center">0,397</td>
+<td align="center">0,687</td>
+</tr>
+</tbody>
+</table>
+<p>La columna (1) es la regresión <strong>larga</strong>, la (2) la <strong>corta</strong> sin experiencia y la (3) la <strong>auxiliar</strong>, de la omitida contra la incluida. El coeficiente de la capacitación pasa de 13,2 a 3,8 cuando se incluye la experiencia. ¿Cuál es el correcto y de dónde sale la diferencia? Esa es la clase.</p>
+</div>
+<div id="la-misma-fórmula-escrita-con-matrices" class="section level2 unnumbered hasAnchor">
+<h2>La misma fórmula, escrita con matrices<a href="#la-misma-f%C3%B3rmula-escrita-con-matrices" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Con dos o más regresores las sumatorias se vuelven largas. Las matrices son solo una forma corta de escribir las mismas sumas. Empezamos con la regresión simple de la sesión 1, que ya sabemos resolver, para ver que no hay nada nuevo.</p>
+<div id="la-regresión-simple-en-matrices" class="section level3 unnumbered hasAnchor">
+<h3>La regresión simple en matrices<a href="#la-regresi%C3%B3n-simple-en-matrices" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Apilamos las <span class="math inline">\(n\)</span> observaciones. <span class="math inline">\(X\)</span> tiene una columna de unos para la constante y una columna con <span class="math inline">\(x\)</span>.</p>
+<p><span class="math display">\[
+y=\begin{pmatrix}y_1\\ \vdots\\ y_n\end{pmatrix},\qquad
+X=\begin{pmatrix}1&amp;x_1\\ \vdots&amp;\vdots\\ 1&amp;x_n\end{pmatrix},\qquad
+\beta=\begin{pmatrix}\beta_0\\ \beta_1\end{pmatrix},\qquad
+y=X\beta+u .
+\]</span></p>
+<p>Multiplicar <span class="math inline">\(X&#39;\)</span> por <span class="math inline">\(X\)</span> y por <span class="math inline">\(y\)</span> produce exactamente las sumas que usamos en la sesión 1.</p>
+<p><span class="math display">\[
+X&#39;X=\begin{pmatrix}n&amp;\sum x_i\\ \sum x_i&amp;\sum x_i^2\end{pmatrix},
+\qquad
+X&#39;y=\begin{pmatrix}\sum y_i\\ \sum x_iy_i\end{pmatrix}
+\]</span></p>
+</div>
+<div id="las-condiciones-de-primer-orden" class="section level3 unnumbered hasAnchor">
+<h3>Las condiciones de primer orden<a href="regresion-multiple.html#las-condiciones-de-primer-orden" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>MCO minimiza la suma de residuos al cuadrado, que en matrices es <span class="math inline">\((y-Xb)&#39;(y-Xb)\)</span>. Las dos condiciones de primer orden de la sesión 1, <span class="math inline">\(\sum\hat u_i=0\)</span> y <span class="math inline">\(\sum x_i\hat u_i=0\)</span>, se escriben juntas como</p>
+<p><span class="math display">\[
+X&#39;\hat u=X&#39;(y-X\hat\beta)=0
+\quad\Longrightarrow\quad
+X&#39;X\,\hat\beta=X&#39;y
+\quad\Longrightarrow\quad
+\boxed{\hat\beta=(X&#39;X)^{-1}X&#39;y}
+\]</span></p>
+</div>
+<div id="comprobación-la-inversa-de-una-matriz-de-2times2" class="section level3 unnumbered hasAnchor">
+<h3>Comprobación: la inversa de una matriz de <span class="math inline">\(2\times2\)</span><a href="#comprobaci%C3%B3n-la-inversa-de-una-matriz-de-2times2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><span class="math display">\[
+\begin{pmatrix}a&amp;b\\ c&amp;d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&amp;-b\\ -c&amp;a\end{pmatrix}
+\qquad\Longrightarrow\qquad
+(X&#39;X)^{-1}=\frac{1}{n\sum x_i^2-(\sum x_i)^2}\begin{pmatrix}\sum x_i^2&amp;-\sum x_i\\ -\sum x_i&amp;n\end{pmatrix}
+\]</span></p>
+<p>La segunda fila de <span class="math inline">\((X&#39;X)^{-1}X&#39;y\)</span> da la pendiente.</p>
+<p><span class="math display">\[
+\hat\beta_1=\frac{n\sum x_iy_i-\sum x_i\sum y_i}{n\sum x_i^2-(\sum x_i)^2}=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}
+\]</span></p>
+<p>Dividiendo arriba y abajo por <span class="math inline">\(n\)</span> se llega a la fórmula de la sesión 1. Es la misma.</p>
+<p><strong>Con las cinco personas de la sesión 1.</strong> <span class="math inline">\(n=5\)</span>, <span class="math inline">\(\sum x=30\)</span>, <span class="math inline">\(\sum x^2=220\)</span>, <span class="math inline">\(\sum y=110\)</span>, <span class="math inline">\(\sum xy=568\)</span>.</p>
+<p><span class="math display">\[
+X&#39;X=\begin{pmatrix}5&amp;30\\ 30&amp;220\end{pmatrix},\quad
+\det=5\times220-30^2=200,\quad
+\hat\beta=\frac{1}{200}\begin{pmatrix}220&amp;-30\\ -30&amp;5\end{pmatrix}\begin{pmatrix}110\\ 568\end{pmatrix}=\frac{1}{200}\begin{pmatrix}7.160\\ -460\end{pmatrix}=\begin{pmatrix}35{,}8\\ -2{,}3\end{pmatrix}
+\]</span></p>
+<p>Los mismos <span class="math inline">\(35{,}8\)</span> y <span class="math inline">\(-2{,}3\)</span> de la sesión 1.</p>
+<div class="boxwarning">
+<p><strong>Cuándo no existe la inversa.</strong> El determinante es <span class="math inline">\(n\sum x_i^2-(\sum x_i)^2=n\sum(x_i-\bar x)^2\)</span>. Es cero si <span class="math inline">\(x\)</span> no varía, la misma condición de la sesión 1. Con más regresores, la inversa no existe si una columna de <span class="math inline">\(X\)</span> es combinación exacta de otras, como las tres dummies de ciudad con la constante de la sesión 2. Eso se llama <strong>multicolinealidad perfecta</strong>.</p>
+</div>
+</div>
+</div>
+<div id="con-dos-regresores-misma-fórmula-una-columna-más" class="section level2 unnumbered hasAnchor">
+<h2>Con dos regresores: misma fórmula, una columna más<a href="#con-dos-regresores-misma-f%C3%B3rmula-una-columna-m%C3%A1s" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span class="math display">\[
+y_i=\beta_0+\beta_1x_{1i}+\beta_2x_{2i}+u_i,
+\qquad
+X=\begin{pmatrix}1&amp;x_{11}&amp;x_{21}\\ \vdots&amp;\vdots&amp;\vdots\\ 1&amp;x_{1n}&amp;x_{2n}\end{pmatrix},
+\qquad
+\hat\beta=(X&#39;X)^{-1}X&#39;y
+\]</span></p>
+<p><span class="math inline">\(X&#39;X\)</span> ahora es de <span class="math inline">\(3\times3\)</span> y contiene <span class="math inline">\(n\)</span>, las sumas de cada <span class="math inline">\(x\)</span>, sus cuadrados y la suma de los productos <span class="math inline">\(\sum x_{1i}x_{2i}\)</span>. No la invertimos a mano; eso lo hace Stata. Lo que importa es saber qué calcula.</p>
+<pre><code>. reg ingreso capac exper
+------------------------------------------------------------------------------
+     ingreso | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       capac |   3.764928   .9459403     3.98   0.000     1.908099    5.621757
+       exper |    40.3788   3.367646    11.99   0.000     33.76829     46.9893
+       _cons |   802.4897   14.51968    55.27   0.000     773.9883     830.991
+------------------------------------------------------------------------------</code></pre>
+<div id="qué-significa-hatbeta_1-en-la-regresión-múltiple" class="section level3 unnumbered hasAnchor">
+<h3>Qué significa <span class="math inline">\(\hat\beta_1\)</span> en la regresión múltiple<a href="#qu%C3%A9-significa-hatbeta_1-en-la-regresi%C3%B3n-m%C3%BAltiple" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Se puede demostrar (es el teorema de Frisch–Waugh–Lovell) que <span class="math inline">\(\hat\beta_1\)</span> es igual a hacer dos pasos.</p>
+<ol style="list-style-type: decimal">
+<li>Regresar <span class="math inline">\(x_1\)</span> contra <span class="math inline">\(x_2\)</span> y guardar el residuo, <span class="math inline">\(\tilde r_1\)</span>. Es la parte de la capacitación que la experiencia no explica.</li>
+<li>Regresar <span class="math inline">\(y\)</span> contra <span class="math inline">\(\tilde r_1\)</span>. La pendiente es <span class="math inline">\(\hat\beta_1\)</span>.</li>
+</ol>
+<pre><code>. quietly reg capac exper
+. predict r_capac, resid
+. reg ingreso r_capac
+------------------------------------------------------------------------------
+     ingreso | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     r_capac |   3.764928    1.31584     2.86   0.004     1.182012    6.347843
+       _cons |    1100.13   7.648005   143.85   0.000     1085.117    1115.143
+------------------------------------------------------------------------------</code></pre>
+<p>Exactamente el mismo 3,76 de la regresión larga.</p>
+<div class="boxkey">
+<p><strong>Esto es «manteniendo lo demás constante».</strong> <span class="math inline">\(\hat\beta_1\)</span> no compara a todos los que tomaron más capacitación con todos los que tomaron menos. Usa solo las diferencias de capacitación entre personas con la misma experiencia. Si casi toda la variación de <span class="math inline">\(x_1\)</span> la explica <span class="math inline">\(x_2\)</span>, queda poca variación en <span class="math inline">\(\tilde r_1\)</span> y el coeficiente se estima con poca precisión. Lo vemos en la sesión 5.</p>
+</div>
+<p><strong>La frase.</strong> Comparando personas con la misma experiencia, cada hora adicional de capacitación se asocia, en promedio, con 3,76 mil pesos más de ingreso mensual.</p>
+</div>
+</div>
+<div id="el-sesgo-por-variable-omitida" class="section level2 unnumbered hasAnchor">
+<h2>El sesgo por variable omitida<a href="regresion-multiple.html#el-sesgo-por-variable-omitida" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Suponga que el modelo verdadero es el largo, pero se estima el corto, sin <span class="math inline">\(x_2\)</span>. Separamos las columnas de <span class="math inline">\(X\)</span>: <span class="math inline">\(X_1\)</span> tiene la constante y <span class="math inline">\(x_1\)</span>, y <span class="math inline">\(x_2\)</span> queda aparte.</p>
+<p><span class="math display">\[
+\text{Verdadero:}\quad y=X_1\beta+x_2\beta_2+u,
+\qquad
+\beta=\begin{pmatrix}\beta_0\\ \beta_1\end{pmatrix}
+\qquad\qquad
+\text{Estimado:}\quad \tilde\beta=(X_1&#39;X_1)^{-1}X_1&#39;y
+\]</span></p>
+<p>Reemplazamos <span class="math inline">\(y\)</span> por el modelo verdadero.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\tilde\beta&amp;=(X_1&#39;X_1)^{-1}X_1&#39;\big(X_1\beta+x_2\beta_2+u\big)\\
+&amp;=\underbrace{(X_1&#39;X_1)^{-1}X_1&#39;X_1}_{I}\,\beta+\underbrace{(X_1&#39;X_1)^{-1}X_1&#39;x_2}_{\hat\delta}\,\beta_2+(X_1&#39;X_1)^{-1}X_1&#39;u
+\end{aligned}
+\]</span></p>
+<p><span class="math inline">\(\hat\delta=(X_1&#39;X_1)^{-1}X_1&#39;x_2\)</span> tiene la misma forma que <span class="math inline">\(\hat\beta\)</span>, pero con <span class="math inline">\(x_2\)</span> en el lugar de <span class="math inline">\(y\)</span>. Es la regresión auxiliar de la omitida contra la incluida, <span class="math inline">\(x_2=\delta_0+\delta_1x_1+v\)</span>. Si <span class="math inline">\(E[u\mid x_1,x_2]=0\)</span>, el último término tiene media cero y, mirando la segunda fila,</p>
+<p><span class="math display">\[
+E[\tilde\beta]=\beta+\hat\delta\,\beta_2
+\qquad\Longrightarrow\qquad
+\boxed{E[\tilde\beta_1]=\beta_1+\underbrace{\beta_2\,\delta_1}_{\text{sesgo}}}
+\]</span></p>
+<pre><code>. reg exper capac
+------------------------------------------------------------------------------
+       exper | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       capac |   .2328364    .005562    41.86   0.000     .2219185    .2437543
+       _cons |  -.7591096    .150242    -5.05   0.000    -1.054026   -.4641933
+------------------------------------------------------------------------------</code></pre>
+<p><strong>En la muestra la igualdad es exacta</strong> con las estimaciones de MCO: <span class="math inline">\(\tilde\beta_1=\hat\beta_1+\hat\beta_2\hat\delta_1\)</span>. En el ejemplo, <span class="math inline">\(3{,}765+40{,}379\times0{,}2328=3{,}765+9{,}402=13{,}167\)</span>, el coeficiente de la regresión corta.</p>
+<div class="boxkey">
+<p><strong>El sesgo existe solo si se cumplen las dos condiciones.</strong></p>
+<ul>
+<li>La omitida afecta <span class="math inline">\(y\)</span>: <span class="math inline">\(\beta_2\neq0\)</span>.</li>
+<li>La omitida está relacionada con la incluida: <span class="math inline">\(\delta_1\neq0\)</span>.</li>
+</ul>
+<p>Si falta una de las dos, omitirla no sesga.</p>
+</div>
+<div id="la-tabla-del-signo" class="section level3 unnumbered hasAnchor">
+<h3>La tabla del signo<a href="regresion-multiple.html#la-tabla-del-signo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th align="center"><span class="math inline">\(x_2\)</span> sube con <span class="math inline">\(x_1\)</span> (<span class="math inline">\(\delta_1&gt;0\)</span>)</th>
+<th align="center"><span class="math inline">\(x_2\)</span> baja con <span class="math inline">\(x_1\)</span> (<span class="math inline">\(\delta_1&lt;0\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x_2\)</span> sube <span class="math inline">\(y\)</span> (<span class="math inline">\(\beta_2&gt;0\)</span>)</td>
+<td align="center">sesgo positivo</td>
+<td align="center">sesgo negativo</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(x_2\)</span> baja <span class="math inline">\(y\)</span> (<span class="math inline">\(\beta_2&lt;0\)</span>)</td>
+<td align="center">sesgo negativo</td>
+<td align="center">sesgo positivo</td>
+</tr>
+</tbody>
+</table>
+<p>En el ejemplo, la experiencia sube el ingreso y sube con la capacitación. El sesgo es positivo: la regresión corta atribuye a la capacitación parte de lo que es experiencia.</p>
+<div class="boxvideo">
+<p><strong>Pruébelo usted.</strong> Mueva cuánto afecta la experiencia al ingreso y cuánto se relaciona con la capacitación. Mire cómo se separan la regresión corta y la larga, y cómo la fórmula <span class="math inline">\(\hat\beta_1+\hat\beta_2\hat\delta_1\)</span> predice la corta exactamente. En la segunda vista, vea la partición: la pendiente de <span class="math inline">\(y\)</span> contra la parte de la capacitación que la experiencia no explica.</p>
+</div>
+<iframe class="artefacto" src="artefactos/s3-omitida.html" title="El sesgo que no se ve" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s3-omitida.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+<div class="boxwarning">
+<p><strong>El puente con el resto del curso.</strong> En evaluación de impacto, <span class="math inline">\(x_1\)</span> es el tratamiento y la variable omitida casi nunca se observa, como la motivación o la necesidad. No se puede agregar. Por eso la tabla del signo sirve tanto: permite decir hacia dónde va el error cuando se puede argumentar el signo de <span class="math inline">\(\beta_2\)</span> y <span class="math inline">\(\delta_1\)</span>, y decir «no se puede determinar» cuando no.</p>
+</div>
+<div class="boxwarning">
+<p><strong>Más controles no siempre es mejor.</strong> La fórmula supone que <span class="math inline">\(x_2\)</span> existe antes que <span class="math inline">\(x_1\)</span> o al mismo tiempo. Si <span class="math inline">\(x_2\)</span> es una consecuencia de <span class="math inline">\(x_1\)</span>, como un ascenso que llega gracias a la capacitación, controlar por ella quita parte de lo que queremos medir. Son los <strong>malos controles</strong> y los vemos en la unidad del sorteo.</p>
+</div>
+</div>
+</div>
+<div id="ejercicios-en-clase-1" class="section level2 unnumbered hasAnchor">
+<h2>Ejercicios en clase<a href="regresion-multiple.html#ejercicios-en-clase-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxejercicio">
+<p><strong>En parejas.</strong></p>
+<ol style="list-style-type: decimal">
+<li>Con los datos del ejercicio de la sesión 1, <span class="math inline">\(x=(1,3,5)\)</span> y <span class="math inline">\(y=(10,6,8)\)</span>, escriba <span class="math inline">\(X&#39;X\)</span> y <span class="math inline">\(X&#39;y\)</span>, invierta <span class="math inline">\(X&#39;X\)</span> y calcule <span class="math inline">\(\hat\beta\)</span>. Compruebe que da lo mismo que con sumatorias.</li>
+<li>Con las tres columnas de la tabla, compruebe que el coeficiente corto es el largo más el sesgo.</li>
+<li>Escriba la frase de <span class="math inline">\(\hat\beta_1=3{,}76\)</span> con sus cuatro piezas, incluyendo con quién se compara.</li>
+<li>Un estudio regresa el empleo contra haber participado en un programa voluntario y no controla por motivación. La motivación sube el empleo y los más motivados participan más. ¿Signo del sesgo?</li>
+<li>Una alcaldía regresa el empleo de las madres contra tener cupo en un jardín infantil. Los cupos se dieron a las madres sin ningún ingreso en el hogar, que tienen menos empleo por otras razones. La variable omitida es «necesidad». ¿Signo del sesgo?</li>
+<li>Una regresión de minutos en bicicleta por semana contra tener una ciclorruta a menos de 500 metros omite la pendiente del barrio. Las ciclorrutas se construyen más en barrios planos y en los barrios con más pendiente se monta menos. ¿Signo del sesgo?</li>
+<li>Si en la columna (3) el coeficiente fuera cero, ¿qué pasaría con las columnas (1) y (2)?</li>
+<li>Un consultor dice que no hay variable omitida porque al agregar tres controles el coeficiente no cambió. ¿Qué responde? Dos líneas.</li>
+</ol>
+<p>Las respuestas numéricas y los signos se ingresan en la app de clase.</p>
+</div>
+</div>
+<div id="lo-esencial-2" class="section level2 unnumbered hasAnchor">
+<h2>Lo esencial<a href="regresion-multiple.html#lo-esencial-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxsuccess">
+<ul>
+<li><span class="math inline">\(\hat\beta=(X&#39;X)^{-1}X&#39;y\)</span> es la fórmula de la sesión 1 escrita para cualquier número de regresores. Sale de <span class="math inline">\(X&#39;\hat u=0\)</span>.</li>
+<li>La inversa no existe si una columna de <span class="math inline">\(X\)</span> es combinación exacta de otras (multicolinealidad perfecta).</li>
+<li>En la regresión múltiple, <span class="math inline">\(\hat\beta_1\)</span> usa solo la parte de <span class="math inline">\(x_1\)</span> que los demás regresores no explican. Eso es «manteniendo lo demás constante».</li>
+<li>Omitir <span class="math inline">\(x_2\)</span> sesga <span class="math inline">\(\hat\beta_1\)</span> en <span class="math inline">\(\beta_2\delta_1\)</span>. Hacen falta las dos cosas: que <span class="math inline">\(x_2\)</span> afecte <span class="math inline">\(y\)</span> y que esté relacionada con <span class="math inline">\(x_1\)</span>.</li>
+<li>Con el signo de <span class="math inline">\(\beta_2\)</span> y de <span class="math inline">\(\delta_1\)</span> se predice el signo del sesgo, aun si la omitida no se observa.</li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Para la sesión 4.</strong> Hemos usado <span class="math inline">\(E[u\mid x]=0\)</span> todo el tiempo. ¿Qué otros supuestos necesita MCO, qué garantiza cada uno y qué se rompe cuando falla?</p>
+</div>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="formas-funcionales.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/adiazescobar/libro_econav/edit/main/F3-RegresionMultiple.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["econometria-avanzada.pdf", "econometria-avanzada.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection",
+    "scroll_highlight": true,
+    "depth": 2
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

@@ -1,0 +1,169 @@
+<title>El sesgo que no se ve</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: mismo sistema visual del libro (papel, tinta, óxido, cajas azul/naranja). Vistas arriba; gráfica a la izquierda, regresiones y fórmula del sesgo a la derecha. */
+:root{
+  --paper:#FCFCFB; --ink:#17181A; --muted:#6A6C70; --line:#E7E7E3; --accent:#C0562F;
+  --azul:#007ACC; --azul-bg:#eef6fb; --naranja:#e67e22; --naranja-bg:#fff6e6; --verde:#27ae60; --verde-bg:#e8f8f5;
+  --grid:#F0F0EC; --head:#F6F6F3; --e1:#9cc9ec; --e2:#3f95d3; --e3:#0b4f84;
+  --display:"Fraunces",Georgia,serif; --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#16181b; --ink:#ECECEA; --muted:#A3A5A9; --line:#2D3035; --accent:#E07A52;
+  --azul:#4FA8E8; --azul-bg:#15283a; --naranja:#F0A050; --naranja-bg:#33261a; --verde:#4ED08A; --verde-bg:#163126;
+  --grid:#212428; --head:#1d2024; --e1:#2a4f6e; --e2:#3f8cc8; --e3:#a9d4f5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#16181b; --ink:#ECECEA; --muted:#A3A5A9; --line:#2D3035; --accent:#E07A52;
+  --azul:#4FA8E8; --azul-bg:#15283a; --naranja:#F0A050; --naranja-bg:#33261a; --verde:#4ED08A; --verde-bg:#163126;
+  --grid:#212428; --head:#1d2024; --e1:#2a4f6e; --e2:#3f8cc8; --e3:#a9d4f5; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:500;font-size:1.6rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.vistas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.vistas button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.vistas button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{min-width:0}
+h2{font-family:var(--display);font-weight:500;font-size:1.12rem;margin:0 0 4px}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+p{margin:0 0 8px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.gridl{stroke:var(--grid)} .axl{stroke:var(--muted)}
+.e1{fill:var(--e1)} .e2{fill:var(--e2)} .e3{fill:var(--e3)} .pt{fill-opacity:.7}
+.l-corta{stroke:var(--naranja);stroke-width:3;fill:none}
+.l-larga{stroke:var(--azul);stroke-width:3;fill:none}
+.l-true{stroke:var(--verde);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:18px;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:3px}
+.box{border-left:5px solid;border-radius:5px;padding:.7em 1em;margin:10px 0}
+.box.key{border-color:var(--azul);background:var(--azul-bg)}
+.box.ej{border-color:var(--naranja);background:var(--naranja-bg)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:.9rem;margin-bottom:6px}
+.ctrl input{grid-column:1/-1;width:100%;accent-color:var(--naranja)}
+.ctrl output{font:500 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:4px 7px;text-align:center}
+thead th{background:var(--head);font-weight:600}
+td.n{font-family:var(--mono)}
+.math{font-family:var(--mono);font-size:.9rem;line-height:1.8;overflow-x:auto}
+.math b{font-weight:500;color:var(--naranja)}
+.signo td{font-size:.82rem}
+.signo td.on{background:var(--naranja);color:var(--paper);font-weight:700}
+</style>
+
+<div class="wrap">
+  <h1>El sesgo que no se ve</h1>
+  <p class="sub">Fundamentos · Sesión 3 · 400 personas simuladas. El efecto verdadero de una hora de capacitación es 4 mil pesos de ingreso mensual.</p>
+  <div class="vistas">
+    <button id="v-corta" aria-pressed="true">Corta y larga</button>
+    <button id="v-fwl" aria-pressed="false">Partición: la parte de la capacitación que la experiencia no explica</button>
+  </div>
+  <div class="grid">
+    <div class="col">
+      <svg id="plot" viewBox="0 0 520 360" role="img" aria-label="Ingreso contra capacitación"></svg>
+      <div class="legend" id="leyenda"></div>
+      <div class="box ej">
+        <div class="ctrl"><label for="b2">β₂: cuánto sube el ingreso por año de experiencia</label><output id="o-b2"></output><input type="range" id="b2" min="-60" max="60" step="5" value="40"></div>
+        <div class="ctrl"><label for="gam">Cuántas horas más de capacitación toma quien tiene un año más de experiencia</label><output id="o-gam"></output><input type="range" id="gam" min="-3" max="3" step="0.25" value="3"></div>
+      </div>
+    </div>
+    <div class="col">
+      <h3>Tres regresiones</h3>
+      <table>
+        <thead><tr><th></th><th>Larga<br><small>ingreso ~ capac + exper</small></th><th>Auxiliar<br><small>exper ~ capac</small></th><th>Corta<br><small>ingreso ~ capac</small></th></tr></thead>
+        <tbody>
+          <tr><td>capac</td><td class="n" id="t-b1"></td><td class="n" id="t-d"></td><td class="n" id="t-bc"></td></tr>
+          <tr><td>exper</td><td class="n" id="t-b2"></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="box key math" id="formula"></div>
+      <h3>Tabla del signo</h3>
+      <table class="signo">
+        <thead><tr><th></th><th>exper sube con capac (δ₁ &gt; 0)</th><th>exper baja con capac (δ₁ &lt; 0)</th></tr></thead>
+        <tbody>
+          <tr><th>exper sube el ingreso (β₂ &gt; 0)</th><td id="s-pp">sesgo positivo</td><td id="s-pn">sesgo negativo</td></tr>
+          <tr><th>exper baja el ingreso (β₂ &lt; 0)</th><td id="s-np">sesgo negativo</td><td id="s-nn">sesgo positivo</td></tr>
+        </tbody>
+      </table>
+      <div class="box ok" id="frase" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => { if (!isFinite(v)) return "—"; let s = (+v).toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, anchor = "middle") => { const t = el("text", { x, y, class: "tick", "text-anchor": anchor }, p); t.textContent = s; };
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const r = rng(20270103), nrm = () => Math.sqrt(-2 * Math.log(r() || 1e-9)) * Math.cos(2 * Math.PI * r());
+const N = 400, BASE = Array.from({ length: N }, () => ({ exper: Math.round(100 * r()) / 10, z: 5 * nrm(), e: 40 * nrm() }));
+const B1 = 4;
+function ols(X, y) {
+  const k = X[0].length, A = Array.from({ length: k }, () => Array(k + 1).fill(0));
+  X.forEach((xi, i) => { for (let a = 0; a < k; a++) { for (let b = 0; b < k; b++) A[a][b] += xi[a] * xi[b]; A[a][k] += xi[a] * y[i]; } });
+  for (let c = 0; c < k; c++) { let p = c; for (let q = c + 1; q < k; q++) if (Math.abs(A[q][c]) > Math.abs(A[p][c])) p = q; [A[c], A[p]] = [A[p], A[c]];
+    for (let q = 0; q < k; q++) if (q !== c) { const f = A[q][c] / A[c][c]; for (let j = c; j <= k; j++) A[q][j] -= f * A[c][j]; } }
+  return A.map((row, i) => row[k] / row[i]);
+}
+let vista = "corta";
+function draw() {
+  const b2 = +$("b2").value, g = +$("gam").value;
+  $("o-b2").textContent = fmt(b2, 0) + " mil"; $("o-gam").textContent = fmt(g, 2) + " h";
+  const capac = BASE.map(d => Math.max(0, 25 + g * (d.exper - 5) + d.z)), exper = BASE.map(d => d.exper);
+  const y = BASE.map((d, i) => 800 + B1 * capac[i] + b2 * d.exper + d.e);
+  const L = ols(capac.map((c, i) => [1, c, exper[i]]), y), A = ols(capac.map(c => [1, c]), exper), C = ols(capac.map(c => [1, c]), y);
+  const Fw = ols(exper.map(e => [1, e]), capac), rc = capac.map((c, i) => c - Fw[0] - Fw[1] * exper[i]);
+  const eb = exper.reduce((s, v) => s + v, 0) / N;
+
+  $("t-b1").textContent = "β̂₁ = " + fmt(L[1], 2); $("t-b2").textContent = "β̂₂ = " + fmt(L[2], 2);
+  $("t-d").textContent = "δ̂₁ = " + fmt(A[1], 3); $("t-bc").textContent = "β̃₁ = " + fmt(C[1], 2);
+  $("formula").innerHTML = `β̃₁ = β̂₁ + β̂₂ · δ̂₁<br>${fmt(C[1], 3)} = ${fmt(L[1], 3)} + (${fmt(L[2], 2)})(${fmt(A[1], 4)})<br>sesgo = β̂₂ · δ̂₁ = <b>${fmt(L[2] * A[1], 3)}</b>`;
+
+  ["pp", "pn", "np", "nn"].forEach(k => $("s-" + k).classList.remove("on"));
+  const sinSesgo = b2 === 0 || g === 0;
+  if (!sinSesgo) $("s-" + (L[2] > 0 ? "p" : "n") + (A[1] > 0 ? "p" : "n")).classList.add("on");
+  const sesgo = L[2] * A[1];
+  $("frase").innerHTML = sinSesgo
+    ? `Falta una de las dos condiciones (${b2 === 0 ? "la experiencia no afecta el ingreso" : "la experiencia no se relaciona con la capacitación"}). Omitir la experiencia no sesga. La pequeña diferencia entre la corta (${fmt(C[1], 2)}) y la larga (${fmt(L[1], 2)}) es azar de la muestra: ${b2 === 0 ? "β̂₂" : "δ̂₁"} no da exactamente cero.`
+    : `La regresión corta ${sesgo > 0 ? "sobreestima" : "subestima"}: le atribuye a la capacitación ${fmt(Math.abs(sesgo), 2)} mil pesos por hora que en realidad ${sesgo > 0 ? "son" : "quitan"} de la experiencia. La larga (${fmt(L[1], 2)}) está cerca del efecto verdadero, 4.`;
+
+  const svg = $("plot"); svg.innerHTML = "";
+  const W = 520, H = 360, M = { l: 52, r: 14, t: 18, b: 36 };
+  const xs = vista === "corta" ? capac : rc, xr = vista === "corta" ? [0, 60] : [-20, 20];
+  const ymin = Math.floor(Math.min(...y) / 250) * 250, ymax = Math.ceil(Math.max(...y) / 250) * 250;
+  const sx = x => M.l + (x - xr[0]) / (xr[1] - xr[0]) * (W - M.l - M.r), sy = v => H - M.b - (v - ymin) / (ymax - ymin) * (H - M.t - M.b);
+  const xt = vista === "corta" ? [0, 10, 20, 30, 40, 50, 60] : [-20, -10, 0, 10, 20];
+  const yt = []; for (let v = ymin; v <= ymax; v += (ymax - ymin) > 1500 ? 500 : 250) yt.push(v);
+  xt.forEach(t => { el("line", { x1: sx(t), x2: sx(t), y1: M.t, y2: H - M.b, class: "gridl" }, svg); txt(svg, sx(t), H - M.b + 15, String(t)); });
+  yt.forEach(t => { el("line", { x1: M.l, x2: W - M.r, y1: sy(t), y2: sy(t), class: "gridl" }, svg); txt(svg, M.l - 6, sy(t) + 4, fmt(t, 0), "end"); });
+  el("line", { x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, class: "axl" }, svg); el("line", { x1: M.l, x2: M.l, y1: M.t, y2: H - M.b, class: "axl" }, svg);
+  txt(svg, W - M.r, H - 3, vista === "corta" ? "horas de capacitación" : "capacitación que la experiencia no explica (r̃)", "end"); txt(svg, 6, M.t - 6, "ingreso (miles)", "start");
+  const cp = el("clipPath", { id: "cl" }, svg); el("rect", { x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b }, cp);
+  const gg = el("g", { "clip-path": "url(#cl)" }, svg);
+  xs.forEach((x, i) => el("circle", { cx: sx(x), cy: sy(y[i]), r: 2.6, class: "pt " + (exper[i] < 10 / 3 ? "e1" : exper[i] < 20 / 3 ? "e2" : "e3") }, gg));
+  const line = (b0, b1, cls) => el("line", { x1: sx(xr[0]), y1: sy(b0 + b1 * xr[0]), x2: sx(xr[1]), y2: sy(b0 + b1 * xr[1]), class: cls }, gg);
+  if (vista === "corta") {
+    line(800 + b2 * eb, B1, "l-true"); line(C[0], C[1], "l-corta"); line(L[0] + L[2] * eb, L[1], "l-larga");
+    $("leyenda").innerHTML = `<span><i style="border-color:var(--naranja)"></i>Corta (pendiente ${fmt(C[1], 2)})</span><span><i style="border-color:var(--azul)"></i>Larga, con experiencia promedio (${fmt(L[1], 2)})</span><span><i style="border-color:var(--verde);border-top-style:dashed"></i>Verdadera (4)</span><span><b class="e1" style="background:var(--e1)"></b><b style="background:var(--e2)"></b><b style="background:var(--e3)"></b> experiencia baja, media, alta</span>`;
+  } else {
+    const F = ols(rc.map(v => [1, v]), y); line(F[0], F[1], "l-larga");
+    $("leyenda").innerHTML = `<span><i style="border-color:var(--azul)"></i>Pendiente de y contra r̃: ${fmt(F[1], 3)}, igual a β̂₁ de la larga (${fmt(L[1], 3)})</span>`;
+  }
+}
+["b2", "gam"].forEach(id => $(id).addEventListener("input", draw));
+const setV = v => { vista = v; $("v-corta").setAttribute("aria-pressed", v === "corta"); $("v-fwl").setAttribute("aria-pressed", v === "fwl"); draw(); };
+$("v-corta").addEventListener("click", () => setV("corta")); $("v-fwl").addEventListener("click", () => setV("fwl"));
+draw();
+})();
+</script>

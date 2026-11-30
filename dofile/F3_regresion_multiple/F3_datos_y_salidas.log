@@ -1,0 +1,140 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F3_datos_y_salidas.do 
+
+. * Sesion 3. Regresion multiple y sesgo por variable omitida. Base ficticia.
+. version 19
+
+. clear all
+
+. set seed 20270103
+
+. set obs 800
+Number of observations (_N) was 0, now 800.
+
+. gen exper = round(10*runiform(), .1)
+
+. gen capac = round(max(0, 10 + 3*exper + rnormal(0, 6)))
+
+. gen ingreso = round(800 + 4*capac + 40*exper + rnormal(0, 150))
+
+. label var exper "Anios de experiencia laboral previa"
+
+. label var capac "Horas de capacitacion tomadas en el ultimo anio"
+
+. label var ingreso "Ingreso laboral mensual, miles de pesos"
+
+. export delimited using "F3_capacitacion.csv", replace
+(file F3_capacitacion.csv not found)
+file F3_capacitacion.csv saved
+
+. * Regresion larga
+. reg ingreso capac exper
+
+      Source |       SS           df       MS      Number of obs   =       800
+-------------+----------------------------------   F(2, 797)       =    381.48
+       Model |  18450613.1         2  9225306.56   Prob > F        =    0.0000
+    Residual |  19273747.4       797    24182.87   R-squared       =    0.4891
+-------------+----------------------------------   Adj R-squared   =    0.4878
+       Total |  37724360.5       799  47214.4687   Root MSE        =    155.51
+
+------------------------------------------------------------------------------
+     ingreso | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       capac |   3.764928   .9459403     3.98   0.000     1.908099    5.621757
+       exper |    40.3788   3.367646    11.99   0.000     33.76829     46.9893
+       _cons |   802.4897   14.51968    55.27   0.000     773.9883     830.991
+------------------------------------------------------------------------------
+
+. * Regresion corta, sin experiencia
+. reg ingreso capac
+
+      Source |       SS           df       MS      Number of obs   =       800
+-------------+----------------------------------   F(1, 798)       =    525.23
+       Model |  14973956.4         1  14973956.4   Prob > F        =    0.0000
+    Residual |  22750404.1       798  28509.2783   R-squared       =    0.3969
+-------------+----------------------------------   Adj R-squared   =    0.3962
+       Total |  37724360.5       799  47214.4687   Root MSE        =    168.85
+
+------------------------------------------------------------------------------
+     ingreso | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       capac |   13.16658   .5745103    22.92   0.000     12.03885    14.29431
+       _cons |   771.8378   15.51881    49.74   0.000     741.3752    802.3003
+------------------------------------------------------------------------------
+
+. * Regresion auxiliar: la omitida contra la incluida
+. reg exper capac
+
+      Source |       SS           df       MS      Number of obs   =       800
+-------------+----------------------------------   F(1, 798)       =   1752.43
+       Model |  4682.65614         1  4682.65614   Prob > F        =    0.0000
+    Residual |  2132.33331       798  2.67209687   R-squared       =    0.6871
+-------------+----------------------------------   Adj R-squared   =    0.6867
+       Total |  6814.98945       799  8.52939856   Root MSE        =    1.6347
+
+------------------------------------------------------------------------------
+       exper | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       capac |   .2328364    .005562    41.86   0.000     .2219185    .2437543
+       _cons |  -.7591096    .150242    -5.05   0.000    -1.054026   -.4641933
+------------------------------------------------------------------------------
+
+. * Comprobacion de la formula del sesgo
+. quietly reg ingreso capac exper
+
+. local b1 = _b[capac]
+
+. local b2 = _b[exper]
+
+. quietly reg exper capac
+
+. local d = _b[capac]
+
+. display "largo b1 + b2*delta = " `b1' + `b2'*`d'
+largo b1 + b2*delta = 13.166581
+
+. * Particion (Frisch-Waugh)
+. quietly reg capac exper
+
+. predict r_capac, resid
+
+. reg ingreso r_capac
+
+      Source |       SS           df       MS      Number of obs   =       800
+-------------+----------------------------------   F(1, 798)       =      8.19
+       Model |  383083.753         1  383083.753   Prob > F        =    0.0043
+    Residual |  37341276.7       798  46793.5799   R-squared       =    0.0102
+-------------+----------------------------------   Adj R-squared   =    0.0089
+       Total |  37724360.5       799  47214.4687   Root MSE        =    216.32
+
+------------------------------------------------------------------------------
+     ingreso | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     r_capac |   3.764928    1.31584     2.86   0.004     1.182012    6.347843
+       _cons |    1100.13   7.648005   143.85   0.000     1085.117    1115.143
+------------------------------------------------------------------------------
+
+. 
+end of do-file
