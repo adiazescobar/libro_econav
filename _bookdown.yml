@@ -1,0 +1,13 @@
+book_filename: "econometria-avanzada"
+output_dir: "docs"
+delete_merged_file: true
+new_session: true
+language:
+  ui:
+    chapter_name: "Capitulo "
+
+rmd_files:
+  - index.Rmd
+  - 00-PruebaEntrada.Rmd
+  - F1-MCO.Rmd            # Fundamentos s1: regresión simple y MCO
+  - F1-LeerRegresion.Rmd  # Fundamentos s2 (borrador heredado, por revisar)

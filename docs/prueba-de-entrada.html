@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Prueba de Entrada | Econometría Avanzada</title>
+  <meta name="description" content="Prueba de Entrada | Econometría Avanzada" />
+  <meta name="generator" content="bookdown 0.44 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Prueba de Entrada | Econometría Avanzada" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Prueba de Entrada | Econometría Avanzada" />
+  
+  
+  
+
+<meta name="author" content="Ana María Díaz" />
+
+
+<meta name="date" content="2026-11-30" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="index.html"/>
+<link rel="next" href="mco-simple.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Econometría Avanzada</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-usar-este-libro"><i class="fa fa-check"></i>Cómo usar este libro</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html"><i class="fa fa-check"></i>Prueba de Entrada</a>
+<ul>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#antes-de-comenzar"><i class="fa fa-check"></i>Antes de comenzar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#puntaje-autom%C3%A1tico"><i class="fa fa-check"></i>Puntaje (automático)</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#recursos-para-repasar"><i class="fa fa-check"></i>Recursos para Repasar</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="mco-simple.html"><a href="mco-simple.html"><i class="fa fa-check"></i><b>1</b> La regresión simple y cómo se encuentra MCO</a>
+<ul>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#objetivos-y-lecturas"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#la-pregunta-y-el-modelo"><i class="fa fa-check"></i>La pregunta y el modelo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-se-encuentra-la-recta.-m%C3%ADnimos-cuadrados"><i class="fa fa-check"></i>Cómo se encuentra la recta. Mínimos cuadrados</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#a-mano-con-cinco-personas"><i class="fa fa-check"></i>A mano con cinco personas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cu%C3%A1nto-explica-la-recta.-el-r2"><i class="fa fa-check"></i>Cuánto explica la recta. El <span class="math inline">\(R^2\)</span></a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#leer-la-salida-de-stata"><i class="fa fa-check"></i>Leer la salida de Stata</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#ejercicio-en-clase"><i class="fa fa-check"></i>Ejercicio en clase</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#lo-esencial"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="leer-regresion.html"><a href="leer-regresion.html"><i class="fa fa-check"></i><b>2</b> Leer una regresión</a>
+<ul>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#objetivos"><i class="fa fa-check"></i>Objetivos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-base-del-cap%C3%ADtulo"><i class="fa fa-check"></i>La base del capítulo</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#la-pendiente-1"><i class="fa fa-check"></i>La pendiente</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#cuando-el-resultado-es-binario"><i class="fa fa-check"></i>Cuando el resultado es binario</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#una-variable-dummy"><i class="fa fa-check"></i>Una variable dummy</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#una-variable-con-varias-categor%C3%ADas"><i class="fa fa-check"></i>Una variable con varias categorías</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#varios-regresores-a-la-vez"><i class="fa fa-check"></i>Varios regresores a la vez</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#logaritmos"><i class="fa fa-check"></i>Logaritmos</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#interacciones"><i class="fa fa-check"></i>Interacciones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#lo-que-una-regresi%C3%B3n-no-dice"><i class="fa fa-check"></i>Lo que una regresión no dice</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#ejercicios"><i class="fa fa-check"></i>Ejercicios</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Econometría Avanzada</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="prueba-de-entrada" class="section level1 unnumbered hasAnchor">
+<h1>Prueba de Entrada<a href="prueba-de-entrada.html#prueba-de-entrada" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div class="boxinfo">
+<p><strong>Lecturas centrales</strong></p>
+<ul>
+<li><a href="https://www.dropbox.com/s/zsqa2gcbbgdi5i3/Capitulo%202%20Bernal%20y%20Pe%C3%B1a.pdf?dl=1">Bernal y Peña — capítulo 2 (PDF)</a></li>
+<li><a href="https://www.dropbox.com/s/837u3ea36r7t5me/Capitulo%203%20Bernal%20y%20Pe%C3%B1a.pdf?dl=1">Bernal y Peña — capítulo 3 (PDF)</a></li>
+<li><a href="https://mixtape.scunning.com/04-potential_outcomes">Cunningham — capítulo 4: Potential Outcomes</a></li>
+</ul>
+</div>
+<style type="text/css">
+/* Estilos personalizados para la prueba de entrada */
+
+.quiz-section h2 {
+  color: #1F77B4;
+  margin-top: 0;
+}
+
+.question-number {
+  font-weight: bold;
+  color: #1F77B4;
+  font-size: 1.1em;
+}
+
+.resources-box {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 5px;
+}
+
+.webex-check {
+  margin-left: 10px;
+}
+
+/* Estilo para respuestas correctas e incorrectas (cuando ya se muestra feedback) */
+.webex-correct {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.webex-incorrect {
+  color: #dc3545;
+}
+
+.tip-box {
+  background-color: #d4edda;
+  border-left: 4px solid #28a745;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 5px;
+}
+
+.warning-box {
+  background-color: #f8d7da;
+  border-left: 4px solid #dc3545;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 5px;
+}
+
+/* ======= CLAVE 1: Desactivar feedback inmediato de webexercises hasta finalizar ======= */
+#prueba-entrada-quiz:not(.show-feedback) .webex-check,
+#prueba-entrada-quiz:not(.show-feedback) .webex-feedback {
+  display: none !important;
+}
+
+/* Los controles siguen visibles; solo se neutralizan sus marcas prematuras. */
+#prueba-entrada-quiz:not(.show-feedback) :is(input, select):is(.webex-correct, .webex-incorrect) {
+  background: var(--paper) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font-weight: inherit !important;
+}
+
+#prueba-entrada-quiz:not(.show-feedback) .webex-radiogroup label:is(.webex-correct, .webex-incorrect) {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font-weight: inherit !important;
+}
+
+#prueba-entrada-quiz:not(.show-feedback) :is(input, select):is(.webex-correct, .webex-incorrect)::before,
+#prueba-entrada-quiz:not(.show-feedback) :is(input, select):is(.webex-correct, .webex-incorrect)::after,
+#prueba-entrada-quiz:not(.show-feedback) .webex-radiogroup label:is(.webex-correct, .webex-incorrect)::before,
+#prueba-entrada-quiz:not(.show-feedback) .webex-radiogroup label:is(.webex-correct, .webex-incorrect)::after {
+  content: none !important;
+  display: none !important;
+}
+
+#prueba-entrada-quiz:not(.show-feedback) .webex-correct + .webex-icon::before,
+#prueba-entrada-quiz:not(.show-feedback) .webex-correct + .webex-icon::after,
+#prueba-entrada-quiz:not(.show-feedback) .webex-incorrect + .webex-icon::before,
+#prueba-entrada-quiz:not(.show-feedback) .webex-incorrect + .webex-icon::after {
+  content: none !important;
+  display: none !important;
+}
+
+#prueba-entrada-quiz:not(.show-feedback) :is(input, select, label):is(.webex-correct, .webex-incorrect)
+  :is(.webex-icon, .fa, [class*="icon"]) {
+  display: none !important;
+}
+
+/* ======= CLAVE 2: Ocultar explicaciones/soluciones hasta finalizar =======
+   hide()/unhide() generan bloques con clase .webex-solution.
+   Con esto, el estudiante no ve el botón "Ver explicación" ni el contenido
+   hasta presionar "Finalizar y calcular puntaje".
+*/
+#prueba-entrada-quiz:not(.show-feedback) .webex-solution {
+  display: none !important;
+}
+
+</style>
+<div id="antes-de-comenzar" class="section level2 unnumbered hasAnchor">
+<h2>Antes de comenzar<a href="prueba-de-entrada.html#antes-de-comenzar" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="diagnostic-intro">
+<h3>
+Bienvenida a la Prueba de Entrada
+</h3>
+<p>Esta prueba diagnóstica tiene como objetivo evaluar tus conocimientos previos en estadística, regresión lineal, causalidad y manejo básico de Stata.</p>
+<p><strong>Instrucciones:</strong></p>
+<ul>
+<li>La prueba contiene <strong>20 preguntas</strong> divididas en 4 secciones</li>
+<li>Responde cada pregunta seleccionando la opción correcta o escribiendo tu respuesta</li>
+<li>La retroalimentación, las explicaciones y el puntaje se muestran solo al final, cuando presiones <strong>Finalizar y calcular puntaje</strong></li>
+<li>Hazla en una sola sesión, sin consultar materiales</li>
+<li>Al final encontrarás recursos para repasar</li>
+</ul>
+<p><strong>Tiempo estimado:</strong> 15–20 minutos</p>
+</div>
+<hr />
+</div>
+<div id="prueba-entrada-quiz">
+<div id="sección-1-estadística-básica" class="section level2 unnumbered hasAnchor">
+<h2>Sección 1: Estadística básica<a href="#secci%C3%B3n-1-estad%C3%ADstica-b%C3%A1sica" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="quiz-section" data-section="Estadística básica">
+<p>Esta sección evalúa conceptos fundamentales de estadística descriptiva e inferencial que son esenciales para el análisis econométrico.</p>
+<div class="question-box">
+<p><span class="question-number">Pregunta 1.</span> Si una variable X tiene media 50 y desviación estándar 10, y sigue una distribución normal, ¿qué porcentaje de las observaciones se encuentra entre 30 y 70?</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>68%</option><option value='answer'>95%</option><option value=''>99%</option><option value=''>50%</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>En una distribución normal:</p>
+<ul>
+<li>El 68% de los datos está dentro de 1 desviación estándar de la media</li>
+<li>El 95% de los datos está dentro de 2 desviaciones estándar de la media</li>
+<li>El 99.7% está dentro de 3 desviaciones estándar</li>
+</ul>
+<p>Como 30 = 50 - 2(10) y 70 = 50 + 2(10), estamos hablando de 2 desviaciones estándar, por lo tanto es el 95%.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 2.</span> El p-value (valor p) representa:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>La probabilidad de que la hip&lt;U+00F3&gt;tesis nula sea verdadera</option><option value='answer'>La probabilidad de observar datos tan extremos o m&lt;U+00E1&gt;s, dado que <span class="math inline">\(H_0\)</span> es verdadera</option><option value=''>La probabilidad de que la hip&lt;U+00F3&gt;tesis alternativa sea falsa</option><option value=''>El nivel de significancia del test</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>El valor p es la probabilidad de obtener un resultado tan extremo o más extremo que el observado, asumiendo que la hipótesis nula es verdadera.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 3.</span> Rechazar la hipótesis nula cuando en realidad es verdadera se conoce como:</p>
+<p><select class='webex-select'><option value='blank'></option><option value='answer'>Error Tipo I</option><option value=''>Error Tipo II</option><option value=''>Sesgo de selecci&lt;U+00F3&gt;n</option><option value=''>Error est&lt;U+00E1&gt;ndar</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<ul>
+<li>Error Tipo I: Rechazar <span class="math inline">\(H_0\)</span> cuando es verdadera (probabilidad <span class="math inline">\(\alpha\)</span>).</li>
+<li>Error Tipo II: No rechazar <span class="math inline">\(H_0\)</span> cuando es falsa (probabilidad <span class="math inline">\(\beta\)</span>).</li>
+</ul>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 4.</span> Un intervalo de confianza del 95% significa que:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>Hay 95% de probabilidad de que el par&lt;U+00E1&gt;metro verdadero est&lt;U+00E9&gt; en este intervalo espec&lt;U+00ED&gt;fico</option><option value='answer'>En muestreos repetidos, aproximadamente 95% de los intervalos construidos con este procedimiento contendr&lt;U+00ED&gt;an el par&lt;U+00E1&gt;metro</option><option value=''>El 95% de los datos est&lt;U+00E1&gt; dentro del intervalo</option><option value=''>Estamos 95% seguros de nuestra estimaci&lt;U+00F3&gt;n</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>Interpretación frecuentista: si repitiéramos el muestreo muchas veces y construyéramos IC del 95% cada vez, cerca del 95% de esos intervalos contendrían el valor verdadero del parámetro.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 5.</span> La varianza mide:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>La tendencia central de los datos</option><option value='answer'>La dispersi&lt;U+00F3&gt;n de los datos alrededor de la media</option><option value=''>La relaci&lt;U+00F3&gt;n entre dos variables</option><option value=''>El valor m&lt;U+00E1&gt;s frecuente</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>La varianza mide la dispersión alrededor de la media: <span class="math inline">\(\operatorname{Var}(X) = E[(X - \mu)^2]\)</span>. La desviación estándar es la raíz cuadrada de la varianza.</p>
+</div>
+</div>
+</div>
+<hr />
+</div>
+<div id="sección-2-regresión-lineal" class="section level2 unnumbered hasAnchor">
+<h2>Sección 2: Regresión lineal<a href="#secci%C3%B3n-2-regresi%C3%B3n-lineal" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="quiz-section" data-section="Regresión lineal">
+<p>Esta sección evalúa tu comprensión del modelo de regresión lineal, sus supuestos e interpretación.</p>
+<div class="question-box">
+<p><span class="question-number">Pregunta 6.</span> En el modelo <span class="math inline">\(Y = \beta_0 + \beta_1 X + e\)</span>, el coeficiente <span class="math inline">\(\beta_1\)</span> representa:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>El valor de Y cuando X = 0</option><option value='answer'>El cambio esperado en Y por cada unidad adicional de X</option><option value=''>La correlaci&lt;U+00F3&gt;n entre X e Y</option><option value=''>La varianza de Y explicada por X</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p><span class="math inline">\(\beta_1\)</span> es el cambio esperado en <span class="math inline">\(Y\)</span> asociado con una unidad adicional de <span class="math inline">\(X\)</span>, ceteris paribus.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 7.</span> Si <span class="math inline">\(R^2 = 0.75\)</span>, esto significa que:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>El coeficiente de correlaci&lt;U+00F3&gt;n es 0.75</option><option value=''>El modelo tiene 75% de probabilidad de ser correcto</option><option value='answer'>El 75% de la variaci&lt;U+00F3&gt;n en Y es explicada por las variables independientes</option><option value=''>El 75% de las observaciones est&lt;U+00E1&gt;n correctamente predichas</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p><span class="math inline">\(R^2\)</span> es la proporción de la varianza de <span class="math inline">\(Y\)</span> explicada por el modelo.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 8.</span> ¿Cuál de las siguientes NO es un supuesto del modelo clásico de regresión lineal (MCO)?</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>Los errores tienen media cero</option><option value=''>Los errores son homoced&lt;U+00E1&gt;sticos</option><option value=''>No hay multicolinealidad perfecta</option><option value='answer'>Los errores deben seguir una distribuci&lt;U+00F3&gt;n uniforme</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>OLS no requiere errores uniformes. Para inferencia en muestras pequeñas se suele asumir normalidad.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 9.</span> Si el p-value asociado a un coeficiente es 0.03, esto significa que:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>El coeficiente es significativo al 1%</option><option value='answer'>El coeficiente es significativo al 5%</option><option value=''>El coeficiente no es significativo</option><option value=''>Hay 3% de probabilidad de que el coeficiente sea correcto</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>0.03 &lt; 0.05 implica significancia al 5% (y al 10%), pero no al 1%.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 10.</span> En un modelo <span class="math inline">\(\log(Y) = \beta_0 + \beta_1 X + e\)</span>, el coeficiente <span class="math inline">\(\beta_1\)</span> se interpreta aproximadamente como:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>El cambio absoluto en Y por unidad de X</option><option value=''>El cambio en log(Y) en t&lt;U+00E9&gt;rminos absolutos</option><option value='answer'>Aproximadamente <span class="math inline">\(100\beta_1\)</span>% por una unidad adicional de <span class="math inline">\(X\)</span></option><option value=''>La elasticidad de Y respecto a X</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>En un modelo semilogarítmico, <span class="math inline">\(100\beta_1\)</span> es el cambio porcentual aproximado en <span class="math inline">\(Y\)</span> por una unidad adicional de <span class="math inline">\(X\)</span>, para cambios pequeños.</p>
+</div>
+</div>
+</div>
+<hr />
+</div>
+<div id="sección-3-causalidad" class="section level2 unnumbered hasAnchor">
+<h2>Sección 3: Causalidad<a href="#secci%C3%B3n-3-causalidad" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="quiz-section" data-section="Causalidad">
+<p>Esta sección evalúa la diferencia entre correlación y causalidad, y conceptos básicos de inferencia causal.</p>
+<div class="question-box">
+<p><span class="question-number">Pregunta 11.</span> La observación de que “los países con mayor consumo de chocolate tienen más premios Nobel per capita” es un ejemplo de:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>Causalidad directa</option><option value=''>Causalidad inversa</option><option value='answer'>Correlaci&lt;U+00F3&gt;n espuria (correlaci&lt;U+00F3&gt;n sin causalidad)</option><option value=''>Efecto placebo</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>Ejemplo de correlación espuria: puede haber una tercera variable (p. ej. desarrollo) que explique ambos.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 12.</span> El sesgo de selección ocurre cuando:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>La muestra es muy peque&lt;U+00F1&gt;a</option><option value=''>Los datos tienen errores de medici&lt;U+00F3&gt;n</option><option value='answer'>Los individuos tratados son sistem&lt;U+00E1&gt;ticamente diferentes de los no tratados</option><option value=''>El modelo tiene muchas variables</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>Sesgo de selección: <span class="math inline">\(E[Y_0|D=1] \neq E[Y_0|D=0]\)</span>.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 13.</span> La asignación aleatoria del tratamiento es importante porque:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>Aumenta el tama&lt;U+00F1&gt;o de la muestra</option><option value=''>Reduce los costos del estudio</option><option value='answer'>Hace que los grupos de tratamiento y control sean comparables en expectativa</option><option value=''>Elimina los errores de medici&lt;U+00F3&gt;n</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>Aleatorización: balancea (en expectativa) observables y no observables.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 14.</span> El contrafactual se refiere a:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>Los datos que se perdieron en el estudio</option><option value=''>El grupo de control</option><option value='answer'>Lo que habr&lt;U+00ED&gt;a ocurrido con la misma unidad bajo la condici&lt;U+00F3&gt;n alternativa</option><option value=''>Los efectos secundarios del tratamiento</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>El contrafactual es el resultado potencial de la misma unidad bajo la condición alternativa no observada: sin tratamiento si fue tratada, o con tratamiento si no lo fue.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 15.</span> El principal problema al comparar simplemente participantes vs. no participantes es:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>La diferencia en tama&lt;U+00F1&gt;o de los grupos</option><option value=''>Los errores de medici&lt;U+00F3&gt;n en los datos</option><option value='answer'>La autoselecci&lt;U+00F3&gt;n (los que participan pueden ser diferentes de los que no)</option><option value=''>La falta de datos</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>Autoselección: diferencias previas (motivación, habilidad, redes) contaminan la comparación.</p>
+</div>
+</div>
+</div>
+<hr />
+</div>
+<div id="sección-4-stata" class="section level2 unnumbered hasAnchor">
+<h2>Sección 4: Stata<a href="#secci%C3%B3n-4-stata" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="quiz-section" data-section="Stata">
+<p>Esta sección evalúa tu familiaridad básica con Stata.</p>
+<div class="question-box">
+<p><span class="question-number">Pregunta 16.</span> En Stata, ¿cuál comando usarías para ver las primeras observaciones de tu base de datos?</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>view</option><option value='answer'>browse o list</option><option value=''>show</option><option value=''>display</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p><code>browse</code> abre el visor de datos. <code>list</code> imprime observaciones en Results (por ejemplo: <code>list in 1/10</code>).</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 17.</span> En una regresión en Stata, si el coeficiente de x es 2.35, esto significa que:</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>La variable x tiene un p-value de 2.35</option><option value='answer'>Por cada unidad adicional de x, Y aumenta en 2.35 unidades (en promedio)</option><option value=''>El R-cuadrado del modelo es 2.35</option><option value=''>Hay 2.35 observaciones con esa variable</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>El coeficiente es el cambio promedio en Y asociado con una unidad adicional en X, ceteris paribus.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 18.</span> ¿Cuál es el comando correcto en Stata para realizar una regresión de Y sobre X1 y X2?</p>
+<p><input class='webex-solveme nospaces ignorecase' size='25' data-answer='["regress Y X1 X2"]'/></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p>Comando: <code>regress Y X1 X2</code> (abreviado: <code>reg Y X1 X2</code>).</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 19.</span> ¿Qué comando crea <code>ingreso_alto</code> igual a 1 únicamente para observaciones con <code>ingreso</code> mayor que 1000?</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>replace ingreso_alto = 1 if ingreso &gt; 1000</option><option value='answer'>generate ingreso_alto = 1 if ingreso &gt; 1000</option><option value=''>if ingreso &gt; 1000 generate ingreso_alto = 1</option><option value=''>create ingreso_alto where ingreso &gt; 1000</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p><code>generate</code> crea una variable nueva y <code>if</code> restringe las observaciones a las que se asigna el valor. Las demás quedarán como valores perdidos hasta que se definan explícitamente.</p>
+</div>
+</div>
+<div class="question-box">
+<p><span class="question-number">Pregunta 20.</span> Después de ejecutar <code>summarize salario</code>, ¿cómo muestra Stata la media almacenada por el comando?</p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>display e(mean)</option><option value='answer'>display r(mean)</option><option value=''>display _b[mean]</option><option value=''>show mean(salario)</option></select></p>
+<div class="webex-solution">
+<button>
+Ver explicaci&lt;U+00F3&gt;n
+</button>
+<p><code>summarize</code> es un comando de clase <code>r</code>; guarda la media en <code>r(mean)</code> hasta que otro comando sobrescriba esos resultados.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><!-- cierre prueba-entrada-quiz --></p>
+<hr />
+<div id="puntaje-automático" class="section level2 unnumbered hasAnchor">
+<h2>Puntaje (automático)<a href="#puntaje-autom%C3%A1tico" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="scoring-guide">
+<p><button type="button" id="btn-finalizar" class="btn-score">
+Finalizar y calcular puntaje
+</button></p>
+<div id="score-result" style="display:none; margin-top: 15px;">
+
+</div>
+<p style="margin-top: 12px;">
+Nota: el puntaje se calcula en tu navegador (HTML).
+</p>
+</div>
+<script>
+(function () {
+
+  function normalizeText(s, ignoreCase, noSpaces) {
+    let out = (s ?? "").toString().trim();
+    if (noSpaces) out = out.replace(/\s+/g, "");
+    if (ignoreCase) out = out.toLowerCase();
+    return out;
+  }
+
+  function fitbCorrect(input) {
+    const raw = (input.value ?? "").toString();
+    const answered = raw.trim().length > 0;
+
+    const ignoreCase =
+      input.classList.contains("ignorecase") ||
+      input.classList.contains("ignore_case") ||
+      input.classList.contains("ignore-case");
+
+    const noSpaces = input.classList.contains("nospaces");
+
+    if (!answered) return { answered: false, correct: false };
+
+    let answers = [];
+    if (input.dataset && input.dataset.answer) {
+      try { answers = JSON.parse(input.dataset.answer); }
+      catch (e) { answers = [input.dataset.answer]; }
+    }
+
+    const isNum = input.classList.contains("num");
+    const tol = (input.dataset && input.dataset.tol) ? parseFloat(input.dataset.tol) : null;
+    const isRegex = input.classList.contains("regex");
+
+    if (isNum) {
+      const v = parseFloat(raw);
+      if (Number.isNaN(v)) return { answered: true, correct: false };
+      for (const a of answers) {
+        const af = parseFloat(a);
+        if (Number.isNaN(af)) continue;
+        if (tol !== null) {
+          if (Math.abs(v - af) <= tol) return { answered: true, correct: true };
+        } else {
+          if (v === af) return { answered: true, correct: true };
+        }
+      }
+      return { answered: true, correct: false };
+    }
+
+    if (isRegex) {
+      for (const a of answers) {
+        try {
+          const re = new RegExp(a);
+          if (re.test(raw.trim())) return { answered: true, correct: true };
+        } catch (e) {}
+      }
+      return { answered: true, correct: false };
+    }
+
+    const val = normalizeText(raw, ignoreCase, noSpaces);
+    for (const a of answers) {
+      const ans = normalizeText(a, ignoreCase, noSpaces);
+      if (val === ans) return { answered: true, correct: true };
+    }
+    return { answered: true, correct: false };
+  }
+
+  function selectCorrect(sel) {
+    const v = (sel.value ?? "").toString();
+    if (v === "" || v === "blank") return { answered: false, correct: false };
+    return { answered: true, correct: v === "answer" };
+  }
+
+  function radioCorrect(group) {
+    const checked = group.querySelector("input[type='radio']:checked");
+    if (!checked) return { answered: false, correct: false };
+    return { answered: true, correct: checked.value === "answer" };
+  }
+
+  function scoreQuestionBox(box) {
+    const inputs = Array.from(box.querySelectorAll("input.webex-solveme"));
+    const selects = Array.from(box.querySelectorAll("select.webex-select"));
+    const radios  = Array.from(box.querySelectorAll(".webex-radiogroup"));
+
+    const widgets = inputs.length + selects.length + radios.length;
+    if (widgets === 0) return { answered: false, correct: false };
+
+    let answeredAny = false;
+    let allCorrect = true;
+
+    inputs.forEach(i => {
+      const r = fitbCorrect(i);
+      answeredAny = answeredAny || r.answered;
+      allCorrect = allCorrect && r.correct;
+    });
+
+    selects.forEach(s => {
+      const r = selectCorrect(s);
+      answeredAny = answeredAny || r.answered;
+      allCorrect = allCorrect && r.correct;
+    });
+
+    radios.forEach(g => {
+      const r = radioCorrect(g);
+      answeredAny = answeredAny || r.answered;
+      allCorrect = allCorrect && r.correct;
+    });
+
+    return { answered: answeredAny, correct: allCorrect };
+  }
+
+  function computeScores(root) {
+    const qBoxes = Array.from(root.querySelectorAll(".question-box"));
+    const sections = Array.from(root.querySelectorAll(".quiz-section"));
+
+    let total = 0, correct = 0, answered = 0;
+
+    qBoxes.forEach(box => {
+      total += 1;
+      const r = scoreQuestionBox(box);
+      if (r.answered) answered += 1;
+      if (r.correct) correct += 1;
+    });
+
+    const bySection = sections.map(sec => {
+      const name = sec.getAttribute("data-section") || "Sección";
+      const boxes = Array.from(sec.querySelectorAll(".question-box"));
+      let c = 0;
+      boxes.forEach(b => { if (scoreQuestionBox(b).correct) c += 1; });
+      return { name, total: 5, correct: c };
+    });
+
+    return { total: 20, correct, answered, bySection };
+  }
+
+  function recommendation(nCorrect) {
+    if (nCorrect <= 2) return "Repaso prioritario";
+    if (nCorrect === 3) return "Repaso recomendado";
+    return "Preparación suficiente";
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const root = document.getElementById("prueba-entrada-quiz");
+    const btn = document.getElementById("btn-finalizar");
+    const out = document.getElementById("score-result");
+
+    if (!root || !btn || !out) return;
+
+    btn.addEventListener("click", () => {
+      const s = computeScores(root);
+      const pct = s.total > 0 ? Math.round(100 * s.correct / s.total) : 0;
+      const pending = Array.from(root.querySelectorAll(".question-box"))
+        .map((box, index) => ({ box, number: index + 1 }))
+        .filter(item => !scoreQuestionBox(item.box).answered)
+        .map(item => item.number);
+
+      const rows = s.bySection.map(x =>
+        `<tr><td>${x.name}</td><td>${x.correct} / 5</td><td class="score-recommendation">${recommendation(x.correct)}</td></tr>`
+      ).join("");
+
+      const pendingMessage = pending.length > 0
+        ? `<p><strong>Preguntas pendientes (contadas como incorrectas):</strong> ${pending.join(", ")}</p>`
+        : "<p><strong>Preguntas pendientes:</strong> ninguna.</p>";
+
+      out.innerHTML = `
+        <h3>Resultados</h3>
+        <p><strong>Puntaje total:</strong> ${s.correct} / 20 (${pct}%)</p>
+        <p><strong>Preguntas respondidas:</strong> ${s.answered} / 20</p>
+        ${pendingMessage}
+
+        <h4>Desglose por sección</h4>
+        <table>
+          <thead><tr><th>Sección</th><th>Puntaje</th><th>Recomendación</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+
+      out.style.display = "block";
+      root.classList.add("show-feedback");
+      out.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+})();
+</script>
+<hr />
+</div>
+<div id="recursos-para-repasar" class="section level2 unnumbered hasAnchor">
+<h2>Recursos para Repasar<a href="prueba-de-entrada.html#recursos-para-repasar" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="resources-box">
+<div id="si-necesitas-repasar-estadística-básica" class="section level3 unnumbered hasAnchor">
+<h3>Si necesitas repasar Estadística Básica<a href="#si-necesitas-repasar-estad%C3%ADstica-b%C3%A1sica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li>Khan Academy - Estadística y Probabilidad</li>
+</ul>
+<pre class="text"><code>https://es.khanacademy.org/math/statistics-probability</code></pre>
+<ul>
+<li>OpenIntro Statistics (libro gratuito)</li>
+</ul>
+<pre class="text"><code>https://www.openintro.org/book/os/</code></pre>
+</div>
+<div id="si-necesitas-repasar-regresión-lineal" class="section level3 unnumbered hasAnchor">
+<h3>Si necesitas repasar Regresión Lineal<a href="#si-necesitas-repasar-regresi%C3%B3n-lineal" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li><p>Wooldridge, “Introductory Econometrics” (Caps 1-4)</p></li>
+<li><p>Khan Academy - Regresión</p></li>
+</ul>
+<pre class="text"><code>https://es.khanacademy.org/math/statistics-probability/describing-relationships-quantitative-data</code></pre>
+<ul>
+<li>Ben Lambert (playlist)</li>
+</ul>
+<pre class="text"><code>https://www.youtube.com/playlist?list=PLwJRxp3blEvZyQBTTOMFRP_TDaSdly3gU</code></pre>
+<ul>
+<li>Pablo Adrián Garlati-Bertoldi (Pontificia Universidad Javeriana) – Econometría básica (canal y playlist)</li>
+</ul>
+<pre class="text"><code>Canal: https://www.youtube.com/@adriangarlati
+Playlist Econometría básica: https://www.youtube.com/playlist?list=PLOhc9wF2hQxFhTw2qvS6hd3RiezOh4tBl</code></pre>
+</div>
+<div id="si-necesitas-repasar-causalidad" class="section level3 unnumbered hasAnchor">
+<h3>Si necesitas repasar Causalidad<a href="prueba-de-entrada.html#si-necesitas-repasar-causalidad" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li>Cunningham, “Causal Inference: The Mixtape” (Caps 1-3)</li>
+</ul>
+<pre class="text"><code>https://mixtape.scunning.com/</code></pre>
+<ul>
+<li>Nick Huntington-Klein (playlist)</li>
+</ul>
+<pre class="text"><code>https://www.youtube.com/playlist?list=PLcTBLulJV_AIuXCxr__V8XAzWZosMQIfW</code></pre>
+</div>
+<div id="si-necesitas-aprenderrepasar-stata" class="section level3 unnumbered hasAnchor">
+<h3>Si necesitas aprender/repasar Stata<a href="prueba-de-entrada.html#si-necesitas-aprenderrepasar-stata" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li>UCLA IDRE Stata Modules</li>
+</ul>
+<pre class="text"><code>https://stats.oarc.ucla.edu/stata/modules/</code></pre>
+<ul>
+<li>Stata Video Tutorials</li>
+</ul>
+<pre class="text"><code>https://www.stata.com/links/video-tutorials/</code></pre>
+</div>
+</div>
+<div id="consejos-para-el-curso" class="section level3 unnumbered hasAnchor tip-box">
+<h3>Consejos para el Curso<a href="prueba-de-entrada.html#consejos-para-el-curso" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ol style="list-style-type: decimal">
+<li>Practica con datos reales.</li>
+<li>No memorices: entiende.</li>
+<li>Haz los ejercicios.</li>
+<li>Pregunta en clase u horas de oficina.</li>
+<li>Forma grupos de estudio.</li>
+</ol>
+</div>
+<center>
+<strong>Buena suerte en el curso</strong>
+</center>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="index.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="mco-simple.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/adiazescobar/libro_econav/edit/main/00-PruebaEntrada.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["econometria-avanzada.pdf", "econometria-avanzada.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection",
+    "scroll_highlight": true,
+    "depth": 2
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

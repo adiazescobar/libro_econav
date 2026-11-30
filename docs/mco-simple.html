@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Capitulo 1 La regresión simple y cómo se encuentra MCO | Econometría Avanzada</title>
+  <meta name="description" content="Capitulo 1 La regresión simple y cómo se encuentra MCO | Econometría Avanzada" />
+  <meta name="generator" content="bookdown 0.44 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Capitulo 1 La regresión simple y cómo se encuentra MCO | Econometría Avanzada" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Capitulo 1 La regresión simple y cómo se encuentra MCO | Econometría Avanzada" />
+  
+  
+  
+
+<meta name="author" content="Ana María Díaz" />
+
+
+<meta name="date" content="2026-11-30" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="prueba-de-entrada.html"/>
+<link rel="next" href="leer-regresion.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Econometría Avanzada</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-usar-este-libro"><i class="fa fa-check"></i>Cómo usar este libro</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html"><i class="fa fa-check"></i>Prueba de Entrada</a>
+<ul>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#antes-de-comenzar"><i class="fa fa-check"></i>Antes de comenzar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#puntaje-autom%C3%A1tico"><i class="fa fa-check"></i>Puntaje (automático)</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#recursos-para-repasar"><i class="fa fa-check"></i>Recursos para Repasar</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="mco-simple.html"><a href="mco-simple.html"><i class="fa fa-check"></i><b>1</b> La regresión simple y cómo se encuentra MCO</a>
+<ul>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#objetivos-y-lecturas"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#la-pregunta-y-el-modelo"><i class="fa fa-check"></i>La pregunta y el modelo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-se-encuentra-la-recta.-m%C3%ADnimos-cuadrados"><i class="fa fa-check"></i>Cómo se encuentra la recta. Mínimos cuadrados</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#a-mano-con-cinco-personas"><i class="fa fa-check"></i>A mano con cinco personas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cu%C3%A1nto-explica-la-recta.-el-r2"><i class="fa fa-check"></i>Cuánto explica la recta. El <span class="math inline">\(R^2\)</span></a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#leer-la-salida-de-stata"><i class="fa fa-check"></i>Leer la salida de Stata</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#ejercicio-en-clase"><i class="fa fa-check"></i>Ejercicio en clase</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#lo-esencial"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="leer-regresion.html"><a href="leer-regresion.html"><i class="fa fa-check"></i><b>2</b> Leer una regresión</a>
+<ul>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#objetivos"><i class="fa fa-check"></i>Objetivos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-base-del-cap%C3%ADtulo"><i class="fa fa-check"></i>La base del capítulo</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#la-pendiente-1"><i class="fa fa-check"></i>La pendiente</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#cuando-el-resultado-es-binario"><i class="fa fa-check"></i>Cuando el resultado es binario</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#una-variable-dummy"><i class="fa fa-check"></i>Una variable dummy</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#una-variable-con-varias-categor%C3%ADas"><i class="fa fa-check"></i>Una variable con varias categorías</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#varios-regresores-a-la-vez"><i class="fa fa-check"></i>Varios regresores a la vez</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#logaritmos"><i class="fa fa-check"></i>Logaritmos</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#interacciones"><i class="fa fa-check"></i>Interacciones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#lo-que-una-regresi%C3%B3n-no-dice"><i class="fa fa-check"></i>Lo que una regresión no dice</a></li>
+<li class="chapter" data-level="" data-path="leer-regresion.html"><a href="leer-regresion.html#ejercicios"><i class="fa fa-check"></i>Ejercicios</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Econometría Avanzada</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="mco-simple" class="section level1 hasAnchor" number="1">
+<h1><span class="header-section-number">Capitulo 1</span> La regresión simple y cómo se encuentra MCO<a href="mco-simple.html#mco-simple" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><em>Fundamentos · Sesión 1</em></p>
+<div id="objetivos-y-lecturas" class="section level2 unnumbered hasAnchor">
+<h2>Objetivos y lecturas<a href="mco-simple.html#objetivos-y-lecturas" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Al terminar esta clase usted sabe de dónde sale</p>
+<p><span class="math display">\[
+\hat\beta_1=\frac{\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^{n}(x_i-\bar x)^2},
+\]</span></p>
+<p>la calcula a mano con cinco datos y lee una pendiente con sus cuatro piezas. Todo se hace con sumatorias. Las matrices llegan en la sesión 3.</p>
+<div class="boxinfo">
+<p><strong>Lecturas</strong></p>
+<ul>
+<li>Wooldridge, <em>Introducción a la econometría</em>, capítulo 2 (secciones 2.1 a 2.3).</li>
+<li><a href="https://mixtape.scunning.com/02-probability_and_regression">Cunningham — capítulo 2: Probability and Regression Review</a></li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Antes de la primera clase.</strong> Resuelva la <a href="prueba-de-entrada.html">prueba de entrada</a> el día anterior. No tiene nota.</p>
+<p><strong>Cómo es esta sesión.</strong> Presentación del curso (10 min) y este capítulo en clase. Usted no necesita leer antes. El capítulo queda para repasar después.</p>
+</div>
+</div>
+<div id="la-pregunta-y-el-modelo" class="section level2 unnumbered hasAnchor">
+<h2>La pregunta y el modelo<a href="mco-simple.html#la-pregunta-y-el-modelo" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Tenemos personas inscritas en un programa de empleo. <span class="math inline">\(x_i\)</span> son los meses que la persona <span class="math inline">\(i\)</span> llevaba buscando trabajo y <span class="math inline">\(y_i\)</span> sus horas trabajadas por semana un año después. Queremos saber cómo cambian, en promedio, las horas cuando los meses son mayores. Es decir, queremos <span class="math inline">\(E[y\mid x]\)</span>.</p>
+<p>Proponemos una recta con un error.</p>
+<p><span class="math display">\[
+y_i=\beta_0+\beta_1x_i+u_i
+\]</span></p>
+<p><span class="math inline">\(u_i\)</span> es todo lo demás que afecta las horas de la persona <span class="math inline">\(i\)</span> y que no está en <span class="math inline">\(x\)</span>. Lo que no se ve está ahí.</p>
+<div class="boxkey">
+<p><strong>El supuesto que hace útil el modelo</strong></p>
+<p><span class="math display">\[
+E[u\mid x]=0
+\]</span></p>
+<p>En palabras, el promedio de «todo lo demás» es el mismo para cualquier valor de <span class="math inline">\(x\)</span>. Si se cumple, tomando valor esperado condicional a ambos lados,</p>
+<p><span class="math display">\[
+E[y\mid x]=\beta_0+\beta_1x+\underbrace{E[u\mid x]}_{=0}=\beta_0+\beta_1x
+\]</span></p>
+<p>y la recta es el promedio condicional. Este supuesto es el más importante del curso. Todo lo que viene después, del sorteo a la regresión discontinua, es una manera de hacerlo creíble. Los demás supuestos, y qué pasa cuando fallan, se ven en la sesión 4.</p>
+</div>
+</div>
+<div id="cómo-se-encuentra-la-recta.-mínimos-cuadrados" class="section level2 unnumbered hasAnchor">
+<h2>Cómo se encuentra la recta. Mínimos cuadrados<a href="#c%C3%B3mo-se-encuentra-la-recta.-m%C3%ADnimos-cuadrados" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Para cualquier recta candidata <span class="math inline">\(b_0+b_1x\)</span>, el residuo de la persona <span class="math inline">\(i\)</span> es <span class="math inline">\(y_i-b_0-b_1x_i\)</span>. Mínimos cuadrados ordinarios (MCO) escoge la recta que hace más pequeña la suma de los residuos al cuadrado.</p>
+<p><span class="math display">\[
+\min_{b_0,\,b_1}\ \sum_{i=1}^{n}\left(y_i-b_0-b_1x_i\right)^2
+\]</span></p>
+<div id="condiciones-de-primer-orden" class="section level3 unnumbered hasAnchor">
+<h3>Condiciones de primer orden<a href="mco-simple.html#condiciones-de-primer-orden" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Derivamos respecto a cada parámetro e igualamos a cero.</p>
+<p><span class="math display">\[
+\frac{\partial}{\partial b_0}:\quad -2\sum_{i=1}^{n}\left(y_i-\hat\beta_0-\hat\beta_1x_i\right)=0 \qquad (1)
+\]</span></p>
+<p><span class="math display">\[
+\frac{\partial}{\partial b_1}:\quad -2\sum_{i=1}^{n}x_i\left(y_i-\hat\beta_0-\hat\beta_1x_i\right)=0 \qquad (2)
+\]</span></p>
+</div>
+<div id="la-constante" class="section level3 unnumbered hasAnchor">
+<h3>La constante<a href="mco-simple.html#la-constante" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Divida (1) entre <span class="math inline">\(-2n\)</span>.</p>
+<p><span class="math display">\[
+\bar y-\hat\beta_0-\hat\beta_1\bar x=0
+\quad\Longrightarrow\quad
+\hat\beta_0=\bar y-\hat\beta_1\bar x
+\]</span></p>
+<p>La recta de MCO pasa siempre por el punto de promedios <span class="math inline">\((\bar x,\bar y)\)</span>.</p>
+</div>
+<div id="la-pendiente" class="section level3 unnumbered hasAnchor">
+<h3>La pendiente<a href="mco-simple.html#la-pendiente" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Reemplace <span class="math inline">\(\hat\beta_0\)</span> en (2).</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n}x_i\left[(y_i-\bar y)-\hat\beta_1(x_i-\bar x)\right]=0
+\]</span></p>
+<p>Como <span class="math inline">\(\sum(y_i-\bar y)=0\)</span> y <span class="math inline">\(\sum(x_i-\bar x)=0\)</span>, se puede cambiar <span class="math inline">\(x_i\)</span> por <span class="math inline">\((x_i-\bar x)\)</span> delante del corchete sin alterar la suma.</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)=\hat\beta_1\sum_{i=1}^{n}(x_i-\bar x)^2
+\quad\Longrightarrow\quad
+\hat\beta_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}
+\]</span></p>
+<div class="boxwarning">
+<p><strong>Qué dice la fórmula.</strong> El signo de <span class="math inline">\(\hat\beta_1\)</span> es el de la covarianza. Si quienes tienen más meses que el promedio suelen tener menos horas que el promedio, la pendiente es negativa. El denominador exige que <span class="math inline">\(x\)</span> varíe. Si todos tuvieran los mismos meses, <span class="math inline">\(\sum(x_i-\bar x)^2=0\)</span> y no hay pendiente que estimar.</p>
+</div>
+</div>
+</div>
+<div id="a-mano-con-cinco-personas" class="section level2 unnumbered hasAnchor">
+<h2>A mano con cinco personas<a href="mco-simple.html#a-mano-con-cinco-personas" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<colgroup>
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="center"><span class="math inline">\(i\)</span></th>
+<th align="center"><span class="math inline">\(x_i\)</span></th>
+<th align="center"><span class="math inline">\(y_i\)</span></th>
+<th align="center"><span class="math inline">\(x_i-\bar x\)</span></th>
+<th align="center"><span class="math inline">\(y_i-\bar y\)</span></th>
+<th align="center"><span class="math inline">\((x_i-\bar x)(y_i-\bar y)\)</span></th>
+<th align="center"><span class="math inline">\((x_i-\bar x)^2\)</span></th>
+<th align="center"><span class="math inline">\(\hat u_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">30</td>
+<td align="center">−4</td>
+<td align="center">8</td>
+<td align="center">−32</td>
+<td align="center">16</td>
+<td align="center">−1,2</td>
+</tr>
+<tr class="even">
+<td align="center">2</td>
+<td align="center">4</td>
+<td align="center">28</td>
+<td align="center">−2</td>
+<td align="center">6</td>
+<td align="center">−12</td>
+<td align="center">4</td>
+<td align="center">1,4</td>
+</tr>
+<tr class="odd">
+<td align="center">3</td>
+<td align="center">6</td>
+<td align="center">20</td>
+<td align="center">0</td>
+<td align="center">−2</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">−2,0</td>
+</tr>
+<tr class="even">
+<td align="center">4</td>
+<td align="center">8</td>
+<td align="center">22</td>
+<td align="center">2</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">4</td>
+<td align="center">4,6</td>
+</tr>
+<tr class="odd">
+<td align="center">5</td>
+<td align="center">10</td>
+<td align="center">10</td>
+<td align="center">4</td>
+<td align="center">−12</td>
+<td align="center">−48</td>
+<td align="center">16</td>
+<td align="center">−2,8</td>
+</tr>
+<tr class="even">
+<td align="center"><strong>Suma</strong></td>
+<td align="center"><strong>30</strong></td>
+<td align="center"><strong>110</strong></td>
+<td align="center"><strong>0</strong></td>
+<td align="center"><strong>0</strong></td>
+<td align="center"><strong>−92</strong></td>
+<td align="center"><strong>40</strong></td>
+<td align="center"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\bar x=6\)</span> y <span class="math inline">\(\bar y=22\)</span>. Entonces <span class="math inline">\(\hat\beta_1=-92/40=-2{,}3\)</span> y <span class="math inline">\(\hat\beta_0=22-(-2{,}3)(6)=35{,}8\)</span>.</p>
+<p><span class="math display">\[
+\hat y_i=35{,}8-2{,}3\,x_i
+\]</span></p>
+<p>Cada mes adicional de búsqueda se asocia, en promedio, con 2,3 horas semanales menos.</p>
+<div class="boxvideo">
+<p><strong>Pruébelo usted.</strong> Arrastre los cinco puntos y mire cómo cambian la tabla y la recta. Después mueva su propia recta (la punteada) e intente que la suma de residuos al cuadrado sea menor que la de MCO.</p>
+</div>
+<iframe class="artefacto" src="artefactos/s1-mco.html" title="MCO a mano" loading="lazy" style="width:100%;height:760px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s1-mco.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+<div id="dos-propiedades-que-salen-solas-de-las-condiciones-de-primer-orden" class="section level3 unnumbered hasAnchor">
+<h3>Dos propiedades que salen solas de las condiciones de primer orden<a href="mco-simple.html#dos-propiedades-que-salen-solas-de-las-condiciones-de-primer-orden" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li>La ecuación (1) dice que <span class="math inline">\(\sum\hat u_i=0\)</span>. Los residuos suman cero (última columna de la tabla).</li>
+<li>La ecuación (2) dice que <span class="math inline">\(\sum x_i\hat u_i=0\)</span>. Los residuos no están correlacionados con <span class="math inline">\(x\)</span> <em>por construcción</em>. Compruébelo: <span class="math inline">\(2(-1{,}2)+4(1{,}4)+6(-2)+8(4{,}6)+10(-2{,}8)=0\)</span>.</li>
+</ul>
+<div class="boxwarning">
+<p><strong>Ojo con esto, que vuelve todo el semestre.</strong> Que los <em>residuos</em> <span class="math inline">\(\hat u\)</span> no estén correlacionados con <span class="math inline">\(x\)</span> es una propiedad algebraica de MCO. Se cumple siempre. Que los <em>errores</em> <span class="math inline">\(u\)</span> no estén relacionados con <span class="math inline">\(x\)</span> es el supuesto <span class="math inline">\(E[u\mid x]=0\)</span>. Puede fallar, y los datos no lo pueden comprobar. Un consultor que «verifica» la exogeneidad mirando los residuos está mirando algo que MCO fabricó.</p>
+</div>
+</div>
+</div>
+<div id="cuánto-explica-la-recta.-el-r2" class="section level2 unnumbered hasAnchor">
+<h2>Cuánto explica la recta. El <span class="math inline">\(R^2\)</span><a href="#cu%C3%A1nto-explica-la-recta.-el-r2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>La variación total de <span class="math inline">\(y\)</span> se parte en lo que explica la recta y lo que queda en los residuos.</p>
+<p><span class="math display">\[
+\underbrace{\sum_{i=1}^{n}(y_i-\bar y)^2}_{SCT}=\underbrace{\sum_{i=1}^{n}(\hat y_i-\bar y)^2}_{SCE}+\underbrace{\sum_{i=1}^{n}\hat u_i^2}_{SCR}
+\qquad
+R^2=\frac{SCE}{SCT}=1-\frac{SCR}{SCT}
+\]</span></p>
+<p>En el ejemplo, <span class="math inline">\(SCT=248\)</span>, <span class="math inline">\(SCR=36{,}4\)</span> y <span class="math inline">\(SCE=\hat\beta_1^2\sum(x_i-\bar x)^2=5{,}29\times40=211{,}6\)</span>. Entonces <span class="math inline">\(R^2=211{,}6/248\approx0{,}85\)</span>.</p>
+<p>El <span class="math inline">\(R^2\)</span> mide qué tan cerca quedan los puntos de la recta. No dice si <span class="math inline">\(\hat\beta_1\)</span> es un efecto, ni si está estimado con precisión, ni si es grande en la práctica. Con datos de personas suele ser bajo, y eso no invalida nada.</p>
+</div>
+<div id="leer-la-salida-de-stata" class="section level2 unnumbered hasAnchor">
+<h2>Leer la salida de Stata<a href="mco-simple.html#leer-la-salida-de-stata" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Ahora con las 600 personas inscritas de la base del curso (<code>dofile/F1_leer_regresion/</code>).</p>
+<pre><code>. reg horas meses
+
+------------------------------------------------------------------------------
+       horas | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.4695888   .1224054    -3.84   0.000    -.7099854   -.2291921
+       _cons |   21.66516   1.735554    12.48   0.000     18.25664    25.07369
+------------------------------------------------------------------------------
+Number of obs = 600     R-squared = 0.0240</code></pre>
+<p>Antes de leer la explicación, escriba la frase de la pendiente con sus cuatro piezas.</p>
+<ol style="list-style-type: decimal">
+<li><strong>Cuánto cambia <span class="math inline">\(x\)</span>.</strong> Un mes.</li>
+<li><strong>Cuánto cambia <span class="math inline">\(y\)</span>.</strong> 0,47 horas menos.</li>
+<li><strong>En qué unidades.</strong> Horas por semana, en promedio entre todos los inscritos, incluidos los que trabajan cero horas.</li>
+<li><strong>«Se asocia, en promedio».</strong> No «causa».</li>
+</ol>
+<p>La constante es la predicción con cero meses. Nadie tiene cero meses en la base, así que aquí no tiene lectura útil.</p>
+<p>El <code>R-squared</code> es el <span class="math inline">\(R^2\)</span> de la sección anterior. Aquí es 0,024. Los meses explican muy poco de la variación en horas, y eso no hace que la pendiente sea incorrecta.</p>
+<p>Las columnas <code>Std. err.</code>, <code>t</code>, <code>P&gt;|t|</code> y el intervalo de confianza se estudian en la sesión 5, la de errores estándar.</p>
+</div>
+<div id="ejercicio-en-clase" class="section level2 unnumbered hasAnchor">
+<h2>Ejercicio en clase<a href="mco-simple.html#ejercicio-en-clase" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxejercicio">
+<p><strong>En parejas, 10 minutos.</strong> Con los datos <span class="math inline">\(x=(1,3,5)\)</span> y <span class="math inline">\(y=(10,6,8)\)</span>:</p>
+<ol style="list-style-type: decimal">
+<li>Calcule <span class="math inline">\(\hat\beta_1\)</span> y <span class="math inline">\(\hat\beta_0\)</span>.</li>
+<li>Calcule los residuos y compruebe que suman cero y que <span class="math inline">\(\sum x_i\hat u_i=0\)</span>.</li>
+<li>Escriba la frase de la pendiente con sus cuatro piezas, suponiendo que <span class="math inline">\(x\)</span> son meses y <span class="math inline">\(y\)</span> horas.</li>
+</ol>
+<p>Las respuestas numéricas se ingresan en la app de clase.</p>
+</div>
+</div>
+<div id="lo-esencial" class="section level2 unnumbered hasAnchor">
+<h2>Lo esencial<a href="mco-simple.html#lo-esencial" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxsuccess">
+<ul>
+<li>MCO escoge la recta que minimiza la suma de residuos al cuadrado. De ahí salen <span class="math inline">\(\hat\beta_1=\sum(x_i-\bar x)(y_i-\bar y)/\sum(x_i-\bar x)^2\)</span> y <span class="math inline">\(\hat\beta_0=\bar y-\hat\beta_1\bar x\)</span>.</li>
+<li>La recta pasa por <span class="math inline">\((\bar x,\bar y)\)</span>. Los residuos suman cero y no están correlacionados con <span class="math inline">\(x\)</span>, siempre, por construcción.</li>
+<li><span class="math inline">\(E[u\mid x]=0\)</span> es un supuesto sobre los errores, no sobre los residuos. Los datos no lo pueden comprobar. Todo el curso trata de cómo hacerlo creíble.</li>
+<li>Una pendiente se lee con cuatro piezas: cuánto cambia <span class="math inline">\(x\)</span>, cuánto cambia <span class="math inline">\(y\)</span>, en qué unidades y «se asocia, en promedio».</li>
+<li>El <span class="math inline">\(R^2\)</span> mide ajuste, no causalidad ni precisión.</li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Para la sesión 2.</strong> Si <span class="math inline">\(x\)</span> es una dummy (vale 0 o 1), la misma fórmula de <span class="math inline">\(\hat\beta_1\)</span> da exactamente la diferencia de promedios entre los dos grupos. Lo demostramos al empezar la próxima clase. Es la razón por la que una regresión contra una dummy de tratamiento es una comparación de grupos.</p>
+</div>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="prueba-de-entrada.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="leer-regresion.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/adiazescobar/libro_econav/edit/main/F1-MCO.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["econometria-avanzada.pdf", "econometria-avanzada.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection",
+    "scroll_highlight": true,
+    "depth": 2
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

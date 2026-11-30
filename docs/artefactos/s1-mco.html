@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>MCO a mano</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: mismo sistema visual del libro libro_cortes (papel, tinta, acento óxido, cajas azul/naranja). Gráfica a la izquierda, cuentas a la derecha. */
+:root{
+  --paper:#FCFCFB; --ink:#17181A; --muted:#6A6C70; --line:#E7E7E3; --accent:#C0562F;
+  --azul:#007ACC; --azul-bg:#eef6fb; --naranja:#e67e22; --naranja-bg:#fff6e6; --verde:#2ecc71; --verde-bg:#e8f8f5;
+  --grid:#F0F0EC; --head:#F6F6F3;
+  --display:"Fraunces",Georgia,serif; --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#16181b; --ink:#ECECEA; --muted:#A3A5A9; --line:#2D3035; --accent:#E07A52;
+  --azul:#4FA8E8; --azul-bg:#15283a; --naranja:#F0A050; --naranja-bg:#33261a; --verde:#4ED08A; --verde-bg:#163126;
+  --grid:#212428; --head:#1d2024; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#16181b; --ink:#ECECEA; --muted:#A3A5A9; --line:#2D3035; --accent:#E07A52;
+  --azul:#4FA8E8; --azul-bg:#15283a; --naranja:#F0A050; --naranja-bg:#33261a; --verde:#4ED08A; --verde-bg:#163126;
+  --grid:#212428; --head:#1d2024; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-family:var(--display);font-weight:500;font-size:1.6rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{min-width:0}
+h2{font-family:var(--display);font-weight:500;font-size:1.12rem;margin:0 0 6px}
+p{margin:0 0 10px}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.gridl{stroke:var(--grid)} .axl{stroke:var(--muted)}
+.ols{stroke:var(--azul);stroke-width:2.5}
+.mine{stroke:var(--naranja);stroke-width:2.5;stroke-dasharray:7 5}
+.res{stroke-width:2} .res.r-ols{stroke:var(--azul);stroke-opacity:.55} .res.r-mine{stroke:var(--naranja);stroke-opacity:.75}
+.pt{fill:var(--ink);stroke:var(--paper);stroke-width:2;cursor:grab}
+.pt:hover,.pt.drag{fill:var(--accent);cursor:grabbing}
+.pt:focus-visible{outline:none;stroke:var(--accent);stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--muted);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:18px;border-top:2.5px solid;vertical-align:middle;margin-right:6px}
+.lg-ols::before{border-color:var(--azul)!important}
+.lg-mine::before{border-color:var(--naranja)!important;border-top-style:dashed!important}
+.radios{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.86rem;color:var(--muted);margin-top:8px}
+.radios input{accent-color:var(--accent)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:4px 7px;text-align:center;white-space:nowrap}
+thead th{background:var(--head);font-weight:600}
+tbody tr:nth-child(even){background:var(--head)}
+tfoot td{font-weight:700}
+.box{border-left:5px solid;border-radius:5px;padding:.75em 1em;margin:12px 0}
+.box.key{border-color:var(--azul);background:var(--azul-bg)}
+.box.ej{border-color:var(--naranja);background:var(--naranja-bg)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.cuentas{font-family:var(--mono);font-size:.86rem;line-height:1.8;overflow-x:auto}
+.cuentas b{font-weight:500;color:var(--azul)}
+.scr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.scr div{border:1px solid var(--line);border-radius:5px;padding:6px 10px}
+.scr small{display:block;color:var(--muted);font-size:.78rem}
+.scr span{font:500 1.15rem var(--mono)}
+.scr .m span{color:var(--azul)} .scr .t span{color:var(--naranja)}
+.ctrl{display:grid;gap:6px;margin-top:8px}
+.ctrl label{display:grid;grid-template-columns:90px minmax(0,1fr) 56px;align-items:center;gap:8px;font-size:.88rem}
+.ctrl output{font:13px var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--naranja)}
+button{font:600 .86rem var(--body);padding:7px 12px;border-radius:5px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;margin-top:10px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.msg{font-size:.9rem;min-height:1.4em;margin:8px 0 0}
+</style>
+
+<div class="wrap">
+  <h1>MCO a mano</h1>
+  <p class="sub">Fundamentos · Sesión 1 · Meses buscando empleo (<i>x</i>) y horas trabajadas un año después (<i>y</i>)</p>
+  <div class="grid">
+    <div class="col">
+      <p>Arrastre los puntos (o selecciónelos y use las flechas). La tabla y la recta de MCO se recalculan solas. Las líneas verticales son los residuos.</p>
+      <svg id="plot" viewBox="0 0 520 370" role="img" aria-label="Diagrama de dispersión con la recta de MCO y su recta"></svg>
+      <div class="legend"><span class="lg-ols">Recta de MCO</span><span class="lg-mine">Su recta</span></div>
+      <div class="radios">Residuos de:
+        <label><input type="radio" name="rs" id="rs-ols" value="ols" checked> MCO</label>
+        <label><input type="radio" name="rs" id="rs-mine" value="mine"> su recta</label>
+      </div>
+    </div>
+    <div class="col">
+      <div class="tbl"><table id="tbl" aria-label="Tabla de sumatorias"></table></div>
+      <div class="box key cuentas" id="cuentas"></div>
+      <div class="box ej">
+        <h2>Usted contra MCO</h2>
+        <p style="margin:0">Mueva su recta para que la suma de residuos al cuadrado (SCR) sea lo más pequeña posible.</p>
+        <div class="ctrl">
+          <label for="b0">Constante <input type="range" id="b0" min="0" max="50" step="0.1" value="30"><output id="o-b0"></output></label>
+          <label for="b1">Pendiente <input type="range" id="b1" min="-6" max="3" step="0.05" value="-1"><output id="o-b1"></output></label>
+        </div>
+        <div class="scr"><div class="m"><small>SCR de MCO</small><span id="scr-ols"></span></div><div class="t"><small>SCR de su recta</small><span id="scr-mine"></span></div></div>
+        <p class="msg" id="msg" aria-live="polite"></p>
+      </div>
+      <button id="reset">Volver al ejemplo de clase</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => { if (!isFinite(v)) return "—"; let s = v.toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const BASE = [[2, 30], [4, 28], [6, 20], [8, 22], [10, 10]];
+let pts = BASE.map(p => p.slice()), modo = "ols";
+const svg = $("plot"), W = 520, H = 370, M = { l: 44, r: 14, t: 22, b: 34 }, XR = [0, 12], YR = [0, 40];
+const sx = x => M.l + (x - XR[0]) / (XR[1] - XR[0]) * (W - M.l - M.r);
+const sy = y => H - M.b - (y - YR[0]) / (YR[1] - YR[0]) * (H - M.t - M.b);
+
+function ols(xs, ys) {
+  const n = xs.length, xb = xs.reduce((a, b) => a + b) / n, yb = ys.reduce((a, b) => a + b) / n;
+  let sxy = 0, sxx = 0; for (let i = 0; i < n; i++) { sxy += (xs[i] - xb) * (ys[i] - yb); sxx += (xs[i] - xb) ** 2; }
+  const b1 = sxx > 0 ? sxy / sxx : NaN, b0 = yb - b1 * xb, res = ys.map((y, i) => y - b0 - b1 * xs[i]);
+  return { xb, yb, sxy, sxx, b0, b1, res, scr: res.reduce((a, r) => a + r * r, 0) };
+}
+function draw() {
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), o = ols(xs, ys);
+  const mb0 = +$("b0").value, mb1 = +$("b1").value, mres = ys.map((y, i) => y - mb0 - mb1 * xs[i]), mscr = mres.reduce((a, r) => a + r * r, 0);
+  $("o-b0").textContent = fmt(mb0, 1); $("o-b1").textContent = fmt(mb1, 2);
+
+  svg.innerHTML = "";
+  [0, 2, 4, 6, 8, 10, 12].forEach(t => { el("line", { x1: sx(t), x2: sx(t), y1: M.t, y2: H - M.b, class: "gridl" }, svg); el("text", { x: sx(t), y: H - M.b + 15, "text-anchor": "middle", class: "tick" }, svg).textContent = t; });
+  [0, 10, 20, 30, 40].forEach(t => { el("line", { x1: M.l, x2: W - M.r, y1: sy(t), y2: sy(t), class: "gridl" }, svg); el("text", { x: M.l - 6, y: sy(t) + 4, "text-anchor": "end", class: "tick" }, svg).textContent = t; });
+  el("line", { x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, class: "axl" }, svg); el("line", { x1: M.l, x2: M.l, y1: M.t, y2: H - M.b, class: "axl" }, svg);
+  el("text", { x: W - M.r, y: H - 3, "text-anchor": "end", class: "tick" }, svg).textContent = "meses (x)";
+  el("text", { x: M.l - 30, y: M.t - 8, class: "tick" }, svg).textContent = "horas (y)";
+  const cp = el("clipPath", { id: "area" }, svg); el("rect", { x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b }, cp);
+  const g = el("g", { "clip-path": "url(#area)" }, svg);
+
+  const usarOls = modo === "ols" && isFinite(o.b1), rb0 = usarOls ? o.b0 : mb0, rb1 = usarOls ? o.b1 : mb1;
+  pts.forEach(([x, y]) => el("line", { x1: sx(x), x2: sx(x), y1: sy(y), y2: sy(rb0 + rb1 * x), class: "res " + (usarOls ? "r-ols" : "r-mine") }, g));
+  const linea = (b0, b1, c) => el("line", { x1: sx(0), y1: sy(b0), x2: sx(12), y2: sy(b0 + b1 * 12), class: c }, g);
+  if (isFinite(o.b1)) linea(o.b0, o.b1, "ols");
+  linea(mb0, mb1, "mine");
+  pts.forEach((p, i) => {
+    const c = el("circle", { cx: sx(p[0]), cy: sy(p[1]), r: 9, class: "pt", tabindex: 0, "aria-label": `Persona ${i + 1}: x ${p[0]}, y ${p[1]}` }, svg);
+    c.addEventListener("pointerdown", e => arrastrar(e, i, c));
+    c.addEventListener("keydown", e => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return;
+      e.preventDefault(); pts[i] = [clamp(p[0] + d[0], 0, 12), clamp(p[1] + d[1], 0, 40)]; draw(); svg.querySelectorAll(".pt")[i].focus();
+    });
+  });
+
+  let h = "<thead><tr><th>i</th><th>x</th><th>y</th><th>x−x̄</th><th>y−ȳ</th><th>(x−x̄)(y−ȳ)</th><th>(x−x̄)²</th><th>û</th></tr></thead><tbody>";
+  pts.forEach(([x, y], i) => h += `<tr><td>${i + 1}</td><td>${x}</td><td>${y}</td><td>${fmt(x - o.xb, 1)}</td><td>${fmt(y - o.yb, 1)}</td><td>${fmt((x - o.xb) * (y - o.yb), 1)}</td><td>${fmt((x - o.xb) ** 2, 1)}</td><td>${fmt(o.res[i], 1)}</td></tr>`);
+  const sres = o.res.reduce((a, b) => a + b, 0);
+  h += `</tbody><tfoot><tr><td>Suma</td><td>${xs.reduce((a, b) => a + b)}</td><td>${ys.reduce((a, b) => a + b)}</td><td>0</td><td>0</td><td>${fmt(o.sxy, 1)}</td><td>${fmt(o.sxx, 1)}</td><td>${fmt(sres, 1)}</td></tr></tfoot>`;
+  $("tbl").innerHTML = h;
+
+  $("cuentas").innerHTML = isFinite(o.b1)
+    ? `x̄ = ${fmt(o.xb, 1)} &nbsp; ȳ = ${fmt(o.yb, 1)}<br>β̂₁ = ${fmt(o.sxy, 1)} / ${fmt(o.sxx, 1)} = <b>${fmt(o.b1, 2)}</b><br>β̂₀ = ${fmt(o.yb, 1)} − (${fmt(o.b1, 2)})(${fmt(o.xb, 1)}) = <b>${fmt(o.b0, 2)}</b>`
+    : "Todos los puntos tienen el mismo x: Σ(x−x̄)² = 0 y no hay pendiente que estimar.";
+  $("scr-ols").textContent = fmt(o.scr, 1); $("scr-mine").textContent = fmt(mscr, 1);
+  const msg = $("msg");
+  if (!isFinite(o.b1)) msg.textContent = "";
+  else if (mscr <= o.scr * 1.01) msg.textContent = "Llegó a la recta de MCO. Ninguna recta tiene una SCR menor: eso significa «mínimos cuadrados».";
+  else msg.textContent = `A su recta le sobran ${fmt(mscr - o.scr, 1)} de SCR frente a MCO.`;
+}
+function arrastrar(e, i, c) {
+  e.preventDefault(); c.setPointerCapture(e.pointerId);
+  const mover = ev => {
+    const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse());
+    const x = clamp(Math.round(XR[0] + (q.x - M.l) / (W - M.l - M.r) * (XR[1] - XR[0])), 0, 12);
+    const y = clamp(Math.round(YR[0] + (H - M.b - q.y) / (H - M.t - M.b) * (YR[1] - YR[0])), 0, 40);
+    if (x !== pts[i][0] || y !== pts[i][1]) { pts[i] = [x, y]; draw(); svg.querySelectorAll(".pt")[i].classList.add("drag"); }
+  };
+  const soltar = () => { svg.removeEventListener("pointermove", mover); removeEventListener("pointerup", soltar); draw(); };
+  svg.addEventListener("pointermove", mover); addEventListener("pointerup", soltar);
+}
+["b0", "b1"].forEach(id => $(id).addEventListener("input", draw));
+document.querySelectorAll('input[name="rs"]').forEach(r => r.addEventListener("change", () => { modo = r.value; draw(); }));
+$("reset").addEventListener("click", () => { pts = BASE.map(p => p.slice()); $("b0").value = 30; $("b1").value = -1; draw(); });
+draw();
+})();
+</script>
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: document.documentElement.scrollHeight}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>

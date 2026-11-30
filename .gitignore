@@ -1,0 +1,9 @@
+_bookdown_files/
+_main.*
+*.rds
+*.log
+!dofile/**/*.log
+.Rhistory
+.DS_Store
+gmail_creds.json
+claves_privadas/

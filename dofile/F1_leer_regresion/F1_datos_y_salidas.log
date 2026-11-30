@@ -1,0 +1,264 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F1_datos_y_salidas.do 
+
+. * F1. Leer una regresion. Base ficticia y salidas del capitulo.
+. * Inscritos en un programa de empleo, linea base y seguimiento. Caso ficticio
+> .
+. version 19
+
+. clear all
+
+. set seed 20270101
+
+. set obs 600
+Number of observations (_N) was 0, now 600.
+
+. gen id = _n
+
+. gen ciudad = 1 + (runiform() > .45) + (runiform() > .7)
+
+. label define ciudad 1 "A" 2 "B" 3 "C"
+
+. label values ciudad ciudad
+
+. gen mujer  = runiform() < .55
+
+. gen hijos5 = runiform() < .30
+
+. gen meses  = 1 + floor(24*runiform())
+
+. gen edad   = 18 + floor(38*runiform())
+
+. gen p = .55 - .010*meses + .06*(ciudad==2) - .05*(ciudad==3) - .03*mujer ///
+>         - .02*hijos5 - .15*mujer*hijos5 + rnormal(0, .05)
+
+. gen empleo = runiform() < max(min(p, .97), .03)
+
+. gen horas  = cond(empleo, max(8, round(42 + rnormal(0, 8) - 6*mujer*hijos5)),
+>  0)
+
+. gen ingreso = cond(empleo, round(exp(log(1100) - .015*meses + rnormal(0, .30)
+> )), .)
+(366 missing values generated)
+
+. gen lingreso = ln(ingreso)
+(366 missing values generated)
+
+. label var meses "Meses buscando empleo en linea base"
+
+. label var empleo "Tiene empleo a los 12 meses (0/1)"
+
+. label var horas "Horas trabajadas por semana"
+
+. label var ingreso "Ingreso laboral mensual, miles de pesos"
+
+. drop p
+
+. export delimited using "F1_inscritos.csv", replace
+file F1_inscritos.csv saved
+
+. 
+. * 1. Pendiente con resultado continuo
+. reg horas meses
+
+      Source |       SS           df       MS      Number of obs   =       600
+-------------+----------------------------------   F(1, 598)       =     14.72
+       Model |  5958.70602         1  5958.70602   Prob > F        =    0.0001
+    Residual |  242113.294       598  404.871729   R-squared       =    0.0240
+-------------+----------------------------------   Adj R-squared   =    0.0224
+       Total |      248072       599  414.143573   Root MSE        =    20.121
+
+------------------------------------------------------------------------------
+       horas | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.4695888   .1224054    -3.84   0.000    -.7099854   -.2291921
+       _cons |   21.66516   1.735554    12.48   0.000     18.25664    25.07369
+------------------------------------------------------------------------------
+
+. * 2. Resultado binario, modelo de probabilidad lineal
+. reg empleo meses
+
+      Source |       SS           df       MS      Number of obs   =       600
+-------------+----------------------------------   F(1, 598)       =     16.27
+       Model |  3.78146482         1  3.78146482   Prob > F        =    0.0001
+    Residual |  138.958535       598  .232372132   R-squared       =    0.0265
+-------------+----------------------------------   Adj R-squared   =    0.0249
+       Total |      142.74       599  .238297162   Root MSE        =    .48205
+
+------------------------------------------------------------------------------
+      empleo | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.0118296   .0029325    -4.03   0.000    -.0175888   -.0060705
+       _cons |   .5377523   .0415787    12.93   0.000     .4560942    .6194104
+------------------------------------------------------------------------------
+
+. predict phat
+(option xb assumed; fitted values)
+
+. sum phat
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+        phat |        600         .39    .0794542   .2538408   .5259227
+
+. * 3. Una dummy y una categorica
+. reg empleo mujer
+
+      Source |       SS           df       MS      Number of obs   =       600
+-------------+----------------------------------   F(1, 598)       =      1.48
+       Model |  .352518225         1  .352518225   Prob > F        =    0.2242
+    Residual |  142.387482       598  .238106157   R-squared       =    0.0025
+-------------+----------------------------------   Adj R-squared   =    0.0008
+       Total |      142.74       599  .238297162   Root MSE        =    .48796
+
+------------------------------------------------------------------------------
+      empleo | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       mujer |   -.048893   .0401829    -1.22   0.224    -.1278096    .0300237
+       _cons |   .4176245    .030204    13.83   0.000     .3583056    .4769434
+------------------------------------------------------------------------------
+
+. tabstat empleo, by(mujer)
+
+Summary for variables: empleo
+Group variable: mujer 
+
+   mujer |      Mean
+---------+----------
+       0 |  .4176245
+       1 |  .3687316
+---------+----------
+   Total |       .39
+--------------------
+
+. reg empleo i.ciudad
+
+      Source |       SS           df       MS      Number of obs   =       600
+-------------+----------------------------------   F(2, 597)       =      0.51
+       Model |  .244451244         2  .122225622   Prob > F        =    0.5995
+    Residual |  142.495549       597  .238686011   R-squared       =    0.0017
+-------------+----------------------------------   Adj R-squared   =   -0.0016
+       Total |      142.74       599  .238297162   Root MSE        =    .48856
+
+------------------------------------------------------------------------------
+      empleo | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      ciudad |
+          B  |  -.0047583   .0456771    -0.10   0.917    -.0944656     .084949
+          C  |  -.0560808    .060237    -0.93   0.352     -.174383    .0622214
+             |
+       _cons |   .4022346   .0365163    11.02   0.000     .3305186    .4739507
+------------------------------------------------------------------------------
+
+. tabstat empleo, by(ciudad)
+
+Summary for variables: empleo
+Group variable: ciudad 
+
+ciudad |      Mean
+-------+----------
+     A |  .4022346
+     B |  .3974763
+     C |  .3461538
+-------+----------
+ Total |       .39
+------------------
+
+. * 4. Logaritmos, solo quienes trabajan
+. reg lingreso meses
+
+      Source |       SS           df       MS      Number of obs   =       234
+-------------+----------------------------------   F(1, 232)       =     15.87
+       Model |  1.38054684         1  1.38054684   Prob > F        =    0.0001
+    Residual |  20.1825811       232  .086993884   R-squared       =    0.0640
+-------------+----------------------------------   Adj R-squared   =    0.0600
+       Total |  21.5631279       233  .092545613   Root MSE        =    .29495
+
+------------------------------------------------------------------------------
+    lingreso | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.0111506   .0027991    -3.98   0.000    -.0166655   -.0056357
+       _cons |   6.950212   .0366234   189.78   0.000     6.878055    7.022369
+------------------------------------------------------------------------------
+
+. * 5. Interaccion
+. reg empleo i.mujer##i.hijos5
+
+      Source |       SS           df       MS      Number of obs   =       600
+-------------+----------------------------------   F(3, 596)       =      4.05
+       Model |  2.84867073         3  .949556909   Prob > F        =    0.0073
+    Residual |  139.891329       596  .234716995   R-squared       =    0.0200
+-------------+----------------------------------   Adj R-squared   =    0.0150
+       Total |      142.74       599  .238297162   Root MSE        =    .48448
+
+------------------------------------------------------------------------------
+      empleo | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     1.mujer |  -.0000489   .0484855    -0.00   0.999     -.095272    .0951743
+    1.hijos5 |  -.0199242   .0632606    -0.31   0.753     -.144165    .1043166
+             |
+mujer#hijos5 |
+        1 1  |  -.1668218   .0855105    -1.95   0.052    -.3347602    .0011167
+             |
+       _cons |   .4244186   .0369409    11.49   0.000     .3518683    .4969689
+------------------------------------------------------------------------------
+
+. table mujer hijos5, statistic(mean empleo) nformat(%5.3f)
+
+--------------------------------
+        |          hijos5       
+        |      0       1   Total
+--------+-----------------------
+mujer   |                       
+  0     |  0.424   0.404   0.418
+  1     |  0.424   0.238   0.369
+  Total |  0.424   0.316   0.390
+--------------------------------
+
+. * 6. Varios regresores sin interaccion
+. reg empleo meses mujer i.ciudad
+
+      Source |       SS           df       MS      Number of obs   =       600
+-------------+----------------------------------   F(4, 595)       =      4.71
+       Model |  4.37893197         4  1.09473299   Prob > F        =    0.0010
+    Residual |  138.361068       595   .23253961   R-squared       =    0.0307
+-------------+----------------------------------   Adj R-squared   =    0.0242
+       Total |      142.74       599  .238297162   Root MSE        =    .48222
+
+------------------------------------------------------------------------------
+      empleo | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.0117939   .0029367    -4.02   0.000    -.0175614   -.0060263
+       mujer |  -.0463028   .0397804    -1.16   0.245    -.1244298    .0318242
+             |
+      ciudad |
+          B  |   .0005738    .045104     0.01   0.990    -.0880086    .0891563
+          C  |  -.0600222   .0595141    -1.01   0.314    -.1769055     .056861
+             |
+       _cons |   .5735671   .0554223    10.35   0.000     .4647201    .6824142
+------------------------------------------------------------------------------
+
+. 
+end of do-file
