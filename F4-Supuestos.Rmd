@@ -2,7 +2,7 @@
 
 ## Objetivos y lecturas {-}
 
-Al terminar esta clase usted enumera los cinco supuestos del modelo lineal, demuestra con matrices que MCO es insesgado, deriva su varianza \(\sigma^2(X'X)^{-1}\) y sabe qué supuestos hacen falta para que MCO sea el mejor estimador lineal insesgado. Para cada supuesto que falla, distingue si el resultado es un coeficiente sesgado, errores estándar clásicos equivocados o un modelo que no se puede estimar, y separa esas fallas de una pregunta distinta: sobre qué población concluye el estudio. Reconoce las cinco formas en que falla la exogeneidad y sabe por qué la correlación entre residuos y regresores no sirve para detectarlas.
+Al terminar esta clase usted enumera los cinco supuestos del modelo lineal, demuestra con matrices que MCO es insesgado, deriva su varianza \(\sigma^2(X'X)^{-1}\) y sabe qué supuestos hacen falta para que MCO sea el mejor estimador lineal insesgado. Para cada supuesto que falla, distingue si el resultado es un coeficiente sesgado, errores estándar clásicos equivocados o un modelo que no se puede estimar, y separa esas fallas de una pregunta distinta: sobre qué población concluye el estudio. Reconoce las cuatro formas en que falla la exogeneidad y sabe por qué la correlación entre residuos y regresores no sirve para detectarlas.
 
 ::: {.boxinfo}
 **Lecturas**
@@ -31,7 +31,7 @@ Usamos los supuestos de Hayashi (capítulo 1), que se enuncian para la matriz \(
 - **1.2 Exogeneidad estricta.** \(E[u\mid X]=0\). Lo que queda en el error no se mueve con los regresores de ninguna observación.
 - **1.3 Sin multicolinealidad perfecta.** El rango de \(X\) es \(K\), el número de columnas: ninguna es combinación exacta de las otras y \(X'X\) tiene inversa (sesión 3).
 - **1.4 Varianza esférica.** \(E[uu'\mid X]=\sigma^2I_n\). Todos los errores tienen la misma varianza (homocedasticidad) y no están correlacionados entre observaciones.
-- **1.5 Normalidad.** \(u\mid X\sim N(0,\sigma^2I_n)\).
+- **1.5 Normalidad.** La distribución de \(u\) dado \(X\) es normal conjunta. Junto con 1.2 y 1.4, eso da \(u\mid X\sim N(0,\sigma^2I_n)\).
 :::
 
 **Cada libro los nombra distinto.** Los supuestos de este curso vienen de Hayashi. Otros textos los numeran y agrupan de otra forma; lo que importa es qué dice cada uno.
@@ -42,11 +42,12 @@ Usamos los supuestos de Hayashi (capítulo 1), que se enuncian para la matriz \(
 | Muestreo aleatorio | — | MLR.2 | — |
 | Sin multicolinealidad perfecta | 1.3 | MLR.3 | A2 (rango completo) |
 | El error no se mueve con los regresores | 1.2, \(E[u\mid X]=0\) | MLR.4, \(E[u\mid x_1,\dots,x_k]=0\) | A3, \(E[u\mid X]=0\) |
-| Homocedasticidad y errores no correlacionados | 1.4 | MLR.5 | A4 |
-| Cómo se generan los regresores | — | — | A5 |
+| Homocedasticidad | 1.4 | MLR.5 | A4 |
+| Errores no correlacionados entre observaciones | 1.4 | se sigue de MLR.2 | A4 |
+| Los regresores pueden ser fijos o aleatorios | — | — | A5 |
 | Normalidad | 1.5 | MLR.6 | A6 |
 
-Wooldridge escribe la exogeneidad para cada persona y por eso agrega el muestreo aleatorio; Hayashi y Greene la escriben para toda la matriz \(X\).
+Wooldridge escribe la exogeneidad para cada persona y por eso agrega el muestreo aleatorio, del que sale también que los errores de personas distintas no están correlacionados; Hayashi y Greene la escriben para toda la matriz \(X\). Ediciones usadas: Hayashi (2000), capítulo 1; Wooldridge, *Introducción a la econometría*, capítulo 3; Greene, *Econometric Analysis*, 8.ª edición, tabla 2.1.
 
 ## MCO es insesgado. Qué supuestos usa la demostración {-}
 
@@ -65,10 +66,10 @@ Tomamos el valor esperado condicional a \(X\). Con \(X\) dado, \((X'X)^{-1}X'\) 
 E[\hat\beta\mid X]=\beta+(X'X)^{-1}X'\,\underbrace{E[u\mid X]}_{=0\ \text{por 1.2}}=\beta
 \]
 
-Como esto vale para cualquier \(X\), la ley de esperanzas iteradas da el resultado sin condicionar: \(E[\hat\beta]=E\big[E[\hat\beta\mid X]\big]=E[\beta]=\beta\).
+Como esto vale para cualquier \(X\), la ley de esperanzas iteradas da el resultado sin condicionar (siempre que esa esperanza exista): \(E[\hat\beta]=E\big[E[\hat\beta\mid X]\big]=E[\beta]=\beta\).
 
 ::: {.boxkey}
-**Lo importante de la demostración.** El insesgamiento usa 1.1, 1.2 y 1.3. **No usa 1.4 ni 1.5.** Por eso un error heterocedástico no sesga los coeficientes. Todo el peso lo carga 1.2. Si 1.2 falla, se pierde la garantía de insesgamiento; en las cinco formas de fallar que vemos abajo, además, el sesgo no desaparece con más datos.
+**Lo importante de la demostración.** El insesgamiento usa 1.1, 1.2 y 1.3. **No usa 1.4 ni 1.5.** Por eso un error heterocedástico no sesga los coeficientes. Todo el peso lo carga 1.2. Si 1.2 falla, se pierde la garantía de insesgamiento; en las cuatro formas de fallar que vemos abajo, además, el sesgo no desaparece con más datos.
 :::
 
 **Insesgado no es «acierta».** \(E[\hat\beta]=\beta\) dice que, si sacáramos muchas muestras, los \(\hat\beta\) se repartirían alrededor de \(\beta\). En una muestra concreta \(\hat\beta\) puede caer lejos. Cuánto se dispersan los \(\hat\beta\) entre muestras es la desviación estándar del estimador; su estimación es el **error estándar**.
@@ -95,7 +96,7 @@ Con un solo regresor, el elemento de la pendiente es
 Se estima con más precisión cuando hay poco ruido (\(\sigma^2\) pequeño), muchos datos y mucha variación en \(x\). Con varios regresores cuenta solo la variación de \(x_1\) que los demás no explican, la partición de la sesión 3.
 
 ::: {.boxkey}
-**Teorema de Gauss–Markov.** Con 1.1 a 1.4, MCO es **MELI** (en inglés, BLUE): el **m**ejor **e**stimador **l**ineal **i**nsesgado. Entre todos los estimadores que son lineales en \(y\) e insesgados, ninguno tiene una varianza menor que \(\sigma^2(X'X)^{-1}\).
+**Teorema de Gauss–Markov.** Con 1.1 a 1.4, MCO es **MELI** (en inglés, BLUE): el **m**ejor **e**stimador **l**ineal **i**nsesgado. Tome cualquier otro estimador lineal en \(y\), \(\tilde\beta=A(X)\,y\), que sea insesgado dado \(X\). Entonces \(\operatorname{Var}(\tilde\beta\mid X)-\operatorname{Var}(\hat\beta\mid X)\) es una matriz semidefinida positiva: en particular, cada coeficiente de \(\tilde\beta\) tiene una varianza al menos tan grande como el de MCO. No lo demostramos.
 :::
 
 | Resultado | Supuestos que usa |
@@ -104,7 +105,7 @@ Se estima con más precisión cuando hay poco ruido (\(\sigma^2\) pequeño), muc
 | \(\operatorname{Var}(\hat\beta\mid X)=\sigma^2(X'X)^{-1}\) y MELI | 1.1 a 1.4 |
 | Pruebas \(t\) y \(F\) exactas con muestras pequeñas | 1.1 a 1.5 |
 
-**Si falla 1.4**, los coeficientes siguen insesgados, pero MCO deja de ser MELI y la fórmula \(\sigma^2(X'X)^{-1}\) deja de ser la varianza: la verdadera es otra, y hay que estimarla con otra fórmula. **Sin 1.5**, con muestras grandes y momentos finitos, el teorema central del límite permite usar \(t\) y \(F\) de forma aproximada. En la sesión 5 estimamos \(\sigma^2\), calculamos el error estándar a mano y vemos las fórmulas robusta y agrupada.
+**Si falla 1.4**, los coeficientes siguen insesgados, pero se pierden las dos garantías: ya no se sabe que MCO sea MELI ni que \(\sigma^2(X'X)^{-1}\) sea su varianza. En general la varianza es \((X'X)^{-1}X'\,\Omega\,X(X'X)^{-1}\), con \(\Omega=E[uu'\mid X]\), y hay que estimarla con otra fórmula. **Sin 1.5**, las pruebas \(t\) y \(F\) dejan de ser exactas; con muestras grandes valen de forma aproximada bajo condiciones adicionales (momentos finitos, poca dependencia entre observaciones y un error estándar bien estimado). En la sesión 5 estimamos \(\sigma^2\), calculamos el error estándar a mano y vemos las fórmulas robusta y agrupada.
 
 ### Lo que dicen y lo que no dicen los residuos {-}
 
@@ -121,18 +122,18 @@ es decir, **los residuos nunca están correlacionados con las columnas de \(X\)*
 | | Ejemplo de falla | Consecuencia | En el curso |
 |---|---|---|---|
 | 1.1 | El modelo no es lineal en los parámetros, como \(y=\beta_0x^{\beta_1}+u\) | MCO sobre \(x\) no estima \(\beta_1\). A veces una transformación lo vuelve lineal | Logaritmos (sesión 2) |
-| 1.2 | Las cinco formas de abajo | **Sesgo**, que no desaparece con más datos | Todo el curso |
+| 1.2 | Las cuatro formas de abajo | **Sesgo**, que no desaparece con más datos | Todo el curso |
 | 1.3 | Tres dummies de ciudad más la constante | No se puede estimar. Stata quita una | Sesión 2 |
 | 1.4 | Varianza que cambia con \(x\); errores correlacionados dentro de un barrio | Coeficientes sin sesgo. **La fórmula clásica del error estándar no sirve** | Robustos y agrupados (sesión 5) |
-| 1.5 | Errores con colas largas | Solo importa con muestras pequeñas | Sesión 5 |
+| 1.5 | Errores con colas largas; un resultado 0/1 | Las pruebas exactas no valen; con muestras grandes, aproximadas bajo condiciones adicionales | Sesión 5 |
 
 **Una curva ajustada con una recta.** Si la relación verdadera tiene un cuadrado y el modelo no lo incluye, el modelo sigue siendo lineal en los parámetros: lo que falla es 1.2, porque el cuadrado omitido queda en el error y se mueve con \(x\). Es una variable omitida.
 
 **Lo que no es un supuesto: la población.** Si la encuesta se hizo solo en Bogotá, los cinco supuestos se pueden cumplir y \(\hat\beta\) es insesgado para el \(\beta\) **de Bogotá**. Concluir sobre el país es otra pregunta, de validez externa, que ninguno de los cinco supuestos responde.
 
-## Las cinco formas en que falla la exogeneidad {-}
+## Las cuatro formas en que falla la exogeneidad {-}
 
-En las cinco hay algo dentro de \(u\) que se mueve con \(x\).
+En las cuatro hay algo dentro de \(u\) que se mueve con \(x\).
 
 ### 1. Variable omitida {-}
 
@@ -190,10 +191,10 @@ Con muchos datos, el coeficiente se encoge hacia cero. Se llama **atenuación**,
 ------------------------------------------------------------------------------
 ```
 
-Con \(x\) medido con error, el coeficiente cae a 2,40, muy cerca del límite. **Un error de medición en \(y\) que se suma no sesga**: se suma a \(u\) y no tiene relación con \(x\). Solo hace el error más grande, y por eso el error estándar sube de 0,044 a 0,062.
+Con \(x\) medido con error, el coeficiente cae a 2,40, muy cerca del límite. **Un error de medición clásico en \(y\) no sesga**: se suma a \(u\) y no tiene relación con \(x\). Solo hace el error más grande, y por eso el error estándar sube de 0,044 a 0,062.
 
 ::: {.boxwarning}
-**Ojo con las variables 0/1.** Lo anterior vale para un error que se suma. Si \(y\) es una dummy, como el empleo, y algunas respuestas se registran al revés, el error no se suma: si cada respuesta se invierte con probabilidad \(q\), \(E[\tilde y\mid x]=q+(1-2q)E[y\mid x]\), y la pendiente se encoge en un factor \(1-2q\).
+**Ojo con las variables 0/1.** Lo anterior vale para un error de medición clásico: independiente de \(x\) y de \(u\). Si \(y\) es una dummy, como el empleo, y algunas respuestas se registran al revés, el error no es clásico, porque depende del valor verdadero de \(y\): si cada respuesta se invierte con probabilidad \(q\), \(E[\tilde y\mid x]=q+(1-2q)E[y\mid x]\), y la pendiente se encoge en un factor \(1-2q\).
 :::
 
 **La correlación de los residuos no lo detecta.** En la regresión de \(y\) contra \(\tilde x\) (en Stata, `x_medida`), la correlación entre los residuos y \(\tilde x\) es exactamente cero. La correlación entre el error de esa regresión, \(u-\beta_1e\), y \(\tilde x\) es \(-0{,}26\).
@@ -218,13 +219,13 @@ Con \(x\) medido con error, el coeficiente cae a 2,40, muy cerca del límite. **
 
 ### 4. Selección de la muestra {-}
 
-Sea \(S=1\) para quien queda en la muestra. MCO sobre la muestra seleccionada necesita \(E[u\mid X,S=1]=0\). Perder observaciones al azar, o por algo que no tiene relación con \(u\), no daña nada. El problema aparece cuando quedarse en la muestra depende de \(u\) de una manera que cambia con \(x\). El caso más claro es seleccionar por el resultado: si solo se observa a quien tiene \(y\) por encima de un umbral, entre quienes tienen \(x\) bajo solo quedan los de \(u\) alto, y la probabilidad de quedarse aumenta con \(x\). En la muestra que queda, \(u\) baja con \(x\) y la pendiente se aplana.
+Sea \(S=1\) para quien queda en la muestra. El criterio es uno solo: MCO sobre la muestra seleccionada necesita \(E[u\mid X,S=1]=0\). Una condición suficiente es que quedarse en la muestra sea independiente de \(u\) dado \(X\), por ejemplo si se pierden observaciones al azar. Si quedarse depende de \(u\), en general la condición falla y la dirección del sesgo depende de cómo es la selección. Un caso que sí se puede resolver es el del artefacto: si solo se observa a quien tiene \(y\) por encima de un umbral, entre quienes tienen \(x\) bajo solo quedan los de \(u\) alto, y la probabilidad de quedarse aumenta con \(x\). En la muestra que queda, \(u\) baja con \(x\) y la pendiente se aplana.
 
 «Solo los ocupados» de la sesión 2 se parece, pero no es lo mismo: a quien no trabaja no le falta un ingreso bajo, simplemente no tiene ingreso laboral. Si los meses de búsqueda cambian quién consigue trabajo, los ocupados con muchos y con pocos meses no son comparables.
 
-### 5. Malos controles {-}
-
-Es la advertencia de la sesión 3, y no es exactamente una falla de 1.2. Controlar por una variable que el propio \(x\) cambió, como el ascenso que llega gracias a la capacitación, **cambia la pregunta**: la regresión ya no estima el efecto total de \(x\), sino, a lo sumo, el efecto que no pasa por esa variable. Y si esa variable comparte causas no observadas con \(y\), controlar por ella además abre un sesgo nuevo. En los dos casos el coeficiente deja de responder la pregunta que nos interesaba.
+::: {.boxnote}
+**Y los malos controles.** La advertencia de la sesión 3 (controlar por algo que el propio \(x\) cambió) no es una quinta forma de romper 1.2: es un problema distinto, de qué pregunta responde la regresión. Tiene su propia clase más adelante en el curso.
+:::
 
 ::: {.boxvideo}
 **Pruébelo usted.** Elija un escenario y mueva su intensidad. A la izquierda, dónde caen los \(\hat\beta_1\) de 500 muestras; a la derecha, en una sola muestra, los residuos y los errores contra \(x\). Mire qué escenarios mueven el centro del histograma (sesgo), cuál solo hace que el error estándar clásico deje de coincidir con la dispersión simulada, y por qué los residuos nunca se correlacionan con \(x\).
@@ -244,19 +245,19 @@ addEventListener("message", e => {
 ```
 
 ::: {.boxwarning}
-**La pregunta ante cualquier regresión.** ¿Hay algo en \(u\) que se mueva con \(x\)? Si la respuesta es sí, nombre la forma (omitida, dos direcciones, medición, selección o mal control) y diga el signo del sesgo si se puede argumentar. Si no se puede, diga «no se puede determinar». Es la columna «Consecuencia» que vamos a llenar con cada diseño del curso.
+**La pregunta ante cualquier regresión.** ¿Hay algo en \(u\) que se mueva con \(x\)? Si la respuesta es sí, nombre la forma (omitida, dos direcciones, medición o selección) y diga el signo del sesgo si se puede argumentar. Si no se puede, diga «no se puede determinar». Es la columna «Consecuencia» que vamos a llenar con cada diseño del curso.
 :::
 
 ## Ejercicios en clase {-}
 
 ::: {.boxejercicio}
-**En parejas.** Para cada caso diga qué supuesto falla (o «ninguno») y su consecuencia: sesgo (con signo si se puede), fórmula clásica del error estándar equivocada, un modelo que no se puede estimar, o una conclusión sobre otra población. Una línea por caso.
+**En parejas.** Para cada caso diga qué supuesto falla (o «ninguno») y su consecuencia: sesgo (con signo si se puede), fórmula clásica del error estándar equivocada, un modelo que no se puede estimar, o una conclusión sobre otra población. Pregunte por lo que importa para el coeficiente y su error estándar: deje aparte la normalidad (1.5), que con muestras grandes no es el problema. Una línea por caso.
 
-1. Se regresa el empleo a los 12 meses contra los meses de búsqueda, que se preguntan de memoria: se observa \(\tilde x=x+e\), con un error al azar sin relación con \(x\) ni con \(u\).
-2. Las horas trabajadas, la variable \(y\), se digitaron con errores al azar que se suman y no tienen relación con \(x\).
+1. Se regresa el empleo a los 12 meses contra los meses de búsqueda, que sí afectan el empleo (\(\beta_1\neq0\)). Los meses se preguntan de memoria: se observa \(\tilde x=x+e\), con un error al azar sin relación con \(x\) ni con \(u\).
+2. Las horas trabajadas, la variable \(y\), se digitaron con errores al azar que se suman. Esos errores tienen media cero, la misma varianza para todos, son independientes entre personas y no tienen relación con \(x\) ni con \(u\).
 3. Se incluyen la constante y las dummies de las tres ciudades.
-4. Se estima un MPL de empleo contra meses de búsqueda con errores estándar clásicos. La probabilidad de empleo baja de 0,5 a 0,2 a medida que suben los meses.
-5. 600 personas de 20 barrios. Todas las de un barrio reciben el mismo choque del mercado laboral, que sube o baja el empleo de todo el barrio a la vez, y el programa (\(x\)) se asignó por barrio. Se usan errores estándar clásicos.
+4. Se estima un MPL de empleo contra meses de búsqueda con errores estándar clásicos. El modelo está bien especificado (1.1 a 1.3 se cumplen) y la probabilidad de empleo baja de 0,5 a 0,2 a medida que suben los meses.
+5. 600 personas de 20 barrios. Todas las de un barrio reciben el mismo choque del mercado laboral, que sube o baja el empleo de todo el barrio a la vez. El programa (\(x\)) se sorteó entre barrios. Se usan errores estándar clásicos.
 6. Regresión de la tasa de desempleo municipal contra el número de oficinas de empleo. Las oficinas se asignaron según el desempleo del año anterior, y los choques de desempleo duran varios años.
 7. La encuesta se hizo solo en Bogotá y el informe concluye sobre todo el país.
 8. Un consultor dice que 1.2 se cumple porque los residuos no están correlacionados con \(x\). ¿Qué responde?
@@ -268,10 +269,10 @@ Los supuestos y la predicción de la atenuación se ingresan en la app de clase.
 
 ::: {.boxsuccess}
 - Cinco supuestos, con la numeración de Hayashi; otros libros los nombran distinto. El insesgamiento, \(E[\hat\beta\mid X]=\beta\), usa solo 1.1, 1.2 y 1.3.
-- Con 1.4 además, \(\operatorname{Var}(\hat\beta\mid X)=\sigma^2(X'X)^{-1}\) y MCO es MELI (BLUE): el mejor estimador lineal insesgado. 1.5 da pruebas exactas con muestras pequeñas.
+- Con 1.4 además, \(\operatorname{Var}(\hat\beta\mid X)=\sigma^2(X'X)^{-1}\) y MCO es MELI (BLUE): el mejor estimador lineal insesgado. Con 1.5, las pruebas son exactas con muestras pequeñas.
 - Insesgado quiere decir que acierta en promedio sobre muchas muestras, no en cada una.
-- La exogeneidad falla de cinco formas: variable omitida, causalidad en las dos direcciones, error de medición en \(x\), selección de la muestra y malos controles (que además cambian la pregunta).
-- El error de medición clásico en \(x\) atenúa: \(\tilde\beta_1\xrightarrow{p}\beta_1\,\sigma_x^2/(\sigma_x^2+\sigma_e^2)\). Un error que se suma a \(y\) no sesga; solo resta precisión.
+- La exogeneidad falla de cuatro formas: variable omitida, causalidad en las dos direcciones, error de medición en \(x\) y selección de la muestra. Los malos controles son otro problema y tienen su propia clase.
+- El error de medición clásico en \(x\) atenúa: \(\tilde\beta_1\xrightarrow{p}\beta_1\,\sigma_x^2/(\sigma_x^2+\sigma_e^2)\). Un error clásico en \(y\) (independiente de \(x\) y de \(u\)) no sesga; solo resta precisión.
 - Los residuos no están correlacionados con las columnas de \(X\) por construcción. Esa correlación no sirve para comprobar 1.2.
 - A qué población se puede extender el resultado no es un supuesto de MCO: es validez externa.
 :::
