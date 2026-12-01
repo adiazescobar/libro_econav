@@ -217,7 +217,7 @@ Y_i=D_i\,Y_i(1)+(1-D_i)\,Y_i(0)=Y_i(0)+D_i\,\tau_i .
 \]</span></p>
 <p>Para quien entró vemos <span class="math inline">\(Y_i(1)\)</span> y nunca <span class="math inline">\(Y_i(0)\)</span>; para quien no entró, al revés. El resultado que falta se llama <strong>contrafactual</strong>. Que no podamos ver los dos para la misma persona es el problema fundamental de la inferencia causal: ningún <span class="math inline">\(\tau_i\)</span> se observa. Lo que sí se puede aspirar a estimar son promedios de <span class="math inline">\(\tau_i\)</span>.</p>
 <div class="boxwarning">
-<p><strong>Un supuesto escondido en la notación (SUTVA).</strong> Escribir <span class="math inline">\(Y_i(1)\)</span> y <span class="math inline">\(Y_i(0)\)</span> supone dos cosas. Primera, que el resultado de <span class="math inline">\(i\)</span> depende solo de su propio tratamiento, no del de los demás: si los capacitados compiten con los no capacitados por las mismas vacantes, el <span class="math inline">\(Y_i(0)\)</span> de un no capacitado cambia según cuántos otros se capacitaron, y la notación deja de tener sentido. Segunda, que hay una sola versión del tratamiento: un curso de tres semanas y uno de seis meses no son el mismo <span class="math inline">\(D=1\)</span>.</p>
+<p><strong>Un supuesto escondido en la notación (SUTVA).</strong> Escribir <span class="math inline">\(Y_i(1)\)</span> y <span class="math inline">\(Y_i(0)\)</span> supone dos cosas. Primera, que el resultado de <span class="math inline">\(i\)</span> depende solo de su propio tratamiento, no del de los demás: si los capacitados compiten con los no capacitados por las mismas vacantes, el <span class="math inline">\(Y_i(0)\)</span> de un no capacitado puede cambiar según cuántos otros se capacitaron, y entonces la notación con dos resultados por persona no basta. Segunda, que hay una sola versión del tratamiento: un curso de tres semanas y uno de seis meses no son el mismo <span class="math inline">\(D=1\)</span>.</p>
 </div>
 </div>
 <div id="los-tres-efectos-promedio" class="section level2 unnumbered hasAnchor">
@@ -332,7 +332,7 @@ E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]
 \]</span></p>
 <p>En el ejemplo, <span class="math inline">\(150+300+\tfrac12(100)=500\)</span>. Es la descomposición de Cunningham (sección 4.1.3). Las dos piezas responden a preguntas distintas. El sesgo de selección compara a las personas <strong>sin</strong> programa; el segundo término aparece porque quienes entran ganan más con el programa que quienes no.</p>
 <div class="boxkey">
-<p><strong>El signo del sesgo de selección se argumenta, no se calcula.</strong> Es positivo si entran quienes igual estarían mejor (los más motivados, los que tienen más contactos). Es negativo si el programa se focaliza en quienes están peor (los de menor ingreso, los que llevan más tiempo buscando). Si no se puede saber quién entra y por qué, la respuesta correcta es «no se puede determinar».</p>
+<p><strong>El signo del sesgo de selección se argumenta, no se calcula.</strong> Es positivo si entran quienes igual estarían mejor (los más motivados, los que tienen más contactos). Es negativo si el programa se focaliza en quienes, sin el programa, seguirían estando peor en el periodo evaluado (por ejemplo, los de menor ingreso, si esa desventaja persiste). Una desventaja inicial que se recupera sola no basta para fijar el signo. Si no se puede saber quién entra y por qué, la respuesta correcta es «no se puede determinar».</p>
 </div>
 </div>
 <div id="la-misma-idea-en-una-regresión" class="section level2 unnumbered hasAnchor">
@@ -349,7 +349,7 @@ E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]&amp;=\tau+\big(E[u_i\mid D_i=1]-E[u_i\mid D_i=
 &amp;\quad+\underbrace{(\text{ATT}-\text{ATE})}_{\text{selección en las ganancias}} .
 \end{aligned}
 \]</span></p>
-<p>Es la misma identidad, escrita con <span class="math inline">\(u\)</span>. Las cuentas no usan ningún supuesto: son identidades. La pendiente poblacional coincide con el ATE si el promedio de <span class="math inline">\(u\)</span> es igual en los dos grupos. Eso es más débil que la exogeneidad 1.2 de la sesión 4, que pide <span class="math inline">\(E[u_i\mid D_i]=0\)</span>; aquí <span class="math inline">\(\alpha=E[Y(0)]\)</span> no tiene por qué ser la constante que estima MCO, y el <span class="math inline">\(u_i\)</span> de la ecuación no es el residuo <span class="math inline">\(\hat u_i\)</span>. Hay <strong>dos razones distintas</strong> para que los promedios de <span class="math inline">\(u\)</span> difieran, y en un caso concreto pueden sumarse o cancelarse:</p>
+<p>Es la misma identidad, escrita con <span class="math inline">\(u\)</span>. Las cuentas no usan ningún supuesto: son identidades. La pendiente poblacional coincide con el ATE si el promedio de <span class="math inline">\(u\)</span> es igual en los dos grupos. Eso es más débil que la exogeneidad 1.2 de la sesión 4, <span class="math inline">\(E[u\mid X]=0\)</span> para toda la matriz <span class="math inline">\(X\)</span> (con muestreo independiente, <span class="math inline">\(E[u_i\mid D_i]=0\)</span>); aquí <span class="math inline">\(\alpha=E[Y(0)]\)</span> no tiene por qué ser la constante que estima MCO, y el <span class="math inline">\(u_i\)</span> de la ecuación no es el residuo <span class="math inline">\(\hat u_i\)</span>. Hay <strong>dos razones distintas</strong> para que los promedios de <span class="math inline">\(u\)</span> difieran, y en un caso concreto pueden sumarse o cancelarse:</p>
 <ol style="list-style-type: decimal">
 <li><strong>Selección en el resultado sin programa.</strong> Quienes entran tienen otro <span class="math inline">\(Y(0)\)</span>. Sesga respecto del ATE y del ATT.</li>
 <li><strong>Selección en las ganancias.</strong> Quienes entran tienen otro <span class="math inline">\(\tau_i\)</span>. No sesga el ATT: cambia qué efecto se está midiendo.</li>
@@ -479,7 +479,7 @@ addEventListener("message", e => {
 <tr class="odd">
 <td>ATU</td>
 <td>Recibir el programa, quienes no lo recibieron</td>
-<td>Ampliar el programa a nuevos participantes</td>
+<td>Dar el mismo tratamiento a todos los que hoy no participan</td>
 </tr>
 <tr class="even">
 <td>ITT</td>

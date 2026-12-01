@@ -47,7 +47,7 @@ Y_i=D_i\,Y_i(1)+(1-D_i)\,Y_i(0)=Y_i(0)+D_i\,\tau_i .
 Para quien entró vemos \(Y_i(1)\) y nunca \(Y_i(0)\); para quien no entró, al revés. El resultado que falta se llama **contrafactual**. Que no podamos ver los dos para la misma persona es el problema fundamental de la inferencia causal: ningún \(\tau_i\) se observa. Lo que sí se puede aspirar a estimar son promedios de \(\tau_i\).
 
 ::: {.boxwarning}
-**Un supuesto escondido en la notación (SUTVA).** Escribir \(Y_i(1)\) y \(Y_i(0)\) supone dos cosas. Primera, que el resultado de \(i\) depende solo de su propio tratamiento, no del de los demás: si los capacitados compiten con los no capacitados por las mismas vacantes, el \(Y_i(0)\) de un no capacitado cambia según cuántos otros se capacitaron, y la notación deja de tener sentido. Segunda, que hay una sola versión del tratamiento: un curso de tres semanas y uno de seis meses no son el mismo \(D=1\).
+**Un supuesto escondido en la notación (SUTVA).** Escribir \(Y_i(1)\) y \(Y_i(0)\) supone dos cosas. Primera, que el resultado de \(i\) depende solo de su propio tratamiento, no del de los demás: si los capacitados compiten con los no capacitados por las mismas vacantes, el \(Y_i(0)\) de un no capacitado puede cambiar según cuántos otros se capacitaron, y entonces la notación con dos resultados por persona no basta. Segunda, que hay una sola versión del tratamiento: un curso de tres semanas y uno de seis meses no son el mismo \(D=1\).
 :::
 
 ## Los tres efectos promedio {-}
@@ -111,7 +111,7 @@ E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]
 En el ejemplo, \(150+300+\tfrac12(100)=500\). Es la descomposición de Cunningham (sección 4.1.3). Las dos piezas responden a preguntas distintas. El sesgo de selección compara a las personas **sin** programa; el segundo término aparece porque quienes entran ganan más con el programa que quienes no.
 
 ::: {.boxkey}
-**El signo del sesgo de selección se argumenta, no se calcula.** Es positivo si entran quienes igual estarían mejor (los más motivados, los que tienen más contactos). Es negativo si el programa se focaliza en quienes están peor (los de menor ingreso, los que llevan más tiempo buscando). Si no se puede saber quién entra y por qué, la respuesta correcta es «no se puede determinar».
+**El signo del sesgo de selección se argumenta, no se calcula.** Es positivo si entran quienes igual estarían mejor (los más motivados, los que tienen más contactos). Es negativo si el programa se focaliza en quienes, sin el programa, seguirían estando peor en el periodo evaluado (por ejemplo, los de menor ingreso, si esa desventaja persiste). Una desventaja inicial que se recupera sola no basta para fijar el signo. Si no se puede saber quién entra y por qué, la respuesta correcta es «no se puede determinar».
 :::
 
 ## La misma idea en una regresión {-}
@@ -132,7 +132,7 @@ E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]&=\tau+\big(E[u_i\mid D_i=1]-E[u_i\mid D_i=0]\b
 \end{aligned}
 \]
 
-Es la misma identidad, escrita con \(u\). Las cuentas no usan ningún supuesto: son identidades. La pendiente poblacional coincide con el ATE si el promedio de \(u\) es igual en los dos grupos. Eso es más débil que la exogeneidad 1.2 de la sesión 4, que pide \(E[u_i\mid D_i]=0\); aquí \(\alpha=E[Y(0)]\) no tiene por qué ser la constante que estima MCO, y el \(u_i\) de la ecuación no es el residuo \(\hat u_i\). Hay **dos razones distintas** para que los promedios de \(u\) difieran, y en un caso concreto pueden sumarse o cancelarse:
+Es la misma identidad, escrita con \(u\). Las cuentas no usan ningún supuesto: son identidades. La pendiente poblacional coincide con el ATE si el promedio de \(u\) es igual en los dos grupos. Eso es más débil que la exogeneidad 1.2 de la sesión 4, \(E[u\mid X]=0\) para toda la matriz \(X\) (con muestreo independiente, \(E[u_i\mid D_i]=0\)); aquí \(\alpha=E[Y(0)]\) no tiene por qué ser la constante que estima MCO, y el \(u_i\) de la ecuación no es el residuo \(\hat u_i\). Hay **dos razones distintas** para que los promedios de \(u\) difieran, y en un caso concreto pueden sumarse o cancelarse:
 
 1. **Selección en el resultado sin programa.** Quienes entran tienen otro \(Y(0)\). Sesga respecto del ATE y del ATT.
 2. **Selección en las ganancias.** Quienes entran tienen otro \(\tau_i\). No sesga el ATT: cambia qué efecto se está midiendo.
@@ -186,7 +186,7 @@ El ATE, el ATT y el ATU no son los únicos. Los que aparecen en el resto del cur
 |---|---|---|
 | ATE | Recibir el programa, toda la población | Sorteo con cumplimiento total (sesión 7) |
 | ATT | Recibir el programa, quienes lo recibieron | DiD, emparejamiento |
-| ATU | Recibir el programa, quienes no lo recibieron | Ampliar el programa a nuevos participantes |
+| ATU | Recibir el programa, quienes no lo recibieron | Dar el mismo tratamiento a todos los que hoy no participan |
 | ITT | **Ofrecer** o asignar el programa (\(Z\)): se compara a quienes se les asignó con quienes no, y cada uno decide si lo usa. Con cumplimiento total coincide con el efecto de recibirlo | Sorteo (sesiones 7 a 9) |
 | LATE | Recibir el programa, los **cumplidores**: quienes lo toman si se les ofrece y no si no | Sorteo con incumplimiento (sesión 9), variables instrumentales |
 | Efecto local | Recibir el programa, quienes están justo en el corte de una regla; si no todos cumplen la regla, los cumplidores en el corte | Regresión discontinua nítida o difusa |
