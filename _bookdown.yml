@@ -14,3 +14,4 @@ rmd_files:
   - F3-RegresionMultiple.Rmd  # Fundamentos s3: regresión múltiple y sesgo por variable omitida
   - F4-Supuestos.Rmd         # Fundamentos s4: supuestos e insesgamiento
   - F5-ErroresEstandar.Rmd   # Fundamentos s5: errores estándar clásicos, robustos y agrupados
+  - F6-ResultadosPotenciales.Rmd  # Fundamentos s6: resultados potenciales, identidad y ficha de la pregunta

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Sesión 6 Resultados potenciales: cuándo una regresión es un efecto | Econometría Avanzada</title>
+  <meta name="description" content="Sesión 6 Resultados potenciales: cuándo una regresión es un efecto | Econometría Avanzada" />
+  <meta name="generator" content="bookdown 0.44 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Sesión 6 Resultados potenciales: cuándo una regresión es un efecto | Econometría Avanzada" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sesión 6 Resultados potenciales: cuándo una regresión es un efecto | Econometría Avanzada" />
+  
+  
+  
+
+<meta name="author" content="Ana María Díaz" />
+
+
+<meta name="date" content="2026-12-01" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="errores-estandar.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="marca-libro"><a href="./"><span class="t">Econometría Avanzada</span><span class="s">Pontificia Universidad Javeriana</span></a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-usar-este-libro"><i class="fa fa-check"></i>Cómo usar este libro</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html"><i class="fa fa-check"></i>Prueba de entrada</a>
+<ul>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#antes-de-comenzar"><i class="fa fa-check"></i>Antes de comenzar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#puntaje-autom%C3%A1tico"><i class="fa fa-check"></i>Puntaje (automático)</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#recursos-para-repasar"><i class="fa fa-check"></i>Recursos para Repasar</a></li>
+</ul></li>
+<li class="part"><span><b>I Fundamentos</b></span></li>
+<li class="chapter" data-level="1" data-path="mco-simple.html"><a href="mco-simple.html"><i class="fa fa-check"></i><b>1</b> La regresión simple y cómo se encuentra MCO</a>
+<ul>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#objetivos-y-lecturas"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#la-pregunta-y-el-modelo"><i class="fa fa-check"></i>La pregunta y el modelo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-se-encuentra-la-recta.-m%C3%ADnimos-cuadrados"><i class="fa fa-check"></i>Cómo se encuentra la recta. Mínimos cuadrados</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#a-mano-con-cinco-personas"><i class="fa fa-check"></i>A mano con cinco personas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cu%C3%A1nto-explica-la-recta.-el-r2"><i class="fa fa-check"></i>Cuánto explica la recta. El <span class="math inline">\(R^2\)</span></a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#leer-la-salida-de-stata"><i class="fa fa-check"></i>Leer la salida de Stata</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#ejercicio-en-clase"><i class="fa fa-check"></i>Ejercicio en clase</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#lo-esencial"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="formas-funcionales.html"><a href="formas-funcionales.html"><i class="fa fa-check"></i><b>2</b> Leer cada forma de regresión</a>
+<ul>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#objetivos-y-lecturas-1"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-m%C3%A9todo-de-todo-el-cap%C3%ADtulo"><i class="fa fa-check"></i>El método de todo el capítulo</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#una-variable-dummy"><i class="fa fa-check"></i>1. Una variable dummy</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#resultado-binario.-el-modelo-de-probabilidad-lineal"><i class="fa fa-check"></i>2. Resultado binario. El modelo de probabilidad lineal</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#una-variable-con-varias-categor%C3%ADas"><i class="fa fa-check"></i>3. Una variable con varias categorías</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#logaritmos"><i class="fa fa-check"></i>4. Logaritmos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-t%C3%A9rmino-cuadr%C3%A1tico"><i class="fa fa-check"></i>5. Un término cuadrático</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#interacciones"><i class="fa fa-check"></i>6. Interacciones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#resumen-qu%C3%A9-es-beta-en-cada-forma"><i class="fa fa-check"></i>Resumen: qué es <span class="math inline">\(\beta\)</span> en cada forma</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#ejercicios-en-clase"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#lo-esencial-1"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="regresion-multiple.html"><a href="regresion-multiple.html"><i class="fa fa-check"></i><b>3</b> Regresión múltiple y sesgo por variable omitida</a>
+<ul>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#objetivos-y-lecturas-2"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#la-pregunta"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-f%C3%B3rmula-escrita-con-matrices"><i class="fa fa-check"></i>La misma fórmula, escrita con matrices</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#con-dos-regresores-misma-f%C3%B3rmula-una-columna-m%C3%A1s"><i class="fa fa-check"></i>Con dos regresores: misma fórmula, una columna más</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#el-sesgo-por-variable-omitida"><i class="fa fa-check"></i>El sesgo por variable omitida</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#ejercicios-en-clase-1"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#lo-esencial-2"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="supuestos.html"><a href="supuestos.html"><i class="fa fa-check"></i><b>4</b> Los supuestos de MCO y qué pasa cuando fallan</a>
+<ul>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#objetivos-y-lecturas-3"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-pregunta-1"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#los-cinco-supuestos"><i class="fa fa-check"></i>Los cinco supuestos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#mco-es-insesgado.-qu%C3%A9-supuestos-usa-la-demostraci%C3%B3n"><i class="fa fa-check"></i>MCO es insesgado. Qué supuestos usa la demostración</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-varianza-de-hatbeta-y-el-teorema-de-gaussmarkov"><i class="fa fa-check"></i>La varianza de <span class="math inline">\(\hat\beta\)</span> y el teorema de Gauss–Markov</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-pasa-cuando-falla-cada-supuesto"><i class="fa fa-check"></i>Qué pasa cuando falla cada supuesto</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#las-cuatro-formas-en-que-falla-la-exogeneidad"><i class="fa fa-check"></i>Las cuatro formas en que falla la exogeneidad</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#ejercicios-en-clase-2"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#lo-esencial-3"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="errores-estandar.html"><a href="errores-estandar.html"><i class="fa fa-check"></i><b>5</b> Errores estándar: clásicos, robustos y agrupados</a>
+<ul>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#objetivos-y-lecturas-4"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#la-pregunta-2"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#error-est%C3%A1ndar-no-es-desviaci%C3%B3n-est%C3%A1ndar"><i class="fa fa-check"></i>Error estándar no es desviación estándar</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#estimar-sigma2"><i class="fa fa-check"></i>Estimar <span class="math inline">\(\sigma^2\)</span></a></li>
+<li class="chapter" data-level="" data-path=""><a href="#del-error-est%C3%A1ndar-al-t-al-valor-p-y-al-intervalo"><i class="fa fa-check"></i>Del error estándar al <span class="math inline">\(t\)</span>, al valor <span class="math inline">\(p\)</span> y al intervalo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cuando-falla-1.4-el-s%C3%A1ndwich"><i class="fa fa-check"></i>Cuando falla 1.4: el sándwich</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-simulaci%C3%B3n-40-barrios"><i class="fa fa-check"></i>La simulación: 40 barrios</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-error-est%C3%A1ndar-usar"><i class="fa fa-check"></i>Qué error estándar usar</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#ejercicios-en-clase-3"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#lo-esencial-4"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="resultados-potenciales.html"><a href="resultados-potenciales.html"><i class="fa fa-check"></i><b>6</b> Resultados potenciales: cuándo una regresión es un efecto</a>
+<ul>
+<li class="chapter" data-level="" data-path="resultados-potenciales.html"><a href="resultados-potenciales.html#objetivos-y-lecturas-5"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="resultados-potenciales.html"><a href="resultados-potenciales.html#la-pregunta-3"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="resultados-potenciales.html"><a href="resultados-potenciales.html#dos-resultados-por-persona"><i class="fa fa-check"></i>Dos resultados por persona</a></li>
+<li class="chapter" data-level="" data-path="resultados-potenciales.html"><a href="resultados-potenciales.html#los-tres-efectos-promedio"><i class="fa fa-check"></i>Los tres efectos promedio</a></li>
+<li class="chapter" data-level="" data-path="resultados-potenciales.html"><a href="resultados-potenciales.html#a-mano-con-seis-personas"><i class="fa fa-check"></i>A mano con seis personas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-identidad-diferencia-de-medias-att-sesgo-de-selecci%C3%B3n"><i class="fa fa-check"></i>La identidad: diferencia de medias = ATT + sesgo de selección</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-idea-en-una-regresi%C3%B3n"><i class="fa fa-check"></i>La misma idea en una regresión</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#m%C3%A1s-par%C3%A1metros-para-m%C3%A1s-preguntas"><i class="fa fa-check"></i>Más parámetros para más preguntas</a></li>
+<li class="chapter" data-level="" data-path="resultados-potenciales.html"><a href="resultados-potenciales.html#la-ficha-de-la-pregunta"><i class="fa fa-check"></i>La ficha de la pregunta</a></li>
+<li class="chapter" data-level="" data-path="resultados-potenciales.html"><a href="resultados-potenciales.html#las-cuatro-preguntas-del-curso"><i class="fa fa-check"></i>Las cuatro preguntas del curso</a></li>
+<li class="chapter" data-level="" data-path="resultados-potenciales.html"><a href="resultados-potenciales.html#ejercicios-en-clase-4"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="resultados-potenciales.html"><a href="resultados-potenciales.html#lo-esencial-5"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="divider"></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Econometría Avanzada</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="resultados-potenciales" class="section level1 hasAnchor" number="6">
+<h1><span class="header-section-number">Sesión 6</span> Resultados potenciales: cuándo una regresión es un efecto<a href="resultados-potenciales.html#resultados-potenciales" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="objetivos-y-lecturas-5" class="section level2 unnumbered hasAnchor">
+<h2>Objetivos y lecturas<a href="resultados-potenciales.html#objetivos-y-lecturas-5" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Al terminar esta clase usted escribe un efecto causal con resultados potenciales, distingue el efecto promedio (ATE), el efecto sobre los tratados (ATT) y sobre los no tratados (ATU), y demuestra que la diferencia de medias entre participantes y no participantes es el ATT más un sesgo de selección. Traduce esa identidad a la regresión <span class="math inline">\(Y_i=\alpha+\tau D_i+u_i\)</span>: sabe qué hay dentro de <span class="math inline">\(u_i\)</span> y por qué hay dos razones distintas para que <span class="math inline">\(u\)</span> y <span class="math inline">\(D\)</span> se muevan juntos. Antes de mirar cualquier estimación, llena la ficha de la pregunta: qué decisión se quiere informar y qué parámetro pide esa decisión.</p>
+<div class="boxinfo">
+<p><strong>Lecturas</strong></p>
+<ul>
+<li><a href="https://mixtape-1ed.netlify.app/04-potential_outcomes">Cunningham — capítulo 4: Potential Outcomes Causal Model</a>, secciones 4.1.1 a 4.1.5.</li>
+<li>Angrist y Pischke, <em>Mastering ’Metrics</em>, capítulo 1.</li>
+<li>Lundberg, Johnson y Stewart (2021), «What Is Your Estimand? Defining the Target Quantity Connects Statistical Evidence to Theory», <em>American Sociological Review</em> 86(3): 532–565.</li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Reproducir este capítulo.</strong> Base simulada de 2.000 inscritos con los dos resultados de cada persona: <a href="dofile/F6_resultados_potenciales/F6_inscritos.csv">CSV</a>, código en <a href="dofile/F6_resultados_potenciales/F6_datos_y_salidas.do">Stata</a>, <a href="dofile/F6_resultados_potenciales/F6_resultados_potenciales.R">R</a> o <a href="dofile/F6_resultados_potenciales/F6_resultados_potenciales.py">Python</a>. Los tres dan las mismas cifras. Es opcional: en clase no se usa computador.</p>
+</div>
+</div>
+<div id="la-pregunta-3" class="section level2 unnumbered hasAnchor">
+<h2>La pregunta<a href="resultados-potenciales.html#la-pregunta-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Un programa de capacitación está abierto a los inscritos en la oficina de empleo, y cada uno decide si entra. Un año después, quienes entraron ganan en promedio 942 mil pesos al mes y quienes no entraron, 644 mil.</p>
+<pre><code>. reg y d
+           y | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   297.7817   8.975637    33.18   0.000     280.1791    315.3843
+       _cons |   644.4723   6.308539   102.16   0.000     632.1003    656.8443</code></pre>
+<p>De la sesión 2 sabemos que el coeficiente de una dummy es una diferencia de medias, y de la sesión 5, que está estimado con precisión. ¿Es el efecto del programa? Para contestar hace falta decir qué es un efecto. Esta sesión lo define, muestra qué parte de los 298 mil pesos es efecto y qué parte no, y conecta todo con lo que ya sabemos de la regresión.</p>
+</div>
+<div id="dos-resultados-por-persona" class="section level2 unnumbered hasAnchor">
+<h2>Dos resultados por persona<a href="resultados-potenciales.html#dos-resultados-por-persona" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Cada persona <span class="math inline">\(i\)</span> tiene dos resultados posibles: <span class="math inline">\(Y_i(1)\)</span>, su ingreso si entra al programa, y <span class="math inline">\(Y_i(0)\)</span>, su ingreso si no entra. Son los <strong>resultados potenciales</strong>. El efecto del programa para esa persona es</p>
+<p><span class="math display">\[
+\tau_i=Y_i(1)-Y_i(0).
+\]</span></p>
+<p>Con <span class="math inline">\(D_i=1\)</span> si la persona entra y <span class="math inline">\(D_i=0\)</span> si no, lo que se observa es uno solo de los dos:</p>
+<p><span class="math display">\[
+Y_i=D_i\,Y_i(1)+(1-D_i)\,Y_i(0)=Y_i(0)+D_i\,\tau_i .
+\]</span></p>
+<p>Para quien entró vemos <span class="math inline">\(Y_i(1)\)</span> y nunca <span class="math inline">\(Y_i(0)\)</span>; para quien no entró, al revés. El resultado que falta se llama <strong>contrafactual</strong>. Que no podamos ver los dos para la misma persona es el problema fundamental de la inferencia causal: ningún <span class="math inline">\(\tau_i\)</span> se observa. Lo que sí se puede aspirar a estimar son promedios de <span class="math inline">\(\tau_i\)</span>.</p>
+<div class="boxwarning">
+<p><strong>Un supuesto escondido en la notación (SUTVA).</strong> Escribir <span class="math inline">\(Y_i(1)\)</span> y <span class="math inline">\(Y_i(0)\)</span> supone dos cosas. Primera, que el resultado de <span class="math inline">\(i\)</span> depende solo de su propio tratamiento, no del de los demás: si los capacitados compiten con los no capacitados por las mismas vacantes, el <span class="math inline">\(Y_i(0)\)</span> de un no capacitado cambia según cuántos otros se capacitaron, y la notación deja de tener sentido. Segunda, que hay una sola versión del tratamiento: un curso de tres semanas y uno de seis meses no son el mismo <span class="math inline">\(D=1\)</span>.</p>
+</div>
+</div>
+<div id="los-tres-efectos-promedio" class="section level2 unnumbered hasAnchor">
+<h2>Los tres efectos promedio<a href="resultados-potenciales.html#los-tres-efectos-promedio" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span class="math display">\[
+\begin{aligned}
+\text{ATE}&amp;=E[\tau_i]=E[Y_i(1)-Y_i(0)] &amp;&amp;\text{efecto promedio en toda la población}\\
+\text{ATT}&amp;=E[\tau_i\mid D_i=1] &amp;&amp;\text{efecto promedio en quienes entraron}\\
+\text{ATU}&amp;=E[\tau_i\mid D_i=0] &amp;&amp;\text{efecto promedio en quienes no entraron}
+\end{aligned}
+\]</span></p>
+<p>Si <span class="math inline">\(p\)</span> es la proporción que entra, el ATE es el promedio ponderado de los otros dos:</p>
+<p><span class="math display">\[
+\text{ATE}=p\,\text{ATT}+(1-p)\,\text{ATU}.
+\]</span></p>
+<p>Los tres coinciden solo si el efecto es igual para todos, o si quienes entran no ganan ni más ni menos que quienes no entran. Si entran los que más ganan, <span class="math inline">\(\text{ATT}&gt;\text{ATE}&gt;\text{ATU}\)</span>.</p>
+</div>
+<div id="a-mano-con-seis-personas" class="section level2 unnumbered hasAnchor">
+<h2>A mano con seis personas<a href="resultados-potenciales.html#a-mano-con-seis-personas" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Solo en un ejemplo inventado podemos ver las dos columnas. Ingreso mensual en miles de pesos; los números en gris son los que en la vida real no se observan.</p>
+<table style="width:100%;">
+<colgroup>
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="center"><span class="math inline">\(i\)</span></th>
+<th align="center"><span class="math inline">\(Y_i(0)\)</span></th>
+<th align="center"><span class="math inline">\(Y_i(1)\)</span></th>
+<th align="center"><span class="math inline">\(\tau_i\)</span></th>
+<th align="center"><span class="math inline">\(D_i\)</span></th>
+<th align="center">Se observa <span class="math inline">\(Y_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center">1</td>
+<td align="center"><span style="color:#8a8aa3">800</span></td>
+<td align="center">1.000</td>
+<td align="center"><span style="color:#8a8aa3">200</span></td>
+<td align="center">1</td>
+<td align="center">1.000</td>
+</tr>
+<tr class="even">
+<td align="center">2</td>
+<td align="center"><span style="color:#8a8aa3">900</span></td>
+<td align="center">1.050</td>
+<td align="center"><span style="color:#8a8aa3">150</span></td>
+<td align="center">1</td>
+<td align="center">1.050</td>
+</tr>
+<tr class="odd">
+<td align="center">3</td>
+<td align="center"><span style="color:#8a8aa3">700</span></td>
+<td align="center">950</td>
+<td align="center"><span style="color:#8a8aa3">250</span></td>
+<td align="center">1</td>
+<td align="center">950</td>
+</tr>
+<tr class="even">
+<td align="center">4</td>
+<td align="center">500</td>
+<td align="center"><span style="color:#8a8aa3">600</span></td>
+<td align="center"><span style="color:#8a8aa3">100</span></td>
+<td align="center">0</td>
+<td align="center">500</td>
+</tr>
+<tr class="odd">
+<td align="center">5</td>
+<td align="center">600</td>
+<td align="center"><span style="color:#8a8aa3">650</span></td>
+<td align="center"><span style="color:#8a8aa3">50</span></td>
+<td align="center">0</td>
+<td align="center">600</td>
+</tr>
+<tr class="even">
+<td align="center">6</td>
+<td align="center">400</td>
+<td align="center"><span style="color:#8a8aa3">550</span></td>
+<td align="center"><span style="color:#8a8aa3">150</span></td>
+<td align="center">0</td>
+<td align="center">400</td>
+</tr>
+</tbody>
+</table>
+<p>Con todas las columnas, <span class="math inline">\(\text{ATE}=900/6=150\)</span>, <span class="math inline">\(\text{ATT}=600/3=200\)</span> y <span class="math inline">\(\text{ATU}=300/3=100\)</span>; con <span class="math inline">\(p=1/2\)</span>, <span class="math inline">\(\tfrac12(200)+\tfrac12(100)=150\)</span>. Con lo que se observa, la diferencia de medias es <span class="math inline">\(1.000-500=500\)</span>: más del triple del ATE. ¿De dónde salen los otros 350?</p>
+</div>
+<div id="la-identidad-diferencia-de-medias-att-sesgo-de-selección" class="section level2 unnumbered hasAnchor">
+<h2>La identidad: diferencia de medias = ATT + sesgo de selección<a href="#la-identidad-diferencia-de-medias-att-sesgo-de-selecci%C3%B3n" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>La diferencia de medias usa <span class="math inline">\(Y(1)\)</span> de los tratados y <span class="math inline">\(Y(0)\)</span> de los no tratados. Sumamos y restamos <span class="math inline">\(E[Y_i(0)\mid D_i=1]\)</span>, el ingreso que habrían tenido los tratados sin el programa:</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]\\
+&amp;\quad=E[Y_i(1)\mid D_i=1]-E[Y_i(0)\mid D_i=1]+E[Y_i(0)\mid D_i=1]-E[Y_i(0)\mid D_i=0]\\
+&amp;\quad=\underbrace{E[Y_i(1)-Y_i(0)\mid D_i=1]}_{\text{ATT}}
++\underbrace{E[Y_i(0)\mid D_i=1]-E[Y_i(0)\mid D_i=0]}_{\text{sesgo de selección}} .
+\end{aligned}
+\]</span></p>
+<p>El <strong>sesgo de selección</strong> es cuánto se habrían diferenciado los dos grupos <em>sin</em> el programa. En el ejemplo, <span class="math inline">\(E[Y(0)\mid D=1]=800\)</span> y <span class="math inline">\(E[Y(0)\mid D=0]=500\)</span>, así que el sesgo es 300 y <span class="math inline">\(500=200+300\)</span>. No es un error de cálculo ni desaparece con más datos: es una diferencia entre las personas que entran y las que no.</p>
+<p><strong>Con el ATE.</strong> Como <span class="math inline">\(\text{ATT}-\text{ATE}=\text{ATT}-p\,\text{ATT}-(1-p)\,\text{ATU}=(1-p)(\text{ATT}-\text{ATU})\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]
+={}&amp;\text{ATE}+\underbrace{E[Y_i(0)\mid D_i=1]-E[Y_i(0)\mid D_i=0]}_{\text{sesgo de selección}}\\
+&amp;+\underbrace{(1-p)(\text{ATT}-\text{ATU})}_{\text{sesgo por efectos heterogéneos}} .
+\end{aligned}
+\]</span></p>
+<p>En el ejemplo, <span class="math inline">\(150+300+\tfrac12(100)=500\)</span>. Es la descomposición de Cunningham (sección 4.1.3). Las dos piezas responden a preguntas distintas. El sesgo de selección compara a las personas <strong>sin</strong> programa; el segundo término aparece porque quienes entran ganan más con el programa que quienes no.</p>
+<div class="boxkey">
+<p><strong>El signo del sesgo de selección se argumenta, no se calcula.</strong> Es positivo si entran quienes igual estarían mejor (los más motivados, los que tienen más contactos). Es negativo si el programa se focaliza en quienes están peor (los de menor ingreso, los que llevan más tiempo buscando). Si no se puede saber quién entra y por qué, la respuesta correcta es «no se puede determinar».</p>
+</div>
+</div>
+<div id="la-misma-idea-en-una-regresión" class="section level2 unnumbered hasAnchor">
+<h2>La misma idea en una regresión<a href="#la-misma-idea-en-una-regresi%C3%B3n" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>De <span class="math inline">\(Y_i=Y_i(0)+D_i\tau_i\)</span>, sumando y restando <span class="math inline">\(E[Y_i(0)]\)</span> y <span class="math inline">\(\tau\equiv\text{ATE}\)</span>:</p>
+<p><span class="math display">\[
+Y_i=\underbrace{E[Y_i(0)]}_{\alpha}+\tau D_i+\underbrace{\big[Y_i(0)-E[Y_i(0)]\big]+D_i(\tau_i-\tau)}_{u_i} .
+\]</span></p>
+<p>Es una regresión con una dummy, y el error tiene dos piezas: lo que distingue a cada persona <strong>sin</strong> el programa, y, para quien entra, cuánto se aparta su efecto del promedio. MCO de <span class="math inline">\(Y\)</span> contra <span class="math inline">\(D\)</span> da exactamente la diferencia de medias de la muestra (sesión 2). En la población, la diferencia de medias de <span class="math inline">\(\alpha+\tau D_i+u_i\)</span> es</p>
+<p><span class="math display">\[
+\begin{aligned}
+E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]&amp;=\tau+\big(E[u_i\mid D_i=1]-E[u_i\mid D_i=0]\big)\\
+&amp;=\text{ATE}+\underbrace{E[Y_i(0)\mid D_i=1]-E[Y_i(0)\mid D_i=0]}_{\text{sesgo de selección}}\\
+&amp;\quad+\underbrace{(\text{ATT}-\text{ATE})}_{\text{selección en las ganancias}} .
+\end{aligned}
+\]</span></p>
+<p>Es la misma identidad, escrita con <span class="math inline">\(u\)</span>. En el lenguaje de la sesión 4: la regresión estima el ATE si el promedio de <span class="math inline">\(u\)</span> es igual en los dos grupos, y hay <strong>dos razones distintas</strong> para que no lo sea.</p>
+<ol style="list-style-type: decimal">
+<li><strong>Selección en el resultado sin programa.</strong> Quienes entran tienen otro <span class="math inline">\(Y(0)\)</span>. Sesga respecto del ATE y del ATT.</li>
+<li><strong>Selección en las ganancias.</strong> Quienes entran tienen otro <span class="math inline">\(\tau_i\)</span>. No sesga el ATT: cambia qué efecto se está midiendo.</li>
+</ol>
+<p><strong>Con las seis personas.</strong> <span class="math inline">\(E[Y(0)]=650\)</span> y <span class="math inline">\(\tau=150\)</span>, así que <span class="math inline">\(u_i=(Y_i(0)-650)+D_i(\tau_i-150)\)</span>:</p>
+<table>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(i\)</span></th>
+<th align="center">1</th>
+<th align="center">2</th>
+<th align="center">3</th>
+<th align="center">4</th>
+<th align="center">5</th>
+<th align="center">6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(Y_i(0)-650\)</span></td>
+<td align="center">150</td>
+<td align="center">250</td>
+<td align="center">50</td>
+<td align="center">−150</td>
+<td align="center">−50</td>
+<td align="center">−250</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(D_i(\tau_i-150)\)</span></td>
+<td align="center">50</td>
+<td align="center">0</td>
+<td align="center">100</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">0</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(u_i\)</span></td>
+<td align="center">200</td>
+<td align="center">250</td>
+<td align="center">150</td>
+<td align="center">−150</td>
+<td align="center">−50</td>
+<td align="center">−250</td>
+</tr>
+</tbody>
+</table>
+<p>El promedio de <span class="math inline">\(u\)</span> es 200 entre los tratados y −150 entre los no tratados: una diferencia de 350, que son los 300 de selección más los 50 de <span class="math inline">\(\text{ATT}-\text{ATE}\)</span>. Por eso <span class="math inline">\(\hat\beta=150+350=500\)</span>.</p>
+<p><strong>Con la simulación.</strong> En la base de 2.000 inscritos, la motivación sube el ingreso sin el programa y también lo que se gana con él, y los más motivados entran más. Como es una simulación, conocemos los dos resultados de cada persona:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th align="center">Miles de pesos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diferencia de medias (<span class="math inline">\(\hat\beta\)</span> de <code>reg y d</code>)</td>
+<td align="center">297,78</td>
+</tr>
+<tr class="even">
+<td>ATE</td>
+<td align="center">148,86</td>
+</tr>
+<tr class="odd">
+<td>Sesgo de selección</td>
+<td align="center">116,87</td>
+</tr>
+<tr class="even">
+<td>Sesgo por efectos heterogéneos, <span class="math inline">\((1-p)(\text{ATT}-\text{ATU})\)</span>, con <span class="math inline">\(p=0{,}494\)</span></td>
+<td align="center">32,05</td>
+</tr>
+<tr class="odd">
+<td>ATT · ATU</td>
+<td align="center">180,91 · 117,57</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(148{,}86+116{,}87+32{,}05=297{,}78\)</span>, y también <span class="math inline">\(180{,}91+116{,}87=297{,}78\)</span>. La identidad es exacta con promedios de la muestra, no solo en la población. El error estándar de 9 de la salida es pequeño: el problema no es de precisión. Un intervalo muy estrecho alrededor de 298 sigue lejos de 149.</p>
+<p><strong>Si el programa se hubiera sorteado.</strong> Con un sorteo, quién entra no depende de <span class="math inline">\(Y(0)\)</span> ni de <span class="math inline">\(\tau_i\)</span>: los dos grupos tienen en promedio el mismo <span class="math inline">\(Y(0)\)</span> y el mismo efecto, el sesgo de selección es cero en promedio y <span class="math inline">\(\text{ATT}=\text{ATU}=\text{ATE}\)</span>. En la simulación, sorteando el programa entre las mismas 2.000 personas, <code>reg y_sorteo z</code> da 140,4, cerca del ATE de 148,9; la distancia es azar de la muestra (el error estándar es 9,6). Por qué funciona el sorteo y qué lo rompe es la sesión 7.</p>
+<div class="boxvideo">
+<p><strong>Pruébelo usted.</strong> Cada punto es una persona, con sus dos resultados. Mueva cuánto depende la decisión de entrar del ingreso sin programa y cuánto de la ganancia, y mire cómo se separan la diferencia de medias, el ATT y el ATE. Encienda «Ver lo que no se ve» para mostrar los contrafactuales, y pruebe «Sorteo».</p>
+</div>
+<iframe class="artefacto" src="artefactos/s6-potenciales.html" title="Lo que no se ve" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s6-potenciales.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+</div>
+<div id="más-parámetros-para-más-preguntas" class="section level2 unnumbered hasAnchor">
+<h2>Más parámetros para más preguntas<a href="#m%C3%A1s-par%C3%A1metros-para-m%C3%A1s-preguntas" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>El ATE, el ATT y el ATU no son los únicos. Los que aparecen en el resto del curso:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parámetro</th>
+<th>Efecto de qué, para quién</th>
+<th>Dónde aparece</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ATE</td>
+<td>Recibir el programa, toda la población</td>
+<td>Sorteo con cumplimiento total</td>
+</tr>
+<tr class="even">
+<td>ATT</td>
+<td>Recibir el programa, quienes lo recibieron</td>
+<td>DiD, emparejamiento</td>
+</tr>
+<tr class="odd">
+<td>ATU</td>
+<td>Recibir el programa, quienes no lo recibieron</td>
+<td>Ampliar el programa a nuevos participantes</td>
+</tr>
+<tr class="even">
+<td>ITT</td>
+<td><strong>Ofrecer</strong> el programa (<span class="math inline">\(Z\)</span>): se compara a quienes se les ofreció con quienes no, y cada uno decide si lo usa</td>
+<td>Sorteo con incumplimiento (sesión 9)</td>
+</tr>
+<tr class="odd">
+<td>LATE</td>
+<td>Recibir el programa, los <strong>cumplidores</strong>: quienes lo toman si se les ofrece y no si no</td>
+<td>Sorteo con incumplimiento, variables instrumentales</td>
+</tr>
+<tr class="even">
+<td>Efecto local</td>
+<td>Recibir el programa, quienes están justo en el corte de una regla</td>
+<td>Regresión discontinua</td>
+</tr>
+</tbody>
+</table>
+<p>Cada uno responde una pregunta distinta. Ninguno es «el» efecto.</p>
+</div>
+<div id="la-ficha-de-la-pregunta" class="section level2 unnumbered hasAnchor">
+<h2>La ficha de la pregunta<a href="resultados-potenciales.html#la-ficha-de-la-pregunta" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Antes de mirar una estimación, y antes de preguntarse si está sesgada, hay que saber qué tendría que estimar. La ficha tiene cinco casillas fijas.</p>
+<div class="boxkey">
+<p><strong>Ficha de la pregunta</strong></p>
+<ol style="list-style-type: decimal">
+<li><strong>Decisión que se quiere informar.</strong> ¿Qué va a hacer alguien con el número?</li>
+<li><strong>Para quién.</strong> ¿A qué población se aplicaría la decisión?</li>
+<li><strong>Frente a qué alternativa.</strong> ¿Qué pasa con esas personas si no se hace? El contrafactual.</li>
+<li><strong>Resultado y horizonte.</strong> ¿Qué se mide y cuánto tiempo después?</li>
+<li><strong>Parámetro.</strong> ATE, ATT, ATU, ITT, LATE o efecto local.</li>
+</ol>
+</div>
+<p><strong>Ejemplo.</strong> La alcaldía quiere decidir si amplía la capacitación a los inscritos que hoy no entran.</p>
+<ol style="list-style-type: decimal">
+<li>Decisión: ampliar o no el programa.</li>
+<li>Para quién: los inscritos que hoy no participan.</li>
+<li>Alternativa: seguir sin capacitación.</li>
+<li>Resultado: ingreso mensual a un año.</li>
+<li>Parámetro: el <strong>ATU</strong>, el efecto en quienes hoy no entran.</li>
+</ol>
+<p>Si el informe reporta el ATT (181 en la simulación) para esa decisión, promete más de lo que daría la ampliación (118), aunque el ATT estuviera estimado sin sesgo. Ese es un <strong>desajuste entre la pregunta y el parámetro</strong>: un estudio puede estar bien hecho y aun así responder otra pregunta. Además, a quien hoy no entra habría que convencerlo u obligarlo, y entonces el tratamiento ya no es el mismo.</p>
+</div>
+<div id="las-cuatro-preguntas-del-curso" class="section level2 unnumbered hasAnchor">
+<h2>Las cuatro preguntas del curso<a href="resultados-potenciales.html#las-cuatro-preguntas-del-curso" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Con la ficha llena, cada diseño del curso se revisa con las mismas cuatro preguntas. Las dos primeras salen de esta sesión; la tercera, de la selección de la muestra (sesión 4); la cuarta, de los errores estándar (sesión 5).</p>
+<ol style="list-style-type: decimal">
+<li><strong>¿La comparación es justa?</strong> ¿Los dos grupos habrían tenido el mismo <span class="math inline">\(Y(0)\)</span>, o la misma evolución de <span class="math inline">\(Y(0)\)</span>?</li>
+<li><strong>¿Qué promedio de efectos estima <span class="math inline">\(\hat\beta\)</span>?</strong> ¿Para quién vale, y es el que pide la ficha?</li>
+<li><strong>¿La muestra es la que usted cree?</strong> ¿Quiénes entraron realmente a la estimación?</li>
+<li><strong>¿La incertidumbre es creíble?</strong> ¿El error estándar responde a cómo se asignó el programa?</li>
+</ol>
+</div>
+<div id="ejercicios-en-clase-4" class="section level2 unnumbered hasAnchor">
+<h2>Ejercicios en clase<a href="resultados-potenciales.html#ejercicios-en-clase-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxejercicio">
+<p><strong>En parejas.</strong> Ingreso mensual en cientos de miles de pesos.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="center"><span class="math inline">\(i\)</span></th>
+<th align="center"><span class="math inline">\(Y_i(0)\)</span></th>
+<th align="center"><span class="math inline">\(Y_i(1)\)</span></th>
+<th align="center"><span class="math inline">\(D_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center">1</td>
+<td align="center">10</td>
+<td align="center">14</td>
+<td align="center">1</td>
+</tr>
+<tr class="even">
+<td align="center">2</td>
+<td align="center">8</td>
+<td align="center">10</td>
+<td align="center">1</td>
+</tr>
+<tr class="odd">
+<td align="center">3</td>
+<td align="center">6</td>
+<td align="center">7</td>
+<td align="center">0</td>
+</tr>
+<tr class="even">
+<td align="center">4</td>
+<td align="center">4</td>
+<td align="center">7</td>
+<td align="center">0</td>
+</tr>
+</tbody>
+</table>
+<ol style="list-style-type: decimal">
+<li>Calcule el ATE, el ATT y el ATU.</li>
+<li>Calcule la diferencia de medias que vería un analista (solo con lo observado) y el sesgo de selección. Compruebe que diferencia = ATT + sesgo.</li>
+<li>Compruebe la descomposición ATE + sesgo de selección + <span class="math inline">\((1-p)(\text{ATT}-\text{ATU})\)</span>.</li>
+<li>Un programa de vivienda se entrega primero a los hogares con menor ingreso. Al comparar el ingreso de beneficiarios y no beneficiarios, ¿de qué signo es el sesgo de selección?</li>
+<li>Suponga que quién entra no depende de <span class="math inline">\(Y(0)\)</span>, pero entran los que más ganan con el programa. ¿Qué parámetro estima sin sesgo la diferencia de medias: ATE, ATT o ATU?</li>
+<li>El Ministerio de Trabajo evalúa si hacer obligatoria la capacitación para todos los desempleados. Llene la ficha. El informe disponible compara a quienes se inscribieron voluntariamente con quienes no. Diga qué parámetro pide la decisión y qué problemas tiene la comparación.</li>
+<li>Los capacitados compiten con los no capacitados por las mismas vacantes. ¿Qué supuesto falla y en qué dirección se movería la diferencia de medias?</li>
+</ol>
+<p>Los resultados de los ejercicios 1 y 2 y las respuestas de 4, 5 y 7 se ingresan en la app de clase.</p>
+</div>
+</div>
+<div id="lo-esencial-5" class="section level2 unnumbered hasAnchor">
+<h2>Lo esencial<a href="resultados-potenciales.html#lo-esencial-5" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxsuccess">
+<ul>
+<li>Cada persona tiene dos resultados potenciales, <span class="math inline">\(Y_i(1)\)</span> y <span class="math inline">\(Y_i(0)\)</span>; se observa uno. El efecto individual <span class="math inline">\(\tau_i\)</span> nunca se observa: se estiman promedios.</li>
+<li>ATE para todos, ATT para quienes entraron, ATU para quienes no: <span class="math inline">\(\text{ATE}=p\,\text{ATT}+(1-p)\,\text{ATU}\)</span>.</li>
+<li>Diferencia de medias = ATT + sesgo de selección = ATE + sesgo de selección + <span class="math inline">\((1-p)(\text{ATT}-\text{ATU})\)</span>. El sesgo de selección es la diferencia en <span class="math inline">\(Y(0)\)</span> entre los grupos; su signo se argumenta.</li>
+<li>En la regresión <span class="math inline">\(Y_i=\alpha+\tau D_i+u_i\)</span>, <span class="math inline">\(u_i=[Y_i(0)-E Y(0)]+D_i(\tau_i-\tau)\)</span>. La selección en <span class="math inline">\(Y(0)\)</span> sesga; la selección en las ganancias cambia qué efecto se mide.</li>
+<li>Un error estándar pequeño no arregla un sesgo de selección.</li>
+<li>SUTVA: el resultado de cada uno depende solo de su tratamiento, y hay una sola versión del tratamiento.</li>
+<li>Antes de la estimación, la ficha: decisión, para quién, alternativa, resultado y horizonte, parámetro.</li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Para la sesión 7.</strong> Con un sorteo, quién entra no depende de <span class="math inline">\(Y(0)\)</span> ni de <span class="math inline">\(\tau_i\)</span>. ¿Por qué eso basta para que la diferencia de medias sea el efecto, y qué puede romperlo?</p>
+</div>
+
+</div>
+</div>
+
+
+
+
+
+
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="errores-estandar.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": null,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection",
+    "scroll_highlight": true,
+    "depth": 2
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
