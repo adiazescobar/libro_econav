@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Sesión 4 Los supuestos de MCO y qué pasa cuando fallan | Econometría Avanzada</title>
+  <meta name="description" content="Sesión 4 Los supuestos de MCO y qué pasa cuando fallan | Econometría Avanzada" />
+  <meta name="generator" content="bookdown 0.44 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Sesión 4 Los supuestos de MCO y qué pasa cuando fallan | Econometría Avanzada" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sesión 4 Los supuestos de MCO y qué pasa cuando fallan | Econometría Avanzada" />
+  
+  
+  
+
+<meta name="author" content="Ana María Díaz" />
+
+
+<meta name="date" content="2026-12-01" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="regresion-multiple.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="marca-libro"><a href="./"><span class="t">Econometría Avanzada</span><span class="s">Pontificia Universidad Javeriana</span></a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-usar-este-libro"><i class="fa fa-check"></i>Cómo usar este libro</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html"><i class="fa fa-check"></i>Prueba de entrada</a>
+<ul>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#antes-de-comenzar"><i class="fa fa-check"></i>Antes de comenzar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#puntaje-autom%C3%A1tico"><i class="fa fa-check"></i>Puntaje (automático)</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#recursos-para-repasar"><i class="fa fa-check"></i>Recursos para Repasar</a></li>
+</ul></li>
+<li class="part"><span><b>I Fundamentos</b></span></li>
+<li class="chapter" data-level="1" data-path="mco-simple.html"><a href="mco-simple.html"><i class="fa fa-check"></i><b>1</b> La regresión simple y cómo se encuentra MCO</a>
+<ul>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#objetivos-y-lecturas"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#la-pregunta-y-el-modelo"><i class="fa fa-check"></i>La pregunta y el modelo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-se-encuentra-la-recta.-m%C3%ADnimos-cuadrados"><i class="fa fa-check"></i>Cómo se encuentra la recta. Mínimos cuadrados</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#a-mano-con-cinco-personas"><i class="fa fa-check"></i>A mano con cinco personas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cu%C3%A1nto-explica-la-recta.-el-r2"><i class="fa fa-check"></i>Cuánto explica la recta. El <span class="math inline">\(R^2\)</span></a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#leer-la-salida-de-stata"><i class="fa fa-check"></i>Leer la salida de Stata</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#ejercicio-en-clase"><i class="fa fa-check"></i>Ejercicio en clase</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#lo-esencial"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="formas-funcionales.html"><a href="formas-funcionales.html"><i class="fa fa-check"></i><b>2</b> Leer cada forma de regresión</a>
+<ul>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#objetivos-y-lecturas-1"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-m%C3%A9todo-de-todo-el-cap%C3%ADtulo"><i class="fa fa-check"></i>El método de todo el capítulo</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#una-variable-dummy"><i class="fa fa-check"></i>1. Una variable dummy</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#resultado-binario.-el-modelo-de-probabilidad-lineal"><i class="fa fa-check"></i>2. Resultado binario. El modelo de probabilidad lineal</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#una-variable-con-varias-categor%C3%ADas"><i class="fa fa-check"></i>3. Una variable con varias categorías</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#logaritmos"><i class="fa fa-check"></i>4. Logaritmos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-t%C3%A9rmino-cuadr%C3%A1tico"><i class="fa fa-check"></i>5. Un término cuadrático</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#interacciones"><i class="fa fa-check"></i>6. Interacciones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#resumen-qu%C3%A9-es-beta-en-cada-forma"><i class="fa fa-check"></i>Resumen: qué es <span class="math inline">\(\beta\)</span> en cada forma</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#ejercicios-en-clase"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#lo-esencial-1"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="regresion-multiple.html"><a href="regresion-multiple.html"><i class="fa fa-check"></i><b>3</b> Regresión múltiple y sesgo por variable omitida</a>
+<ul>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#objetivos-y-lecturas-2"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#la-pregunta"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-f%C3%B3rmula-escrita-con-matrices"><i class="fa fa-check"></i>La misma fórmula, escrita con matrices</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#con-dos-regresores-misma-f%C3%B3rmula-una-columna-m%C3%A1s"><i class="fa fa-check"></i>Con dos regresores: misma fórmula, una columna más</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#el-sesgo-por-variable-omitida"><i class="fa fa-check"></i>El sesgo por variable omitida</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#ejercicios-en-clase-1"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#lo-esencial-2"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="supuestos.html"><a href="supuestos.html"><i class="fa fa-check"></i><b>4</b> Los supuestos de MCO y qué pasa cuando fallan</a>
+<ul>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#objetivos-y-lecturas-3"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-pregunta-1"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#los-seis-supuestos"><i class="fa fa-check"></i>Los seis supuestos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#mco-es-insesgado.-qu%C3%A9-supuestos-usa-la-demostraci%C3%B3n"><i class="fa fa-check"></i>MCO es insesgado. Qué supuestos usa la demostración</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-pasa-cuando-falla-cada-supuesto"><i class="fa fa-check"></i>Qué pasa cuando falla cada supuesto</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#las-cinco-formas-en-que-falla-s4"><i class="fa fa-check"></i>Las cinco formas en que falla S4</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#ejercicios-en-clase-2"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#lo-esencial-3"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="divider"></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Econometría Avanzada</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="supuestos" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">Sesión 4</span> Los supuestos de MCO y qué pasa cuando fallan<a href="supuestos.html#supuestos" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="objetivos-y-lecturas-3" class="section level2 unnumbered hasAnchor">
+<h2>Objetivos y lecturas<a href="supuestos.html#objetivos-y-lecturas-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Al terminar esta clase usted enumera los seis supuestos del modelo lineal, demuestra con matrices que MCO es insesgado y señala qué supuestos usa esa demostración. Para cada supuesto que falla, distingue si el resultado es un coeficiente sesgado, errores estándar equivocados, conclusiones sobre otra población o un modelo que no se puede estimar. Reconoce las cinco formas en que falla el supuesto central y sabe por qué los residuos no sirven para detectarlas.</p>
+<div class="boxinfo">
+<p><strong>Lecturas</strong></p>
+<ul>
+<li>Wooldridge, <em>Introducción a la econometría</em>, capítulo 3 (secciones 3.3 a 3.5) y sección 9.4 (error de medición).</li>
+<li><a href="https://mixtape.scunning.com/02-probability_and_regression">Cunningham — capítulo 2: Probability and Regression Review</a></li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Reproducir este capítulo.</strong> Base simulada de 2.000 personas: <a href="dofile/F4_supuestos/F4_medicion.csv">CSV</a>, código en <a href="dofile/F4_supuestos/F4_datos_y_salidas.do">Stata</a>, <a href="dofile/F4_supuestos/F4_supuestos.R">R</a> o <a href="dofile/F4_supuestos/F4_supuestos.py">Python</a>. Los tres dan los mismos coeficientes. Es opcional: en clase no se usa computador.</p>
+</div>
+</div>
+<div id="la-pregunta-1" class="section level2 unnumbered hasAnchor">
+<h2>La pregunta<a href="supuestos.html#la-pregunta-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>En las sesiones 1 a 3 usamos MCO y leímos sus coeficientes. Desde la sesión 1 sabemos que la recta es el promedio condicional si <span class="math inline">\(E[u\mid x]=0\)</span>, y en la sesión 3 vimos un caso en que ese supuesto falla. Hoy ordenamos todo: qué supuestos hay, cuáles necesita MCO para acertar en promedio y qué se daña cuando falla cada uno. No todas las fallas son iguales. Algunas mueven el coeficiente; otras solo dañan el error estándar; otras cambian la población de la que hablamos.</p>
+</div>
+<div id="los-seis-supuestos" class="section level2 unnumbered hasAnchor">
+<h2>Los seis supuestos<a href="supuestos.html#los-seis-supuestos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxkey">
+<p><strong>Supuestos del modelo <span class="math inline">\(y=X\beta+u\)</span></strong></p>
+<ul>
+<li><strong>S1. Lineal en los parámetros.</strong> <span class="math inline">\(y=X\beta+u\)</span>. Las variables pueden tener logaritmos, cuadrados o interacciones, como en la sesión 2; los <span class="math inline">\(\beta\)</span> entran sumando.</li>
+<li><strong>S2. Muestreo aleatorio.</strong> Las observaciones son una muestra aleatoria de la población sobre la que queremos concluir.</li>
+<li><strong>S3. Sin multicolinealidad perfecta.</strong> Ninguna columna de <span class="math inline">\(X\)</span> es combinación exacta de las otras, así que <span class="math inline">\(X&#39;X\)</span> tiene inversa (sesión 3).</li>
+<li><strong>S4. Media condicional cero.</strong> <span class="math inline">\(E[u\mid X]=0\)</span>. Lo que queda en el error no se mueve con los regresores.</li>
+<li><strong>S5. Homocedasticidad y errores no correlacionados.</strong> <span class="math inline">\(\operatorname{Var}(u\mid X)=\sigma^2I\)</span>. Todos los errores tienen la misma varianza y no están correlacionados entre observaciones.</li>
+<li><strong>S6. Normalidad.</strong> <span class="math inline">\(u\mid X\sim N(0,\sigma^2I)\)</span>.</li>
+</ul>
+</div>
+<p>Con muestreo aleatorio (S2), S4 se puede leer persona por persona: <span class="math inline">\(E[u_i\mid x_i]=0\)</span>. Es el mismo supuesto de la sesión 1, ahora con todos los regresores.</p>
+</div>
+<div id="mco-es-insesgado.-qué-supuestos-usa-la-demostración" class="section level2 unnumbered hasAnchor">
+<h2>MCO es insesgado. Qué supuestos usa la demostración<a href="#mco-es-insesgado.-qu%C3%A9-supuestos-usa-la-demostraci%C3%B3n" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Partimos de la fórmula de la sesión 3 y reemplazamos <span class="math inline">\(y\)</span> por el modelo (S1). La inversa existe por S3.</p>
+<p><span class="math display">\[
+\hat\beta=(X&#39;X)^{-1}X&#39;y=(X&#39;X)^{-1}X&#39;(X\beta+u)=\underbrace{(X&#39;X)^{-1}X&#39;X}_{I}\,\beta+(X&#39;X)^{-1}X&#39;u=\beta+(X&#39;X)^{-1}X&#39;u
+\]</span></p>
+<p>Tomamos el valor esperado condicional a <span class="math inline">\(X\)</span>. Con <span class="math inline">\(X\)</span> dado, <span class="math inline">\((X&#39;X)^{-1}X&#39;\)</span> es una matriz de números fijos y sale de la esperanza.</p>
+<p><span class="math display">\[
+E[\hat\beta\mid X]=\beta+(X&#39;X)^{-1}X&#39;\,\underbrace{E[u\mid X]}_{=0\ \text{por S4}}=\beta
+\]</span></p>
+<p>Si se cumple para cada <span class="math inline">\(X\)</span> posible, también se cumple en promedio sobre todas las muestras: <span class="math inline">\(E[\hat\beta]=\beta\)</span>.</p>
+<div class="boxkey">
+<p><strong>Lo importante de la demostración.</strong> El insesgamiento usa S1, S3 y S4. <strong>No usa S5 ni S6.</strong> Por eso un error heterocedástico no sesga los coeficientes. Todo el peso lo carga S4. S2 no aparece en la cuenta, pero decide de qué población es el <span class="math inline">\(\beta\)</span> que se estima.</p>
+</div>
+<p><strong>Insesgado no es «acierta».</strong> <span class="math inline">\(E[\hat\beta]=\beta\)</span> dice que, si sacáramos muchas muestras, los <span class="math inline">\(\hat\beta\)</span> se repartirían alrededor de <span class="math inline">\(\beta\)</span>. En una muestra concreta <span class="math inline">\(\hat\beta\)</span> puede caer lejos. Qué tan lejos es el error estándar, y para eso sí hace falta S5.</p>
+<p><strong>Para qué sirven S5 y S6.</strong> Con S1 a S5, MCO es el estimador lineal insesgado de menor varianza (teorema de Gauss–Markov) y la fórmula clásica del error estándar es correcta. S6 permite usar las tablas <span class="math inline">\(t\)</span> y <span class="math inline">\(F\)</span> de forma exacta con muestras pequeñas; con muestras grandes no hace falta. Los errores estándar son la sesión 5.</p>
+<div id="los-residuos-no-son-los-errores" class="section level3 unnumbered hasAnchor">
+<h3>Los residuos no son los errores<a href="supuestos.html#los-residuos-no-son-los-errores" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>S4 es un supuesto sobre <span class="math inline">\(u\)</span>, el error, que no observamos. Lo que observamos son los residuos <span class="math inline">\(\hat u\)</span>. En la sesión 1 vimos que MCO elige la recta para que</p>
+<p><span class="math display">\[
+\sum_i x_i\hat u_i=0 ,
+\]</span></p>
+<p>es decir, <strong>los residuos nunca están correlacionados con <span class="math inline">\(x\)</span></strong>, se cumpla S4 o no. Es una propiedad de la recta, no de los datos. Por eso mirar los residuos no sirve para comprobar S4: siempre van a parecer en orden. S4 se defiende con argumentos sobre cómo se generaron los datos, no con la salida de la regresión.</p>
+</div>
+</div>
+<div id="qué-pasa-cuando-falla-cada-supuesto" class="section level2 unnumbered hasAnchor">
+<h2>Qué pasa cuando falla cada supuesto<a href="#qu%C3%A9-pasa-cuando-falla-cada-supuesto" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Ejemplo de falla</th>
+<th>Consecuencia</th>
+<th>En el curso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>La relación real es curva y se ajusta una recta</td>
+<td><span class="math inline">\(\hat\beta\)</span> es la mejor recta, no la curva. Revisar la forma funcional</td>
+<td>Logaritmos, cuadrados (sesión 2)</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>Encuesta en una sola ciudad, conclusión para el país</td>
+<td>Estima bien otra población. Validez externa</td>
+<td>La población de cada diseño</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>Tres dummies de ciudad más la constante</td>
+<td>No se puede estimar. Stata quita una</td>
+<td>Sesión 2</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>Las cinco formas de abajo</td>
+<td><strong>Sesgo.</strong> El coeficiente no es el <span class="math inline">\(\beta\)</span> que buscamos, ni con muchos datos</td>
+<td>Todo el curso</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>MPL; personas del mismo barrio o curso</td>
+<td>Coeficientes bien. <strong>Errores estándar mal</strong>, a menudo demasiado pequeños</td>
+<td>Robustos y agrupados (sesión 5)</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>Errores con colas largas</td>
+<td>Solo importa con muestras pequeñas</td>
+<td>Sesión 5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="las-cinco-formas-en-que-falla-s4" class="section level2 unnumbered hasAnchor">
+<h2>Las cinco formas en que falla S4<a href="supuestos.html#las-cinco-formas-en-que-falla-s4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>En las cinco hay algo dentro de <span class="math inline">\(u\)</span> que se mueve con <span class="math inline">\(x\)</span>.</p>
+<div id="variable-omitida" class="section level3 unnumbered hasAnchor">
+<h3>1. Variable omitida<a href="supuestos.html#variable-omitida" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Es la sesión 3. Si la omitida afecta <span class="math inline">\(y\)</span> y se mueve con <span class="math inline">\(x_1\)</span>, queda en el error y <span class="math inline">\(E[\tilde\beta_1\mid X]=\beta_1+\beta_2\hat\delta_1\)</span>.</p>
+</div>
+<div id="causalidad-en-las-dos-direcciones" class="section level3 unnumbered hasAnchor">
+<h3>2. Causalidad en las dos direcciones<a href="supuestos.html#causalidad-en-las-dos-direcciones" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><span class="math inline">\(x\)</span> afecta a <span class="math inline">\(y\)</span>, pero <span class="math inline">\(y\)</span> también afecta a <span class="math inline">\(x\)</span>. Ejemplo: los municipios con más desempleo reciben más oficinas de empleo. En una regresión de desempleo contra oficinas, un municipio con un choque de desempleo (un <span class="math inline">\(u\)</span> alto) recibe más oficinas por la regla de asignación. Entonces <span class="math inline">\(x\)</span> y <span class="math inline">\(u\)</span> se mueven juntos y el coeficiente mezcla el efecto de las oficinas con la regla. Aquí el sesgo es positivo: las oficinas parecen asociadas a más desempleo.</p>
+</div>
+<div id="error-de-medición-en-x" class="section level3 unnumbered hasAnchor">
+<h3>3. Error de medición en <span class="math inline">\(x\)</span><a href="#error-de-medici%C3%B3n-en-x" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Observamos <span class="math inline">\(\tilde x_i=x_i+e_i\)</span>, con <span class="math inline">\(e\)</span> aleatorio, sin relación con <span class="math inline">\(x\)</span> ni con <span class="math inline">\(u\)</span>. Reemplazamos <span class="math inline">\(x=\tilde x-e\)</span> en el modelo.</p>
+<p><span class="math display">\[
+y_i=\beta_0+\beta_1x_i+u_i=\beta_0+\beta_1\tilde x_i+\underbrace{(u_i-\beta_1e_i)}_{\text{nuevo error}}
+\]</span></p>
+<p>El nuevo error contiene <span class="math inline">\(e\)</span>, y <span class="math inline">\(\tilde x\)</span> también. Por eso <span class="math inline">\(\operatorname{Cov}(\tilde x,\,u-\beta_1e)=-\beta_1\sigma_e^2\neq0\)</span>. Con la fórmula covarianza sobre varianza de la sesión 1, con muestras grandes</p>
+<p><span class="math display">\[
+\tilde\beta_1\;\to\;\beta_1+\frac{\operatorname{Cov}(\tilde x,\,u-\beta_1e)}{\operatorname{Var}(\tilde x)}
+=\beta_1-\frac{\beta_1\sigma_e^2}{\sigma_x^2+\sigma_e^2}
+=\beta_1\,\underbrace{\frac{\sigma_x^2}{\sigma_x^2+\sigma_e^2}}_{\text{entre 0 y 1}}
+\]</span></p>
+<p>El coeficiente se encoge hacia cero. Se llama <strong>atenuación</strong>, y es uno de los pocos casos en que se conoce el signo del sesgo sin argumentar nada más.</p>
+<p><strong>Con la simulación.</strong> El verdadero <span class="math inline">\(\beta_1\)</span> es 3, <span class="math inline">\(\sigma_x^2=4\)</span> y <span class="math inline">\(\sigma_e^2=1\)</span>. La predicción es <span class="math inline">\(3\times4/(4+1)=2{,}4\)</span>.</p>
+<pre><code>. reg y x
+------------------------------------------------------------------------------
+           y | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           x |   3.013363   .0439813    68.51   0.000     2.927109    3.099617
+       _cons |    4.84419   .4472343    10.83   0.000     3.967095    5.721284
+------------------------------------------------------------------------------
+
+. reg y x_medida
+------------------------------------------------------------------------------
+           y | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    x_medida |   2.403284   .0487568    49.29   0.000     2.307665    2.498904
+       _cons |   10.88857   .4987508    21.83   0.000     9.910445     11.8667
+------------------------------------------------------------------------------
+
+. reg y_medida x
+------------------------------------------------------------------------------
+    y_medida | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           x |   2.963509   .0617924    47.96   0.000     2.842324    3.084693
+       _cons |   5.459686   .6283509     8.69   0.000     4.227395    6.691978
+------------------------------------------------------------------------------</code></pre>
+<p>Con <span class="math inline">\(x\)</span> medido con error, el coeficiente cae a 2,40, justo lo que predice la fórmula. <strong>El error de medición en <span class="math inline">\(y\)</span> no sesga</strong>: se suma a <span class="math inline">\(u\)</span> y no tiene relación con <span class="math inline">\(x\)</span>. Solo hace el error más grande, y por eso el error estándar sube de 0,044 a 0,062.</p>
+<p><strong>Los residuos no lo detectan.</strong> En la regresión con <span class="math inline">\(x\)</span> medido con error, la correlación entre los residuos y <span class="math inline">\(x\)</span> es exactamente cero. La correlación entre el error de esa regresión, <span class="math inline">\(u-\beta_1e\)</span>, y <span class="math inline">\(x\)</span> es <span class="math inline">\(-0{,}26\)</span>.</p>
+<pre><code>. correlate uhat x_medida
+(obs=2,000)
+
+             |     uhat x_medida
+-------------+------------------
+        uhat |   1.0000
+    x_medida |   0.0000   1.0000
+
+. correlate u_nuevo x_medida
+(obs=2,000)
+
+             |  u_nuevo x_medida
+-------------+------------------
+     u_nuevo |   1.0000
+    x_medida |  -0.2641   1.0000</code></pre>
+</div>
+<div id="selección-de-la-muestra" class="section level3 unnumbered hasAnchor">
+<h3>4. Selección de la muestra<a href="#selecci%C3%B3n-de-la-muestra" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Es la trampa de la sesión 2: el ingreso solo existe para quien trabaja. Si se pierden observaciones según el resultado <span class="math inline">\(y\)</span>, o según algo que se mueve con <span class="math inline">\(u\)</span>, en la muestra que queda <span class="math inline">\(u\)</span> se relaciona con <span class="math inline">\(x\)</span>. Perder observaciones al azar no sesga; perderlas por el resultado sí.</p>
+</div>
+<div id="malos-controles" class="section level3 unnumbered hasAnchor">
+<h3>5. Malos controles<a href="supuestos.html#malos-controles" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Es la advertencia de la sesión 3. Controlar por una variable que el propio <span class="math inline">\(x\)</span> cambió responde otra pregunta: le quita al coeficiente la parte del efecto que pasa por esa variable.</p>
+<div class="boxvideo">
+<p><strong>Pruébelo usted.</strong> Elija un escenario y mueva su intensidad. A la izquierda, dónde caen los <span class="math inline">\(\hat\beta_1\)</span> de 500 muestras; a la derecha, en una sola muestra, los residuos y los errores contra <span class="math inline">\(x\)</span>. Mire qué escenarios mueven el centro del histograma (sesgo), cuál solo hace que el error estándar clásico deje de coincidir con la dispersión real, y por qué los residuos nunca muestran el problema.</p>
+</div>
+<iframe class="artefacto" src="artefactos/s4-supuestos.html" title="Romper un supuesto" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s4-supuestos.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+<div class="boxwarning">
+<p><strong>La pregunta ante cualquier regresión.</strong> ¿Hay algo en <span class="math inline">\(u\)</span> que se mueva con <span class="math inline">\(x\)</span>? Si la respuesta es sí, nombre la forma (omitida, dos direcciones, medición, selección o mal control) y diga el signo del sesgo si se puede argumentar. Si no se puede, diga «no se puede determinar». Es la columna «Consecuencia» que vamos a llenar con cada diseño del curso.</p>
+</div>
+</div>
+</div>
+<div id="ejercicios-en-clase-2" class="section level2 unnumbered hasAnchor">
+<h2>Ejercicios en clase<a href="supuestos.html#ejercicios-en-clase-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxejercicio">
+<p><strong>En parejas.</strong> Para cada caso diga qué supuesto falla y su consecuencia: sesgo (con signo si se puede), errores estándar equivocados, otra población o un modelo que no se puede estimar. Una línea por caso.</p>
+<ol style="list-style-type: decimal">
+<li>Los meses de búsqueda de empleo se preguntan de memoria y la gente se equivoca al azar.</li>
+<li>El empleo a los 12 meses se registra con errores al azar en la digitación.</li>
+<li>Se incluyen la constante y las dummies de las tres ciudades.</li>
+<li>Se estima un MPL con errores estándar clásicos.</li>
+<li>600 personas de 20 barrios. Las del mismo barrio comparten el mercado laboral del barrio.</li>
+<li>Regresión de la tasa de desempleo municipal contra el número de oficinas de empleo, que se asignaron a los municipios con más desempleo.</li>
+<li>La encuesta se hizo solo en Bogotá y el informe concluye sobre todo el país.</li>
+<li>Un consultor dice que S4 se cumple porque los residuos no están correlacionados con <span class="math inline">\(x\)</span>. ¿Qué responde?</li>
+</ol>
+<p>Los supuestos y la predicción de la atenuación se ingresan en la app de clase.</p>
+</div>
+</div>
+<div id="lo-esencial-3" class="section level2 unnumbered hasAnchor">
+<h2>Lo esencial<a href="supuestos.html#lo-esencial-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxsuccess">
+<ul>
+<li>Seis supuestos. El insesgamiento, <span class="math inline">\(E[\hat\beta\mid X]=\beta\)</span>, usa solo S1, S3 y S4. S5 y S6 sirven para los errores estándar y las pruebas.</li>
+<li>Insesgado quiere decir que acierta en promedio sobre muchas muestras, no en cada una.</li>
+<li>S4 falla de cinco formas: variable omitida, causalidad en las dos direcciones, error de medición en <span class="math inline">\(x\)</span>, selección de la muestra y malos controles. En las cinco, algo en <span class="math inline">\(u\)</span> se mueve con <span class="math inline">\(x\)</span>.</li>
+<li>El error de medición en <span class="math inline">\(x\)</span> atenúa: <span class="math inline">\(\tilde\beta_1\to\beta_1\,\sigma_x^2/(\sigma_x^2+\sigma_e^2)\)</span>. El error de medición en <span class="math inline">\(y\)</span> no sesga; solo resta precisión.</li>
+<li>Los residuos no están correlacionados con <span class="math inline">\(x\)</span> por construcción. No sirven para comprobar S4.</li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Para la sesión 5.</strong> Si S4 se cumple, <span class="math inline">\(\hat\beta\)</span> está bien centrado. ¿Pero qué tan lejos de <span class="math inline">\(\beta\)</span> puede caer en una muestra? Eso es el error estándar, y depende de S5.</p>
+</div>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="regresion-multiple.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": null,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection",
+    "scroll_highlight": true,
+    "depth": 2
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

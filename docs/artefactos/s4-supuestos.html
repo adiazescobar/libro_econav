@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Romper un supuesto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: mismo sistema visual del libro («Tinta y marcador»). Escenarios arriba; a la izquierda, 500 muestras; a la derecha, una muestra: residuos contra errores. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.30 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#27ae60; --verde-bg:#e8f8f5;
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275); --barra:oklch(0.80 0.07 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); --barra:oklch(0.45 0.08 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); --barra:oklch(0.45 0.08 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.vistas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.vistas button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.vistas button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vistas small{color:var(--muted);font-size:.72rem;margin-left:4px}
+.vistas button[aria-pressed="true"] small{color:inherit;opacity:.75}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{min-width:0}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+p{margin:0 0 8px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.gridl{stroke:var(--grid)} .axl{stroke:var(--muted)}
+.bar{fill:var(--barra)}
+.l-true{stroke:var(--verde);stroke-width:2.5;stroke-dasharray:6 5}
+.l-media{stroke:var(--naranja);stroke-width:2.5}
+.pt{fill:var(--azul);fill-opacity:.55}
+.pt2{fill:var(--naranja);fill-opacity:.55}
+.l-cero{stroke:var(--muted);stroke-width:1}
+.l-fit{stroke:var(--ink);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:18px;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.box{border:1px solid;border-radius:8px;padding:.7em 1em;margin:10px 0}
+.box.key{border-width:2px;border-color:var(--azul);background:var(--azul-bg)}
+.box.ej{border-color:var(--naranja);background:var(--naranja-bg)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:.9rem}
+.ctrl input{grid-column:1/-1;width:100%;accent-color:var(--naranja)}
+.ctrl output{font:500 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:4px 7px;text-align:center}
+thead th{background:var(--head);font-weight:600}
+td.n{font-family:var(--mono)}
+td.mal{color:var(--naranja);font-weight:700}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos figure{margin:0}
+.dos figcaption{font-size:.8rem;color:var(--muted);text-align:center}
+.dos figcaption b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.modelo{font-family:var(--mono);font-size:.86rem;line-height:1.7}
+</style>
+
+<div class="wrap">
+  <h1>Romper un supuesto</h1>
+  <p class="sub">Fundamentos · Sesión 4 · El verdadero β₁ es 3. Cada escenario saca 500 muestras de 200 personas, estima MCO en cada una y muestra dónde caen los β̂₁.</p>
+  <div class="vistas" id="vistas"></div>
+  <div class="grid">
+    <div class="col">
+      <div class="box key modelo" id="modelo"></div>
+      <h3>500 muestras: ¿dónde cae β̂₁?</h3>
+      <svg id="hist" viewBox="0 0 520 300" role="img" aria-label="Histograma de los coeficientes estimados en 500 muestras"></svg>
+      <div class="legend"><span><i style="border-color:var(--verde);border-top-style:dashed"></i>Verdadero (3)</span><span><i style="border-color:var(--naranja)"></i>Promedio de los β̂₁</span></div>
+      <div class="box ej" id="caja-ctrl"><div class="ctrl"><label for="k" id="k-lab"></label><output id="o-k"></output><input type="range" id="k"></div></div>
+    </div>
+    <div class="col">
+      <table>
+        <thead><tr><th></th><th>Promedio de β̂₁</th><th>Sesgo</th><th>DE real de β̂₁</th><th>EE clásico promedio</th></tr></thead>
+        <tbody><tr><td>500 muestras</td><td class="n" id="t-m"></td><td class="n" id="t-s"></td><td class="n" id="t-de"></td><td class="n" id="t-ee"></td></tr></tbody>
+      </table>
+      <h3>Una muestra: lo que usted ve y lo que no ve</h3>
+      <div class="dos">
+        <figure><svg id="res" viewBox="0 0 250 200" role="img" aria-label="Residuos contra x"></svg><figcaption>Residuos û contra x<br>correlación <b id="c-res"></b></figcaption></figure>
+        <figure><svg id="err" viewBox="0 0 250 200" role="img" aria-label="Errores contra x"></svg><figcaption>Error u contra x<br>correlación <b id="c-err"></b></figcaption></figure>
+      </div>
+      <div class="box ok" id="frase" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => { if (!isFinite(v)) return "—"; let s = (+v).toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, anchor = "middle") => { const t = el("text", { x, y, class: "tick", "text-anchor": anchor }, p); t.textContent = s; };
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// Las mismas extracciones aleatorias para todos los escenarios: al mover el control, solo cambia el supuesto.
+const R = 500, N = 200, B0 = 5, B1 = 3;
+const r = rng(20270104), nrm = () => Math.sqrt(-2 * Math.log(r() || 1e-12)) * Math.cos(2 * Math.PI * r());
+const DRAWS = Array.from({ length: R }, () => Array.from({ length: N }, () => ({ v: nrm(), z: nrm(), u: nrm(), e: nrm(), w: nrm() })));
+
+// x = 10 + 2(0,6 z + 0,8 v): Var(x) = 4, Cov(x, z) = 1,2. Error base u con DE 4.
+const ESC = [
+  { id: "bien", n: "Todo se cumple", s: "", k: null,
+    modelo: () => "y = 5 + 3x + u, &nbsp;E[u | x] = 0, Var(u | x) = 16<br>Se estima: y contra x",
+    gen: d => { const x = 10 + 2 * (.6 * d.z + .8 * d.v), u = 4 * d.u; return { x, y: B0 + B1 * x + u, u }; },
+    frase: () => "Los β̂₁ caen alrededor de 3: MCO es insesgado. La desviación estándar real coincide con el error estándar clásico. Los residuos y los errores se ven parecidos y ninguno se correlaciona con x." },
+  { id: "omit", n: "Variable omitida", s: "S4", k: { lab: "β₂: efecto de la omitida z sobre y", min: -4, max: 4, step: .5, v: 3, f: v => fmt(v, 1) },
+    modelo: k => `y = 5 + 3x + (${fmt(k, 1)})z + u, &nbsp;z sube con x (δ₁ = 0,3)<br>Se estima: y contra x, sin z. El error de esa regresión es (${fmt(k, 1)})z + u`,
+    gen: (d, k) => { const x = 10 + 2 * (.6 * d.z + .8 * d.v), u = 4 * d.u; return { x, y: B0 + B1 * x + k * d.z + u, u: k * d.z + u }; },
+    frase: k => k === 0 ? "Con β₂ = 0 la omitida no afecta y: no hay sesgo." : `Sesgo = β₂ · δ₁ = (${fmt(k, 1)})(0,3) = ${fmt(.3 * k, 2)}, el de la sesión 3. El error u sí se mueve con x, pero los residuos no: MCO los hace no correlacionados con x por construcción. Mirar los residuos no detecta el problema.` },
+  { id: "medx", n: "Error de medición en x", s: "S4", k: { lab: "Desviación estándar del error de medición en x", min: 0, max: 3, step: .25, v: 1, f: v => fmt(v, 2) },
+    modelo: k => `Se observa x̃ = x + e, &nbsp;DE(e) = ${fmt(k, 2)}<br>Se estima: y contra x̃. El error de esa regresión es u − 3e`,
+    gen: (d, k) => { const x = 10 + 2 * (.6 * d.z + .8 * d.v), u = 4 * d.u, xo = x + k * d.e; return { x: xo, y: B0 + B1 * x + u, u: u - B1 * k * d.e }; },
+    frase: k => k === 0 ? "Sin error de medición, no hay sesgo." : `Atenuación: β̂₁ se encoge hacia 3 × 4/(4 + ${fmt(k * k, 2)}) = ${fmt(B1 * 4 / (4 + k * k), 2)}. El signo del sesgo se conoce: siempre hacia cero. Los residuos, otra vez, no muestran nada.` },
+  { id: "medy", n: "Error de medición en y", s: "ninguno", k: { lab: "Desviación estándar del error de medición en y", min: 0, max: 8, step: .5, v: 4, f: v => fmt(v, 1) },
+    modelo: k => `Se observa ỹ = y + e, &nbsp;DE(e) = ${fmt(k, 1)}<br>Se estima: ỹ contra x. El error de esa regresión es u + e`,
+    gen: (d, k) => { const x = 10 + 2 * (.6 * d.z + .8 * d.v), u = 4 * d.u; return { x, y: B0 + B1 * x + u + k * d.e, u: u + k * d.e }; },
+    frase: () => "Sin sesgo: el error de medición en y se suma a u y no se relaciona con x. Lo que cambia es la precisión: el histograma se ensancha y el error estándar crece." },
+  { id: "sel", n: "Selección por el resultado", s: "S4", k: { lab: "Porcentaje de la muestra que se pierde (los y más bajos)", min: 0, max: 80, step: 10, v: 50, f: v => fmt(v, 0) + "%" },
+    modelo: k => `y = 5 + 3x + u, pero solo se observa a quien tiene y por encima del percentil ${fmt(k, 0)}<br>Como «solo los ocupados» de la sesión 2`,
+    gen: (d, k) => { const x = 10 + 2 * (.6 * d.z + .8 * d.v), u = 4 * d.u; return { x, y: B0 + B1 * x + u, u }; },
+    filtra: true,
+    frase: k => k === 0 ? "Sin selección, no hay sesgo." : `Entre quienes tienen x bajo, solo quedan los de u alto; entre los de x alto quedan casi todos. En la muestra que queda, u baja con x y la pendiente se aplana. Perder ${fmt(k, 0)}% de la muestra por el resultado sesga; perderla al azar no.` },
+  { id: "het", n: "Heterocedasticidad", s: "S5", k: { lab: "Qué tanto crece la varianza del error con x", min: 0, max: 3, step: .25, v: 2, f: v => fmt(v, 2) },
+    modelo: k => `y = 5 + 3x + u, &nbsp;E[u | x] = 0<br>La dispersión de u crece cuando x se aleja de 10 (intensidad ${fmt(k, 2)})<br>Se estima: y contra x`,
+    gen: (d, k) => { const x = 10 + 2 * (.6 * d.z + .8 * d.v), sd = 4 * (1 + k * Math.abs(x - 10) / 2) / (1 + k * .4), u = sd * d.u; return { x, y: B0 + B1 * x + u, u }; },
+    frase: k => k === 0 ? "Varianza constante: todo se cumple." : "Los β̂₁ siguen centrados en 3: S5 no se usa para el insesgamiento. Pero el error estándar clásico promedio no coincide con la dispersión real de β̂₁: con varianza que crece en los extremos de x, se queda corto. Eso se arregla en la sesión 5." },
+];
+
+function ols(xs, ys) {
+  const n = xs.length; let mx = 0, my = 0; for (let i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; } mx /= n; my /= n;
+  let sxy = 0, sxx = 0; for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; }
+  const b1 = sxy / sxx, b0 = my - b1 * mx; let ssr = 0; const res = xs.map((x, i) => { const e = ys[i] - b0 - b1 * x; ssr += e * e; return e; });
+  return { b0, b1, res, se: Math.sqrt(ssr / (n - 2) / sxx) };
+}
+const corr = (a, b) => { const n = a.length, ma = a.reduce((s, v) => s + v, 0) / n, mb = b.reduce((s, v) => s + v, 0) / n; let c = 0, va = 0, vb = 0; for (let i = 0; i < n; i++) { c += (a[i] - ma) * (b[i] - mb); va += (a[i] - ma) ** 2; vb += (b[i] - mb) ** 2; } return c / Math.sqrt(va * vb); };
+
+let esc = ESC.find(e => "#" + e.id === location.hash) || ESC[0];
+const vistas = $("vistas");
+ESC.forEach(e => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", e === esc); b.innerHTML = e.n + (e.s ? `<small>${e.s}</small>` : ""); b.addEventListener("click", () => { esc = e; vistas.querySelectorAll("button").forEach((x, i) => x.setAttribute("aria-pressed", ESC[i] === e)); prepara(); }); vistas.appendChild(b); });
+
+function prepara() {
+  const c = esc.k, box = $("caja-ctrl");
+  box.style.display = c ? "" : "none";
+  if (c) { const k = $("k"); k.min = c.min; k.max = c.max; k.step = c.step; k.value = c.v; $("k-lab").textContent = c.lab; }
+  draw();
+}
+
+function muestra(d, k) {
+  let obs = d.map(x => esc.gen(x, k));
+  if (esc.filtra && k > 0) { const ys = obs.map(o => o.y).sort((a, b) => a - b), corte = ys[Math.floor(ys.length * k / 100)]; obs = obs.filter(o => o.y >= corte); }
+  return obs;
+}
+
+function draw() {
+  const k = esc.k ? +$("k").value : 0;
+  if (esc.k) $("o-k").textContent = esc.k.f(k);
+  $("modelo").innerHTML = esc.modelo(k);
+  const bs = [], ses = []; let primera = null;
+  DRAWS.forEach((d, j) => { const o = muestra(d, k), f = ols(o.map(p => p.x), o.map(p => p.y)); bs.push(f.b1); ses.push(f.se); if (j === 0) primera = { o, f }; });
+  const m = bs.reduce((s, v) => s + v, 0) / R, de = Math.sqrt(bs.reduce((s, v) => s + (v - m) ** 2, 0) / (R - 1)), ee = ses.reduce((s, v) => s + v, 0) / R;
+  $("t-m").textContent = fmt(m, 3); $("t-s").textContent = fmt(m - B1, 3); $("t-de").textContent = fmt(de, 3); $("t-ee").textContent = fmt(ee, 3);
+  $("t-s").className = "n" + (Math.abs(m - B1) > 3 * de / Math.sqrt(R) + .01 ? " mal" : "");
+  $("t-ee").className = "n" + (Math.abs(ee / de - 1) > .1 ? " mal" : "");
+  $("frase").textContent = esc.frase(k);
+
+  // Histograma
+  const svg = $("hist"); svg.innerHTML = "";
+  const W = 520, H = 300, M = { l: 40, r: 12, t: 24, b: 32 }, lo = 0, hi = 5, nb = 50, w = (hi - lo) / nb;
+  const cnt = Array(nb).fill(0); bs.forEach(b => { const i = Math.floor((b - lo) / w); if (i >= 0 && i < nb) cnt[i]++; });
+  const cmax = Math.max(20, Math.ceil(Math.max(...cnt) / 20) * 20);
+  const sx = x => M.l + (x - lo) / (hi - lo) * (W - M.l - M.r), sy = c => H - M.b - c / cmax * (H - M.t - M.b);
+  for (let t = 0; t <= 5; t += .5) { el("line", { x1: sx(t), x2: sx(t), y1: M.t, y2: H - M.b, class: "gridl" }, svg); if (t % 1 === 0) txt(svg, sx(t), H - M.b + 15, String(t)); }
+  for (let c = 0; c <= cmax; c += cmax / 4) { el("line", { x1: M.l, x2: W - M.r, y1: sy(c), y2: sy(c), class: "gridl" }, svg); txt(svg, M.l - 6, sy(c) + 4, String(c), "end"); }
+  cnt.forEach((c, i) => c && el("rect", { x: sx(lo + i * w) + .5, y: sy(c), width: Math.max(1, sx(w) - sx(0) - 1), height: sy(0) - sy(c), class: "bar" }, svg));
+  el("line", { x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, class: "axl" }, svg);
+  el("line", { x1: sx(B1), x2: sx(B1), y1: M.t, y2: H - M.b, class: "l-true" }, svg);
+  if (m > lo && m < hi) el("line", { x1: sx(m), x2: sx(m), y1: M.t, y2: H - M.b, class: "l-media" }, svg);
+  txt(svg, W - M.r, H - 3, "β̂₁", "end"); txt(svg, 4, 12, "número de muestras", "start");
+
+  // Una muestra: residuos y errores contra x
+  const { o, f } = primera, xs = o.map(p => p.x), us = o.map(p => p.u);
+  $("c-res").textContent = fmt(corr(f.res, xs), 2); $("c-err").textContent = fmt(corr(us, xs), 2);
+  const mini = (id, vals, cls) => {
+    const s = $(id); s.innerHTML = ""; const Wm = 250, Hm = 200, m2 = { l: 30, r: 8, t: 8, b: 22 }, xr = [4, 16], yr = [-20, 20];
+    const px = x => m2.l + (x - xr[0]) / (xr[1] - xr[0]) * (Wm - m2.l - m2.r), py = v => Hm - m2.b - (v - yr[0]) / (yr[1] - yr[0]) * (Hm - m2.t - m2.b);
+    [4, 10, 16].forEach(t => { el("line", { x1: px(t), x2: px(t), y1: m2.t, y2: Hm - m2.b, class: "gridl" }, s); txt(s, px(t), Hm - m2.b + 14, String(t)); });
+    [-20, 0, 20].forEach(t => txt(s, m2.l - 4, py(t) + 4, fmt(t, 0), "end"));
+    el("line", { x1: m2.l, x2: Wm - m2.r, y1: py(0), y2: py(0), class: "l-cero" }, s);
+    const cp = el("clipPath", { id: "c" + id }, s); el("rect", { x: m2.l, y: m2.t, width: Wm - m2.l - m2.r, height: Hm - m2.t - m2.b }, cp);
+    const g = el("g", { "clip-path": `url(#c${id})` }, s);
+    vals.forEach((v, i) => el("circle", { cx: px(xs[i]), cy: py(v), r: 2, class: cls }, g));
+    const fit = ols(xs, vals); el("line", { x1: px(xr[0]), y1: py(fit.b0 + fit.b1 * xr[0]), x2: px(xr[1]), y2: py(fit.b0 + fit.b1 * xr[1]), class: "l-fit" }, g);
+  };
+  mini("res", f.res, "pt"); mini("err", us, "pt2");
+}
+$("k").addEventListener("input", draw);
+prepara();
+})();
+</script>
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: document.documentElement.scrollHeight}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>

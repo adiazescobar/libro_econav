@@ -1,0 +1,148 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F4_datos_y_salidas.do 
+
+. * Sesion 4. Supuestos de MCO: error de medicion en x y en y.
+. * Datos simulados: 2.000 personas. Verdadero beta1 = 3, Var(x) = 4, Var(e) = 
+> 1.
+. * Exporta F4_medicion.csv para replicar en R o Python.
+. version 19
+
+. clear all
+
+. set seed 20270104
+
+. set obs 2000
+Number of observations (_N) was 0, now 2,000.
+
+. gen x  = rnormal(10, 2)
+
+. gen y  = 5 + 3*x + rnormal(0, 4)
+
+. gen x_medida = x + rnormal(0, 1)
+
+. gen y_medida = y + rnormal(0, 4)
+
+. sum x x_medida
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+           x |      2,000    9.969904    2.001555   4.290438   17.50528
+    x_medida |      2,000    9.985735    2.219734   3.923431   18.80821
+
+. 
+. * 1. x verdadero
+. reg y x
+
+      Source |       SS           df       MS      Number of obs   =     2,000
+-------------+----------------------------------   F(1, 1998)      =   4694.26
+       Model |   72719.457         1   72719.457   Prob > F        =    0.0000
+    Residual |   30951.334     1,998  15.4911582   R-squared       =    0.7014
+-------------+----------------------------------   Adj R-squared   =    0.7013
+       Total |  103670.791     1,999  51.8613262   Root MSE        =    3.9359
+
+------------------------------------------------------------------------------
+           y | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           x |   3.013363   .0439813    68.51   0.000     2.927109    3.099617
+       _cons |    4.84419   .4472343    10.83   0.000     3.967095    5.721284
+------------------------------------------------------------------------------
+
+. * 2. x medido con error: atenuacion
+. reg y x_medida
+
+      Source |       SS           df       MS      Number of obs   =     2,000
+-------------+----------------------------------   F(1, 1998)      =   2429.63
+       Model |  56888.5585         1  56888.5585   Prob > F        =    0.0000
+    Residual |  46782.2326     1,998  23.4145308   R-squared       =    0.5487
+-------------+----------------------------------   Adj R-squared   =    0.5485
+       Total |  103670.791     1,999  51.8613262   Root MSE        =    4.8389
+
+------------------------------------------------------------------------------
+           y | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    x_medida |   2.403284   .0487568    49.29   0.000     2.307665    2.498904
+       _cons |   10.88857   .4987508    21.83   0.000     9.910445     11.8667
+------------------------------------------------------------------------------
+
+. * 3. y medido con error: insesgado, menos preciso
+. reg y_medida x
+
+      Source |       SS           df       MS      Number of obs   =     2,000
+-------------+----------------------------------   F(1, 1998)      =   2300.07
+       Model |  70333.1562         1  70333.1562   Prob > F        =    0.0000
+    Residual |  61096.1286     1,998   30.578643   R-squared       =    0.5351
+-------------+----------------------------------   Adj R-squared   =    0.5349
+       Total |  131429.285     1,999  65.7475162   Root MSE        =    5.5298
+
+------------------------------------------------------------------------------
+    y_medida | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           x |   2.963509   .0617924    47.96   0.000     2.842324    3.084693
+       _cons |   5.459686   .6283509     8.69   0.000     4.227395    6.691978
+------------------------------------------------------------------------------
+
+. 
+. display "Factor teorico Var(x)/(Var(x)+Var(e)) = " 4/(4+1)
+Factor teorico Var(x)/(Var(x)+Var(e)) = .8
+
+. display "Prediccion: 3 x 0,8 = " 3*4/(4+1)
+Prediccion: 3 x 0,8 = 2.4
+
+. 
+. * Residuos y errores: los residuos de la regresion 2 no se correlacionan con 
+> x_medida
+. quietly reg y x_medida
+
+. predict uhat, resid
+
+. gen u_nuevo = y - 5 - 3*x_medida
+
+. correlate uhat x_medida
+(obs=2,000)
+
+             |     uhat x_medida
+-------------+------------------
+        uhat |   1.0000
+    x_medida |   0.0000   1.0000
+
+
+. correlate u_nuevo x_medida
+(obs=2,000)
+
+             |  u_nuevo x_medida
+-------------+------------------
+     u_nuevo |   1.0000
+    x_medida |  -0.2641   1.0000
+
+
+. 
+. keep x y x_medida y_medida
+
+. export delimited using "F4_medicion.csv", replace
+(file F4_medicion.csv not found)
+file F4_medicion.csv saved
+
+. 
+end of do-file
