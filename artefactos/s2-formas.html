@@ -164,7 +164,7 @@ const FORMAS = [
    frase: (b, m) => `Cada mes adicional se asocia con una probabilidad de empleo <b>${fmt(Math.abs(100 * b[1]), 2)} pp</b> ${b[1] < 0 ? "menor" : "mayor"}. Con ${m} meses, la probabilidad predicha es <b>${pc(b[0] + b[1] * m)}</b>.`,
    trampa: "Trampa: leer −0,0118 como «1,18% menos». Frente a la tasa promedio de 39%, 1,18 pp es una caída relativa cercana a 3%." },
  { g: "Básicas", id: "cat", n: "Categorías",
-   modelo: "empleo = β₀ + β_B·B + β_C·C + u &nbsp;(base A)<br>Σû = 0, Σ<sub>B</sub>û = 0, Σ<sub>C</sub>û = 0 ⇒ ŷ = promedio de cada grupo<br>⇒ <b>β₀ = ȳ_A, β_B = ȳ_B − ȳ_A, β_C = ȳ_C − ȳ_A</b>",
+   modelo: base => { const [p, q] = ["A", "B", "C"].filter(c => c !== base); return `empleo = β₀ + β_${p}·${p} + β_${q}·${q} + u &nbsp;(base ${base})<br>Σû = 0, Σ<sub>${p}</sub>û = 0, Σ<sub>${q}</sub>û = 0 ⇒ ŷ = promedio de cada grupo<br>⇒ <b>β₀ = ȳ_${base}, β_${p} = ȳ_${p} − ȳ_${base}, β_${q} = ȳ_${q} − ȳ_${base}</b>`; },
    ctrl: { t: "select", lab: "Ciudad base", opts: ["A", "B", "C"], v: "A" },
    fit(base) { const o = ["A", "B", "C"].filter(c => c !== base), code = { A: 1, B: 2, C: 3 };
      return ols(idx, [i => 1, i => +(D.ciudad[i] === code[o[0]]), i => +(D.ciudad[i] === code[o[1]])], i => D.empleo[i]).concat([o]); },
@@ -175,25 +175,25 @@ const FORMAS = [
    frase: (b, base) => `Cada coeficiente se lee frente a la ciudad ${base}. La ciudad ${b[3][0]} tiene <b>${fmt(100 * b[1], 2)} pp</b> y la ciudad ${b[3][1]} <b>${fmt(100 * b[2], 2)} pp</b> frente a ${base}. La diferencia entre ${b[3][1]} y ${b[3][0]} no es un coeficiente: ${fmt(100 * (b[2] - b[1]), 2)} pp.`,
    trampa: "Trampa: incluir las tres dummies con constante. A + B + C = 1 repite la constante y MCO no tiene solución única." },
  { g: "Logaritmos", id: "lognivel", n: "Log-nivel",
-   modelo: "ln(ingreso) = β₀ + β₁·meses + u<br>Δln y = β₁·Δx ⇒ y₁/y₀ = e^(β₁Δx)<br>⇒ <b>%Δy ≈ 100·β₁·Δx</b> &nbsp; exacto 100·(e^(β₁Δx) − 1)",
-   ctrl: { t: "range", lab: "Meses adicionales (Δx)", min: 1, max: 24, step: 1, v: 1 },
+   modelo: "ln(ingreso) = β₀ + β₁·meses + u<br>ingreso típico G(x) = e^E[ln y|x] ⇒ G₁/G₀ = e^(β₁Δx)<br>⇒ <b>%ΔG ≈ 100·β₁·Δx</b> &nbsp; exacto 100·(e^(β₁Δx) − 1)",
+   ctrl: { t: "range", lab: "Meses adicionales (Δx)", min: 1, max: 18, step: 1, v: 1 },
    fit() { return ols(emp, [i => 1, i => D.meses[i]], LY); },
    draw(b, dx) { const F = frame([0, 25], [0, 2500], [0, 4, 8, 12, 16, 20, 24], [0, 500, 1000, 1500, 2000, 2500], "meses", "ingreso (miles)");
      emp.forEach(i => el("circle", { cx: F.sx(D.meses[i] + jit(i) * .5), cy: F.sy(D.ingreso[i]), r: 2.2, class: "pt" }, F.g));
      curve(F, x => ex(b[0] + b[1] * x), 0, 25, "l-azul");
-     const x0 = 6, x1 = Math.min(24, 6 + dx); [x0, x1].forEach(x => el("circle", { cx: F.sx(x), cy: F.sy(ex(b[0] + b[1] * x)), r: 5, class: "dot-acc" }, F.g));
+     const x0 = 6, x1 = 6 + dx; [x0, x1].forEach(x => el("circle", { cx: F.sx(x), cy: F.sy(ex(b[0] + b[1] * x)), r: 5, class: "dot-acc" }, F.g));
      $("leyenda").textContent = "Curva: ingreso típico predicho, e^(β₀ + β₁·meses). Puntos rojos: de 6 meses a 6 + Δx."; },
    coefs: b => [["meses", b[1]], ["_cons", b[0]]],
    frase: (b, dx) => `${dx} ${dx === 1 ? "mes adicional" : "meses adicionales"} se ${dx === 1 ? "asocia" : "asocian"} con un ingreso típico <b>${fmt(100 * b[1] * dx, 1)}%</b> (aproximado) o <b>${fmt(100 * (ex(b[1] * dx) - 1), 1)}%</b> (exacto). Diferencia: ${fmt(Math.abs(100 * b[1] * dx - 100 * (ex(b[1] * dx) - 1)), 1)} puntos.`,
    trampa: "Mueva Δx: con cambios grandes, la aproximación 100·β·Δx se aleja del cálculo exacto." },
  { g: "Logaritmos", id: "dlog", n: "Dummy con log",
-   modelo: "ln(ingreso) = β₀ + β₁·mujer + u<br>β₁ = diferencia de promedios de ln y<br>⇒ <b>y_M / y_H = e^β₁ ⇒ %Δy = 100·(e^β₁ − 1)</b>",
+   modelo: "ln(ingreso) = β₀ + β₁·mujer + u<br>β₁ = diferencia de promedios de ln y<br>⇒ <b>G_M / G_H = e^β₁ ⇒ %ΔG = 100·(e^β₁ − 1) ≈ 100·β₁</b>",
    fit() { return ols(emp, [i => 1, i => D.mujer[i]], LY); },
    draw(b) { const B = bars([{ lab: "Hombres", v: ex(b[0]), vlab: fmt(ex(b[0]), 0) }, { lab: "Mujeres", v: ex(b[0] + b[1]), vlab: fmt(ex(b[0] + b[1]), 0), cls: "bar-nar" }], 1200, [0, 300, 600, 900, 1200], "ingreso típico (miles, media geométrica)", v => fmt(v, 0));
      bracket(B, 0, 1, ex(b[0]), ex(b[0] + b[1]), fmt(100 * (ex(b[1]) - 1), 1) + "%"); $("leyenda").textContent = "Solo quienes trabajan (234 personas)."; },
    coefs: b => [["mujer", b[1]], ["_cons", b[0]]],
    frase: b => `El ingreso típico de las mujeres es <b>${fmt(100 * (ex(b[1]) - 1), 1)}%</b> frente al de los hombres. Leer 100·β₁ = ${fmt(100 * b[1], 1)}% exagera la brecha en ${fmt(Math.abs(100 * b[1] - 100 * (ex(b[1]) - 1)), 1)} puntos.`,
-   trampa: "Una dummy salta de 0 a 1: no es un cambio pequeño. Use siempre e^β − 1." },
+   trampa: "100·β₁ es la misma aproximación de log-nivel y solo sirve si β₁ es pequeño, sea dummy o no. Con −0,21 ya no lo es: calcule e^β₁ − 1." },
  { g: "Logaritmos", id: "nivellog", n: "Nivel-log",
    modelo: "horas = β₀ + β₁·ln(meses) + u<br>dy/dx = β₁/x ⇒ Δy ≈ β₁·(Δx/x)<br>⇒ <b>x sube 1% ⇒ y cambia β₁/100</b> &nbsp; exacto β₁·ln(1+g)",
    ctrl: { t: "range", lab: "Aumento de los meses (g, %)", min: 1, max: 100, step: 1, v: 10 },
@@ -201,8 +201,8 @@ const FORMAS = [
    draw(b, g) { const F = frame([0, 25], [0, 40], [0, 4, 8, 12, 16, 20, 24], [0, 10, 20, 30, 40], "meses", "horas por semana (promedio)");
      binned(idx, "meses", i => D.horas[i]).forEach(([x, y]) => el("circle", { cx: F.sx(x), cy: F.sy(y), r: 3.5, class: "bin" }, F.g));
      curve(F, x => b[0] + b[1] * ln(x), .6, 25, "l-azul");
-     [4, 16].forEach(x0 => { const x1 = x0 * (1 + g / 100); [x0, x1].forEach(x => x <= 25 && el("circle", { cx: F.sx(x), cy: F.sy(b[0] + b[1] * ln(x)), r: 4.5, class: "dot-acc" }, F.g)); });
-     $("leyenda").textContent = `Puntos negros: horas promedio por mes. El mismo ${g}% más pesa igual en horas con 4 o con 16 meses (puntos rojos).`; },
+     [4, 12].forEach(x0 => { const x1 = x0 * (1 + g / 100); [x0, x1].forEach(x => x <= 25 && el("circle", { cx: F.sx(x), cy: F.sy(b[0] + b[1] * ln(x)), r: 4.5, class: "dot-acc" }, F.g)); });
+     $("leyenda").textContent = `Puntos negros: horas promedio por mes. El mismo ${g}% más pesa igual en horas con 4 o con 12 meses (puntos rojos).`; },
    coefs: b => [["ln(meses)", b[1]], ["_cons", b[0]]],
    frase: (b, g) => `Un <b>${g}%</b> más de meses de búsqueda se asocia con <b>${fmt(b[1] * g / 100, 2)}</b> horas semanales (aproximado) o <b>${fmt(b[1] * ln(1 + g / 100), 2)}</b> (exacto).`,
    trampa: "La pendiente en horas por mes, β₁/x, cambia con x: un mes más pesa mucho a los 2 meses y poco a los 20." },
@@ -270,7 +270,7 @@ const FORMAS = [
 let actual = FORMAS[0], valor = null;
 function render() {
   const f = actual, v = valor;
-  const b = f.fit(v); $("titulo").textContent = f.n; $("modelo").innerHTML = f.modelo; $("leyenda").textContent = "";
+  const b = f.fit(v); $("titulo").textContent = f.n; $("modelo").innerHTML = typeof f.modelo === "function" ? f.modelo(v) : f.modelo; $("leyenda").textContent = "";
   f.draw(b, v); tabla(f.coefs(b, v)); $("frase").innerHTML = f.frase(b, v); $("trampa").textContent = f.trampa;
   if (f.ctrl && f.ctrl.t === "range") $("o-ctrl").textContent = v;
 }

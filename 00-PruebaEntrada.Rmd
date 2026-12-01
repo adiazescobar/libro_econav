@@ -285,20 +285,20 @@ Esta sección evalúa la diferencia entre correlación y causalidad, y conceptos
 <div class="question-box">
 <span class="question-number">Pregunta 11.</span> La observación de que "los países con mayor consumo de chocolate tienen más premios Nobel per capita" es un ejemplo de:
 
-`r mcq(c("Causalidad directa", "Causalidad inversa", answer = "Correlación espuria (correlación sin causalidad)", "Efecto placebo"))`
+`r mcq(c("Causalidad directa", "Causalidad inversa", answer = "Una asociación que por sí sola no permite concluir causalidad", "Efecto placebo"))`
 
 `r hide("Ver explicación")`
-Ejemplo de correlación espuria: puede haber una tercera variable (p. ej. desarrollo) que explique ambos.
+La asociación sola no identifica el efecto: puede haber una tercera variable (por ejemplo, el ingreso del país) que explique ambas cosas. Eso no demuestra que el chocolate no tenga ningún efecto; dice que estos datos no permiten saberlo.
 `r unhide()`
 </div>
 
 <div class="question-box">
 <span class="question-number">Pregunta 12.</span> El sesgo de selección ocurre cuando:
 
-`r mcq(c("La muestra es muy pequeña", "Los datos tienen errores de medición", answer = "Los individuos tratados son sistemáticamente diferentes de los no tratados", "El modelo tiene muchas variables"))`
+`r mcq(c("La muestra es muy pequeña", "Los datos tienen errores de medición", answer = "Los tratados y los no tratados habrían tenido resultados distintos aun sin el tratamiento", "El modelo tiene muchas variables"))`
 
 `r hide("Ver explicación")`
-Sesgo de selección: \(E[Y_0|D=1] \neq E[Y_0|D=0]\).
+Sesgo de selección: \(E[Y_0|D=1] \neq E[Y_0|D=0]\). No basta con que los grupos sean distintos en algo: la diferencia tiene que estar en el resultado que tendrían sin tratamiento.
 `r unhide()`
 </div>
 
@@ -365,20 +365,20 @@ El coeficiente es el cambio promedio en Y asociado con una unidad adicional en X
 <div class="question-box">
 <span class="question-number">Pregunta 18.</span> ¿Cuál es el comando correcto en Stata para realizar una regresión de Y sobre X1 y X2?
 
-`r fitb("regress Y X1 X2", width = 25, ignore_case = TRUE)`
+`r fitb(c("regress Y X1 X2", "regres Y X1 X2", "regre Y X1 X2", "regr Y X1 X2", "reg Y X1 X2"), width = 25, ignore_case = TRUE)`
 
 `r hide("Ver explicación")`
-Comando: `regress Y X1 X2` (abreviado: `reg Y X1 X2`).
+Comando: `regress Y X1 X2`. Stata acepta abreviarlo hasta `reg Y X1 X2`, y también se califica como correcto.
 `r unhide()`
 </div>
 
 <div class="question-box">
 <span class="question-number">Pregunta 19.</span> ¿Qué comando crea `ingreso_alto` igual a 1 únicamente para observaciones con `ingreso` mayor que 1000?
 
-`r mcq(c("replace ingreso_alto = 1 if ingreso > 1000", answer = "generate ingreso_alto = 1 if ingreso > 1000", "if ingreso > 1000 generate ingreso_alto = 1", "create ingreso_alto where ingreso > 1000"))`
+`r mcq(c("replace ingreso_alto = 1 if ingreso > 1000", answer = "generate ingreso_alto = 1 if ingreso > 1000 & ingreso < .", "if ingreso > 1000 generate ingreso_alto = 1", "create ingreso_alto where ingreso > 1000"))`
 
 `r hide("Ver explicación")`
-`generate` crea una variable nueva y `if` restringe las observaciones a las que se asigna el valor. Las demás quedarán como valores perdidos hasta que se definan explícitamente.
+`generate` crea una variable nueva y `if` restringe las observaciones a las que se asigna el valor. Las demás quedarán como valores perdidos hasta que se definan explícitamente. Ojo: Stata trata un ingreso perdido (`.`) como mayor que cualquier número, así que sin `& ingreso < .` también recibirían un 1 las personas sin dato de ingreso.
 `r unhide()`
 </div>
 
@@ -418,7 +418,7 @@ Comando: `regress Y X1 X2` (abreviado: `reg Y X1 X2`).
 
   function normalizeText(s, ignoreCase, noSpaces) {
     let out = (s ?? "").toString().trim();
-    if (noSpaces) out = out.replace(/\s+/g, "");
+    out = noSpaces ? out.replace(/\s+/g, "") : out.replace(/\s+/g, " ");
     if (ignoreCase) out = out.toLowerCase();
     return out;
   }

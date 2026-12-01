@@ -23,7 +23,7 @@
 <meta name="author" content="Ana María Díaz" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-01" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -283,7 +283,7 @@ X=\begin{pmatrix}1&amp;x_{11}&amp;x_{21}\\ \vdots&amp;\vdots&amp;\vdots\\ 1&amp;
      r_capac |   3.764928    1.31584     2.86   0.004     1.182012    6.347843
        _cons |    1100.13   7.648005   143.85   0.000     1085.117    1115.143
 ------------------------------------------------------------------------------</code></pre>
-<p>Exactamente el mismo 3,76 de la regresión larga.</p>
+<p>Exactamente el mismo 3,76 de la regresión larga. El error estándar, en cambio, no es el mismo (1,316 frente a 0,946): esta regresión de dos pasos no sabe que <span class="math inline">\(\tilde r_1\)</span> es un residuo estimado ni que la experiencia explica parte de <span class="math inline">\(y\)</span>. La partición sirve para entender el coeficiente; la inferencia se lee en la regresión larga.</p>
 <div class="boxkey">
 <p><strong>Esto es «manteniendo lo demás constante».</strong> <span class="math inline">\(\hat\beta_1\)</span> no compara a todos los que tomaron más capacitación con todos los que tomaron menos. Usa solo las diferencias de capacitación entre personas con la misma experiencia. Si casi toda la variación de <span class="math inline">\(x_1\)</span> la explica <span class="math inline">\(x_2\)</span>, queda poca variación en <span class="math inline">\(\tilde r_1\)</span> y el coeficiente se estima con poca precisión. Lo vemos en la sesión 5.</p>
 </div>
@@ -307,12 +307,13 @@ X=\begin{pmatrix}1&amp;x_{11}&amp;x_{21}\\ \vdots&amp;\vdots&amp;\vdots\\ 1&amp;
 &amp;=\underbrace{(X_1&#39;X_1)^{-1}X_1&#39;X_1}_{I}\,\beta+\underbrace{(X_1&#39;X_1)^{-1}X_1&#39;x_2}_{\hat\delta}\,\beta_2+(X_1&#39;X_1)^{-1}X_1&#39;u
 \end{aligned}
 \]</span></p>
-<p><span class="math inline">\(\hat\delta=(X_1&#39;X_1)^{-1}X_1&#39;x_2\)</span> tiene la misma forma que <span class="math inline">\(\hat\beta\)</span>, pero con <span class="math inline">\(x_2\)</span> en el lugar de <span class="math inline">\(y\)</span>. Es la regresión auxiliar de la omitida contra la incluida, <span class="math inline">\(x_2=\delta_0+\delta_1x_1+v\)</span>. Si <span class="math inline">\(E[u\mid x_1,x_2]=0\)</span>, el último término tiene media cero y, mirando la segunda fila,</p>
+<p><span class="math inline">\(\hat\delta=(X_1&#39;X_1)^{-1}X_1&#39;x_2\)</span> tiene la misma forma que <span class="math inline">\(\hat\beta\)</span>, pero con <span class="math inline">\(x_2\)</span> en el lugar de <span class="math inline">\(y\)</span>. Es la regresión auxiliar de la omitida contra la incluida, <span class="math inline">\(x_2=\delta_0+\delta_1x_1+v\)</span>. Si <span class="math inline">\(E[u\mid x_1,x_2]=0\)</span>, el último término tiene media cero <strong>dados los regresores</strong>. Como <span class="math inline">\(\hat\delta\)</span> depende solo de <span class="math inline">\(x_1\)</span> y <span class="math inline">\(x_2\)</span>, queda fijo al condicionar en ellos y, mirando la segunda fila,</p>
 <p><span class="math display">\[
-E[\tilde\beta]=\beta+\hat\delta\,\beta_2
+E[\tilde\beta\mid X]=\beta+\hat\delta\,\beta_2
 \qquad\Longrightarrow\qquad
-\boxed{E[\tilde\beta_1]=\beta_1+\underbrace{\beta_2\,\delta_1}_{\text{sesgo}}}
+\boxed{E[\tilde\beta_1\mid X]=\beta_1+\underbrace{\beta_2\,\hat\delta_1}_{\text{sesgo}}}
 \]</span></p>
+<p>Con muestras grandes <span class="math inline">\(\hat\delta_1\)</span> se acerca al <span class="math inline">\(\delta_1\)</span> de la población, y el sesgo se escribe <span class="math inline">\(\beta_2\delta_1\)</span>. Para el signo da lo mismo: lo que importa es si la omitida afecta <span class="math inline">\(y\)</span> y si se mueve con <span class="math inline">\(x_1\)</span>.</p>
 <pre><code>. reg exper capac
 ------------------------------------------------------------------------------
        exper | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
@@ -320,7 +321,7 @@ E[\tilde\beta]=\beta+\hat\delta\,\beta_2
        capac |   .2328364    .005562    41.86   0.000     .2219185    .2437543
        _cons |  -.7591096    .150242    -5.05   0.000    -1.054026   -.4641933
 ------------------------------------------------------------------------------</code></pre>
-<p><strong>En la muestra la igualdad es exacta</strong> con las estimaciones de MCO: <span class="math inline">\(\tilde\beta_1=\hat\beta_1+\hat\beta_2\hat\delta_1\)</span>. En el ejemplo, <span class="math inline">\(3{,}765+40{,}379\times0{,}2328=3{,}765+9{,}402=13{,}167\)</span>, el coeficiente de la regresión corta.</p>
+<p><strong>En la muestra la igualdad es exacta</strong> con las estimaciones de MCO: <span class="math inline">\(\tilde\beta_1=\hat\beta_1+\hat\beta_2\hat\delta_1\)</span>. En el ejemplo, con los coeficientes completos de Stata, <span class="math inline">\(3{,}764928+40{,}3788\times0{,}2328364=3{,}764928+9{,}401654=13{,}16658\)</span>, el coeficiente de la regresión corta. Con los coeficientes redondeados a tres y cuatro cifras la cuenta da 13,165: la diferencia es solo redondeo.</p>
 <div class="boxkey">
 <p><strong>El sesgo existe solo si se cumplen las dos condiciones.</strong></p>
 <ul>
@@ -375,7 +376,7 @@ addEventListener("message", e => {
 <p><strong>El puente con el resto del curso.</strong> En evaluación de impacto, <span class="math inline">\(x_1\)</span> es el tratamiento y la variable omitida casi nunca se observa, como la motivación o la necesidad. No se puede agregar. Por eso la tabla del signo sirve tanto: permite decir hacia dónde va el error cuando se puede argumentar el signo de <span class="math inline">\(\beta_2\)</span> y <span class="math inline">\(\delta_1\)</span>, y decir «no se puede determinar» cuando no.</p>
 </div>
 <div class="boxwarning">
-<p><strong>Más controles no siempre es mejor.</strong> La fórmula supone que <span class="math inline">\(x_2\)</span> existe antes que <span class="math inline">\(x_1\)</span> o al mismo tiempo. Si <span class="math inline">\(x_2\)</span> es una consecuencia de <span class="math inline">\(x_1\)</span>, como un ascenso que llega gracias a la capacitación, controlar por ella quita parte de lo que queremos medir. Son los <strong>malos controles</strong> y los vemos en la unidad del sorteo.</p>
+<p><strong>Más controles no siempre es mejor.</strong> La identidad corta = larga + <span class="math inline">\(\hat\beta_2\hat\delta_1\)</span> vale para cualquier <span class="math inline">\(x_2\)</span>: es álgebra. Lo que cambia es cuál de las dos regresiones responde la pregunta. Si <span class="math inline">\(x_2\)</span> es una consecuencia de <span class="math inline">\(x_1\)</span>, como un ascenso que llega gracias a la capacitación, la larga ya no mide el efecto total de la capacitación: le quita la parte que pasa por el ascenso, y <span class="math inline">\(\hat\beta_2\hat\delta_1\)</span> deja de ser un sesgo para ser parte del efecto. Son los <strong>malos controles</strong> y los vemos en la unidad del sorteo.</p>
 </div>
 </div>
 </div>
@@ -403,7 +404,7 @@ addEventListener("message", e => {
 <li><span class="math inline">\(\hat\beta=(X&#39;X)^{-1}X&#39;y\)</span> es la fórmula de la sesión 1 escrita para cualquier número de regresores. Sale de <span class="math inline">\(X&#39;\hat u=0\)</span>.</li>
 <li>La inversa no existe si una columna de <span class="math inline">\(X\)</span> es combinación exacta de otras (multicolinealidad perfecta).</li>
 <li>En la regresión múltiple, <span class="math inline">\(\hat\beta_1\)</span> usa solo la parte de <span class="math inline">\(x_1\)</span> que los demás regresores no explican. Eso es «manteniendo lo demás constante».</li>
-<li>Omitir <span class="math inline">\(x_2\)</span> sesga <span class="math inline">\(\hat\beta_1\)</span> en <span class="math inline">\(\beta_2\delta_1\)</span>. Hacen falta las dos cosas: que <span class="math inline">\(x_2\)</span> afecte <span class="math inline">\(y\)</span> y que esté relacionada con <span class="math inline">\(x_1\)</span>.</li>
+<li>Omitir <span class="math inline">\(x_2\)</span> sesga <span class="math inline">\(\hat\beta_1\)</span> en <span class="math inline">\(\beta_2\delta_1\)</span> (dados los regresores, <span class="math inline">\(\beta_2\hat\delta_1\)</span>). Hacen falta las dos cosas: que <span class="math inline">\(x_2\)</span> afecte <span class="math inline">\(y\)</span> y que esté relacionada con <span class="math inline">\(x_1\)</span>.</li>
 <li>Con el signo de <span class="math inline">\(\beta_2\)</span> y de <span class="math inline">\(\delta_1\)</span> se predice el signo del sesgo, aun si la omitida no se observa.</li>
 </ul>
 </div>

@@ -23,7 +23,7 @@
 <meta name="author" content="Ana María Díaz" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-01" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -403,22 +403,22 @@ Ver explicaci&lt;U+00F3&gt;n
 <p>Esta sección evalúa la diferencia entre correlación y causalidad, y conceptos básicos de inferencia causal.</p>
 <div class="question-box">
 <p><span class="question-number">Pregunta 11.</span> La observación de que “los países con mayor consumo de chocolate tienen más premios Nobel per capita” es un ejemplo de:</p>
-<p><select class='webex-select'><option value='blank'></option><option value=''>Causalidad directa</option><option value=''>Causalidad inversa</option><option value='answer'>Correlaci&lt;U+00F3&gt;n espuria (correlaci&lt;U+00F3&gt;n sin causalidad)</option><option value=''>Efecto placebo</option></select></p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>Causalidad directa</option><option value=''>Causalidad inversa</option><option value='answer'>Una asociaci&lt;U+00F3&gt;n que por s&lt;U+00ED&gt; sola no permite concluir causalidad</option><option value=''>Efecto placebo</option></select></p>
 <div class="webex-solution">
 <button>
 Ver explicaci&lt;U+00F3&gt;n
 </button>
-<p>Ejemplo de correlación espuria: puede haber una tercera variable (p. ej. desarrollo) que explique ambos.</p>
+<p>La asociación sola no identifica el efecto: puede haber una tercera variable (por ejemplo, el ingreso del país) que explique ambas cosas. Eso no demuestra que el chocolate no tenga ningún efecto; dice que estos datos no permiten saberlo.</p>
 </div>
 </div>
 <div class="question-box">
 <p><span class="question-number">Pregunta 12.</span> El sesgo de selección ocurre cuando:</p>
-<p><select class='webex-select'><option value='blank'></option><option value=''>La muestra es muy peque&lt;U+00F1&gt;a</option><option value=''>Los datos tienen errores de medici&lt;U+00F3&gt;n</option><option value='answer'>Los individuos tratados son sistem&lt;U+00E1&gt;ticamente diferentes de los no tratados</option><option value=''>El modelo tiene muchas variables</option></select></p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>La muestra es muy peque&lt;U+00F1&gt;a</option><option value=''>Los datos tienen errores de medici&lt;U+00F3&gt;n</option><option value='answer'>Los tratados y los no tratados habr&lt;U+00ED&gt;an tenido resultados distintos aun sin el tratamiento</option><option value=''>El modelo tiene muchas variables</option></select></p>
 <div class="webex-solution">
 <button>
 Ver explicaci&lt;U+00F3&gt;n
 </button>
-<p>Sesgo de selección: <span class="math inline">\(E[Y_0|D=1] \neq E[Y_0|D=0]\)</span>.</p>
+<p>Sesgo de selección: <span class="math inline">\(E[Y_0|D=1] \neq E[Y_0|D=0]\)</span>. No basta con que los grupos sean distintos en algo: la diferencia tiene que estar en el resultado que tendrían sin tratamiento.</p>
 </div>
 </div>
 <div class="question-box">
@@ -480,22 +480,22 @@ Ver explicaci&lt;U+00F3&gt;n
 </div>
 <div class="question-box">
 <p><span class="question-number">Pregunta 18.</span> ¿Cuál es el comando correcto en Stata para realizar una regresión de Y sobre X1 y X2?</p>
-<p><input class='webex-solveme nospaces ignorecase' size='25' data-answer='["regress Y X1 X2"]'/></p>
+<p><input class='webex-solveme nospaces ignorecase' size='25' data-answer='["regress Y X1 X2","regres Y X1 X2","regre Y X1 X2","regr Y X1 X2","reg Y X1 X2"]'/></p>
 <div class="webex-solution">
 <button>
 Ver explicaci&lt;U+00F3&gt;n
 </button>
-<p>Comando: <code>regress Y X1 X2</code> (abreviado: <code>reg Y X1 X2</code>).</p>
+<p>Comando: <code>regress Y X1 X2</code>. Stata acepta abreviarlo hasta <code>reg Y X1 X2</code>, y también se califica como correcto.</p>
 </div>
 </div>
 <div class="question-box">
 <p><span class="question-number">Pregunta 19.</span> ¿Qué comando crea <code>ingreso_alto</code> igual a 1 únicamente para observaciones con <code>ingreso</code> mayor que 1000?</p>
-<p><select class='webex-select'><option value='blank'></option><option value=''>replace ingreso_alto = 1 if ingreso &gt; 1000</option><option value='answer'>generate ingreso_alto = 1 if ingreso &gt; 1000</option><option value=''>if ingreso &gt; 1000 generate ingreso_alto = 1</option><option value=''>create ingreso_alto where ingreso &gt; 1000</option></select></p>
+<p><select class='webex-select'><option value='blank'></option><option value=''>replace ingreso_alto = 1 if ingreso &gt; 1000</option><option value='answer'>generate ingreso_alto = 1 if ingreso &gt; 1000 &amp; ingreso &lt; .</option><option value=''>if ingreso &gt; 1000 generate ingreso_alto = 1</option><option value=''>create ingreso_alto where ingreso &gt; 1000</option></select></p>
 <div class="webex-solution">
 <button>
 Ver explicaci&lt;U+00F3&gt;n
 </button>
-<p><code>generate</code> crea una variable nueva y <code>if</code> restringe las observaciones a las que se asigna el valor. Las demás quedarán como valores perdidos hasta que se definan explícitamente.</p>
+<p><code>generate</code> crea una variable nueva y <code>if</code> restringe las observaciones a las que se asigna el valor. Las demás quedarán como valores perdidos hasta que se definan explícitamente. Ojo: Stata trata un ingreso perdido (<code>.</code>) como mayor que cualquier número, así que sin <code>&amp; ingreso &lt; .</code> también recibirían un 1 las personas sin dato de ingreso.</p>
 </div>
 </div>
 <div class="question-box">
@@ -531,7 +531,7 @@ Nota: el puntaje se calcula en tu navegador (HTML).
 
   function normalizeText(s, ignoreCase, noSpaces) {
     let out = (s ?? "").toString().trim();
-    if (noSpaces) out = out.replace(/\s+/g, "");
+    out = noSpaces ? out.replace(/\s+/g, "") : out.replace(/\s+/g, " ");
     if (ignoreCase) out = out.toLowerCase();
     return out;
   }

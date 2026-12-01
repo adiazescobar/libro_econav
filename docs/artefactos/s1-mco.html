@@ -163,7 +163,8 @@ function draw() {
   $("scr-ols").textContent = fmt(o.scr, 1); $("scr-mine").textContent = fmt(mscr, 1);
   const msg = $("msg");
   if (!isFinite(o.b1)) msg.textContent = "";
-  else if (mscr <= o.scr * 1.01) msg.textContent = "Llegó a la recta de MCO. Ninguna recta tiene una SCR menor: eso significa «mínimos cuadrados».";
+  else if (mscr - o.scr < 0.05) msg.textContent = "Llegó a la recta de MCO. Ninguna recta tiene una SCR menor: eso significa «mínimos cuadrados».";
+  else if (mscr <= o.scr * 1.05) msg.textContent = `Está cerca de MCO, pero a su recta todavía le sobran ${fmt(mscr - o.scr, 1)} de SCR. Ninguna recta llega por debajo de ${fmt(o.scr, 1)}.`;
   else msg.textContent = `A su recta le sobran ${fmt(mscr - o.scr, 1)} de SCR frente a MCO.`;
 }
 function arrastrar(e, i, c) {

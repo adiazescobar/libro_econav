@@ -23,7 +23,7 @@
 <meta name="author" content="Ana María Díaz" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-01" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -387,14 +387,15 @@ ciudad |  Mean of empleo
 <div id="logaritmo-en-y-log-nivel" class="section level3 unnumbered hasAnchor">
 <h3>4.1 Logaritmo en <span class="math inline">\(y\)</span> (log-nivel)<a href="formas-funcionales.html#logaritmo-en-y-log-nivel" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>El modelo.</strong> <span class="math inline">\(\ln y_i=\beta_0+\beta_1x_i+u_i\)</span>.</p>
-<p><strong>Qué es <span class="math inline">\(\beta_1\)</span>.</strong> Si <span class="math inline">\(x\)</span> sube <span class="math inline">\(\Delta x\)</span>, el logaritmo de <span class="math inline">\(y\)</span> sube <span class="math inline">\(\beta_1\Delta x\)</span>,</p>
+<p><strong>Qué es <span class="math inline">\(\beta_1\)</span>.</strong> El modelo describe el promedio de <span class="math inline">\(\ln y\)</span> entre quienes tienen el mismo <span class="math inline">\(x\)</span>: <span class="math inline">\(E[\ln y\mid x]=\beta_0+\beta_1x\)</span>. Al devolverse con la exponencial, ese promedio da la <strong>media geométrica</strong> de <span class="math inline">\(y\)</span> en ese grupo, <span class="math inline">\(G(x)=e^{E[\ln y\mid x]}\)</span>, que llamamos el <span class="math inline">\(y\)</span> <strong>típico</strong>. Si <span class="math inline">\(x\)</span> sube <span class="math inline">\(\Delta x\)</span>,</p>
 <p><span class="math display">\[
-\ln y_1-\ln y_0=\beta_1\Delta x
+\ln G(x_1)-\ln G(x_0)=\beta_1\Delta x
 \;\Longrightarrow\;
-\frac{y_1}{y_0}=e^{\beta_1\Delta x}
+\frac{G(x_1)}{G(x_0)}=e^{\beta_1\Delta x}
 \;\Longrightarrow\;
-\%\Delta y=100\big(e^{\beta_1\Delta x}-1\big)\approx100\,\beta_1\Delta x .
+\%\Delta G=100\big(e^{\beta_1\Delta x}-1\big)\approx100\,\beta_1\Delta x .
 \]</span></p>
+<p>El error <span class="math inline">\(u\)</span> no desaparece: el cálculo es exacto para el <span class="math inline">\(y\)</span> típico, no para cada persona.</p>
 <p>Con derivadas: <span class="math inline">\(\dfrac{d\ln y}{dx}=\dfrac{1}{y}\dfrac{dy}{dx}=\beta_1\)</span>, es decir, <span class="math inline">\(\beta_1\)</span> es el cambio <strong>proporcional</strong> de <span class="math inline">\(y\)</span> por unidad de <span class="math inline">\(x\)</span>.</p>
 <p><strong>La salida.</strong> Solo las 234 personas que trabajan, porque el ingreso solo existe para ellas.</p>
 <pre><code>. reg lingreso meses
@@ -404,17 +405,18 @@ ciudad |  Mean of empleo
        meses |  -.0236811   .0034136    -6.94   0.000    -.0304067   -.0169554
        _cons |   6.976383   .0446639   156.20   0.000     6.888384    7.064382
 ------------------------------------------------------------------------------</code></pre>
-<p><strong>La frase.</strong> Cada mes adicional de búsqueda se asocia, en promedio, con un ingreso cerca de 2,4% menor. Para un mes el cálculo exacto da <span class="math inline">\(100(e^{-0{,}0237}-1)=-2{,}34\%\)</span>, casi igual. Para doce meses la aproximación da <span class="math inline">\(-28{,}4\%\)</span> y el cálculo exacto <span class="math inline">\(100(e^{-0{,}284}-1)=-24{,}7\%\)</span>. Con cambios grandes, la diferencia ya importa.</p>
+<p><strong>La frase.</strong> Cada mes adicional de búsqueda se asocia con un ingreso típico cerca de 2,4% menor. Para un mes el cálculo exacto da <span class="math inline">\(100(e^{-0{,}0237}-1)=-2{,}34\%\)</span>, casi igual. Para doce meses la aproximación da <span class="math inline">\(-28{,}4\%\)</span> y el cálculo exacto <span class="math inline">\(100(e^{-0{,}284}-1)=-24{,}7\%\)</span>. Con cambios grandes, la diferencia ya importa.</p>
 </div>
 <div id="una-dummy-con-y-en-logaritmo" class="section level3 unnumbered hasAnchor">
 <h3>4.2 Una dummy con <span class="math inline">\(y\)</span> en logaritmo<a href="formas-funcionales.html#una-dummy-con-y-en-logaritmo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>El modelo.</strong> <span class="math inline">\(\ln y_i=\beta_0+\beta_1D_i+u_i\)</span>.</p>
-<p><strong>Qué es <span class="math inline">\(\beta_1\)</span>.</strong> Como en la sección 1, <span class="math inline">\(\beta_1\)</span> es la diferencia de los promedios de <span class="math inline">\(\ln y\)</span> entre los dos grupos. Una dummy no cambia «un poco»: salta de 0 a 1. La aproximación de la derivada no aplica y hay que usar la fórmula exacta,</p>
+<p><strong>Qué es <span class="math inline">\(\beta_1\)</span>.</strong> Como en la sección 1, <span class="math inline">\(\beta_1\)</span> es la diferencia de los promedios de <span class="math inline">\(\ln y\)</span> entre los dos grupos. Con la exponencial se pasa a la razón de los <span class="math inline">\(y\)</span> típicos,</p>
 <p><span class="math display">\[
-\frac{y_{D=1}}{y_{D=0}}=e^{\beta_1}
+\frac{G_{D=1}}{G_{D=0}}=e^{\beta_1}
 \qquad\Longrightarrow\qquad
-\%\Delta y=100\big(e^{\beta_1}-1\big).
+\%\Delta G=100\big(e^{\beta_1}-1\big)\approx100\,\beta_1 .
 \]</span></p>
+<p>La aproximación es la misma de 4.1 y su calidad depende solo del tamaño de <span class="math inline">\(\beta_1\)</span>, no de que <span class="math inline">\(D\)</span> sea una dummy: con <span class="math inline">\(\beta_1=0{,}03\)</span> es casi exacta. Con coeficientes de dummies como el de abajo, de <span class="math inline">\(-0{,}21\)</span>, ya no lo es, y conviene calcular el exacto.</p>
 <p><strong>La salida.</strong></p>
 <pre><code>. reg lingreso mujer
 ------------------------------------------------------------------------------
@@ -425,7 +427,7 @@ ciudad |  Mean of empleo
 ------------------------------------------------------------------------------</code></pre>
 <p><strong>La frase.</strong> Entre quienes trabajan, el ingreso típico de las mujeres es <span class="math inline">\(100(e^{-0{,}2115}-1)=-19{,}1\%\)</span> menor que el de los hombres. Leer «21,2% menos» exagera la brecha en dos puntos.</p>
 <div class="boxwarning">
-<p><strong>«Típico» y no «promedio».</strong> Un promedio de logaritmos, al devolverse con la exponencial, da la media geométrica, no el promedio en pesos. Por eso decimos «ingreso típico». Para cambios pequeños la diferencia rara vez importa.</p>
+<p><strong>«Típico» y no «promedio».</strong> Un promedio de logaritmos, al devolverse con la exponencial, da la media geométrica, no el promedio en pesos. Por eso decimos «ingreso típico». El promedio en pesos es <span class="math inline">\(G(x)\,E[e^{u}\mid x]\)</span>: cambia en el mismo porcentaje que <span class="math inline">\(G\)</span> solo si la dispersión de <span class="math inline">\(u\)</span> es la misma para todos los valores de <span class="math inline">\(x\)</span>. Si no lo es, los dos porcentajes pueden diferir aunque el cambio sea pequeño.</p>
 </div>
 </div>
 <div id="logaritmo-en-x-nivel-log" class="section level3 unnumbered hasAnchor">
@@ -500,8 +502,8 @@ ciudad |  Mean of empleo
 <tr class="odd">
 <td><span class="math inline">\(\ln y=\beta_0+\beta_1D\)</span></td>
 <td>diferencia de <span class="math inline">\(\ln y\)</span></td>
-<td><span class="math inline">\(D\)</span> de 0 a 1 ⇒ <span class="math inline">\(y\)</span> cambia <span class="math inline">\(100(e^{\beta_1}-1)\)</span>%</td>
-<td>solo exacto</td>
+<td><span class="math inline">\(D\)</span> de 0 a 1 ⇒ <span class="math inline">\(y\)</span> cambia <span class="math inline">\(100\beta_1\)</span>%</td>
+<td><span class="math inline">\(100(e^{\beta_1}-1)\)</span></td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\(y=\beta_0+\beta_1\ln x\)</span></td>
@@ -655,7 +657,7 @@ mujer   |      0       1
 --------+---------------
   0     |  0.424   0.404
   1     |  0.424   0.238</code></pre>
-<p><strong>La frase.</strong> Sin hijos pequeños, mujeres y hombres tienen la misma tasa de empleo. Con hijos pequeños, las mujeres tienen <span class="math inline">\(23{,}8-40{,}4=-16{,}7\)</span> puntos porcentuales menos. La interacción dice que la brecha entre mujeres y hombres es 16,7 puntos más negativa cuando hay hijos menores de 5 años.</p>
+<p><strong>La frase.</strong> Sin hijos pequeños, mujeres y hombres tienen la misma tasa de empleo. Con hijos pequeños, las mujeres tienen 16,7 puntos porcentuales menos. Con la tabla redondeada la resta da <span class="math inline">\(23{,}8-40{,}4=-16{,}6\)</span>; con tres decimales, <span class="math inline">\((23{,}762-40{,}449)-(42{,}437-42{,}442)=-16{,}687+0{,}005=-16{,}68\)</span>, el coeficiente. La interacción dice que la brecha entre mujeres y hombres es 16,7 puntos más negativa cuando hay hijos menores de 5 años.</p>
 </div>
 <div id="dummy-por-variable-continua" class="section level3 unnumbered hasAnchor">
 <h3>6.2 Dummy por variable continua<a href="formas-funcionales.html#dummy-por-variable-continua" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -709,9 +711,9 @@ mujer   |      0       1
 <td align="center">−8,9%</td>
 </tr>
 <tr class="even">
-<td align="center">11 (promedio)</td>
-<td align="center">−0,200</td>
-<td align="center">−18,2%</td>
+<td align="center">11</td>
+<td align="center">−0,199</td>
+<td align="center">−18,1%</td>
 </tr>
 <tr class="odd">
 <td align="center">24</td>
@@ -721,7 +723,7 @@ mujer   |      0       1
 </tbody>
 </table>
 <div class="boxwarning">
-<p><strong>La trampa.</strong> Leer <span class="math inline">\(\hat\beta_2=-0{,}083\)</span> como «la brecha entre mujeres y hombres». Es la brecha con cero meses de búsqueda, y nadie tiene cero meses. Por eso es común <strong>centrar</strong> la variable continua: si se usa <span class="math inline">\(\text{meses}-11\)</span> en lugar de <span class="math inline">\(\text{meses}\)</span>, el coeficiente de <code>mujer</code> pasa a ser la brecha en el promedio de meses (−0,200), y la interacción no cambia.</p>
+<p><strong>La trampa.</strong> Leer <span class="math inline">\(\hat\beta_2=-0{,}083\)</span> como «la brecha entre mujeres y hombres». Es la brecha con cero meses de búsqueda, y nadie tiene cero meses. Por eso es común <strong>centrar</strong> la variable continua: si se usa <span class="math inline">\(\text{meses}-11\)</span> en lugar de <span class="math inline">\(\text{meses}\)</span>, el coeficiente de <code>mujer</code> pasa a ser la brecha con 11 meses, cerca del promedio de 11,1 (−0,199), y la interacción no cambia.</p>
 </div>
 </div>
 <div id="variable-continua-por-variable-continua" class="section level3 unnumbered hasAnchor">
@@ -893,7 +895,7 @@ addEventListener("message", e => {
 <li>¿Cuántos puntos porcentuales de empleo tiene la ciudad B por encima de la C? Si la base fuera la ciudad C, ¿cuánto sería la constante?</li>
 <li>Con la regresión de <code>lingreso</code> contra <code>meses</code>, ¿qué cambio porcentual se asocia a 10 meses más de búsqueda? Dé el aproximado y el exacto.</li>
 <li>¿A qué edad la pendiente del cuadrático es la mitad de lo que es a los 25 años?</li>
-<li>Con la regresión de <code>lingreso</code> contra <code>meses</code> × <code>mujer</code>, ¿cuál es la brecha exacta entre mujeres y hombres con 6 meses de búsqueda?</li>
+<li>Con la regresión de <code>lingreso</code> contra <code>meses</code> × <code>mujer</code>, ¿cuánto más bajo (o alto) es el ingreso típico de las mujeres que el de los hombres con 6 meses de búsqueda? Calcule <span class="math inline">\(100(e^{\cdot}-1)\)</span> y dé el resultado en porcentaje, con signo.</li>
 <li>Escriba en una frase qué significa <span class="math inline">\(\hat\beta_3\)</span> de la interacción <code>mujer</code> × <code>hijos5</code> sin usar la palabra «efecto».</li>
 </ol>
 <p>Las respuestas numéricas se ingresan en la app de clase.</p>
@@ -906,12 +908,12 @@ addEventListener("message", e => {
 <li>Para leer cualquier coeficiente, escriba la predicción y derive. Si la variable es una dummy, reste las dos predicciones.</li>
 <li>Con una dummy, <span class="math inline">\(\hat\beta_1=\bar y_1-\bar y_0\)</span>. Con categorías, cada coeficiente es la diferencia frente a la base.</li>
 <li>En un MPL, el coeficiente es un cambio de probabilidad en <strong>puntos porcentuales</strong>, no en porcentaje.</li>
-<li>Logaritmo en <span class="math inline">\(y\)</span>: cambio porcentual de <span class="math inline">\(y\)</span>. Logaritmo en <span class="math inline">\(x\)</span>: <span class="math inline">\(x\)</span> sube 1%. En los dos: elasticidad. Con dummies o cambios grandes, use <span class="math inline">\(e^{\beta}-1\)</span>.</li>
+<li>Logaritmo en <span class="math inline">\(y\)</span>: cambio porcentual de <span class="math inline">\(y\)</span>. Logaritmo en <span class="math inline">\(x\)</span>: <span class="math inline">\(x\)</span> sube 1%. En los dos: elasticidad. Con coeficientes o cambios grandes, use <span class="math inline">\(e^{\beta}-1\)</span>.</li>
 <li>Con un cuadrático o una interacción, el coeficiente solo ya no es «la» pendiente: la pendiente depende del valor de otra variable, y el coeficiente principal es la pendiente donde la otra vale cero.</li>
 </ul>
 </div>
 <div class="boxnote">
-<p><strong>Para la sesión 3.</strong> Hasta ahora cada regresión tuvo un regresor, o dummies que reproducen promedios. ¿Qué hace MCO cuando hay varios regresores continuos a la vez, y qué le pasa a <span class="math inline">\(\hat\beta_1\)</span> si dejamos por fuera una variable que importa?</p>
+<p><strong>Para la sesión 3.</strong> Con el cuadrático y las interacciones ya usamos varios regresores a la vez, leyendo los coeficientes sin preguntar cómo los calcula MCO. ¿Cómo los calcula, qué significa cada uno cuando los regresores están relacionados entre sí, y qué le pasa a <span class="math inline">\(\hat\beta_1\)</span> si dejamos por fuera una variable que importa?</p>
 </div>
 
 </div>

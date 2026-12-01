@@ -135,7 +135,7 @@ Se puede demostrar (es el teorema de Frisch–Waugh–Lovell) que \(\hat\beta_1\
 ------------------------------------------------------------------------------
 ```
 
-Exactamente el mismo 3,76 de la regresión larga.
+Exactamente el mismo 3,76 de la regresión larga. El error estándar, en cambio, no es el mismo (1,316 frente a 0,946): esta regresión de dos pasos no sabe que \(\tilde r_1\) es un residuo estimado ni que la experiencia explica parte de \(y\). La partición sirve para entender el coeficiente; la inferencia se lee en la regresión larga.
 
 ::: {.boxkey}
 **Esto es «manteniendo lo demás constante».** \(\hat\beta_1\) no compara a todos los que tomaron más capacitación con todos los que tomaron menos. Usa solo las diferencias de capacitación entre personas con la misma experiencia. Si casi toda la variación de \(x_1\) la explica \(x_2\), queda poca variación en \(\tilde r_1\) y el coeficiente se estima con poca precisión. Lo vemos en la sesión 5.
@@ -164,13 +164,15 @@ Reemplazamos \(y\) por el modelo verdadero.
 \end{aligned}
 \]
 
-\(\hat\delta=(X_1'X_1)^{-1}X_1'x_2\) tiene la misma forma que \(\hat\beta\), pero con \(x_2\) en el lugar de \(y\). Es la regresión auxiliar de la omitida contra la incluida, \(x_2=\delta_0+\delta_1x_1+v\). Si \(E[u\mid x_1,x_2]=0\), el último término tiene media cero y, mirando la segunda fila,
+\(\hat\delta=(X_1'X_1)^{-1}X_1'x_2\) tiene la misma forma que \(\hat\beta\), pero con \(x_2\) en el lugar de \(y\). Es la regresión auxiliar de la omitida contra la incluida, \(x_2=\delta_0+\delta_1x_1+v\). Si \(E[u\mid x_1,x_2]=0\), el último término tiene media cero **dados los regresores**. Como \(\hat\delta\) depende solo de \(x_1\) y \(x_2\), queda fijo al condicionar en ellos y, mirando la segunda fila,
 
 \[
-E[\tilde\beta]=\beta+\hat\delta\,\beta_2
+E[\tilde\beta\mid X]=\beta+\hat\delta\,\beta_2
 \qquad\Longrightarrow\qquad
-\boxed{E[\tilde\beta_1]=\beta_1+\underbrace{\beta_2\,\delta_1}_{\text{sesgo}}}
+\boxed{E[\tilde\beta_1\mid X]=\beta_1+\underbrace{\beta_2\,\hat\delta_1}_{\text{sesgo}}}
 \]
+
+Con muestras grandes \(\hat\delta_1\) se acerca al \(\delta_1\) de la población, y el sesgo se escribe \(\beta_2\delta_1\). Para el signo da lo mismo: lo que importa es si la omitida afecta \(y\) y si se mueve con \(x_1\).
 
 ```
 . reg exper capac
@@ -182,7 +184,7 @@ E[\tilde\beta]=\beta+\hat\delta\,\beta_2
 ------------------------------------------------------------------------------
 ```
 
-**En la muestra la igualdad es exacta** con las estimaciones de MCO: \(\tilde\beta_1=\hat\beta_1+\hat\beta_2\hat\delta_1\). En el ejemplo, \(3{,}765+40{,}379\times0{,}2328=3{,}765+9{,}402=13{,}167\), el coeficiente de la regresión corta.
+**En la muestra la igualdad es exacta** con las estimaciones de MCO: \(\tilde\beta_1=\hat\beta_1+\hat\beta_2\hat\delta_1\). En el ejemplo, con los coeficientes completos de Stata, \(3{,}764928+40{,}3788\times0{,}2328364=3{,}764928+9{,}401654=13{,}16658\), el coeficiente de la regresión corta. Con los coeficientes redondeados a tres y cuatro cifras la cuenta da 13,165: la diferencia es solo redondeo.
 
 ::: {.boxkey}
 **El sesgo existe solo si se cumplen las dos condiciones.**
@@ -224,7 +226,7 @@ addEventListener("message", e => {
 :::
 
 ::: {.boxwarning}
-**Más controles no siempre es mejor.** La fórmula supone que \(x_2\) existe antes que \(x_1\) o al mismo tiempo. Si \(x_2\) es una consecuencia de \(x_1\), como un ascenso que llega gracias a la capacitación, controlar por ella quita parte de lo que queremos medir. Son los **malos controles** y los vemos en la unidad del sorteo.
+**Más controles no siempre es mejor.** La identidad corta = larga + \(\hat\beta_2\hat\delta_1\) vale para cualquier \(x_2\): es álgebra. Lo que cambia es cuál de las dos regresiones responde la pregunta. Si \(x_2\) es una consecuencia de \(x_1\), como un ascenso que llega gracias a la capacitación, la larga ya no mide el efecto total de la capacitación: le quita la parte que pasa por el ascenso, y \(\hat\beta_2\hat\delta_1\) deja de ser un sesgo para ser parte del efecto. Son los **malos controles** y los vemos en la unidad del sorteo.
 :::
 
 ## Ejercicios en clase {-}
@@ -250,7 +252,7 @@ Las respuestas numéricas y los signos se ingresan en la app de clase.
 - \(\hat\beta=(X'X)^{-1}X'y\) es la fórmula de la sesión 1 escrita para cualquier número de regresores. Sale de \(X'\hat u=0\).
 - La inversa no existe si una columna de \(X\) es combinación exacta de otras (multicolinealidad perfecta).
 - En la regresión múltiple, \(\hat\beta_1\) usa solo la parte de \(x_1\) que los demás regresores no explican. Eso es «manteniendo lo demás constante».
-- Omitir \(x_2\) sesga \(\hat\beta_1\) en \(\beta_2\delta_1\). Hacen falta las dos cosas: que \(x_2\) afecte \(y\) y que esté relacionada con \(x_1\).
+- Omitir \(x_2\) sesga \(\hat\beta_1\) en \(\beta_2\delta_1\) (dados los regresores, \(\beta_2\hat\delta_1\)). Hacen falta las dos cosas: que \(x_2\) afecte \(y\) y que esté relacionada con \(x_1\).
 - Con el signo de \(\beta_2\) y de \(\delta_1\) se predice el signo del sesgo, aun si la omitida no se observa.
 :::
 

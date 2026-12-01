@@ -50,7 +50,7 @@ En palabras, el promedio de «todo lo demás» es el mismo para cualquier valor 
 E[y\mid x]=\beta_0+\beta_1x+\underbrace{E[u\mid x]}_{=0}=\beta_0+\beta_1x
 \]
 
-y la recta es el promedio condicional. Este supuesto es el más importante del curso. Todo lo que viene después, del sorteo a la regresión discontinua, es una manera de hacerlo creíble. Los demás supuestos, y qué pasa cuando fallan, se ven en la sesión 4.
+y la recta es el promedio condicional. Este supuesto es el más importante del curso. Lo que viene después, del sorteo a la regresión discontinua, son diseños que reemplazan este supuesto, difícil de creer en datos observacionales, por otros más defendibles, cada uno con su propio alcance. El sorteo lo garantiza por construcción; la regresión discontinua, en cambio, solo compara a quienes están justo a cada lado de un umbral y se apoya en que nada más salte allí. Los demás supuestos, y qué pasa cuando fallan, se ven en la sesión 4.
 :::
 
 ## Cómo se encuentra la recta. Mínimos cuadrados {-}
