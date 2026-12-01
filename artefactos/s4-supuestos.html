@@ -67,7 +67,7 @@ td.mal{color:var(--naranja);font-weight:700}
 
 <div class="wrap">
   <h1>Romper un supuesto</h1>
-  <p class="sub">Fundamentos · Sesión 4 · El verdadero β₁ es 3. Cada escenario saca 500 muestras de 200 personas, estima MCO en cada una y muestra dónde caen los β̂₁.</p>
+  <p class="sub">Fundamentos · Sesión 4 · El verdadero β₁ es 3. Cada escenario saca 500 muestras de 200 personas, estima MCO en cada una y muestra dónde caen los β̂₁. Los supuestos siguen la numeración de Hayashi (1.1 a 1.5).</p>
   <div class="vistas" id="vistas"></div>
   <div class="grid">
     <div class="col">
@@ -79,8 +79,8 @@ td.mal{color:var(--naranja);font-weight:700}
     </div>
     <div class="col">
       <table>
-        <thead><tr><th></th><th>Promedio de β̂₁</th><th>Sesgo</th><th>DE real de β̂₁</th><th>EE clásico promedio</th></tr></thead>
-        <tbody><tr><td>500 muestras</td><td class="n" id="t-m"></td><td class="n" id="t-s"></td><td class="n" id="t-de"></td><td class="n" id="t-ee"></td></tr></tbody>
+        <thead><tr><th></th><th>Promedio de β̂₁</th><th>Sesgo estimado</th><th>DE simulada de β̂₁</th><th>EE clásico promedio</th></tr></thead>
+        <tbody><tr><td id="t-n">500 muestras</td><td class="n" id="t-m"></td><td class="n" id="t-s"></td><td class="n" id="t-de"></td><td class="n" id="t-ee"></td></tr></tbody>
       </table>
       <h3>Una muestra: lo que usted ve y lo que no ve</h3>
       <div class="dos">
@@ -110,28 +110,28 @@ const ESC = [
   { id: "bien", n: "Todo se cumple", s: "", k: null,
     modelo: () => "y = 5 + 3x + u, &nbsp;E[u | x] = 0, Var(u | x) = 16<br>Se estima: y contra x",
     gen: d => { const x = 10 + 2 * (.6 * d.z + .8 * d.v), u = 4 * d.u; return { x, y: B0 + B1 * x + u, u }; },
-    frase: () => "Los β̂₁ caen alrededor de 3: MCO es insesgado. La desviación estándar real coincide con el error estándar clásico. Los residuos y los errores se ven parecidos y ninguno se correlaciona con x." },
-  { id: "omit", n: "Variable omitida", s: "S4", k: { lab: "β₂: efecto de la omitida z sobre y", min: -4, max: 4, step: .5, v: 3, f: v => fmt(v, 1) },
+    frase: () => "Los β̂₁ caen alrededor de 3: MCO es insesgado. La DE simulada y el EE clásico promedio son casi iguales: la fórmula clásica funciona. En esta muestra, la correlación de los errores con x es pequeña y se debe al azar; la de los residuos es cero por construcción." },
+  { id: "omit", n: "Variable omitida", s: "1.2", k: { lab: "β₂: efecto de la omitida z sobre y", min: -4, max: 4, step: .5, v: 3, f: v => fmt(v, 1) },
     modelo: k => `y = 5 + 3x + (${fmt(k, 1)})z + u, &nbsp;z sube con x (δ₁ = 0,3)<br>Se estima: y contra x, sin z. El error de esa regresión es (${fmt(k, 1)})z + u`,
     gen: (d, k) => { const x = 10 + 2 * (.6 * d.z + .8 * d.v), u = 4 * d.u; return { x, y: B0 + B1 * x + k * d.z + u, u: k * d.z + u }; },
-    frase: k => k === 0 ? "Con β₂ = 0 la omitida no afecta y: no hay sesgo." : `Sesgo = β₂ · δ₁ = (${fmt(k, 1)})(0,3) = ${fmt(.3 * k, 2)}, el de la sesión 3. El error u sí se mueve con x, pero los residuos no: MCO los hace no correlacionados con x por construcción. Mirar los residuos no detecta el problema.` },
-  { id: "medx", n: "Error de medición en x", s: "S4", k: { lab: "Desviación estándar del error de medición en x", min: 0, max: 3, step: .25, v: 1, f: v => fmt(v, 2) },
+    frase: k => k === 0 ? "Con β₂ = 0 la omitida no afecta y: no hay sesgo." : `Sesgo = β₂ · δ₁ = (${fmt(k, 1)})(0,3) = ${fmt(.3 * k, 2)}, el de la sesión 3. El error u sí se mueve con x, pero los residuos no: MCO los hace no correlacionados con x por construcción. Esa correlación no detecta el problema.` },
+  { id: "medx", n: "Error de medición en x", s: "1.2", k: { lab: "Desviación estándar del error de medición en x", min: 0, max: 3, step: .25, v: 1, f: v => fmt(v, 2) },
     modelo: k => `Se observa x̃ = x + e, &nbsp;DE(e) = ${fmt(k, 2)}<br>Se estima: y contra x̃. El error de esa regresión es u − 3e`,
     gen: (d, k) => { const x = 10 + 2 * (.6 * d.z + .8 * d.v), u = 4 * d.u, xo = x + k * d.e; return { x: xo, y: B0 + B1 * x + u, u: u - B1 * k * d.e }; },
-    frase: k => k === 0 ? "Sin error de medición, no hay sesgo." : `Atenuación: β̂₁ se encoge hacia 3 × 4/(4 + ${fmt(k * k, 2)}) = ${fmt(B1 * 4 / (4 + k * k), 2)}. El signo del sesgo se conoce: siempre hacia cero. Los residuos, otra vez, no muestran nada.` },
+    frase: k => k === 0 ? "Sin error de medición, no hay sesgo." : `Atenuación: con muchos datos, β̂₁ se acerca a 3 × 4/(4 + ${fmt(k * k, 2)}) = ${fmt(B1 * 4 / (4 + k * k), 2)}; con 200 por muestra el promedio queda cerca. El signo del sesgo se conoce: hacia cero. La correlación de los residuos con x, otra vez, es cero.` },
   { id: "medy", n: "Error de medición en y", s: "ninguno", k: { lab: "Desviación estándar del error de medición en y", min: 0, max: 8, step: .5, v: 4, f: v => fmt(v, 1) },
     modelo: k => `Se observa ỹ = y + e, &nbsp;DE(e) = ${fmt(k, 1)}<br>Se estima: ỹ contra x. El error de esa regresión es u + e`,
     gen: (d, k) => { const x = 10 + 2 * (.6 * d.z + .8 * d.v), u = 4 * d.u; return { x, y: B0 + B1 * x + u + k * d.e, u: u + k * d.e }; },
-    frase: () => "Sin sesgo: el error de medición en y se suma a u y no se relaciona con x. Lo que cambia es la precisión: el histograma se ensancha y el error estándar crece." },
-  { id: "sel", n: "Selección por el resultado", s: "S4", k: { lab: "Porcentaje de la muestra que se pierde (los y más bajos)", min: 0, max: 80, step: 10, v: 50, f: v => fmt(v, 0) + "%" },
-    modelo: k => `y = 5 + 3x + u, pero solo se observa a quien tiene y por encima del percentil ${fmt(k, 0)}<br>Como «solo los ocupados» de la sesión 2`,
+    frase: k => k === 0 ? "Sin error de medición en y: es el escenario base." : "Sin sesgo: el error de medición en y se suma a u y no se relaciona con x. Lo que cambia es la precisión: frente a «Todo se cumple», el histograma se ensancha y el error estándar crece." },
+  { id: "sel", n: "Selección por el resultado", s: "1.2", k: { lab: "Porcentaje de la muestra que se pierde (los y más bajos)", min: 0, max: 80, step: 10, v: 50, f: v => fmt(v, 0) + "%" },
+    modelo: k => `y = 5 + 3x + u, pero solo se observa a quien tiene y por encima del percentil ${fmt(k, 0)}<br>Parecido, aunque no igual, a «solo los ocupados» de la sesión 2`,
     gen: (d, k) => { const x = 10 + 2 * (.6 * d.z + .8 * d.v), u = 4 * d.u; return { x, y: B0 + B1 * x + u, u }; },
     filtra: true,
-    frase: k => k === 0 ? "Sin selección, no hay sesgo." : `Entre quienes tienen x bajo, solo quedan los de u alto; entre los de x alto quedan casi todos. En la muestra que queda, u baja con x y la pendiente se aplana. Perder ${fmt(k, 0)}% de la muestra por el resultado sesga; perderla al azar no.` },
-  { id: "het", n: "Heterocedasticidad", s: "S5", k: { lab: "Qué tanto crece la varianza del error con x", min: 0, max: 3, step: .25, v: 2, f: v => fmt(v, 2) },
+    frase: k => k === 0 ? "Sin selección, no hay sesgo." : `Se estima con unas ${Math.round(N * (1 - k / 100))} personas por muestra. Entre quienes tienen x bajo, solo quedan los de u alto, y la probabilidad de quedarse aumenta con x. En la muestra que queda, u baja con x y la pendiente se aplana. Perder ${fmt(k, 0)}% de la muestra por el resultado sesga; perderla al azar no.` },
+  { id: "het", n: "Heterocedasticidad", s: "1.4", k: { lab: "Qué tanto crece la varianza del error con x", min: 0, max: 3, step: .25, v: 2, f: v => fmt(v, 2) },
     modelo: k => `y = 5 + 3x + u, &nbsp;E[u | x] = 0<br>La dispersión de u crece cuando x se aleja de 10 (intensidad ${fmt(k, 2)})<br>Se estima: y contra x`,
     gen: (d, k) => { const x = 10 + 2 * (.6 * d.z + .8 * d.v), sd = 4 * (1 + k * Math.abs(x - 10) / 2) / (1 + k * .4), u = sd * d.u; return { x, y: B0 + B1 * x + u, u }; },
-    frase: k => k === 0 ? "Varianza constante: todo se cumple." : "Los β̂₁ siguen centrados en 3: S5 no se usa para el insesgamiento. Pero el error estándar clásico promedio no coincide con la dispersión real de β̂₁: con varianza que crece en los extremos de x, se queda corto. Eso se arregla en la sesión 5." },
+    frase: k => k === 0 ? "Varianza constante: todo se cumple." : "Los β̂₁ siguen centrados en 3: 1.4 no se usa para el insesgamiento. Pero el EE clásico promedio no coincide con la DE simulada de β̂₁: con una varianza que crece en los extremos de x, la fórmula clásica se queda corta. Otra fórmula lo corrige en la sesión 5." },
 ];
 
 function ols(xs, ys) {
@@ -166,7 +166,7 @@ function draw() {
   const bs = [], ses = []; let primera = null;
   DRAWS.forEach((d, j) => { const o = muestra(d, k), f = ols(o.map(p => p.x), o.map(p => p.y)); bs.push(f.b1); ses.push(f.se); if (j === 0) primera = { o, f }; });
   const m = bs.reduce((s, v) => s + v, 0) / R, de = Math.sqrt(bs.reduce((s, v) => s + (v - m) ** 2, 0) / (R - 1)), ee = ses.reduce((s, v) => s + v, 0) / R;
-  $("t-m").textContent = fmt(m, 3); $("t-s").textContent = fmt(m - B1, 3); $("t-de").textContent = fmt(de, 3); $("t-ee").textContent = fmt(ee, 3);
+  $("t-n").textContent = `500 muestras de ${primera.o.length}`; $("t-m").textContent = fmt(m, 3); $("t-s").textContent = fmt(m - B1, 3); $("t-de").textContent = fmt(de, 3); $("t-ee").textContent = fmt(ee, 3);
   $("t-s").className = "n" + (Math.abs(m - B1) > 3 * de / Math.sqrt(R) + .01 ? " mal" : "");
   $("t-ee").className = "n" + (Math.abs(ee / de - 1) > .1 ? " mal" : "");
   $("frase").textContent = esc.frase(k);
@@ -189,10 +189,10 @@ function draw() {
   const { o, f } = primera, xs = o.map(p => p.x), us = o.map(p => p.u);
   $("c-res").textContent = fmt(corr(f.res, xs), 2); $("c-err").textContent = fmt(corr(us, xs), 2);
   const mini = (id, vals, cls) => {
-    const s = $(id); s.innerHTML = ""; const Wm = 250, Hm = 200, m2 = { l: 30, r: 8, t: 8, b: 22 }, xr = [4, 16], yr = [-20, 20];
+    const s = $(id); s.innerHTML = ""; const Wm = 250, Hm = 200, m2 = { l: 30, r: 8, t: 8, b: 22 }, xr = [Math.floor(Math.min(...xs)), Math.ceil(Math.max(...xs))], tope = Math.max(20, Math.ceil(Math.max(...[...f.res, ...us].map(Math.abs)) / 10) * 10), yr = [-tope, tope];
     const px = x => m2.l + (x - xr[0]) / (xr[1] - xr[0]) * (Wm - m2.l - m2.r), py = v => Hm - m2.b - (v - yr[0]) / (yr[1] - yr[0]) * (Hm - m2.t - m2.b);
-    [4, 10, 16].forEach(t => { el("line", { x1: px(t), x2: px(t), y1: m2.t, y2: Hm - m2.b, class: "gridl" }, s); txt(s, px(t), Hm - m2.b + 14, String(t)); });
-    [-20, 0, 20].forEach(t => txt(s, m2.l - 4, py(t) + 4, fmt(t, 0), "end"));
+    [xr[0], Math.round((xr[0] + xr[1]) / 2), xr[1]].forEach(t => { el("line", { x1: px(t), x2: px(t), y1: m2.t, y2: Hm - m2.b, class: "gridl" }, s); txt(s, px(t), Hm - m2.b + 14, String(t)); });
+    [-tope, 0, tope].forEach(t => txt(s, m2.l - 4, py(t) + 4, fmt(t, 0), "end"));
     el("line", { x1: m2.l, x2: Wm - m2.r, y1: py(0), y2: py(0), class: "l-cero" }, s);
     const cp = el("clipPath", { id: "c" + id }, s); el("rect", { x: m2.l, y: m2.t, width: Wm - m2.l - m2.r, height: Hm - m2.t - m2.b }, cp);
     const g = el("g", { "clip-path": `url(#c${id})` }, s);

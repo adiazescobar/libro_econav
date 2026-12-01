@@ -123,10 +123,10 @@
 <ul>
 <li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#objetivos-y-lecturas-3"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
 <li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-pregunta-1"><i class="fa fa-check"></i>La pregunta</a></li>
-<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#los-seis-supuestos"><i class="fa fa-check"></i>Los seis supuestos</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#los-cinco-supuestos"><i class="fa fa-check"></i>Los cinco supuestos</a></li>
 <li class="chapter" data-level="" data-path=""><a href="#mco-es-insesgado.-qu%C3%A9-supuestos-usa-la-demostraci%C3%B3n"><i class="fa fa-check"></i>MCO es insesgado. Qué supuestos usa la demostración</a></li>
 <li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-pasa-cuando-falla-cada-supuesto"><i class="fa fa-check"></i>Qué pasa cuando falla cada supuesto</a></li>
-<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#las-cinco-formas-en-que-falla-s4"><i class="fa fa-check"></i>Las cinco formas en que falla S4</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#las-cinco-formas-en-que-falla-la-exogeneidad"><i class="fa fa-check"></i>Las cinco formas en que falla la exogeneidad</a></li>
 <li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#ejercicios-en-clase-2"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
 <li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#lo-esencial-3"><i class="fa fa-check"></i>Lo esencial</a></li>
 </ul></li>
@@ -153,12 +153,13 @@
 <h1><span class="header-section-number">Sesión 4</span> Los supuestos de MCO y qué pasa cuando fallan<a href="supuestos.html#supuestos" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <div id="objetivos-y-lecturas-3" class="section level2 unnumbered hasAnchor">
 <h2>Objetivos y lecturas<a href="supuestos.html#objetivos-y-lecturas-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Al terminar esta clase usted enumera los seis supuestos del modelo lineal, demuestra con matrices que MCO es insesgado y señala qué supuestos usa esa demostración. Para cada supuesto que falla, distingue si el resultado es un coeficiente sesgado, errores estándar equivocados, conclusiones sobre otra población o un modelo que no se puede estimar. Reconoce las cinco formas en que falla el supuesto central y sabe por qué los residuos no sirven para detectarlas.</p>
+<p>Al terminar esta clase usted enumera los cinco supuestos del modelo lineal, demuestra con matrices que MCO es insesgado y señala qué supuestos usa esa demostración. Para cada supuesto que falla, distingue si el resultado es un coeficiente sesgado, errores estándar clásicos equivocados o un modelo que no se puede estimar, y separa esas fallas de una pregunta distinta: sobre qué población concluye el estudio. Reconoce las cinco formas en que falla la exogeneidad y sabe por qué la correlación entre residuos y regresores no sirve para detectarlas.</p>
 <div class="boxinfo">
 <p><strong>Lecturas</strong></p>
 <ul>
+<li>Hayashi, <em>Econometrics</em>, capítulo 1 (secciones 1.1 a 1.3). Los supuestos de este capítulo siguen su numeración.</li>
 <li>Wooldridge, <em>Introducción a la econometría</em>, capítulo 3 (secciones 3.3 a 3.5) y sección 9.4 (error de medición).</li>
-<li><a href="https://mixtape.scunning.com/02-probability_and_regression">Cunningham — capítulo 2: Probability and Regression Review</a></li>
+<li><a href="https://mixtape-1ed.netlify.app/02-probability_and_regression">Cunningham — capítulo 2: Probability and Regression Review</a></li>
 </ul>
 </div>
 <div class="boxnote">
@@ -167,46 +168,46 @@
 </div>
 <div id="la-pregunta-1" class="section level2 unnumbered hasAnchor">
 <h2>La pregunta<a href="supuestos.html#la-pregunta-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>En las sesiones 1 a 3 usamos MCO y leímos sus coeficientes. Desde la sesión 1 sabemos que la recta es el promedio condicional si <span class="math inline">\(E[u\mid x]=0\)</span>, y en la sesión 3 vimos un caso en que ese supuesto falla. Hoy ordenamos todo: qué supuestos hay, cuáles necesita MCO para acertar en promedio y qué se daña cuando falla cada uno. No todas las fallas son iguales. Algunas mueven el coeficiente; otras solo dañan el error estándar; otras cambian la población de la que hablamos.</p>
+<p>En las sesiones 1 a 3 usamos MCO y leímos sus coeficientes. Desde la sesión 1 sabemos que la recta es el promedio condicional si <span class="math inline">\(E[u\mid x]=0\)</span>, y en la sesión 3 vimos un caso en que ese supuesto falla. Hoy ordenamos todo: qué supuestos hay, cuáles necesita MCO para acertar en promedio y qué se daña cuando falla cada uno. No todas las fallas son iguales. Algunas mueven el coeficiente; otras solo dañan la fórmula clásica del error estándar; otras impiden estimar.</p>
 </div>
-<div id="los-seis-supuestos" class="section level2 unnumbered hasAnchor">
-<h2>Los seis supuestos<a href="supuestos.html#los-seis-supuestos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="los-cinco-supuestos" class="section level2 unnumbered hasAnchor">
+<h2>Los cinco supuestos<a href="supuestos.html#los-cinco-supuestos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Usamos los supuestos de Hayashi (capítulo 1), que se enuncian para la matriz <span class="math inline">\(X\)</span> completa.</p>
 <div class="boxkey">
 <p><strong>Supuestos del modelo <span class="math inline">\(y=X\beta+u\)</span></strong></p>
 <ul>
-<li><strong>S1. Lineal en los parámetros.</strong> <span class="math inline">\(y=X\beta+u\)</span>. Las variables pueden tener logaritmos, cuadrados o interacciones, como en la sesión 2; los <span class="math inline">\(\beta\)</span> entran sumando.</li>
-<li><strong>S2. Muestreo aleatorio.</strong> Las observaciones son una muestra aleatoria de la población sobre la que queremos concluir.</li>
-<li><strong>S3. Sin multicolinealidad perfecta.</strong> Ninguna columna de <span class="math inline">\(X\)</span> es combinación exacta de las otras, así que <span class="math inline">\(X&#39;X\)</span> tiene inversa (sesión 3).</li>
-<li><strong>S4. Media condicional cero.</strong> <span class="math inline">\(E[u\mid X]=0\)</span>. Lo que queda en el error no se mueve con los regresores.</li>
-<li><strong>S5. Homocedasticidad y errores no correlacionados.</strong> <span class="math inline">\(\operatorname{Var}(u\mid X)=\sigma^2I\)</span>. Todos los errores tienen la misma varianza y no están correlacionados entre observaciones.</li>
-<li><strong>S6. Normalidad.</strong> <span class="math inline">\(u\mid X\sim N(0,\sigma^2I)\)</span>.</li>
+<li><strong>1.1 Linealidad.</strong> <span class="math inline">\(y=X\beta+u\)</span>. Las variables pueden tener logaritmos, cuadrados o interacciones, como en la sesión 2; los <span class="math inline">\(\beta\)</span> entran sumando.</li>
+<li><strong>1.2 Exogeneidad estricta.</strong> <span class="math inline">\(E[u\mid X]=0\)</span>. Lo que queda en el error no se mueve con los regresores de ninguna observación.</li>
+<li><strong>1.3 Sin multicolinealidad perfecta.</strong> El rango de <span class="math inline">\(X\)</span> es <span class="math inline">\(K\)</span>, el número de columnas: ninguna es combinación exacta de las otras y <span class="math inline">\(X&#39;X\)</span> tiene inversa (sesión 3).</li>
+<li><strong>1.4 Varianza esférica.</strong> <span class="math inline">\(E[uu&#39;\mid X]=\sigma^2I_n\)</span>. Todos los errores tienen la misma varianza (homocedasticidad) y no están correlacionados entre observaciones.</li>
+<li><strong>1.5 Normalidad.</strong> <span class="math inline">\(u\mid X\sim N(0,\sigma^2I_n)\)</span>.</li>
 </ul>
 </div>
-<p>Con muestreo aleatorio (S2), S4 se puede leer persona por persona: <span class="math inline">\(E[u_i\mid x_i]=0\)</span>. Es el mismo supuesto de la sesión 1, ahora con todos los regresores.</p>
+<p><strong>¿Y el muestreo aleatorio?</strong> No es un supuesto. La demostración de abajo no lo usa en ningún paso. Si además las observaciones son independientes e idénticamente distribuidas, la exogeneidad estricta se reduce a <span class="math inline">\(E[u_i\mid x_i]=0\)</span> para cada persona, el supuesto de la sesión 1.</p>
 </div>
 <div id="mco-es-insesgado.-qué-supuestos-usa-la-demostración" class="section level2 unnumbered hasAnchor">
 <h2>MCO es insesgado. Qué supuestos usa la demostración<a href="#mco-es-insesgado.-qu%C3%A9-supuestos-usa-la-demostraci%C3%B3n" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Partimos de la fórmula de la sesión 3 y reemplazamos <span class="math inline">\(y\)</span> por el modelo (S1). La inversa existe por S3.</p>
+<p>Partimos de la fórmula de la sesión 3 y reemplazamos <span class="math inline">\(y\)</span> por el modelo (1.1). La inversa existe por 1.3.</p>
 <p><span class="math display">\[
 \hat\beta=(X&#39;X)^{-1}X&#39;y=(X&#39;X)^{-1}X&#39;(X\beta+u)=\underbrace{(X&#39;X)^{-1}X&#39;X}_{I}\,\beta+(X&#39;X)^{-1}X&#39;u=\beta+(X&#39;X)^{-1}X&#39;u
 \]</span></p>
 <p>Tomamos el valor esperado condicional a <span class="math inline">\(X\)</span>. Con <span class="math inline">\(X\)</span> dado, <span class="math inline">\((X&#39;X)^{-1}X&#39;\)</span> es una matriz de números fijos y sale de la esperanza.</p>
 <p><span class="math display">\[
-E[\hat\beta\mid X]=\beta+(X&#39;X)^{-1}X&#39;\,\underbrace{E[u\mid X]}_{=0\ \text{por S4}}=\beta
+E[\hat\beta\mid X]=\beta+(X&#39;X)^{-1}X&#39;\,\underbrace{E[u\mid X]}_{=0\ \text{por 1.2}}=\beta
 \]</span></p>
-<p>Si se cumple para cada <span class="math inline">\(X\)</span> posible, también se cumple en promedio sobre todas las muestras: <span class="math inline">\(E[\hat\beta]=\beta\)</span>.</p>
+<p>Como esto vale para cualquier <span class="math inline">\(X\)</span>, la ley de esperanzas iteradas da el resultado sin condicionar: <span class="math inline">\(E[\hat\beta]=E\big[E[\hat\beta\mid X]\big]=E[\beta]=\beta\)</span>.</p>
 <div class="boxkey">
-<p><strong>Lo importante de la demostración.</strong> El insesgamiento usa S1, S3 y S4. <strong>No usa S5 ni S6.</strong> Por eso un error heterocedástico no sesga los coeficientes. Todo el peso lo carga S4. S2 no aparece en la cuenta, pero decide de qué población es el <span class="math inline">\(\beta\)</span> que se estima.</p>
+<p><strong>Lo importante de la demostración.</strong> El insesgamiento usa 1.1, 1.2 y 1.3. <strong>No usa 1.4 ni 1.5.</strong> Por eso un error heterocedástico no sesga los coeficientes. Todo el peso lo carga 1.2. Si 1.2 falla, se pierde la garantía de insesgamiento; en las cinco formas de fallar que vemos abajo, además, el sesgo no desaparece con más datos.</p>
 </div>
-<p><strong>Insesgado no es «acierta».</strong> <span class="math inline">\(E[\hat\beta]=\beta\)</span> dice que, si sacáramos muchas muestras, los <span class="math inline">\(\hat\beta\)</span> se repartirían alrededor de <span class="math inline">\(\beta\)</span>. En una muestra concreta <span class="math inline">\(\hat\beta\)</span> puede caer lejos. Qué tan lejos es el error estándar, y para eso sí hace falta S5.</p>
-<p><strong>Para qué sirven S5 y S6.</strong> Con S1 a S5, MCO es el estimador lineal insesgado de menor varianza (teorema de Gauss–Markov) y la fórmula clásica del error estándar es correcta. S6 permite usar las tablas <span class="math inline">\(t\)</span> y <span class="math inline">\(F\)</span> de forma exacta con muestras pequeñas; con muestras grandes no hace falta. Los errores estándar son la sesión 5.</p>
-<div id="los-residuos-no-son-los-errores" class="section level3 unnumbered hasAnchor">
-<h3>Los residuos no son los errores<a href="supuestos.html#los-residuos-no-son-los-errores" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>S4 es un supuesto sobre <span class="math inline">\(u\)</span>, el error, que no observamos. Lo que observamos son los residuos <span class="math inline">\(\hat u\)</span>. En la sesión 1 vimos que MCO elige la recta para que</p>
+<p><strong>Insesgado no es «acierta».</strong> <span class="math inline">\(E[\hat\beta]=\beta\)</span> dice que, si sacáramos muchas muestras, los <span class="math inline">\(\hat\beta\)</span> se repartirían alrededor de <span class="math inline">\(\beta\)</span>. En una muestra concreta <span class="math inline">\(\hat\beta\)</span> puede caer lejos. Cuánto se dispersan los <span class="math inline">\(\hat\beta\)</span> entre muestras es la desviación estándar del estimador; su estimación es el <strong>error estándar</strong>.</p>
+<p><strong>Para qué sirven 1.4 y 1.5.</strong> Con 1.1 a 1.4, MCO es el estimador lineal insesgado de menor varianza (teorema de Gauss–Markov) y la <strong>fórmula clásica</strong> del error estándar, <span class="math inline">\(\hat\sigma^2(X&#39;X)^{-1}\)</span>, es correcta. Si 1.4 falla, el error estándar sigue existiendo, pero hay que calcularlo con otra fórmula. Con 1.5, las pruebas <span class="math inline">\(t\)</span> y <span class="math inline">\(F\)</span> son exactas aun con muestras pequeñas; con muestras grandes y momentos finitos, el teorema central del límite permite usarlas de forma aproximada sin 1.5. Los errores estándar son la sesión 5.</p>
+<div id="lo-que-dicen-y-lo-que-no-dicen-los-residuos" class="section level3 unnumbered hasAnchor">
+<h3>Lo que dicen y lo que no dicen los residuos<a href="supuestos.html#lo-que-dicen-y-lo-que-no-dicen-los-residuos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>1.2 es un supuesto sobre <span class="math inline">\(u\)</span>, el error, que no observamos. Lo que observamos son los residuos <span class="math inline">\(\hat u\)</span>. En las sesiones 1 y 3 vimos que MCO elige <span class="math inline">\(\hat\beta\)</span> para que</p>
 <p><span class="math display">\[
-\sum_i x_i\hat u_i=0 ,
+X&#39;\hat u=0 ,
 \]</span></p>
-<p>es decir, <strong>los residuos nunca están correlacionados con <span class="math inline">\(x\)</span></strong>, se cumpla S4 o no. Es una propiedad de la recta, no de los datos. Por eso mirar los residuos no sirve para comprobar S4: siempre van a parecer en orden. S4 se defiende con argumentos sobre cómo se generaron los datos, no con la salida de la regresión.</p>
+<p>es decir, <strong>los residuos nunca están correlacionados con las columnas de <span class="math inline">\(X\)</span></strong>, se cumpla 1.2 o no. Es una propiedad de la recta, no de los datos. Por eso calcular esa correlación no informa nada sobre 1.2. Los residuos sí pueden mostrar otras cosas, como una curva que el modelo no tiene, y eso sirve para revisar la especificación. Pero que se vean bien no demuestra que se cumpla 1.2: la pregunta es si algo que no observamos, y que está en <span class="math inline">\(u\)</span>, se mueve con <span class="math inline">\(x\)</span>. Eso se defiende con argumentos sobre cómo se generaron los datos, no con la salida de la regresión.</p>
 </div>
 </div>
 <div id="qué-pasa-cuando-falla-cada-supuesto" class="section level2 unnumbered hasAnchor">
@@ -228,46 +229,42 @@ E[\hat\beta\mid X]=\beta+(X&#39;X)^{-1}X&#39;\,\underbrace{E[u\mid X]}_{=0\ \tex
 </thead>
 <tbody>
 <tr class="odd">
-<td>S1</td>
-<td>La relación real es curva y se ajusta una recta</td>
-<td><span class="math inline">\(\hat\beta\)</span> es la mejor recta, no la curva. Revisar la forma funcional</td>
-<td>Logaritmos, cuadrados (sesión 2)</td>
+<td>1.1</td>
+<td>El modelo no es lineal en los parámetros, como <span class="math inline">\(y=\beta_0x^{\beta_1}+u\)</span></td>
+<td>MCO sobre <span class="math inline">\(x\)</span> no estima <span class="math inline">\(\beta_1\)</span>. A veces una transformación lo vuelve lineal</td>
+<td>Logaritmos (sesión 2)</td>
 </tr>
 <tr class="even">
-<td>S2</td>
-<td>Encuesta en una sola ciudad, conclusión para el país</td>
-<td>Estima bien otra población. Validez externa</td>
-<td>La población de cada diseño</td>
+<td>1.2</td>
+<td>Las cinco formas de abajo</td>
+<td><strong>Sesgo</strong>, que no desaparece con más datos</td>
+<td>Todo el curso</td>
 </tr>
 <tr class="odd">
-<td>S3</td>
+<td>1.3</td>
 <td>Tres dummies de ciudad más la constante</td>
 <td>No se puede estimar. Stata quita una</td>
 <td>Sesión 2</td>
 </tr>
 <tr class="even">
-<td>S4</td>
-<td>Las cinco formas de abajo</td>
-<td><strong>Sesgo.</strong> El coeficiente no es el <span class="math inline">\(\beta\)</span> que buscamos, ni con muchos datos</td>
-<td>Todo el curso</td>
-</tr>
-<tr class="odd">
-<td>S5</td>
-<td>MPL; personas del mismo barrio o curso</td>
-<td>Coeficientes bien. <strong>Errores estándar mal</strong>, a menudo demasiado pequeños</td>
+<td>1.4</td>
+<td>Varianza que cambia con <span class="math inline">\(x\)</span>; errores correlacionados dentro de un barrio</td>
+<td>Coeficientes sin sesgo. <strong>La fórmula clásica del error estándar no sirve</strong></td>
 <td>Robustos y agrupados (sesión 5)</td>
 </tr>
-<tr class="even">
-<td>S6</td>
+<tr class="odd">
+<td>1.5</td>
 <td>Errores con colas largas</td>
 <td>Solo importa con muestras pequeñas</td>
 <td>Sesión 5</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Una curva ajustada con una recta.</strong> Si la relación verdadera tiene un cuadrado y el modelo no lo incluye, el modelo sigue siendo lineal en los parámetros: lo que falla es 1.2, porque el cuadrado omitido queda en el error y se mueve con <span class="math inline">\(x\)</span>. Es una variable omitida.</p>
+<p><strong>Lo que no es un supuesto: la población.</strong> Si la encuesta se hizo solo en Bogotá, los cinco supuestos se pueden cumplir y <span class="math inline">\(\hat\beta\)</span> es insesgado para el <span class="math inline">\(\beta\)</span> <strong>de Bogotá</strong>. Concluir sobre el país es otra pregunta, de validez externa, que ninguno de los cinco supuestos responde.</p>
 </div>
-<div id="las-cinco-formas-en-que-falla-s4" class="section level2 unnumbered hasAnchor">
-<h2>Las cinco formas en que falla S4<a href="supuestos.html#las-cinco-formas-en-que-falla-s4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="las-cinco-formas-en-que-falla-la-exogeneidad" class="section level2 unnumbered hasAnchor">
+<h2>Las cinco formas en que falla la exogeneidad<a href="supuestos.html#las-cinco-formas-en-que-falla-la-exogeneidad" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>En las cinco hay algo dentro de <span class="math inline">\(u\)</span> que se mueve con <span class="math inline">\(x\)</span>.</p>
 <div id="variable-omitida" class="section level3 unnumbered hasAnchor">
 <h3>1. Variable omitida<a href="supuestos.html#variable-omitida" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -275,22 +272,22 @@ E[\hat\beta\mid X]=\beta+(X&#39;X)^{-1}X&#39;\,\underbrace{E[u\mid X]}_{=0\ \tex
 </div>
 <div id="causalidad-en-las-dos-direcciones" class="section level3 unnumbered hasAnchor">
 <h3>2. Causalidad en las dos direcciones<a href="supuestos.html#causalidad-en-las-dos-direcciones" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p><span class="math inline">\(x\)</span> afecta a <span class="math inline">\(y\)</span>, pero <span class="math inline">\(y\)</span> también afecta a <span class="math inline">\(x\)</span>. Ejemplo: los municipios con más desempleo reciben más oficinas de empleo. En una regresión de desempleo contra oficinas, un municipio con un choque de desempleo (un <span class="math inline">\(u\)</span> alto) recibe más oficinas por la regla de asignación. Entonces <span class="math inline">\(x\)</span> y <span class="math inline">\(u\)</span> se mueven juntos y el coeficiente mezcla el efecto de las oficinas con la regla. Aquí el sesgo es positivo: las oficinas parecen asociadas a más desempleo.</p>
+<p><span class="math inline">\(x\)</span> afecta a <span class="math inline">\(y\)</span>, pero <span class="math inline">\(y\)</span> también afecta a <span class="math inline">\(x\)</span>. Ejemplo: las oficinas de empleo se asignan a los municipios según su desempleo del año anterior, y los choques de desempleo duran varios años. En una regresión de desempleo contra oficinas, un municipio con un choque persistente de desempleo (un <span class="math inline">\(u\)</span> alto) tiene más desempleo y, por la regla, más oficinas. Entonces <span class="math inline">\(x\)</span> y <span class="math inline">\(u\)</span> se mueven juntos y el coeficiente mezcla el efecto de las oficinas con la regla. El sesgo es positivo: el coeficiente sale <strong>más alto que el efecto verdadero</strong>, más positivo o menos negativo. Si las oficinas reducen el desempleo, la regresión puede mostrar un efecto pequeño o incluso con el signo equivocado.</p>
 </div>
 <div id="error-de-medición-en-x" class="section level3 unnumbered hasAnchor">
 <h3>3. Error de medición en <span class="math inline">\(x\)</span><a href="#error-de-medici%C3%B3n-en-x" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Observamos <span class="math inline">\(\tilde x_i=x_i+e_i\)</span>, con <span class="math inline">\(e\)</span> aleatorio, sin relación con <span class="math inline">\(x\)</span> ni con <span class="math inline">\(u\)</span>. Reemplazamos <span class="math inline">\(x=\tilde x-e\)</span> en el modelo.</p>
+<p>Observamos <span class="math inline">\(\tilde x_i=x_i+e_i\)</span>, con <span class="math inline">\(e\)</span> aleatorio, sin relación con <span class="math inline">\(x\)</span> ni con <span class="math inline">\(u\)</span> (error de medición <strong>clásico</strong>). Reemplazamos <span class="math inline">\(x=\tilde x-e\)</span> en el modelo.</p>
 <p><span class="math display">\[
 y_i=\beta_0+\beta_1x_i+u_i=\beta_0+\beta_1\tilde x_i+\underbrace{(u_i-\beta_1e_i)}_{\text{nuevo error}}
 \]</span></p>
-<p>El nuevo error contiene <span class="math inline">\(e\)</span>, y <span class="math inline">\(\tilde x\)</span> también. Por eso <span class="math inline">\(\operatorname{Cov}(\tilde x,\,u-\beta_1e)=-\beta_1\sigma_e^2\neq0\)</span>. Con la fórmula covarianza sobre varianza de la sesión 1, con muestras grandes</p>
+<p>El nuevo error contiene <span class="math inline">\(e\)</span>, y <span class="math inline">\(\tilde x\)</span> también. Por eso <span class="math inline">\(\operatorname{Cov}(\tilde x,\,u-\beta_1e)=-\beta_1\sigma_e^2\neq0\)</span>. Usamos la fórmula covarianza sobre varianza de la sesión 1 y una notación nueva: <span class="math inline">\(\tilde\beta_1\xrightarrow{p}c\)</span> quiere decir que <span class="math inline">\(\tilde\beta_1\)</span> <strong>converge en probabilidad</strong> a <span class="math inline">\(c\)</span>, es decir, con muestras cada vez más grandes la probabilidad de que <span class="math inline">\(\tilde\beta_1\)</span> caiga lejos de <span class="math inline">\(c\)</span> se va a cero.</p>
 <p><span class="math display">\[
-\tilde\beta_1\;\to\;\beta_1+\frac{\operatorname{Cov}(\tilde x,\,u-\beta_1e)}{\operatorname{Var}(\tilde x)}
+\tilde\beta_1\;\xrightarrow{p}\;\beta_1+\frac{\operatorname{Cov}(\tilde x,\,u-\beta_1e)}{\operatorname{Var}(\tilde x)}
 =\beta_1-\frac{\beta_1\sigma_e^2}{\sigma_x^2+\sigma_e^2}
 =\beta_1\,\underbrace{\frac{\sigma_x^2}{\sigma_x^2+\sigma_e^2}}_{\text{entre 0 y 1}}
 \]</span></p>
-<p>El coeficiente se encoge hacia cero. Se llama <strong>atenuación</strong>, y es uno de los pocos casos en que se conoce el signo del sesgo sin argumentar nada más.</p>
-<p><strong>Con la simulación.</strong> El verdadero <span class="math inline">\(\beta_1\)</span> es 3, <span class="math inline">\(\sigma_x^2=4\)</span> y <span class="math inline">\(\sigma_e^2=1\)</span>. La predicción es <span class="math inline">\(3\times4/(4+1)=2{,}4\)</span>.</p>
+<p>Con muchos datos, el coeficiente se encoge hacia cero. Se llama <strong>atenuación</strong>, y es uno de los pocos casos en que se conoce el signo del sesgo sin argumentar nada más. La fórmula es un límite con muestras grandes, no el valor esperado en una muestra pequeña.</p>
+<p><strong>Con la simulación.</strong> El verdadero <span class="math inline">\(\beta_1\)</span> es 3, <span class="math inline">\(\sigma_x^2=4\)</span> y <span class="math inline">\(\sigma_e^2=1\)</span>. El límite es <span class="math inline">\(3\times4/(4+1)=2{,}4\)</span>.</p>
 <pre><code>. reg y x
 ------------------------------------------------------------------------------
            y | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
@@ -314,8 +311,11 @@ y_i=\beta_0+\beta_1x_i+u_i=\beta_0+\beta_1\tilde x_i+\underbrace{(u_i-\beta_1e_i
            x |   2.963509   .0617924    47.96   0.000     2.842324    3.084693
        _cons |   5.459686   .6283509     8.69   0.000     4.227395    6.691978
 ------------------------------------------------------------------------------</code></pre>
-<p>Con <span class="math inline">\(x\)</span> medido con error, el coeficiente cae a 2,40, justo lo que predice la fórmula. <strong>El error de medición en <span class="math inline">\(y\)</span> no sesga</strong>: se suma a <span class="math inline">\(u\)</span> y no tiene relación con <span class="math inline">\(x\)</span>. Solo hace el error más grande, y por eso el error estándar sube de 0,044 a 0,062.</p>
-<p><strong>Los residuos no lo detectan.</strong> En la regresión con <span class="math inline">\(x\)</span> medido con error, la correlación entre los residuos y <span class="math inline">\(x\)</span> es exactamente cero. La correlación entre el error de esa regresión, <span class="math inline">\(u-\beta_1e\)</span>, y <span class="math inline">\(x\)</span> es <span class="math inline">\(-0{,}26\)</span>.</p>
+<p>Con <span class="math inline">\(x\)</span> medido con error, el coeficiente cae a 2,40, muy cerca del límite. <strong>Un error de medición en <span class="math inline">\(y\)</span> que se suma no sesga</strong>: se suma a <span class="math inline">\(u\)</span> y no tiene relación con <span class="math inline">\(x\)</span>. Solo hace el error más grande, y por eso el error estándar sube de 0,044 a 0,062.</p>
+<div class="boxwarning">
+<p><strong>Ojo con las variables 0/1.</strong> Lo anterior vale para un error que se suma. Si <span class="math inline">\(y\)</span> es una dummy, como el empleo, y algunas respuestas se registran al revés, el error no se suma: si cada respuesta se invierte con probabilidad <span class="math inline">\(q\)</span>, <span class="math inline">\(E[\tilde y\mid x]=q+(1-2q)E[y\mid x]\)</span>, y la pendiente se encoge en un factor <span class="math inline">\(1-2q\)</span>.</p>
+</div>
+<p><strong>La correlación de los residuos no lo detecta.</strong> En la regresión de <span class="math inline">\(y\)</span> contra <span class="math inline">\(\tilde x\)</span> (en Stata, <code>x_medida</code>), la correlación entre los residuos y <span class="math inline">\(\tilde x\)</span> es exactamente cero. La correlación entre el error de esa regresión, <span class="math inline">\(u-\beta_1e\)</span>, y <span class="math inline">\(\tilde x\)</span> es <span class="math inline">\(-0{,}26\)</span>.</p>
 <pre><code>. correlate uhat x_medida
 (obs=2,000)
 
@@ -334,13 +334,14 @@ y_i=\beta_0+\beta_1x_i+u_i=\beta_0+\beta_1\tilde x_i+\underbrace{(u_i-\beta_1e_i
 </div>
 <div id="selección-de-la-muestra" class="section level3 unnumbered hasAnchor">
 <h3>4. Selección de la muestra<a href="#selecci%C3%B3n-de-la-muestra" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Es la trampa de la sesión 2: el ingreso solo existe para quien trabaja. Si se pierden observaciones según el resultado <span class="math inline">\(y\)</span>, o según algo que se mueve con <span class="math inline">\(u\)</span>, en la muestra que queda <span class="math inline">\(u\)</span> se relaciona con <span class="math inline">\(x\)</span>. Perder observaciones al azar no sesga; perderlas por el resultado sí.</p>
+<p>Sea <span class="math inline">\(S=1\)</span> para quien queda en la muestra. MCO sobre la muestra seleccionada necesita <span class="math inline">\(E[u\mid X,S=1]=0\)</span>. Perder observaciones al azar, o por algo que no tiene relación con <span class="math inline">\(u\)</span>, no daña nada. El problema aparece cuando quedarse en la muestra depende de <span class="math inline">\(u\)</span> de una manera que cambia con <span class="math inline">\(x\)</span>. El caso más claro es seleccionar por el resultado: si solo se observa a quien tiene <span class="math inline">\(y\)</span> por encima de un umbral, entre quienes tienen <span class="math inline">\(x\)</span> bajo solo quedan los de <span class="math inline">\(u\)</span> alto, y la probabilidad de quedarse aumenta con <span class="math inline">\(x\)</span>. En la muestra que queda, <span class="math inline">\(u\)</span> baja con <span class="math inline">\(x\)</span> y la pendiente se aplana.</p>
+<p>«Solo los ocupados» de la sesión 2 se parece, pero no es lo mismo: a quien no trabaja no le falta un ingreso bajo, simplemente no tiene ingreso laboral. Si los meses de búsqueda cambian quién consigue trabajo, los ocupados con muchos y con pocos meses no son comparables.</p>
 </div>
 <div id="malos-controles" class="section level3 unnumbered hasAnchor">
 <h3>5. Malos controles<a href="supuestos.html#malos-controles" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Es la advertencia de la sesión 3. Controlar por una variable que el propio <span class="math inline">\(x\)</span> cambió responde otra pregunta: le quita al coeficiente la parte del efecto que pasa por esa variable.</p>
+<p>Es la advertencia de la sesión 3, y no es exactamente una falla de 1.2. Controlar por una variable que el propio <span class="math inline">\(x\)</span> cambió, como el ascenso que llega gracias a la capacitación, <strong>cambia la pregunta</strong>: la regresión ya no estima el efecto total de <span class="math inline">\(x\)</span>, sino, a lo sumo, el efecto que no pasa por esa variable. Y si esa variable comparte causas no observadas con <span class="math inline">\(y\)</span>, controlar por ella además abre un sesgo nuevo. En los dos casos el coeficiente deja de responder la pregunta que nos interesaba.</p>
 <div class="boxvideo">
-<p><strong>Pruébelo usted.</strong> Elija un escenario y mueva su intensidad. A la izquierda, dónde caen los <span class="math inline">\(\hat\beta_1\)</span> de 500 muestras; a la derecha, en una sola muestra, los residuos y los errores contra <span class="math inline">\(x\)</span>. Mire qué escenarios mueven el centro del histograma (sesgo), cuál solo hace que el error estándar clásico deje de coincidir con la dispersión real, y por qué los residuos nunca muestran el problema.</p>
+<p><strong>Pruébelo usted.</strong> Elija un escenario y mueva su intensidad. A la izquierda, dónde caen los <span class="math inline">\(\hat\beta_1\)</span> de 500 muestras; a la derecha, en una sola muestra, los residuos y los errores contra <span class="math inline">\(x\)</span>. Mire qué escenarios mueven el centro del histograma (sesgo), cuál solo hace que el error estándar clásico deje de coincidir con la dispersión simulada, y por qué los residuos nunca se correlacionan con <span class="math inline">\(x\)</span>.</p>
 </div>
 <iframe class="artefacto" src="artefactos/s4-supuestos.html" title="Romper un supuesto" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
 <p style="font-size:.85em;margin-top:4px"><a href="artefactos/s4-supuestos.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
@@ -360,16 +361,16 @@ addEventListener("message", e => {
 <div id="ejercicios-en-clase-2" class="section level2 unnumbered hasAnchor">
 <h2>Ejercicios en clase<a href="supuestos.html#ejercicios-en-clase-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div class="boxejercicio">
-<p><strong>En parejas.</strong> Para cada caso diga qué supuesto falla y su consecuencia: sesgo (con signo si se puede), errores estándar equivocados, otra población o un modelo que no se puede estimar. Una línea por caso.</p>
+<p><strong>En parejas.</strong> Para cada caso diga qué supuesto falla (o «ninguno») y su consecuencia: sesgo (con signo si se puede), fórmula clásica del error estándar equivocada, un modelo que no se puede estimar, o una conclusión sobre otra población. Una línea por caso.</p>
 <ol style="list-style-type: decimal">
-<li>Los meses de búsqueda de empleo se preguntan de memoria y la gente se equivoca al azar.</li>
-<li>El empleo a los 12 meses se registra con errores al azar en la digitación.</li>
+<li>Se regresa el empleo a los 12 meses contra los meses de búsqueda, que se preguntan de memoria: se observa <span class="math inline">\(\tilde x=x+e\)</span>, con un error al azar sin relación con <span class="math inline">\(x\)</span> ni con <span class="math inline">\(u\)</span>.</li>
+<li>Las horas trabajadas, la variable <span class="math inline">\(y\)</span>, se digitaron con errores al azar que se suman y no tienen relación con <span class="math inline">\(x\)</span>.</li>
 <li>Se incluyen la constante y las dummies de las tres ciudades.</li>
-<li>Se estima un MPL con errores estándar clásicos.</li>
-<li>600 personas de 20 barrios. Las del mismo barrio comparten el mercado laboral del barrio.</li>
-<li>Regresión de la tasa de desempleo municipal contra el número de oficinas de empleo, que se asignaron a los municipios con más desempleo.</li>
+<li>Se estima un MPL de empleo contra meses de búsqueda con errores estándar clásicos. La probabilidad de empleo baja de 0,5 a 0,2 a medida que suben los meses.</li>
+<li>600 personas de 20 barrios. Todas las de un barrio reciben el mismo choque del mercado laboral, que sube o baja el empleo de todo el barrio a la vez, y el programa (<span class="math inline">\(x\)</span>) se asignó por barrio. Se usan errores estándar clásicos.</li>
+<li>Regresión de la tasa de desempleo municipal contra el número de oficinas de empleo. Las oficinas se asignaron según el desempleo del año anterior, y los choques de desempleo duran varios años.</li>
 <li>La encuesta se hizo solo en Bogotá y el informe concluye sobre todo el país.</li>
-<li>Un consultor dice que S4 se cumple porque los residuos no están correlacionados con <span class="math inline">\(x\)</span>. ¿Qué responde?</li>
+<li>Un consultor dice que 1.2 se cumple porque los residuos no están correlacionados con <span class="math inline">\(x\)</span>. ¿Qué responde?</li>
 </ol>
 <p>Los supuestos y la predicción de la atenuación se ingresan en la app de clase.</p>
 </div>
@@ -378,15 +379,16 @@ addEventListener("message", e => {
 <h2>Lo esencial<a href="supuestos.html#lo-esencial-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div class="boxsuccess">
 <ul>
-<li>Seis supuestos. El insesgamiento, <span class="math inline">\(E[\hat\beta\mid X]=\beta\)</span>, usa solo S1, S3 y S4. S5 y S6 sirven para los errores estándar y las pruebas.</li>
+<li>Cinco supuestos (Hayashi). El insesgamiento, <span class="math inline">\(E[\hat\beta\mid X]=\beta\)</span>, usa solo 1.1, 1.2 y 1.3. 1.4 justifica la fórmula clásica del error estándar y Gauss–Markov; 1.5, las pruebas exactas con muestras pequeñas. El muestreo aleatorio no hace falta.</li>
 <li>Insesgado quiere decir que acierta en promedio sobre muchas muestras, no en cada una.</li>
-<li>S4 falla de cinco formas: variable omitida, causalidad en las dos direcciones, error de medición en <span class="math inline">\(x\)</span>, selección de la muestra y malos controles. En las cinco, algo en <span class="math inline">\(u\)</span> se mueve con <span class="math inline">\(x\)</span>.</li>
-<li>El error de medición en <span class="math inline">\(x\)</span> atenúa: <span class="math inline">\(\tilde\beta_1\to\beta_1\,\sigma_x^2/(\sigma_x^2+\sigma_e^2)\)</span>. El error de medición en <span class="math inline">\(y\)</span> no sesga; solo resta precisión.</li>
-<li>Los residuos no están correlacionados con <span class="math inline">\(x\)</span> por construcción. No sirven para comprobar S4.</li>
+<li>La exogeneidad falla de cinco formas: variable omitida, causalidad en las dos direcciones, error de medición en <span class="math inline">\(x\)</span>, selección de la muestra y malos controles (que además cambian la pregunta).</li>
+<li>El error de medición clásico en <span class="math inline">\(x\)</span> atenúa: <span class="math inline">\(\tilde\beta_1\xrightarrow{p}\beta_1\,\sigma_x^2/(\sigma_x^2+\sigma_e^2)\)</span>. Un error que se suma a <span class="math inline">\(y\)</span> no sesga; solo resta precisión.</li>
+<li>Los residuos no están correlacionados con las columnas de <span class="math inline">\(X\)</span> por construcción. Esa correlación no sirve para comprobar 1.2.</li>
+<li>A qué población se puede extender el resultado no es un supuesto de MCO: es validez externa.</li>
 </ul>
 </div>
 <div class="boxnote">
-<p><strong>Para la sesión 5.</strong> Si S4 se cumple, <span class="math inline">\(\hat\beta\)</span> está bien centrado. ¿Pero qué tan lejos de <span class="math inline">\(\beta\)</span> puede caer en una muestra? Eso es el error estándar, y depende de S5.</p>
+<p><strong>Para la sesión 5.</strong> Si 1.2 se cumple, <span class="math inline">\(\hat\beta\)</span> está bien centrado. ¿Pero cuánto varía de una muestra a otra? Eso es el error estándar, y su fórmula clásica depende de 1.4.</p>
 </div>
 
 </div>

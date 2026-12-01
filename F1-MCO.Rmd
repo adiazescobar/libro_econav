@@ -16,7 +16,7 @@ la calcula a mano con cinco datos y lee una pendiente con sus cuatro piezas. Tod
 **Lecturas**
 
 - Wooldridge, *Introducción a la econometría*, capítulo 2 (secciones 2.1 a 2.3).
-- [Cunningham — capítulo 2: Probability and Regression Review](https://mixtape.scunning.com/02-probability_and_regression)
+- [Cunningham — capítulo 2: Probability and Regression Review](https://mixtape-1ed.netlify.app/02-probability_and_regression)
 :::
 
 ::: {.boxnote}

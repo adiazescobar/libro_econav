@@ -8,7 +8,7 @@ Al terminar esta clase usted escribe MCO como \(\hat\beta=(X'X)^{-1}X'y\) y comp
 **Lecturas**
 
 - Wooldridge, *Introducción a la econometría*, capítulo 3 (secciones 3.1 a 3.3) y apéndice D (matrices).
-- [Cunningham — capítulo 2: Probability and Regression Review](https://mixtape.scunning.com/02-probability_and_regression)
+- [Cunningham — capítulo 2: Probability and Regression Review](https://mixtape-1ed.netlify.app/02-probability_and_regression)
 :::
 
 ::: {.boxnote}

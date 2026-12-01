@@ -2,13 +2,14 @@
 
 ## Objetivos y lecturas {-}
 
-Al terminar esta clase usted enumera los seis supuestos del modelo lineal, demuestra con matrices que MCO es insesgado y señala qué supuestos usa esa demostración. Para cada supuesto que falla, distingue si el resultado es un coeficiente sesgado, errores estándar equivocados, conclusiones sobre otra población o un modelo que no se puede estimar. Reconoce las cinco formas en que falla el supuesto central y sabe por qué los residuos no sirven para detectarlas.
+Al terminar esta clase usted enumera los cinco supuestos del modelo lineal, demuestra con matrices que MCO es insesgado y señala qué supuestos usa esa demostración. Para cada supuesto que falla, distingue si el resultado es un coeficiente sesgado, errores estándar clásicos equivocados o un modelo que no se puede estimar, y separa esas fallas de una pregunta distinta: sobre qué población concluye el estudio. Reconoce las cinco formas en que falla la exogeneidad y sabe por qué la correlación entre residuos y regresores no sirve para detectarlas.
 
 ::: {.boxinfo}
 **Lecturas**
 
+- Hayashi, *Econometrics*, capítulo 1 (secciones 1.1 a 1.3). Los supuestos de este capítulo siguen su numeración.
 - Wooldridge, *Introducción a la econometría*, capítulo 3 (secciones 3.3 a 3.5) y sección 9.4 (error de medición).
-- [Cunningham — capítulo 2: Probability and Regression Review](https://mixtape.scunning.com/02-probability_and_regression)
+- [Cunningham — capítulo 2: Probability and Regression Review](https://mixtape-1ed.netlify.app/02-probability_and_regression)
 :::
 
 ::: {.boxnote}
@@ -17,26 +18,27 @@ Al terminar esta clase usted enumera los seis supuestos del modelo lineal, demue
 
 ## La pregunta {-}
 
-En las sesiones 1 a 3 usamos MCO y leímos sus coeficientes. Desde la sesión 1 sabemos que la recta es el promedio condicional si \(E[u\mid x]=0\), y en la sesión 3 vimos un caso en que ese supuesto falla. Hoy ordenamos todo: qué supuestos hay, cuáles necesita MCO para acertar en promedio y qué se daña cuando falla cada uno. No todas las fallas son iguales. Algunas mueven el coeficiente; otras solo dañan el error estándar; otras cambian la población de la que hablamos.
+En las sesiones 1 a 3 usamos MCO y leímos sus coeficientes. Desde la sesión 1 sabemos que la recta es el promedio condicional si \(E[u\mid x]=0\), y en la sesión 3 vimos un caso en que ese supuesto falla. Hoy ordenamos todo: qué supuestos hay, cuáles necesita MCO para acertar en promedio y qué se daña cuando falla cada uno. No todas las fallas son iguales. Algunas mueven el coeficiente; otras solo dañan la fórmula clásica del error estándar; otras impiden estimar.
 
-## Los seis supuestos {-}
+## Los cinco supuestos {-}
+
+Usamos los supuestos de Hayashi (capítulo 1), que se enuncian para la matriz \(X\) completa.
 
 ::: {.boxkey}
 **Supuestos del modelo \(y=X\beta+u\)**
 
-- **S1. Lineal en los parámetros.** \(y=X\beta+u\). Las variables pueden tener logaritmos, cuadrados o interacciones, como en la sesión 2; los \(\beta\) entran sumando.
-- **S2. Muestreo aleatorio.** Las observaciones son una muestra aleatoria de la población sobre la que queremos concluir.
-- **S3. Sin multicolinealidad perfecta.** Ninguna columna de \(X\) es combinación exacta de las otras, así que \(X'X\) tiene inversa (sesión 3).
-- **S4. Media condicional cero.** \(E[u\mid X]=0\). Lo que queda en el error no se mueve con los regresores.
-- **S5. Homocedasticidad y errores no correlacionados.** \(\operatorname{Var}(u\mid X)=\sigma^2I\). Todos los errores tienen la misma varianza y no están correlacionados entre observaciones.
-- **S6. Normalidad.** \(u\mid X\sim N(0,\sigma^2I)\).
+- **1.1 Linealidad.** \(y=X\beta+u\). Las variables pueden tener logaritmos, cuadrados o interacciones, como en la sesión 2; los \(\beta\) entran sumando.
+- **1.2 Exogeneidad estricta.** \(E[u\mid X]=0\). Lo que queda en el error no se mueve con los regresores de ninguna observación.
+- **1.3 Sin multicolinealidad perfecta.** El rango de \(X\) es \(K\), el número de columnas: ninguna es combinación exacta de las otras y \(X'X\) tiene inversa (sesión 3).
+- **1.4 Varianza esférica.** \(E[uu'\mid X]=\sigma^2I_n\). Todos los errores tienen la misma varianza (homocedasticidad) y no están correlacionados entre observaciones.
+- **1.5 Normalidad.** \(u\mid X\sim N(0,\sigma^2I_n)\).
 :::
 
-Con muestreo aleatorio (S2), S4 se puede leer persona por persona: \(E[u_i\mid x_i]=0\). Es el mismo supuesto de la sesión 1, ahora con todos los regresores.
+**¿Y el muestreo aleatorio?** No es un supuesto. La demostración de abajo no lo usa en ningún paso. Si además las observaciones son independientes e idénticamente distribuidas, la exogeneidad estricta se reduce a \(E[u_i\mid x_i]=0\) para cada persona, el supuesto de la sesión 1.
 
 ## MCO es insesgado. Qué supuestos usa la demostración {-}
 
-Partimos de la fórmula de la sesión 3 y reemplazamos \(y\) por el modelo (S1). La inversa existe por S3.
+Partimos de la fórmula de la sesión 3 y reemplazamos \(y\) por el modelo (1.1). La inversa existe por 1.3.
 
 \[
 \hat\beta=(X'X)^{-1}X'y=(X'X)^{-1}X'(X\beta+u)=\underbrace{(X'X)^{-1}X'X}_{I}\,\beta+(X'X)^{-1}X'u=\beta+(X'X)^{-1}X'u
@@ -45,41 +47,44 @@ Partimos de la fórmula de la sesión 3 y reemplazamos \(y\) por el modelo (S1).
 Tomamos el valor esperado condicional a \(X\). Con \(X\) dado, \((X'X)^{-1}X'\) es una matriz de números fijos y sale de la esperanza.
 
 \[
-E[\hat\beta\mid X]=\beta+(X'X)^{-1}X'\,\underbrace{E[u\mid X]}_{=0\ \text{por S4}}=\beta
+E[\hat\beta\mid X]=\beta+(X'X)^{-1}X'\,\underbrace{E[u\mid X]}_{=0\ \text{por 1.2}}=\beta
 \]
 
-Si se cumple para cada \(X\) posible, también se cumple en promedio sobre todas las muestras: \(E[\hat\beta]=\beta\).
+Como esto vale para cualquier \(X\), la ley de esperanzas iteradas da el resultado sin condicionar: \(E[\hat\beta]=E\big[E[\hat\beta\mid X]\big]=E[\beta]=\beta\).
 
 ::: {.boxkey}
-**Lo importante de la demostración.** El insesgamiento usa S1, S3 y S4. **No usa S5 ni S6.** Por eso un error heterocedástico no sesga los coeficientes. Todo el peso lo carga S4. S2 no aparece en la cuenta, pero decide de qué población es el \(\beta\) que se estima.
+**Lo importante de la demostración.** El insesgamiento usa 1.1, 1.2 y 1.3. **No usa 1.4 ni 1.5.** Por eso un error heterocedástico no sesga los coeficientes. Todo el peso lo carga 1.2. Si 1.2 falla, se pierde la garantía de insesgamiento; en las cinco formas de fallar que vemos abajo, además, el sesgo no desaparece con más datos.
 :::
 
-**Insesgado no es «acierta».** \(E[\hat\beta]=\beta\) dice que, si sacáramos muchas muestras, los \(\hat\beta\) se repartirían alrededor de \(\beta\). En una muestra concreta \(\hat\beta\) puede caer lejos. Qué tan lejos es el error estándar, y para eso sí hace falta S5.
+**Insesgado no es «acierta».** \(E[\hat\beta]=\beta\) dice que, si sacáramos muchas muestras, los \(\hat\beta\) se repartirían alrededor de \(\beta\). En una muestra concreta \(\hat\beta\) puede caer lejos. Cuánto se dispersan los \(\hat\beta\) entre muestras es la desviación estándar del estimador; su estimación es el **error estándar**.
 
-**Para qué sirven S5 y S6.** Con S1 a S5, MCO es el estimador lineal insesgado de menor varianza (teorema de Gauss–Markov) y la fórmula clásica del error estándar es correcta. S6 permite usar las tablas \(t\) y \(F\) de forma exacta con muestras pequeñas; con muestras grandes no hace falta. Los errores estándar son la sesión 5.
+**Para qué sirven 1.4 y 1.5.** Con 1.1 a 1.4, MCO es el estimador lineal insesgado de menor varianza (teorema de Gauss–Markov) y la **fórmula clásica** del error estándar, \(\hat\sigma^2(X'X)^{-1}\), es correcta. Si 1.4 falla, el error estándar sigue existiendo, pero hay que calcularlo con otra fórmula. Con 1.5, las pruebas \(t\) y \(F\) son exactas aun con muestras pequeñas; con muestras grandes y momentos finitos, el teorema central del límite permite usarlas de forma aproximada sin 1.5. Los errores estándar son la sesión 5.
 
-### Los residuos no son los errores {-}
+### Lo que dicen y lo que no dicen los residuos {-}
 
-S4 es un supuesto sobre \(u\), el error, que no observamos. Lo que observamos son los residuos \(\hat u\). En la sesión 1 vimos que MCO elige la recta para que
+1.2 es un supuesto sobre \(u\), el error, que no observamos. Lo que observamos son los residuos \(\hat u\). En las sesiones 1 y 3 vimos que MCO elige \(\hat\beta\) para que
 
 \[
-\sum_i x_i\hat u_i=0 ,
+X'\hat u=0 ,
 \]
 
-es decir, **los residuos nunca están correlacionados con \(x\)**, se cumpla S4 o no. Es una propiedad de la recta, no de los datos. Por eso mirar los residuos no sirve para comprobar S4: siempre van a parecer en orden. S4 se defiende con argumentos sobre cómo se generaron los datos, no con la salida de la regresión.
+es decir, **los residuos nunca están correlacionados con las columnas de \(X\)**, se cumpla 1.2 o no. Es una propiedad de la recta, no de los datos. Por eso calcular esa correlación no informa nada sobre 1.2. Los residuos sí pueden mostrar otras cosas, como una curva que el modelo no tiene, y eso sirve para revisar la especificación. Pero que se vean bien no demuestra que se cumpla 1.2: la pregunta es si algo que no observamos, y que está en \(u\), se mueve con \(x\). Eso se defiende con argumentos sobre cómo se generaron los datos, no con la salida de la regresión.
 
 ## Qué pasa cuando falla cada supuesto {-}
 
 | | Ejemplo de falla | Consecuencia | En el curso |
 |---|---|---|---|
-| S1 | La relación real es curva y se ajusta una recta | \(\hat\beta\) es la mejor recta, no la curva. Revisar la forma funcional | Logaritmos, cuadrados (sesión 2) |
-| S2 | Encuesta en una sola ciudad, conclusión para el país | Estima bien otra población. Validez externa | La población de cada diseño |
-| S3 | Tres dummies de ciudad más la constante | No se puede estimar. Stata quita una | Sesión 2 |
-| S4 | Las cinco formas de abajo | **Sesgo.** El coeficiente no es el \(\beta\) que buscamos, ni con muchos datos | Todo el curso |
-| S5 | MPL; personas del mismo barrio o curso | Coeficientes bien. **Errores estándar mal**, a menudo demasiado pequeños | Robustos y agrupados (sesión 5) |
-| S6 | Errores con colas largas | Solo importa con muestras pequeñas | Sesión 5 |
+| 1.1 | El modelo no es lineal en los parámetros, como \(y=\beta_0x^{\beta_1}+u\) | MCO sobre \(x\) no estima \(\beta_1\). A veces una transformación lo vuelve lineal | Logaritmos (sesión 2) |
+| 1.2 | Las cinco formas de abajo | **Sesgo**, que no desaparece con más datos | Todo el curso |
+| 1.3 | Tres dummies de ciudad más la constante | No se puede estimar. Stata quita una | Sesión 2 |
+| 1.4 | Varianza que cambia con \(x\); errores correlacionados dentro de un barrio | Coeficientes sin sesgo. **La fórmula clásica del error estándar no sirve** | Robustos y agrupados (sesión 5) |
+| 1.5 | Errores con colas largas | Solo importa con muestras pequeñas | Sesión 5 |
 
-## Las cinco formas en que falla S4 {-}
+**Una curva ajustada con una recta.** Si la relación verdadera tiene un cuadrado y el modelo no lo incluye, el modelo sigue siendo lineal en los parámetros: lo que falla es 1.2, porque el cuadrado omitido queda en el error y se mueve con \(x\). Es una variable omitida.
+
+**Lo que no es un supuesto: la población.** Si la encuesta se hizo solo en Bogotá, los cinco supuestos se pueden cumplir y \(\hat\beta\) es insesgado para el \(\beta\) **de Bogotá**. Concluir sobre el país es otra pregunta, de validez externa, que ninguno de los cinco supuestos responde.
+
+## Las cinco formas en que falla la exogeneidad {-}
 
 En las cinco hay algo dentro de \(u\) que se mueve con \(x\).
 
@@ -89,27 +94,27 @@ Es la sesión 3. Si la omitida afecta \(y\) y se mueve con \(x_1\), queda en el 
 
 ### 2. Causalidad en las dos direcciones {-}
 
-\(x\) afecta a \(y\), pero \(y\) también afecta a \(x\). Ejemplo: los municipios con más desempleo reciben más oficinas de empleo. En una regresión de desempleo contra oficinas, un municipio con un choque de desempleo (un \(u\) alto) recibe más oficinas por la regla de asignación. Entonces \(x\) y \(u\) se mueven juntos y el coeficiente mezcla el efecto de las oficinas con la regla. Aquí el sesgo es positivo: las oficinas parecen asociadas a más desempleo.
+\(x\) afecta a \(y\), pero \(y\) también afecta a \(x\). Ejemplo: las oficinas de empleo se asignan a los municipios según su desempleo del año anterior, y los choques de desempleo duran varios años. En una regresión de desempleo contra oficinas, un municipio con un choque persistente de desempleo (un \(u\) alto) tiene más desempleo y, por la regla, más oficinas. Entonces \(x\) y \(u\) se mueven juntos y el coeficiente mezcla el efecto de las oficinas con la regla. El sesgo es positivo: el coeficiente sale **más alto que el efecto verdadero**, más positivo o menos negativo. Si las oficinas reducen el desempleo, la regresión puede mostrar un efecto pequeño o incluso con el signo equivocado.
 
 ### 3. Error de medición en \(x\) {-}
 
-Observamos \(\tilde x_i=x_i+e_i\), con \(e\) aleatorio, sin relación con \(x\) ni con \(u\). Reemplazamos \(x=\tilde x-e\) en el modelo.
+Observamos \(\tilde x_i=x_i+e_i\), con \(e\) aleatorio, sin relación con \(x\) ni con \(u\) (error de medición **clásico**). Reemplazamos \(x=\tilde x-e\) en el modelo.
 
 \[
 y_i=\beta_0+\beta_1x_i+u_i=\beta_0+\beta_1\tilde x_i+\underbrace{(u_i-\beta_1e_i)}_{\text{nuevo error}}
 \]
 
-El nuevo error contiene \(e\), y \(\tilde x\) también. Por eso \(\operatorname{Cov}(\tilde x,\,u-\beta_1e)=-\beta_1\sigma_e^2\neq0\). Con la fórmula covarianza sobre varianza de la sesión 1, con muestras grandes
+El nuevo error contiene \(e\), y \(\tilde x\) también. Por eso \(\operatorname{Cov}(\tilde x,\,u-\beta_1e)=-\beta_1\sigma_e^2\neq0\). Usamos la fórmula covarianza sobre varianza de la sesión 1 y una notación nueva: \(\tilde\beta_1\xrightarrow{p}c\) quiere decir que \(\tilde\beta_1\) **converge en probabilidad** a \(c\), es decir, con muestras cada vez más grandes la probabilidad de que \(\tilde\beta_1\) caiga lejos de \(c\) se va a cero.
 
 \[
-\tilde\beta_1\;\to\;\beta_1+\frac{\operatorname{Cov}(\tilde x,\,u-\beta_1e)}{\operatorname{Var}(\tilde x)}
+\tilde\beta_1\;\xrightarrow{p}\;\beta_1+\frac{\operatorname{Cov}(\tilde x,\,u-\beta_1e)}{\operatorname{Var}(\tilde x)}
 =\beta_1-\frac{\beta_1\sigma_e^2}{\sigma_x^2+\sigma_e^2}
 =\beta_1\,\underbrace{\frac{\sigma_x^2}{\sigma_x^2+\sigma_e^2}}_{\text{entre 0 y 1}}
 \]
 
-El coeficiente se encoge hacia cero. Se llama **atenuación**, y es uno de los pocos casos en que se conoce el signo del sesgo sin argumentar nada más.
+Con muchos datos, el coeficiente se encoge hacia cero. Se llama **atenuación**, y es uno de los pocos casos en que se conoce el signo del sesgo sin argumentar nada más. La fórmula es un límite con muestras grandes, no el valor esperado en una muestra pequeña.
 
-**Con la simulación.** El verdadero \(\beta_1\) es 3, \(\sigma_x^2=4\) y \(\sigma_e^2=1\). La predicción es \(3\times4/(4+1)=2{,}4\).
+**Con la simulación.** El verdadero \(\beta_1\) es 3, \(\sigma_x^2=4\) y \(\sigma_e^2=1\). El límite es \(3\times4/(4+1)=2{,}4\).
 
 ```
 . reg y x
@@ -137,9 +142,13 @@ El coeficiente se encoge hacia cero. Se llama **atenuación**, y es uno de los p
 ------------------------------------------------------------------------------
 ```
 
-Con \(x\) medido con error, el coeficiente cae a 2,40, justo lo que predice la fórmula. **El error de medición en \(y\) no sesga**: se suma a \(u\) y no tiene relación con \(x\). Solo hace el error más grande, y por eso el error estándar sube de 0,044 a 0,062.
+Con \(x\) medido con error, el coeficiente cae a 2,40, muy cerca del límite. **Un error de medición en \(y\) que se suma no sesga**: se suma a \(u\) y no tiene relación con \(x\). Solo hace el error más grande, y por eso el error estándar sube de 0,044 a 0,062.
 
-**Los residuos no lo detectan.** En la regresión con \(x\) medido con error, la correlación entre los residuos y \(x\) es exactamente cero. La correlación entre el error de esa regresión, \(u-\beta_1e\), y \(x\) es \(-0{,}26\).
+::: {.boxwarning}
+**Ojo con las variables 0/1.** Lo anterior vale para un error que se suma. Si \(y\) es una dummy, como el empleo, y algunas respuestas se registran al revés, el error no se suma: si cada respuesta se invierte con probabilidad \(q\), \(E[\tilde y\mid x]=q+(1-2q)E[y\mid x]\), y la pendiente se encoge en un factor \(1-2q\).
+:::
+
+**La correlación de los residuos no lo detecta.** En la regresión de \(y\) contra \(\tilde x\) (en Stata, `x_medida`), la correlación entre los residuos y \(\tilde x\) es exactamente cero. La correlación entre el error de esa regresión, \(u-\beta_1e\), y \(\tilde x\) es \(-0{,}26\).
 
 ```
 . correlate uhat x_medida
@@ -161,14 +170,16 @@ Con \(x\) medido con error, el coeficiente cae a 2,40, justo lo que predice la f
 
 ### 4. Selección de la muestra {-}
 
-Es la trampa de la sesión 2: el ingreso solo existe para quien trabaja. Si se pierden observaciones según el resultado \(y\), o según algo que se mueve con \(u\), en la muestra que queda \(u\) se relaciona con \(x\). Perder observaciones al azar no sesga; perderlas por el resultado sí.
+Sea \(S=1\) para quien queda en la muestra. MCO sobre la muestra seleccionada necesita \(E[u\mid X,S=1]=0\). Perder observaciones al azar, o por algo que no tiene relación con \(u\), no daña nada. El problema aparece cuando quedarse en la muestra depende de \(u\) de una manera que cambia con \(x\). El caso más claro es seleccionar por el resultado: si solo se observa a quien tiene \(y\) por encima de un umbral, entre quienes tienen \(x\) bajo solo quedan los de \(u\) alto, y la probabilidad de quedarse aumenta con \(x\). En la muestra que queda, \(u\) baja con \(x\) y la pendiente se aplana.
+
+«Solo los ocupados» de la sesión 2 se parece, pero no es lo mismo: a quien no trabaja no le falta un ingreso bajo, simplemente no tiene ingreso laboral. Si los meses de búsqueda cambian quién consigue trabajo, los ocupados con muchos y con pocos meses no son comparables.
 
 ### 5. Malos controles {-}
 
-Es la advertencia de la sesión 3. Controlar por una variable que el propio \(x\) cambió responde otra pregunta: le quita al coeficiente la parte del efecto que pasa por esa variable.
+Es la advertencia de la sesión 3, y no es exactamente una falla de 1.2. Controlar por una variable que el propio \(x\) cambió, como el ascenso que llega gracias a la capacitación, **cambia la pregunta**: la regresión ya no estima el efecto total de \(x\), sino, a lo sumo, el efecto que no pasa por esa variable. Y si esa variable comparte causas no observadas con \(y\), controlar por ella además abre un sesgo nuevo. En los dos casos el coeficiente deja de responder la pregunta que nos interesaba.
 
 ::: {.boxvideo}
-**Pruébelo usted.** Elija un escenario y mueva su intensidad. A la izquierda, dónde caen los \(\hat\beta_1\) de 500 muestras; a la derecha, en una sola muestra, los residuos y los errores contra \(x\). Mire qué escenarios mueven el centro del histograma (sesgo), cuál solo hace que el error estándar clásico deje de coincidir con la dispersión real, y por qué los residuos nunca muestran el problema.
+**Pruébelo usted.** Elija un escenario y mueva su intensidad. A la izquierda, dónde caen los \(\hat\beta_1\) de 500 muestras; a la derecha, en una sola muestra, los residuos y los errores contra \(x\). Mire qué escenarios mueven el centro del histograma (sesgo), cuál solo hace que el error estándar clásico deje de coincidir con la dispersión simulada, y por qué los residuos nunca se correlacionan con \(x\).
 :::
 
 ```{=html}
@@ -191,16 +202,16 @@ addEventListener("message", e => {
 ## Ejercicios en clase {-}
 
 ::: {.boxejercicio}
-**En parejas.** Para cada caso diga qué supuesto falla y su consecuencia: sesgo (con signo si se puede), errores estándar equivocados, otra población o un modelo que no se puede estimar. Una línea por caso.
+**En parejas.** Para cada caso diga qué supuesto falla (o «ninguno») y su consecuencia: sesgo (con signo si se puede), fórmula clásica del error estándar equivocada, un modelo que no se puede estimar, o una conclusión sobre otra población. Una línea por caso.
 
-1. Los meses de búsqueda de empleo se preguntan de memoria y la gente se equivoca al azar.
-2. El empleo a los 12 meses se registra con errores al azar en la digitación.
+1. Se regresa el empleo a los 12 meses contra los meses de búsqueda, que se preguntan de memoria: se observa \(\tilde x=x+e\), con un error al azar sin relación con \(x\) ni con \(u\).
+2. Las horas trabajadas, la variable \(y\), se digitaron con errores al azar que se suman y no tienen relación con \(x\).
 3. Se incluyen la constante y las dummies de las tres ciudades.
-4. Se estima un MPL con errores estándar clásicos.
-5. 600 personas de 20 barrios. Las del mismo barrio comparten el mercado laboral del barrio.
-6. Regresión de la tasa de desempleo municipal contra el número de oficinas de empleo, que se asignaron a los municipios con más desempleo.
+4. Se estima un MPL de empleo contra meses de búsqueda con errores estándar clásicos. La probabilidad de empleo baja de 0,5 a 0,2 a medida que suben los meses.
+5. 600 personas de 20 barrios. Todas las de un barrio reciben el mismo choque del mercado laboral, que sube o baja el empleo de todo el barrio a la vez, y el programa (\(x\)) se asignó por barrio. Se usan errores estándar clásicos.
+6. Regresión de la tasa de desempleo municipal contra el número de oficinas de empleo. Las oficinas se asignaron según el desempleo del año anterior, y los choques de desempleo duran varios años.
 7. La encuesta se hizo solo en Bogotá y el informe concluye sobre todo el país.
-8. Un consultor dice que S4 se cumple porque los residuos no están correlacionados con \(x\). ¿Qué responde?
+8. Un consultor dice que 1.2 se cumple porque los residuos no están correlacionados con \(x\). ¿Qué responde?
 
 Los supuestos y la predicción de la atenuación se ingresan en la app de clase.
 :::
@@ -208,13 +219,14 @@ Los supuestos y la predicción de la atenuación se ingresan en la app de clase.
 ## Lo esencial {-}
 
 ::: {.boxsuccess}
-- Seis supuestos. El insesgamiento, \(E[\hat\beta\mid X]=\beta\), usa solo S1, S3 y S4. S5 y S6 sirven para los errores estándar y las pruebas.
+- Cinco supuestos (Hayashi). El insesgamiento, \(E[\hat\beta\mid X]=\beta\), usa solo 1.1, 1.2 y 1.3. 1.4 justifica la fórmula clásica del error estándar y Gauss–Markov; 1.5, las pruebas exactas con muestras pequeñas. El muestreo aleatorio no hace falta.
 - Insesgado quiere decir que acierta en promedio sobre muchas muestras, no en cada una.
-- S4 falla de cinco formas: variable omitida, causalidad en las dos direcciones, error de medición en \(x\), selección de la muestra y malos controles. En las cinco, algo en \(u\) se mueve con \(x\).
-- El error de medición en \(x\) atenúa: \(\tilde\beta_1\to\beta_1\,\sigma_x^2/(\sigma_x^2+\sigma_e^2)\). El error de medición en \(y\) no sesga; solo resta precisión.
-- Los residuos no están correlacionados con \(x\) por construcción. No sirven para comprobar S4.
+- La exogeneidad falla de cinco formas: variable omitida, causalidad en las dos direcciones, error de medición en \(x\), selección de la muestra y malos controles (que además cambian la pregunta).
+- El error de medición clásico en \(x\) atenúa: \(\tilde\beta_1\xrightarrow{p}\beta_1\,\sigma_x^2/(\sigma_x^2+\sigma_e^2)\). Un error que se suma a \(y\) no sesga; solo resta precisión.
+- Los residuos no están correlacionados con las columnas de \(X\) por construcción. Esa correlación no sirve para comprobar 1.2.
+- A qué población se puede extender el resultado no es un supuesto de MCO: es validez externa.
 :::
 
 ::: {.boxnote}
-**Para la sesión 5.** Si S4 se cumple, \(\hat\beta\) está bien centrado. ¿Pero qué tan lejos de \(\beta\) puede caer en una muestra? Eso es el error estándar, y depende de S5.
+**Para la sesión 5.** Si 1.2 se cumple, \(\hat\beta\) está bien centrado. ¿Pero cuánto varía de una muestra a otra? Eso es el error estándar, y su fórmula clásica depende de 1.4.
 :::

@@ -10,7 +10,7 @@ Al terminar esta clase usted podrá, para cada forma, **derivar** qué es \(\bet
 **Lecturas**
 
 - Wooldridge, *Introducción a la econometría*, secciones 2.4 (logaritmos), 6.2 (cuadráticos e interacciones), 7.2 a 7.5 (variables binarias y modelo de probabilidad lineal).
-- [Cunningham — capítulo 2: Probability and Regression Review](https://mixtape.scunning.com/02-probability_and_regression)
+- [Cunningham — capítulo 2: Probability and Regression Review](https://mixtape-1ed.netlify.app/02-probability_and_regression)
 :::
 
 ::: {.boxnote}
