@@ -132,7 +132,7 @@ E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]&=\tau+\big(E[u_i\mid D_i=1]-E[u_i\mid D_i=0]\b
 \end{aligned}
 \]
 
-Es la misma identidad, escrita con \(u\). En el lenguaje de la sesión 4: la regresión estima el ATE si el promedio de \(u\) es igual en los dos grupos, y hay **dos razones distintas** para que no lo sea.
+Es la misma identidad, escrita con \(u\). Las cuentas no usan ningún supuesto: son identidades. La pendiente poblacional coincide con el ATE si el promedio de \(u\) es igual en los dos grupos. Eso es más débil que la exogeneidad 1.2 de la sesión 4, que pide \(E[u_i\mid D_i]=0\); aquí \(\alpha=E[Y(0)]\) no tiene por qué ser la constante que estima MCO, y el \(u_i\) de la ecuación no es el residuo \(\hat u_i\). Hay **dos razones distintas** para que los promedios de \(u\) difieran, y en un caso concreto pueden sumarse o cancelarse:
 
 1. **Selección en el resultado sin programa.** Quienes entran tienen otro \(Y(0)\). Sesga respecto del ATE y del ATT.
 2. **Selección en las ganancias.** Quienes entran tienen otro \(\tau_i\). No sesga el ATT: cambia qué efecto se está midiendo.
@@ -159,7 +159,7 @@ El promedio de \(u\) es 200 entre los tratados y −150 entre los no tratados: u
 
 \(148{,}86+116{,}87+32{,}05=297{,}78\), y también \(180{,}91+116{,}87=297{,}78\). La identidad es exacta con promedios de la muestra, no solo en la población. El error estándar de 9 de la salida es pequeño: el problema no es de precisión. Un intervalo muy estrecho alrededor de 298 sigue lejos de 149.
 
-**Si el programa se hubiera sorteado.** Con un sorteo, quién entra no depende de \(Y(0)\) ni de \(\tau_i\): los dos grupos tienen en promedio el mismo \(Y(0)\) y el mismo efecto, el sesgo de selección es cero en promedio y \(\text{ATT}=\text{ATU}=\text{ATE}\). En la simulación, sorteando el programa entre las mismas 2.000 personas, `reg y_sorteo z` da 140,4, cerca del ATE de 148,9; la distancia es azar de la muestra (el error estándar es 9,6). Por qué funciona el sorteo y qué lo rompe es la sesión 7.
+**Si el programa se hubiera sorteado.** Con un sorteo, la asignación es independiente de los resultados potenciales \((Y_i(0),Y_i(1))\). Entonces, en la población, \(E[Y(0)\mid D=1]=E[Y(0)\mid D=0]\) y \(\text{ATT}=\text{ATU}=\text{ATE}\), y la diferencia de medias es el ATE. En una muestra concreta, los promedios de los dos grupos no son exactamente iguales: lo que el sorteo garantiza es que las diferencias son azar y valen cero en promedio sobre sorteos posibles. En la simulación, sorteando el programa entre las mismas 2.000 personas, `reg y_sorteo z` da 140,4 frente a un ATE de 148,9: en ese sorteo, el \(Y(0)\) promedio de los sorteados quedó 7,2 por debajo del de los demás y su efecto promedio fue 147,6. Ojo: el sorteo no hace que \(u\) sea independiente de \(D\), porque \(u\) contiene \(D_i(\tau_i-\tau)\), cuya distribución cambia con \(D\) si los efectos son heterogéneos; lo que sí da es que la diferencia de medias identifica el ATE. Por qué funciona el sorteo y qué lo rompe es la sesión 7.
 
 ::: {.boxvideo}
 **Pruébelo usted.** Cada punto es una persona, con sus dos resultados. Mueva cuánto depende la decisión de entrar del ingreso sin programa y cuánto de la ganancia, y mire cómo se separan la diferencia de medias, el ATT y el ATE. Encienda «Ver lo que no se ve» para mostrar los contrafactuales, y pruebe «Sorteo».
@@ -184,14 +184,14 @@ El ATE, el ATT y el ATU no son los únicos. Los que aparecen en el resto del cur
 
 | Parámetro | Efecto de qué, para quién | Dónde aparece |
 |---|---|---|
-| ATE | Recibir el programa, toda la población | Sorteo con cumplimiento total |
+| ATE | Recibir el programa, toda la población | Sorteo con cumplimiento total (sesión 7) |
 | ATT | Recibir el programa, quienes lo recibieron | DiD, emparejamiento |
 | ATU | Recibir el programa, quienes no lo recibieron | Ampliar el programa a nuevos participantes |
-| ITT | **Ofrecer** el programa (\(Z\)): se compara a quienes se les ofreció con quienes no, y cada uno decide si lo usa | Sorteo con incumplimiento (sesión 9) |
-| LATE | Recibir el programa, los **cumplidores**: quienes lo toman si se les ofrece y no si no | Sorteo con incumplimiento, variables instrumentales |
-| Efecto local | Recibir el programa, quienes están justo en el corte de una regla | Regresión discontinua |
+| ITT | **Ofrecer** o asignar el programa (\(Z\)): se compara a quienes se les asignó con quienes no, y cada uno decide si lo usa. Con cumplimiento total coincide con el efecto de recibirlo | Sorteo (sesiones 7 a 9) |
+| LATE | Recibir el programa, los **cumplidores**: quienes lo toman si se les ofrece y no si no | Sorteo con incumplimiento (sesión 9), variables instrumentales |
+| Efecto local | Recibir el programa, quienes están justo en el corte de una regla; si no todos cumplen la regla, los cumplidores en el corte | Regresión discontinua nítida o difusa |
 
-Cada uno responde una pregunta distinta. Ninguno es «el» efecto.
+Cada uno responde una pregunta distinta. Ninguno es «el» efecto. Y el nombre del diseño no garantiza el parámetro: el LATE, por ejemplo, solo se identifica con supuestos adicionales (independencia, exclusión, relevancia y monotonicidad) que se ven en su sesión.
 
 ## La ficha de la pregunta {-}
 
@@ -207,22 +207,22 @@ Antes de mirar una estimación, y antes de preguntarse si está sesgada, hay que
 5. **Parámetro.** ATE, ATT, ATU, ITT, LATE o efecto local.
 :::
 
-**Ejemplo.** La alcaldía quiere decidir si amplía la capacitación a los inscritos que hoy no entran.
+**Ejemplo.** La alcaldía quiere decidir si lleva la capacitación a todos los inscritos que hoy no entran, con el mismo curso, de modo que todos lo reciban.
 
-1. Decisión: ampliar o no el programa.
+1. Decisión: llevar o no el programa a quienes hoy no participan.
 2. Para quién: los inscritos que hoy no participan.
-3. Alternativa: seguir sin capacitación.
+3. Alternativa: que sigan sin capacitación.
 4. Resultado: ingreso mensual a un año.
-5. Parámetro: el **ATU**, el efecto en quienes hoy no entran.
+5. Parámetro: el **ATU**, el efecto de recibir el mismo programa en quienes hoy no entran.
 
-Si el informe reporta el ATT (181 en la simulación) para esa decisión, promete más de lo que daría la ampliación (118), aunque el ATT estuviera estimado sin sesgo. Ese es un **desajuste entre la pregunta y el parámetro**: un estudio puede estar bien hecho y aun así responder otra pregunta. Además, a quien hoy no entra habría que convencerlo u obligarlo, y entonces el tratamiento ya no es el mismo.
+Si el informe reporta el ATT (181 en la simulación) para esa decisión, promete más de lo que daría la ampliación (118), aunque el ATT estuviera estimado sin sesgo. Ese es un **desajuste entre la pregunta y el parámetro**: un estudio puede estar bien hecho y aun así responder otra pregunta. La ficha también obliga a precisar la decisión. Si la alcaldía solo abre más cupos y cada uno decide si entra, lo que pide la decisión es el efecto de **ofrecer** (un ITT), no el ATU. Y si para que todos lo reciban hay que obligarlos, puede que la obligación misma cambie el tratamiento; eso es un supuesto que hay que discutir, no algo que se pueda dar por hecho en ninguna dirección.
 
 ## Las cuatro preguntas del curso {-}
 
 Con la ficha llena, cada diseño del curso se revisa con las mismas cuatro preguntas. Las dos primeras salen de esta sesión; la tercera, de la selección de la muestra (sesión 4); la cuarta, de los errores estándar (sesión 5).
 
-1. **¿La comparación es justa?** ¿Los dos grupos habrían tenido el mismo \(Y(0)\), o la misma evolución de \(Y(0)\)?
-2. **¿Qué promedio de efectos estima \(\hat\beta\)?** ¿Para quién vale, y es el que pide la ficha?
+1. **¿La comparación es justa?** ¿Qué supuesto hace válida la comparación que usa este diseño? En el sorteo, que los grupos tengan el mismo \(Y(0)\) en promedio; en otros diseños, la misma evolución de \(Y(0)\), la comparabilidad dados unos controles, la continuidad en un corte o un instrumento válido.
+2. **Si identifica un efecto, ¿qué promedio de efectos es?** ¿Para quién vale, y es el que pide la ficha?
 3. **¿La muestra es la que usted cree?** ¿Quiénes entraron realmente a la estimación?
 4. **¿La incertidumbre es creíble?** ¿El error estándar responde a cómo se asignó el programa?
 
@@ -241,10 +241,10 @@ Con la ficha llena, cada diseño del curso se revisa con las mismas cuatro pregu
 1. Calcule el ATE, el ATT y el ATU.
 2. Calcule la diferencia de medias que vería un analista (solo con lo observado) y el sesgo de selección. Compruebe que diferencia = ATT + sesgo.
 3. Compruebe la descomposición ATE + sesgo de selección + \((1-p)(\text{ATT}-\text{ATU})\).
-4. Un programa de vivienda se entrega primero a los hogares con menor ingreso. Al comparar el ingreso de beneficiarios y no beneficiarios, ¿de qué signo es el sesgo de selección?
+4. Un programa de vivienda se entrega primero a los hogares con menor ingreso, y sin el programa esos hogares seguirían teniendo menor ingreso en el periodo evaluado. Al comparar el ingreso de beneficiarios y no beneficiarios, ¿de qué signo es el sesgo de selección?
 5. Suponga que quién entra no depende de \(Y(0)\), pero entran los que más ganan con el programa. ¿Qué parámetro estima sin sesgo la diferencia de medias: ATE, ATT o ATU?
-6. El Ministerio de Trabajo evalúa si hacer obligatoria la capacitación para todos los desempleados. Llene la ficha. El informe disponible compara a quienes se inscribieron voluntariamente con quienes no. Diga qué parámetro pide la decisión y qué problemas tiene la comparación.
-7. Los capacitados compiten con los no capacitados por las mismas vacantes. ¿Qué supuesto falla y en qué dirección se movería la diferencia de medias?
+6. El Ministerio de Trabajo evalúa si hacer obligatoria para todos los desempleados una capacitación que hoy es voluntaria. Llene la ficha; la alternativa es mantener el régimen voluntario actual. El informe disponible compara a los inscritos voluntarios con los desempleados que no se inscribieron. Diga qué parámetro pide la decisión y qué problemas tiene la comparación.
+7. Los capacitados compiten con los no capacitados por las mismas vacantes. ¿Qué supuesto se pone en duda? ¿Se puede saber con esta información en qué dirección se mueve la diferencia de medias?
 
 Los resultados de los ejercicios 1 y 2 y las respuestas de 4, 5 y 7 se ingresan en la app de clase.
 :::

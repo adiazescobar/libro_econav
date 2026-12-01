@@ -59,7 +59,7 @@ th,td{border:1px solid var(--line);padding:4px 7px;text-align:center}
 td:first-child{text-align:left}
 thead th{background:var(--head);font-weight:600}
 td.n{font-family:var(--mono)}
-.seg-ate{fill:var(--verde)} .seg-sel{fill:var(--naranja)} .seg-het{fill:var(--amarillo)}
+.seg-ate{fill:var(--verde)} .seg-sel{fill:var(--naranja)} .seg-het{fill:var(--amarillo)} .seg-dif{fill:var(--ink)}
 .tot{stroke:var(--ink);stroke-width:2.5}
 </style>
 
@@ -82,8 +82,7 @@ td.n{font-family:var(--mono)}
     </div>
     <div class="col">
       <h3>Diferencia de medias = ATE + sesgo de selección + heterogéneos</h3>
-      <svg id="barra" viewBox="0 0 520 130" role="img" aria-label="Descomposición de la diferencia de medias"></svg>
-      <div class="legend"><span><span class="dot" style="background:var(--verde)"></span>ATE</span><span><span class="dot" style="background:var(--naranja)"></span>Sesgo de selección</span><span><span class="dot" style="background:var(--amarillo)"></span>(1 − p)(ATT − ATU)</span><span><i style="border-color:var(--ink)"></i>Diferencia de medias</span></div>
+      <svg id="barra" viewBox="0 0 520 165" role="img" aria-label="Descomposición de la diferencia de medias"></svg>
       <table style="margin-top:10px">
         <thead><tr><th></th><th>Miles de pesos</th></tr></thead>
         <tbody id="tabla"></tbody>
@@ -121,8 +120,8 @@ function draw() {
   const dif = yT - yC, sel = y0T - yC, het = (1 - p) * (att - atu);
 
   // Personas
-  const W = 520, H = 250, M = { l: 92, r: 22, t: 14, b: 30 }, lo = 200, hi = 1400;
-  const sx = v => M.l + (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * (W - M.l - M.r);
+  const W = 520, H = 250, M = { l: 92, r: 22, t: 14, b: 30 }, todos = P.flatMap(q => [q.y0, q.y1]), lo = Math.floor(Math.min(...todos) / 200) * 200, hi = Math.ceil(Math.max(...todos) / 200) * 200;
+  const sx = v => M.l + (v - lo) / (hi - lo) * (W - M.l - M.r);
   const filas = [{ g: C, y: 70, n: "No entraron", obs: "y0", ocu: "y1", mo: yC, mu: y1C }, { g: T, y: 175, n: "Entraron", obs: "y1", ocu: "y0", mo: yT, mu: y0T }];
   for (let t = lo; t <= hi; t += 200) { el("line", { x1: sx(t), x2: sx(t), y1: M.t, y2: H - M.b, class: "gridl" }, svg); txt(svg, sx(t), H - M.b + 15, fmt(t)); }
   el("line", { x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, class: "axl" }, svg);
@@ -137,17 +136,21 @@ function draw() {
   $("leyenda").innerHTML = `<span><span class="dot" style="background:var(--pt)"></span>Ingreso observado</span><span><i style="border-color:var(--ink)"></i>Promedio observado</span>` +
     (ver ? `<span><span class="dot" style="border:1.5px solid var(--oculto)"></span>Contrafactual (no se observa)</span><span><i style="border-color:var(--naranja);border-top-style:dashed"></i>Promedio contrafactual</span>` : "");
 
-  // Barra apilada
+  // Cascada: una fila por pieza, para que los signos y tamaños se vean aunque haya negativos
   const B = $("barra"); B.innerHTML = "";
-  const vals = [ate, sel, het], acum = [0, ate, ate + sel, ate + sel + het], ext = Math.max(...acum.map(Math.abs), Math.abs(dif), 100);
-  const paso = ext > 600 ? 200 : ext > 300 ? 100 : 50, lim = Math.ceil(ext / paso) * paso, bmin = Math.min(0, ...acum) < 0 ? -lim : 0, bmax = lim;
-  const Wb = 520, Mb = { l: 12, r: 12 }, bx = v => Mb.l + (v - bmin) / (bmax - bmin) * (Wb - Mb.l - Mb.r);
-  for (let t = bmin; t <= bmax + 1e-9; t += paso) { el("line", { x1: bx(t), x2: bx(t), y1: 10, y2: 96, class: "gridl" }, B); txt(B, bx(t), 114, fmt(t)); }
-  ["seg-ate", "seg-sel", "seg-het"].forEach((c, k) => { const x0 = bx(acum[k]), x1 = bx(acum[k] + vals[k]); el("rect", { x: Math.min(x0, x1), y: 30, width: Math.max(1, Math.abs(x1 - x0)), height: 40, class: c }, B); });
-  el("line", { x1: bx(0), x2: bx(0), y1: 22, y2: 78, class: "axl" }, B);
-  el("line", { x1: bx(dif), x2: bx(dif), y1: 16, y2: 84, class: "tot" }, B);
-  txt(B, bx(dif), 12, `diferencia ${fmt(dif)}`, bx(dif) > Wb * .8 ? "end" : "middle");
-
+  const piezas = [["ATE", 0, ate, "seg-ate"], ["Sesgo de selección", ate, ate + sel, "seg-sel"], ["(1 − p)(ATT − ATU)", ate + sel, dif, "seg-het"], ["Diferencia de medias", 0, dif, "seg-dif"]];
+  const ext = piezas.flatMap(q => [q[1], q[2]]), vmin = Math.min(0, ...ext), vmax = Math.max(0, ...ext), span = Math.max(vmax - vmin, 100);
+  const paso = span > 900 ? 200 : span > 400 ? 100 : 50, bmin = Math.floor(vmin / paso) * paso, bmax = Math.ceil(vmax / paso) * paso;
+  const Wb = 520, Lb = 150, Rb = 50, bx = v => Lb + (v - bmin) / (bmax - bmin) * (Wb - Lb - Rb), fila = 34, top = 8;
+  for (let t = bmin; t <= bmax + 1e-9; t += paso) { el("line", { x1: bx(t), x2: bx(t), y1: top, y2: top + fila * 4, class: "gridl" }, B); txt(B, bx(t), top + fila * 4 + 14, fmt(t)); }
+  el("line", { x1: bx(0), x2: bx(0), y1: top, y2: top + fila * 4, class: "axl" }, B);
+  piezas.forEach(([n, x0, x1, c], k) => {
+    const y = top + k * fila + 7, a0 = bx(Math.min(x0, x1)), a1 = bx(Math.max(x0, x1));
+    el("rect", { x: a0, y, width: Math.max(1.5, a1 - a0), height: fila - 14, class: c }, B);
+    txt(B, Lb - 8, y + (fila - 14) / 2 + 4, n, "end", "rot");
+    txt(B, a1 + 4, y + (fila - 14) / 2 + 4, fmt1(x1 - x0), "start");
+    if (k < 3) el("line", { x1: bx(x1), x2: bx(x1), y1: y + fila - 14, y2: y + fila, class: "axl", "stroke-dasharray": "2 2" }, B);
+  });
   const filasT = [["Diferencia de medias (lo que se ve)", dif], ["ATE", ate], ["Sesgo de selección, E[Y(0)|D=1] − E[Y(0)|D=0]", sel], [`(1 − p)(ATT − ATU), con p = ${fmt(p, 2)}`, het], ["ATT", att], ["ATU", atu]];
   $("tabla").innerHTML = filasT.map(([n, v]) => `<tr><td>${n}</td><td class="n">${fmt1(v)}</td></tr>`).join("");
 

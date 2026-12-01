@@ -349,7 +349,7 @@ E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]&amp;=\tau+\big(E[u_i\mid D_i=1]-E[u_i\mid D_i=
 &amp;\quad+\underbrace{(\text{ATT}-\text{ATE})}_{\text{selección en las ganancias}} .
 \end{aligned}
 \]</span></p>
-<p>Es la misma identidad, escrita con <span class="math inline">\(u\)</span>. En el lenguaje de la sesión 4: la regresión estima el ATE si el promedio de <span class="math inline">\(u\)</span> es igual en los dos grupos, y hay <strong>dos razones distintas</strong> para que no lo sea.</p>
+<p>Es la misma identidad, escrita con <span class="math inline">\(u\)</span>. Las cuentas no usan ningún supuesto: son identidades. La pendiente poblacional coincide con el ATE si el promedio de <span class="math inline">\(u\)</span> es igual en los dos grupos. Eso es más débil que la exogeneidad 1.2 de la sesión 4, que pide <span class="math inline">\(E[u_i\mid D_i]=0\)</span>; aquí <span class="math inline">\(\alpha=E[Y(0)]\)</span> no tiene por qué ser la constante que estima MCO, y el <span class="math inline">\(u_i\)</span> de la ecuación no es el residuo <span class="math inline">\(\hat u_i\)</span>. Hay <strong>dos razones distintas</strong> para que los promedios de <span class="math inline">\(u\)</span> difieran, y en un caso concreto pueden sumarse o cancelarse:</p>
 <ol style="list-style-type: decimal">
 <li><strong>Selección en el resultado sin programa.</strong> Quienes entran tienen otro <span class="math inline">\(Y(0)\)</span>. Sesga respecto del ATE y del ATT.</li>
 <li><strong>Selección en las ganancias.</strong> Quienes entran tienen otro <span class="math inline">\(\tau_i\)</span>. No sesga el ATT: cambia qué efecto se está midiendo.</li>
@@ -434,7 +434,7 @@ E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]&amp;=\tau+\big(E[u_i\mid D_i=1]-E[u_i\mid D_i=
 </tbody>
 </table>
 <p><span class="math inline">\(148{,}86+116{,}87+32{,}05=297{,}78\)</span>, y también <span class="math inline">\(180{,}91+116{,}87=297{,}78\)</span>. La identidad es exacta con promedios de la muestra, no solo en la población. El error estándar de 9 de la salida es pequeño: el problema no es de precisión. Un intervalo muy estrecho alrededor de 298 sigue lejos de 149.</p>
-<p><strong>Si el programa se hubiera sorteado.</strong> Con un sorteo, quién entra no depende de <span class="math inline">\(Y(0)\)</span> ni de <span class="math inline">\(\tau_i\)</span>: los dos grupos tienen en promedio el mismo <span class="math inline">\(Y(0)\)</span> y el mismo efecto, el sesgo de selección es cero en promedio y <span class="math inline">\(\text{ATT}=\text{ATU}=\text{ATE}\)</span>. En la simulación, sorteando el programa entre las mismas 2.000 personas, <code>reg y_sorteo z</code> da 140,4, cerca del ATE de 148,9; la distancia es azar de la muestra (el error estándar es 9,6). Por qué funciona el sorteo y qué lo rompe es la sesión 7.</p>
+<p><strong>Si el programa se hubiera sorteado.</strong> Con un sorteo, la asignación es independiente de los resultados potenciales <span class="math inline">\((Y_i(0),Y_i(1))\)</span>. Entonces, en la población, <span class="math inline">\(E[Y(0)\mid D=1]=E[Y(0)\mid D=0]\)</span> y <span class="math inline">\(\text{ATT}=\text{ATU}=\text{ATE}\)</span>, y la diferencia de medias es el ATE. En una muestra concreta, los promedios de los dos grupos no son exactamente iguales: lo que el sorteo garantiza es que las diferencias son azar y valen cero en promedio sobre sorteos posibles. En la simulación, sorteando el programa entre las mismas 2.000 personas, <code>reg y_sorteo z</code> da 140,4 frente a un ATE de 148,9: en ese sorteo, el <span class="math inline">\(Y(0)\)</span> promedio de los sorteados quedó 7,2 por debajo del de los demás y su efecto promedio fue 147,6. Ojo: el sorteo no hace que <span class="math inline">\(u\)</span> sea independiente de <span class="math inline">\(D\)</span>, porque <span class="math inline">\(u\)</span> contiene <span class="math inline">\(D_i(\tau_i-\tau)\)</span>, cuya distribución cambia con <span class="math inline">\(D\)</span> si los efectos son heterogéneos; lo que sí da es que la diferencia de medias identifica el ATE. Por qué funciona el sorteo y qué lo rompe es la sesión 7.</p>
 <div class="boxvideo">
 <p><strong>Pruébelo usted.</strong> Cada punto es una persona, con sus dos resultados. Mueva cuánto depende la decisión de entrar del ingreso sin programa y cuánto de la ganancia, y mire cómo se separan la diferencia de medias, el ATT y el ATE. Encienda «Ver lo que no se ve» para mostrar los contrafactuales, y pruebe «Sorteo».</p>
 </div>
@@ -469,7 +469,7 @@ addEventListener("message", e => {
 <tr class="odd">
 <td>ATE</td>
 <td>Recibir el programa, toda la población</td>
-<td>Sorteo con cumplimiento total</td>
+<td>Sorteo con cumplimiento total (sesión 7)</td>
 </tr>
 <tr class="even">
 <td>ATT</td>
@@ -483,22 +483,22 @@ addEventListener("message", e => {
 </tr>
 <tr class="even">
 <td>ITT</td>
-<td><strong>Ofrecer</strong> el programa (<span class="math inline">\(Z\)</span>): se compara a quienes se les ofreció con quienes no, y cada uno decide si lo usa</td>
-<td>Sorteo con incumplimiento (sesión 9)</td>
+<td><strong>Ofrecer</strong> o asignar el programa (<span class="math inline">\(Z\)</span>): se compara a quienes se les asignó con quienes no, y cada uno decide si lo usa. Con cumplimiento total coincide con el efecto de recibirlo</td>
+<td>Sorteo (sesiones 7 a 9)</td>
 </tr>
 <tr class="odd">
 <td>LATE</td>
 <td>Recibir el programa, los <strong>cumplidores</strong>: quienes lo toman si se les ofrece y no si no</td>
-<td>Sorteo con incumplimiento, variables instrumentales</td>
+<td>Sorteo con incumplimiento (sesión 9), variables instrumentales</td>
 </tr>
 <tr class="even">
 <td>Efecto local</td>
-<td>Recibir el programa, quienes están justo en el corte de una regla</td>
-<td>Regresión discontinua</td>
+<td>Recibir el programa, quienes están justo en el corte de una regla; si no todos cumplen la regla, los cumplidores en el corte</td>
+<td>Regresión discontinua nítida o difusa</td>
 </tr>
 </tbody>
 </table>
-<p>Cada uno responde una pregunta distinta. Ninguno es «el» efecto.</p>
+<p>Cada uno responde una pregunta distinta. Ninguno es «el» efecto. Y el nombre del diseño no garantiza el parámetro: el LATE, por ejemplo, solo se identifica con supuestos adicionales (independencia, exclusión, relevancia y monotonicidad) que se ven en su sesión.</p>
 </div>
 <div id="la-ficha-de-la-pregunta" class="section level2 unnumbered hasAnchor">
 <h2>La ficha de la pregunta<a href="resultados-potenciales.html#la-ficha-de-la-pregunta" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -513,22 +513,22 @@ addEventListener("message", e => {
 <li><strong>Parámetro.</strong> ATE, ATT, ATU, ITT, LATE o efecto local.</li>
 </ol>
 </div>
-<p><strong>Ejemplo.</strong> La alcaldía quiere decidir si amplía la capacitación a los inscritos que hoy no entran.</p>
+<p><strong>Ejemplo.</strong> La alcaldía quiere decidir si lleva la capacitación a todos los inscritos que hoy no entran, con el mismo curso, de modo que todos lo reciban.</p>
 <ol style="list-style-type: decimal">
-<li>Decisión: ampliar o no el programa.</li>
+<li>Decisión: llevar o no el programa a quienes hoy no participan.</li>
 <li>Para quién: los inscritos que hoy no participan.</li>
-<li>Alternativa: seguir sin capacitación.</li>
+<li>Alternativa: que sigan sin capacitación.</li>
 <li>Resultado: ingreso mensual a un año.</li>
-<li>Parámetro: el <strong>ATU</strong>, el efecto en quienes hoy no entran.</li>
+<li>Parámetro: el <strong>ATU</strong>, el efecto de recibir el mismo programa en quienes hoy no entran.</li>
 </ol>
-<p>Si el informe reporta el ATT (181 en la simulación) para esa decisión, promete más de lo que daría la ampliación (118), aunque el ATT estuviera estimado sin sesgo. Ese es un <strong>desajuste entre la pregunta y el parámetro</strong>: un estudio puede estar bien hecho y aun así responder otra pregunta. Además, a quien hoy no entra habría que convencerlo u obligarlo, y entonces el tratamiento ya no es el mismo.</p>
+<p>Si el informe reporta el ATT (181 en la simulación) para esa decisión, promete más de lo que daría la ampliación (118), aunque el ATT estuviera estimado sin sesgo. Ese es un <strong>desajuste entre la pregunta y el parámetro</strong>: un estudio puede estar bien hecho y aun así responder otra pregunta. La ficha también obliga a precisar la decisión. Si la alcaldía solo abre más cupos y cada uno decide si entra, lo que pide la decisión es el efecto de <strong>ofrecer</strong> (un ITT), no el ATU. Y si para que todos lo reciban hay que obligarlos, puede que la obligación misma cambie el tratamiento; eso es un supuesto que hay que discutir, no algo que se pueda dar por hecho en ninguna dirección.</p>
 </div>
 <div id="las-cuatro-preguntas-del-curso" class="section level2 unnumbered hasAnchor">
 <h2>Las cuatro preguntas del curso<a href="resultados-potenciales.html#las-cuatro-preguntas-del-curso" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Con la ficha llena, cada diseño del curso se revisa con las mismas cuatro preguntas. Las dos primeras salen de esta sesión; la tercera, de la selección de la muestra (sesión 4); la cuarta, de los errores estándar (sesión 5).</p>
 <ol style="list-style-type: decimal">
-<li><strong>¿La comparación es justa?</strong> ¿Los dos grupos habrían tenido el mismo <span class="math inline">\(Y(0)\)</span>, o la misma evolución de <span class="math inline">\(Y(0)\)</span>?</li>
-<li><strong>¿Qué promedio de efectos estima <span class="math inline">\(\hat\beta\)</span>?</strong> ¿Para quién vale, y es el que pide la ficha?</li>
+<li><strong>¿La comparación es justa?</strong> ¿Qué supuesto hace válida la comparación que usa este diseño? En el sorteo, que los grupos tengan el mismo <span class="math inline">\(Y(0)\)</span> en promedio; en otros diseños, la misma evolución de <span class="math inline">\(Y(0)\)</span>, la comparabilidad dados unos controles, la continuidad en un corte o un instrumento válido.</li>
+<li><strong>Si identifica un efecto, ¿qué promedio de efectos es?</strong> ¿Para quién vale, y es el que pide la ficha?</li>
 <li><strong>¿La muestra es la que usted cree?</strong> ¿Quiénes entraron realmente a la estimación?</li>
 <li><strong>¿La incertidumbre es creíble?</strong> ¿El error estándar responde a cómo se asignó el programa?</li>
 </ol>
@@ -577,10 +577,10 @@ addEventListener("message", e => {
 <li>Calcule el ATE, el ATT y el ATU.</li>
 <li>Calcule la diferencia de medias que vería un analista (solo con lo observado) y el sesgo de selección. Compruebe que diferencia = ATT + sesgo.</li>
 <li>Compruebe la descomposición ATE + sesgo de selección + <span class="math inline">\((1-p)(\text{ATT}-\text{ATU})\)</span>.</li>
-<li>Un programa de vivienda se entrega primero a los hogares con menor ingreso. Al comparar el ingreso de beneficiarios y no beneficiarios, ¿de qué signo es el sesgo de selección?</li>
+<li>Un programa de vivienda se entrega primero a los hogares con menor ingreso, y sin el programa esos hogares seguirían teniendo menor ingreso en el periodo evaluado. Al comparar el ingreso de beneficiarios y no beneficiarios, ¿de qué signo es el sesgo de selección?</li>
 <li>Suponga que quién entra no depende de <span class="math inline">\(Y(0)\)</span>, pero entran los que más ganan con el programa. ¿Qué parámetro estima sin sesgo la diferencia de medias: ATE, ATT o ATU?</li>
-<li>El Ministerio de Trabajo evalúa si hacer obligatoria la capacitación para todos los desempleados. Llene la ficha. El informe disponible compara a quienes se inscribieron voluntariamente con quienes no. Diga qué parámetro pide la decisión y qué problemas tiene la comparación.</li>
-<li>Los capacitados compiten con los no capacitados por las mismas vacantes. ¿Qué supuesto falla y en qué dirección se movería la diferencia de medias?</li>
+<li>El Ministerio de Trabajo evalúa si hacer obligatoria para todos los desempleados una capacitación que hoy es voluntaria. Llene la ficha; la alternativa es mantener el régimen voluntario actual. El informe disponible compara a los inscritos voluntarios con los desempleados que no se inscribieron. Diga qué parámetro pide la decisión y qué problemas tiene la comparación.</li>
+<li>Los capacitados compiten con los no capacitados por las mismas vacantes. ¿Qué supuesto se pone en duda? ¿Se puede saber con esta información en qué dirección se mueve la diferencia de medias?</li>
 </ol>
 <p>Los resultados de los ejercicios 1 y 2 y las respuestas de 4, 5 y 7 se ingresan en la app de clase.</p>
 </div>
