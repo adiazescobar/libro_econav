@@ -8,7 +8,7 @@ Al terminar esta clase usted parte de \(\operatorname{Var}(\hat\beta\mid X)=\sig
 **Lecturas**
 
 - Hayashi, *Econometrics*, capítulo 1 (secciones 1.3 y 1.4) y capítulo 2 (sección 2.5, la varianza robusta).
-- Wooldridge, *Introducción a la econometría*, capítulo 4 (inferencia) y capítulo 8 (sección 8.2, errores estándar robustos).
+- Wooldridge, *Introducción a la econometría*, 7.ª edición, capítulo 4 (inferencia) y capítulo 8 (sección 8.2, errores estándar robustos).
 - Cameron y Miller (2015), «A Practitioner's Guide to Cluster-Robust Inference», *Journal of Human Resources* 50(2): secciones I a III.
 - [Cunningham — capítulo 2: Probability and Regression Review](https://mixtape-1ed.netlify.app/02-probability_and_regression), secciones 2.26 y 2.27 (errores estándar robustos y agrupados).
 :::
