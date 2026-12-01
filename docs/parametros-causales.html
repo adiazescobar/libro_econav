@@ -228,11 +228,11 @@ Y_i&amp;=D_i\,Y_i(D=1)+(1-D_i)\,Y_i(D=0)\\
 \]</span></li>
 <li><strong>Efecto promedio en los tratados (ATT):</strong>
 <span class="math display">\[
-\text{ATT}=E[\tau_i\mid D_i=1]=\underbrace{E[Y_i(D=1)\mid D_i=1]}_{=\bar y_{D=1},\ \text{se observa}}-\underbrace{E[Y_i(D=0)\mid D_i=1]}_{\text{contrafactual, no se observa}} .
+\text{ATT}=E[\tau_i\mid D_i=1]=\underbrace{E[Y_i(D=1)\mid D_i=1]}_{\text{se estima con }\bar y_{D=1}}-\underbrace{E[Y_i(D=0)\mid D_i=1]}_{\text{contrafactual, no se observa}} .
 \]</span></li>
 <li><strong>Efecto promedio en los no tratados (ATU):</strong>
 <span class="math display">\[
-\text{ATU}=E[\tau_i\mid D_i=0]=\underbrace{E[Y_i(D=1)\mid D_i=0]}_{\text{contrafactual}}-\underbrace{E[Y_i(D=0)\mid D_i=0]}_{=\bar y_{D=0}} .
+\text{ATU}=E[\tau_i\mid D_i=0]=\underbrace{E[Y_i(D=1)\mid D_i=0]}_{\text{contrafactual}}-\underbrace{E[Y_i(D=0)\mid D_i=0]}_{\text{se estima con }\bar y_{D=0}} .
 \]</span></li>
 <li><strong>Efecto condicional (CATE):</strong> <span class="math inline">\(\text{CATE}(x)=E[\tau_i\mid X_i=x]\)</span>, para un grupo definido por una característica <span class="math inline">\(X\)</span> medida <strong>antes</strong> del programa.</li>
 </ol>
@@ -375,7 +375,7 @@ Y_i&amp;=D_i\,Y_i(D=1)+(1-D_i)\,Y_i(D=0)\\
 <li><span class="math inline">\(\text{CATE}(0)=(2+1+1+1)/4=1{,}25\)</span> y <span class="math inline">\(\text{CATE}(1)=(1-1-1+2)/4=0{,}25\)</span>; su promedio es 0,75.</li>
 <li>Con-sin: <span class="math inline">\(E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]=44/4-17/4=11-4{,}25=6{,}75\)</span>.</li>
 </ul>
-<p>El efecto promedio es 0,75 para todos los grupos, y la comparación con-sin da 6,75. Con la identidad,</p>
+<p>El ATE, el ATT y el ATU coinciden en 0,75, y la comparación con-sin da 6,75. Con la identidad,</p>
 <p><span class="math display">\[
 6{,}75=\text{ATT}+\text{SS}=0{,}75+\text{SS}\quad\Longrightarrow\quad \text{SS}=6 ,
 \]</span></p>
@@ -390,7 +390,7 @@ Y_i&amp;=D_i\,Y_i(D=1)+(1-D_i)\,Y_i(D=0)\\
 &amp;+\underbrace{(1-\pi)(\text{ATT}-\text{ATU})}_{\text{sesgo por efectos heterogéneos}} .
 \end{aligned}
 \]</span></p>
-<p>Es la descomposición de Cunningham (sección 4.1.3). En las ocho personas, <span class="math inline">\(6{,}75=0{,}75+6+\tfrac12(0{,}75-0{,}75)\)</span>: la tercera pieza es cero porque los tratados y los controles tienen el mismo efecto promedio. Aparece cuando quienes entran ganan más (o menos) con el programa que quienes no entran.</p>
+<p>Es la descomposición de Cunningham (sección 4.1.3). En las ocho personas, <span class="math inline">\(6{,}75=0{,}75+6+\tfrac12(0{,}75-0{,}75)\)</span>: la tercera pieza es cero porque los tratados y los controles tienen el mismo efecto promedio. Aparece cuando el efecto causal promedio, <span class="math inline">\(Y(D=1)-Y(D=0)\)</span>, es distinto entre quienes entran y quienes no. Que los tratados tengan salarios más altos no basta: en las ocho personas los tratados ganan más y aun así ATT = ATU.</p>
 </div>
 <div id="el-supuesto-de-independencia" class="section level2 unnumbered hasAnchor">
 <h2>El supuesto de independencia<a href="parametros-causales.html#el-supuesto-de-independencia" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -446,17 +446,17 @@ Y_i=\underbrace{E[Y_i(D=0)]}_{\alpha}+\tau D_i+\underbrace{\big[Y_i(D=0)-E[Y_i(D
 <p>Suponga que el efecto es el mismo para todos, <span class="math inline">\(\tau_i=\tau\)</span>, y que el salario depende también de algo que no observamos, como la motivación o las habilidades, <span class="math inline">\(X_r\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
-&amp;(1)\quad Y_i=\alpha+\tau D_i+X_{ri}\beta+\varepsilon_i,\quad E[\varepsilon_i\mid D_i,X_{ri}]=0 &amp;&amp;\text{modelo correcto}\\
+&amp;(1)\quad Y_i=\alpha+\tau D_i+X_{ri}\beta+\varepsilon_i,\quad E[\varepsilon\mid D,X_r]=0 &amp;&amp;\text{modelo correcto}\\
 &amp;(2)\quad Y_i=\alpha+\tau D_i+u_i,\quad u_i=X_{ri}\beta+\varepsilon_i &amp;&amp;\text{modelo que se estima}
 \end{aligned}
 \]</span></p>
-<p>En el modelo correcto, una vez se tiene en cuenta <span class="math inline">\(X_r\)</span>, lo que queda en el error no se mueve con <span class="math inline">\(D\)</span>: es la forma que toma la independencia en una regresión. Al estimar (2), <span class="math inline">\(X_r\)</span> queda en el error. Es la sesión 3: si <span class="math inline">\(\delta\)</span> es la pendiente de <span class="math inline">\(X_r\)</span> contra <span class="math inline">\(D\)</span>,</p>
+<p><span class="math inline">\(E[\varepsilon\mid D,X_r]=0\)</span>, condicionando en los vectores completos <span class="math inline">\(D\)</span> y <span class="math inline">\(X_r\)</span> como en el supuesto 1.2, es una exogeneidad en media del error <strong>dado</strong> <span class="math inline">\(X_r\)</span>: permite que <span class="math inline">\(D\)</span> dependa de <span class="math inline">\(X_r\)</span>, y por eso los tratados pueden tener otro <span class="math inline">\(Y(D=0)\)</span>. No es la independencia <span class="math inline">\((Y(D=1),Y(D=0))\perp D\)</span> de la sección anterior. Al estimar (2), <span class="math inline">\(X_r\)</span> queda en el error. Es la sesión 3: si <span class="math inline">\(\hat\delta\)</span> es la pendiente de <span class="math inline">\(X_r\)</span> contra <span class="math inline">\(D\)</span> en la muestra,</p>
 <p><span class="math display">\[
 E[\hat\tau\mid D,X_r]=\tau+\beta\,\hat\delta,
 \qquad
 \operatorname*{plim}\hat\tau=\tau+\underbrace{\frac{\operatorname{Cov}(D,X_r)}{\operatorname{Var}(D)}\,\beta}_{\text{sesgo de selección}} .
 \]</span></p>
-<p>Aquí <span class="math inline">\(\tau\)</span> es a la vez el ATE y el ATT, porque el efecto es igual para todos, y el término que sobra es el sesgo de selección: los tratados tienen otro <span class="math inline">\(X_r\)</span>, y por eso otro <span class="math inline">\(Y(D=0)\)</span>. Si <span class="math inline">\(\operatorname{Cov}(D,X_r)\neq0\)</span> y <span class="math inline">\(\beta\neq0\)</span>, <span class="math inline">\(\hat\tau\)</span> es sesgado y además inconsistente: con más datos converge al número equivocado.</p>
+<p>La segunda expresión vale con muestras grandes, si <span class="math inline">\(\operatorname{Var}(D)&gt;0\)</span> y los promedios convergen (por ejemplo, con muestreo aleatorio). Aquí <span class="math inline">\(\tau\)</span> es a la vez el ATE y el ATT, porque el efecto es igual para todos, y el término que sobra es el sesgo de selección: los tratados tienen otro <span class="math inline">\(X_r\)</span>, y por eso otro <span class="math inline">\(Y(D=0)\)</span>. Si <span class="math inline">\(\operatorname{Cov}(D,X_r)\neq0\)</span> y <span class="math inline">\(\beta\neq0\)</span>, <span class="math inline">\(\hat\tau\)</span> es sesgado y además inconsistente: con más datos converge al número equivocado.</p>
 <p><strong>Dirección del sesgo.</strong></p>
 <table>
 <colgroup>
@@ -495,12 +495,12 @@ E[\hat\tau\mid D,X_r]=\tau+\beta\,\hat\delta,
 </tbody>
 </table>
 <p>Ejemplo: si entran los más motivados (<span class="math inline">\(\operatorname{Cov}&gt;0\)</span>) y la motivación sube el salario (<span class="math inline">\(\beta&gt;0\)</span>), la comparación con-sin exagera el efecto.</p>
-<p><strong>Errores estándar.</strong> Son los de la sesión 5, con <span class="math inline">\(D\)</span> como regresor: <span class="math inline">\(\operatorname{Var}(\hat\tau\mid D)=(X&#39;X)^{-1}X&#39;\operatorname{Var}(u\mid D)X(X&#39;X)^{-1}\)</span>, que con homocedasticidad es <span class="math inline">\(\sigma^2(X&#39;X)^{-1}\)</span>; si la varianza cambia entre tratados y controles, se usa el robusto. Ninguno corrige el sesgo de selección.</p>
+<p><strong>Errores estándar.</strong> Son los de la sesión 5, con <span class="math inline">\(X=[\mathbf 1\ \ D]\)</span>: la varianza del vector <span class="math inline">\((\hat\alpha,\hat\tau)&#39;\)</span> es <span class="math inline">\((X&#39;X)^{-1}X&#39;\operatorname{Var}(u\mid D)X(X&#39;X)^{-1}\)</span>, y la de <span class="math inline">\(\hat\tau\)</span> es su elemento <span class="math inline">\((2,2)\)</span>. Con <span class="math inline">\(\operatorname{Var}(u\mid D)=\sigma^2I_n\)</span> (varianza constante y sin correlación entre observaciones) queda <span class="math inline">\(\sigma^2(X&#39;X)^{-1}\)</span>; si la varianza cambia entre tratados y controles, se usa el robusto, con las condiciones de la sesión 5. Ninguno corrige el sesgo de selección.</p>
 </div>
 <div id="del-papel-a-stata-más-datos-no-corrigen-la-selección-el-sorteo-sí" class="section level2 unnumbered hasAnchor">
 <h2>Del papel a Stata: más datos no corrigen la selección; el sorteo sí<a href="#del-papel-a-stata-m%C3%A1s-datos-no-corrigen-la-selecci%C3%B3n-el-sorteo-s%C3%AD" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>El do-file reproduce las ocho personas (la tabla de arriba, el <code>ttest</code> y la regresión) y después cambia una sola cosa a la vez.</p>
-<p><strong>1. Las mismas ocho personas, copiadas hasta 80.000.</strong> Con <code>expand 10000</code> se repiten los mismos perfiles con la misma <span class="math inline">\(D\)</span>. La comparación con-sin sigue en 6,75 y el sesgo de selección en 6; el error estándar robusto cae de 0,63 a 0,005 y el intervalo es <span class="math inline">\([6{,}739;\,6{,}761]\)</span>: un intervalo muy estrecho alrededor del número equivocado. Copiar filas no crea información nueva; aquí se usa a propósito para mostrar que el sesgo es una propiedad de la comparación, no de una muestra pequeña. <strong>Precisión no es identificación.</strong></p>
+<p><strong>1. Las mismas ocho personas, copiadas hasta 80.000.</strong> Con <code>expand 10000</code> se repiten los mismos perfiles con la misma <span class="math inline">\(D\)</span>. La comparación con-sin sigue en 6,75 y el sesgo de selección en 6. El error estándar robusto que reporta Stata cae de 0,63 a 0,005 y el intervalo a <span class="math inline">\([6{,}739;\,6{,}761]\)</span>, porque Stata trata las 80.000 copias como observaciones independientes. No es precisión real: copiar filas no crea información, y ese intervalo no tiene la cobertura que anuncia para las ocho personas. Se usa a propósito para mostrar dos cosas: el sesgo es una propiedad de la comparación, no de una muestra pequeña, y un intervalo estrecho puede quedar alrededor del número equivocado. <strong>Un error estándar pequeño no es identificación.</strong></p>
 <p><strong>2. Una asignación al azar.</strong> Con las mismas 80.000 filas y los mismos resultados potenciales, se borra la <span class="math inline">\(D\)</span> observada y se sortea una nueva, <code>generate D = (runiform() &lt; .5)</code>. La comparación con-sin da 0,751, frente a un ATE de 0,75.</p>
 <p><strong>3. 1.000 sorteos.</strong> Repetimos solo la asignación. El promedio de las 1.000 comparaciones con-sin es 0,7496, con desviación estándar 0,022: el sorteo no garantiza acertar en cada realización, pero los desbalances no tienen dirección y el estimador se centra en el ATE.</p>
 <div class="float">
@@ -534,7 +534,7 @@ addEventListener("message", e => {
 <li><strong>Parámetro.</strong> ATE, ATT, ATU, CATE, ITT, LATE o efecto local.</li>
 </ol>
 </div>
-<p><strong>Ejemplo.</strong> La alcaldía decide si lleva el mismo curso a todos los elegibles que hoy no participan, de modo que todos lo reciban. Para quién: los que hoy no participan. Alternativa: que sigan sin capacitación. Resultado: salario a un año. Parámetro: el <strong>ATU</strong>. Reportar el ATT para esa decisión es un <strong>desajuste entre la pregunta y el parámetro</strong>, aunque el ATT esté bien estimado: si entraron los que más ganaban, promete más de lo que dará la ampliación. Y si la alcaldía solo abre más cupos y cada uno decide si entra, lo que pide la decisión es el efecto de ofrecer, un ITT.</p>
+<p><strong>Ejemplo.</strong> La alcaldía decide si lleva el mismo curso a todos los elegibles que hoy no participan, de modo que todos lo reciban. Para quién: los que hoy no participan. Alternativa: que sigan sin capacitación. Resultado: salario a un año. Parámetro: el <strong>ATU</strong>. Reportar el ATT para esa decisión es un <strong>desajuste entre la pregunta y el parámetro</strong>, aunque el ATT esté bien estimado: si entraron quienes tienen mayores ganancias causales, <span class="math inline">\(Y(D=1)-Y(D=0)\)</span>, promete más de lo que dará la ampliación. Y si la alcaldía solo abre más cupos y cada uno decide si entra, lo que pide la decisión es el efecto de ofrecer, un ITT.</p>
 <p><strong>Las cuatro preguntas del curso.</strong> Con la ficha llena, cada diseño se revisa con las mismas cuatro preguntas:</p>
 <ol style="list-style-type: decimal">
 <li><strong>¿Qué supuesto hace válida la comparación de este diseño?</strong> En el sorteo, la independencia; en otros diseños, tendencias paralelas, independencia dados unos controles, continuidad en un corte o un instrumento válido.</li>
@@ -604,7 +604,7 @@ addEventListener("message", e => {
 <li>Con-sin = ATT + sesgo de selección = ATE + sesgo de selección + <span class="math inline">\((1-\pi)(\text{ATT}-\text{ATU})\)</span>. El sesgo de selección es la diferencia en <span class="math inline">\(Y(D=0)\)</span> entre los grupos; su signo se argumenta.</li>
 <li>Con independencia, <span class="math inline">\((Y(D=1),Y(D=0))\perp D\)</span>, con-sin = ATT = ATU = ATE, y <span class="math inline">\(\bar y_{D=1}-\bar y_{D=0}\)</span> lo estima.</li>
 <li>En la regresión, el coeficiente de <span class="math inline">\(D\)</span> es la comparación con-sin. El sesgo de selección es un sesgo por variable omitida, <span class="math inline">\(\frac{\operatorname{Cov}(D,X_r)}{\operatorname{Var}(D)}\beta\)</span>, y no desaparece con más datos.</li>
-<li>Copiar las mismas personas hasta 80.000 estrecha el intervalo alrededor de 6,75; sortear el tratamiento lo centra en el ATE.</li>
+<li>Copiar las mismas personas hasta 80.000 deja la comparación en 6,75 y hace que Stata reporte un intervalo estrecho, que no es precisión real; sortear el tratamiento centra el estimador en el ATE.</li>
 <li>Antes de la estimación, la ficha: decisión, para quién, alternativa, resultado y horizonte, parámetro.</li>
 </ul>
 </div>

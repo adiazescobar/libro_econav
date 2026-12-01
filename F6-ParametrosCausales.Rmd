@@ -48,11 +48,11 @@ Si \(D_i=1\) se observa \(Y_i(D=1)\); si \(D_i=0\), \(Y_i(D=0)\). Nunca los dos 
 \]
 3. **Efecto promedio en los tratados (ATT):**
 \[
-\text{ATT}=E[\tau_i\mid D_i=1]=\underbrace{E[Y_i(D=1)\mid D_i=1]}_{=\bar y_{D=1},\ \text{se observa}}-\underbrace{E[Y_i(D=0)\mid D_i=1]}_{\text{contrafactual, no se observa}} .
+\text{ATT}=E[\tau_i\mid D_i=1]=\underbrace{E[Y_i(D=1)\mid D_i=1]}_{\text{se estima con }\bar y_{D=1}}-\underbrace{E[Y_i(D=0)\mid D_i=1]}_{\text{contrafactual, no se observa}} .
 \]
 4. **Efecto promedio en los no tratados (ATU):**
 \[
-\text{ATU}=E[\tau_i\mid D_i=0]=\underbrace{E[Y_i(D=1)\mid D_i=0]}_{\text{contrafactual}}-\underbrace{E[Y_i(D=0)\mid D_i=0]}_{=\bar y_{D=0}} .
+\text{ATU}=E[\tau_i\mid D_i=0]=\underbrace{E[Y_i(D=1)\mid D_i=0]}_{\text{contrafactual}}-\underbrace{E[Y_i(D=0)\mid D_i=0]}_{\text{se estima con }\bar y_{D=0}} .
 \]
 5. **Efecto condicional (CATE):** \(\text{CATE}(x)=E[\tau_i\mid X_i=x]\), para un grupo definido por una característica \(X\) medida **antes** del programa.
 
@@ -114,7 +114,7 @@ En un ejemplo inventado podemos ver las dos columnas. \(X\) es una característi
 - \(\text{CATE}(0)=(2+1+1+1)/4=1{,}25\) y \(\text{CATE}(1)=(1-1-1+2)/4=0{,}25\); su promedio es 0,75.
 - Con-sin: \(E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]=44/4-17/4=11-4{,}25=6{,}75\).
 
-El efecto promedio es 0,75 para todos los grupos, y la comparación con-sin da 6,75. Con la identidad,
+El ATE, el ATT y el ATU coinciden en 0,75, y la comparación con-sin da 6,75. Con la identidad,
 
 \[
 6{,}75=\text{ATT}+\text{SS}=0{,}75+\text{SS}\quad\Longrightarrow\quad \text{SS}=6 ,
@@ -133,7 +133,7 @@ Como \(\text{ATE}=\pi\,\text{ATT}+(1-\pi)\,\text{ATU}\), se tiene \(\text{ATT}-\
 \end{aligned}
 \]
 
-Es la descomposición de Cunningham (sección 4.1.3). En las ocho personas, \(6{,}75=0{,}75+6+\tfrac12(0{,}75-0{,}75)\): la tercera pieza es cero porque los tratados y los controles tienen el mismo efecto promedio. Aparece cuando quienes entran ganan más (o menos) con el programa que quienes no entran.
+Es la descomposición de Cunningham (sección 4.1.3). En las ocho personas, \(6{,}75=0{,}75+6+\tfrac12(0{,}75-0{,}75)\): la tercera pieza es cero porque los tratados y los controles tienen el mismo efecto promedio. Aparece cuando el efecto causal promedio, \(Y(D=1)-Y(D=0)\), es distinto entre quienes entran y quienes no. Que los tratados tengan salarios más altos no basta: en las ocho personas los tratados ganan más y aun así ATT = ATU.
 
 ## El supuesto de independencia {-}
 
@@ -206,12 +206,12 @@ Suponga que el efecto es el mismo para todos, \(\tau_i=\tau\), y que el salario 
 
 \[
 \begin{aligned}
-&(1)\quad Y_i=\alpha+\tau D_i+X_{ri}\beta+\varepsilon_i,\quad E[\varepsilon_i\mid D_i,X_{ri}]=0 &&\text{modelo correcto}\\
+&(1)\quad Y_i=\alpha+\tau D_i+X_{ri}\beta+\varepsilon_i,\quad E[\varepsilon\mid D,X_r]=0 &&\text{modelo correcto}\\
 &(2)\quad Y_i=\alpha+\tau D_i+u_i,\quad u_i=X_{ri}\beta+\varepsilon_i &&\text{modelo que se estima}
 \end{aligned}
 \]
 
-En el modelo correcto, una vez se tiene en cuenta \(X_r\), lo que queda en el error no se mueve con \(D\): es la forma que toma la independencia en una regresión. Al estimar (2), \(X_r\) queda en el error. Es la sesión 3: si \(\delta\) es la pendiente de \(X_r\) contra \(D\),
+\(E[\varepsilon\mid D,X_r]=0\), condicionando en los vectores completos \(D\) y \(X_r\) como en el supuesto 1.2, es una exogeneidad en media del error **dado** \(X_r\): permite que \(D\) dependa de \(X_r\), y por eso los tratados pueden tener otro \(Y(D=0)\). No es la independencia \((Y(D=1),Y(D=0))\perp D\) de la sección anterior. Al estimar (2), \(X_r\) queda en el error. Es la sesión 3: si \(\hat\delta\) es la pendiente de \(X_r\) contra \(D\) en la muestra,
 
 \[
 E[\hat\tau\mid D,X_r]=\tau+\beta\,\hat\delta,
@@ -219,7 +219,7 @@ E[\hat\tau\mid D,X_r]=\tau+\beta\,\hat\delta,
 \operatorname*{plim}\hat\tau=\tau+\underbrace{\frac{\operatorname{Cov}(D,X_r)}{\operatorname{Var}(D)}\,\beta}_{\text{sesgo de selección}} .
 \]
 
-Aquí \(\tau\) es a la vez el ATE y el ATT, porque el efecto es igual para todos, y el término que sobra es el sesgo de selección: los tratados tienen otro \(X_r\), y por eso otro \(Y(D=0)\). Si \(\operatorname{Cov}(D,X_r)\neq0\) y \(\beta\neq0\), \(\hat\tau\) es sesgado y además inconsistente: con más datos converge al número equivocado.
+La segunda expresión vale con muestras grandes, si \(\operatorname{Var}(D)>0\) y los promedios convergen (por ejemplo, con muestreo aleatorio). Aquí \(\tau\) es a la vez el ATE y el ATT, porque el efecto es igual para todos, y el término que sobra es el sesgo de selección: los tratados tienen otro \(X_r\), y por eso otro \(Y(D=0)\). Si \(\operatorname{Cov}(D,X_r)\neq0\) y \(\beta\neq0\), \(\hat\tau\) es sesgado y además inconsistente: con más datos converge al número equivocado.
 
 **Dirección del sesgo.**
 
@@ -231,13 +231,13 @@ Aquí \(\tau\) es a la vez el ATE y el ATT, porque el efecto es igual para todos
 
 Ejemplo: si entran los más motivados (\(\operatorname{Cov}>0\)) y la motivación sube el salario (\(\beta>0\)), la comparación con-sin exagera el efecto.
 
-**Errores estándar.** Son los de la sesión 5, con \(D\) como regresor: \(\operatorname{Var}(\hat\tau\mid D)=(X'X)^{-1}X'\operatorname{Var}(u\mid D)X(X'X)^{-1}\), que con homocedasticidad es \(\sigma^2(X'X)^{-1}\); si la varianza cambia entre tratados y controles, se usa el robusto. Ninguno corrige el sesgo de selección.
+**Errores estándar.** Son los de la sesión 5, con \(X=[\mathbf 1\ \ D]\): la varianza del vector \((\hat\alpha,\hat\tau)'\) es \((X'X)^{-1}X'\operatorname{Var}(u\mid D)X(X'X)^{-1}\), y la de \(\hat\tau\) es su elemento \((2,2)\). Con \(\operatorname{Var}(u\mid D)=\sigma^2I_n\) (varianza constante y sin correlación entre observaciones) queda \(\sigma^2(X'X)^{-1}\); si la varianza cambia entre tratados y controles, se usa el robusto, con las condiciones de la sesión 5. Ninguno corrige el sesgo de selección.
 
 ## Del papel a Stata: más datos no corrigen la selección; el sorteo sí {-}
 
 El do-file reproduce las ocho personas (la tabla de arriba, el `ttest` y la regresión) y después cambia una sola cosa a la vez.
 
-**1. Las mismas ocho personas, copiadas hasta 80.000.** Con `expand 10000` se repiten los mismos perfiles con la misma \(D\). La comparación con-sin sigue en 6,75 y el sesgo de selección en 6; el error estándar robusto cae de 0,63 a 0,005 y el intervalo es \([6{,}739;\,6{,}761]\): un intervalo muy estrecho alrededor del número equivocado. Copiar filas no crea información nueva; aquí se usa a propósito para mostrar que el sesgo es una propiedad de la comparación, no de una muestra pequeña. **Precisión no es identificación.**
+**1. Las mismas ocho personas, copiadas hasta 80.000.** Con `expand 10000` se repiten los mismos perfiles con la misma \(D\). La comparación con-sin sigue en 6,75 y el sesgo de selección en 6. El error estándar robusto que reporta Stata cae de 0,63 a 0,005 y el intervalo a \([6{,}739;\,6{,}761]\), porque Stata trata las 80.000 copias como observaciones independientes. No es precisión real: copiar filas no crea información, y ese intervalo no tiene la cobertura que anuncia para las ocho personas. Se usa a propósito para mostrar dos cosas: el sesgo es una propiedad de la comparación, no de una muestra pequeña, y un intervalo estrecho puede quedar alrededor del número equivocado. **Un error estándar pequeño no es identificación.**
 
 **2. Una asignación al azar.** Con las mismas 80.000 filas y los mismos resultados potenciales, se borra la \(D\) observada y se sortea una nueva, `generate D = (runiform() < .5)`. La comparación con-sin da 0,751, frente a un ATE de 0,75.
 
@@ -276,7 +276,7 @@ ATE, ATT, ATU y CATE responden preguntas distintas, y en el curso aparecen otros
 5. **Parámetro.** ATE, ATT, ATU, CATE, ITT, LATE o efecto local.
 :::
 
-**Ejemplo.** La alcaldía decide si lleva el mismo curso a todos los elegibles que hoy no participan, de modo que todos lo reciban. Para quién: los que hoy no participan. Alternativa: que sigan sin capacitación. Resultado: salario a un año. Parámetro: el **ATU**. Reportar el ATT para esa decisión es un **desajuste entre la pregunta y el parámetro**, aunque el ATT esté bien estimado: si entraron los que más ganaban, promete más de lo que dará la ampliación. Y si la alcaldía solo abre más cupos y cada uno decide si entra, lo que pide la decisión es el efecto de ofrecer, un ITT.
+**Ejemplo.** La alcaldía decide si lleva el mismo curso a todos los elegibles que hoy no participan, de modo que todos lo reciban. Para quién: los que hoy no participan. Alternativa: que sigan sin capacitación. Resultado: salario a un año. Parámetro: el **ATU**. Reportar el ATT para esa decisión es un **desajuste entre la pregunta y el parámetro**, aunque el ATT esté bien estimado: si entraron quienes tienen mayores ganancias causales, \(Y(D=1)-Y(D=0)\), promete más de lo que dará la ampliación. Y si la alcaldía solo abre más cupos y cada uno decide si entra, lo que pide la decisión es el efecto de ofrecer, un ITT.
 
 **Las cuatro preguntas del curso.** Con la ficha llena, cada diseño se revisa con las mismas cuatro preguntas:
 
@@ -316,7 +316,7 @@ Los resultados de los ejercicios 1 y 2 y las respuestas de 5 y 7 se ingresan en 
 - Con-sin = ATT + sesgo de selección = ATE + sesgo de selección + \((1-\pi)(\text{ATT}-\text{ATU})\). El sesgo de selección es la diferencia en \(Y(D=0)\) entre los grupos; su signo se argumenta.
 - Con independencia, \((Y(D=1),Y(D=0))\perp D\), con-sin = ATT = ATU = ATE, y \(\bar y_{D=1}-\bar y_{D=0}\) lo estima.
 - En la regresión, el coeficiente de \(D\) es la comparación con-sin. El sesgo de selección es un sesgo por variable omitida, \(\frac{\operatorname{Cov}(D,X_r)}{\operatorname{Var}(D)}\beta\), y no desaparece con más datos.
-- Copiar las mismas personas hasta 80.000 estrecha el intervalo alrededor de 6,75; sortear el tratamiento lo centra en el ATE.
+- Copiar las mismas personas hasta 80.000 deja la comparación en 6,75 y hace que Stata reporte un intervalo estrecho, que no es precisión real; sortear el tratamiento centra el estimador en el ATE.
 - Antes de la estimación, la ficha: decisión, para quién, alternativa, resultado y horizonte, parámetro.
 :::
 

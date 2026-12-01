@@ -170,8 +170,8 @@ function dibujaOcho() {
   cascada("barra8", R, 2); tablaNum("tabla8", R, 2);
   const esNota = O.every((q, k) => q.d === D_NOTA[k]);
   let f = `Con-sin = ATT + sesgo de selección: ${fmt(R.dif, 2)} = ${fmt(R.att, 2)} + ${fmt(R.sel, 2)}.`;
-  if (esNota) f = `La selección de la nota: el efecto promedio es 0,75 en todos los grupos, pero los que entraron habrían ganado 6 más sin el programa. ` + f;
-  else if (sorteado) f = `Un sorteo: la comparación con-sin (${fmt(R.dif, 2)}) se acerca al ATE (0,75) solo por azar, y con ocho personas el azar pesa mucho. Repita el sorteo: en promedio se centra en 0,75. ` + f;
+  if (esNota) f = `La selección de la nota: ATE, ATT y ATU coinciden en 0,75, pero los que entraron habrían ganado 6 más sin el programa. ` + f;
+  else if (sorteado) f = `Un sorteo: esta realización da ${fmt(R.dif, 2)}, a ${fmt(Math.abs(R.dif - R.ate), 2)} del ATE (0,75). Con ocho personas el azar pesa mucho y una realización puede quedar lejos; el promedio sobre todos los sorteos posibles es 0,75. ` + f;
   $("frase8").textContent = f;
 }
 $("nota").addEventListener("click", () => { O.forEach((q, k) => q.d = D_NOTA[k]); sorteado = false; dibujaOcho(); });
