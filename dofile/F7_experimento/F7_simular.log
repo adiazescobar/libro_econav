@@ -1,0 +1,90 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F7_simular.do 
+
+. * Sesion 7. Base de ejemplo del experimento de palabras, con el mismo formato
+>  del CSV de la app.
+. * En clase se reemplaza por el CSV que descarga la profesora (actividad "Sesi
+> on 7 · Experimento: palabras").
+. * Columnas: usuario, nombre, libros (a-d), pregrado en economia (a = si, b = 
+> no),
+. * seis respuestas (a = correcta), D (1 = lista con definiciones, 0 = texto) y
+>  aciertos.
+. version 19
+
+. clear all
+
+. set seed 20270109
+
+. set obs 36
+Number of observations (_N) was 0, now 36.
+
+. gen usuario = "est" + string(_n, "%02.0f")
+
+. gen nombre = "Estudiante " + string(_n)
+
+. * Linea de base
+. gen u = runiform()
+
+. gen libros = cond(u < .2, "a", cond(u < .55, "b", cond(u < .85, "c", "d")))
+
+. gen econ = cond(runiform() < .4, "a", "b")
+
+. * Sorteo Bernoulli(1/2)
+. gen D = runiform() < .5
+
+. * Cada pregunta se acierta con probabilidad que sube con D y con los libros l
+> eidos
+. gen nlib = strpos("abcd", libros) - 1
+
+. forvalues j = 1/6 {
+  2.     gen acierta`j' = runiform() < .45 + .30*D + .05*nlib
+  3.     gen p`j' = cond(acierta`j', "a", substr("bcd", ceil(3*runiform()), 1))
+  4. }
+
+. egen aciertos = rowtotal(acierta*)
+
+. keep usuario nombre libros econ p1 p2 p3 p4 p5 p6 D aciertos
+
+. order usuario nombre libros econ p1 p2 p3 p4 p5 p6 D aciertos
+
+. export delimited using "F7_experimento.csv", replace novarnames
+file F7_experimento.csv saved
+
+. * Encabezado como el de la app
+. file open f using "F7_encabezado.txt", write replace
+(file F7_encabezado.txt not found)
+
+. file write f "usuario,nombre,Pregunta 1 — s7x-1,Pregunta 2 — s7x-2,Pregunta 3
+>  — s7x-4,Pregunta 4 — s7x-5,Pregunta 5 — s7x-6,Pregunta 6 — s7x-7,Pregunta 7 
+> — s7x-8,Pregunta 8 — s7x-9,D,aciertos" _n
+
+. file close f
+
+. !cat F7_encabezado.txt F7_experimento.csv > F7_tmp.csv && mv F7_tmp.csv F7_ex
+> perimento.csv && rm F7_encabezado.txt
+
+
+. 
+end of do-file

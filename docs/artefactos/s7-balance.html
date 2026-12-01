@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Tabla de balance</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Arriba, cómo se asigna; a la izquierda, un sorteo; a la derecha, 1.000 sorteos. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.30 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#27ae60; --verde-bg:#e8f8f5;
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275); --barra:oklch(0.62 0.07 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); --barra:oklch(0.60 0.08 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); --barra:oklch(0.60 0.08 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.botones button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.botones button.accion{border-color:var(--naranja);color:var(--naranja);font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{min-width:0}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+p{margin:0 0 8px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.gridl{stroke:var(--grid)} .axl{stroke:var(--muted)}
+.bar{fill:var(--barra)} .esp{fill:none;stroke:var(--naranja);stroke-width:2}
+.box{border:1px solid;border-radius:8px;padding:.7em 1em;margin:10px 0}
+.box.ej{border-color:var(--naranja);background:var(--naranja-bg)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:.9rem;margin-bottom:6px}
+.ctrl input{grid-column:1/-1;width:100%;accent-color:var(--naranja)}
+.ctrl output{font:500 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:3px 6px;text-align:center}
+td:first-child{text-align:left}
+thead th{background:var(--head);font-weight:600}
+td.n{font-family:var(--mono)}
+tr.rech td{color:var(--naranja);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:18px;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.legend .sq{display:inline-block;width:11px;height:11px;vertical-align:middle;margin-right:5px;background:var(--barra)}
+</style>
+
+<div class="wrap">
+  <h1>Tabla de balance</h1>
+  <p class="sub">Fundamentos · Sesión 7 · Antes del sorteo se midieron varias variables de línea de base. Si el sorteo funcionó, ninguna debería predecir quién quedó tratado. ¿Cuántas «salen distintas» por puro azar?</p>
+  <div class="botones" id="modos">
+    <button type="button" data-m="sorteo">Sorteo bien hecho</button>
+    <button type="button" data-m="llegada">Asignación por llegada</button>
+  </div>
+  <div class="box ej">
+    <div class="ctrl"><label for="n">Personas (N)</label><output id="o-n"></output><input type="range" id="n" min="20" max="400" step="10" value="40"></div>
+    <div class="ctrl"><label for="k">Variables de línea de base (k)</label><output id="o-k"></output><input type="range" id="k" min="2" max="20" step="1" value="10"></div>
+    <div class="botones" style="margin-bottom:0"><button type="button" class="accion" id="otra">Sortear de nuevo</button></div>
+  </div>
+  <div class="grid">
+    <div class="col">
+      <h3>Este sorteo</h3>
+      <table><thead><tr><th>Variable</th><th>Tratados</th><th>Control</th><th>Diferencia</th><th>Valor p</th></tr></thead><tbody id="tabla"></tbody></table>
+      <p class="sub" style="margin-top:6px" id="conj"></p>
+    </div>
+    <div class="col">
+      <h3>1.000 sorteos: ¿cuántas variables salen distintas al 5%?</h3>
+      <svg id="hist" viewBox="0 0 520 260" role="img" aria-label="Número de variables con diferencia significativa en 1.000 sorteos"></svg>
+      <div class="legend"><span><span class="sq"></span>1.000 sorteos</span><span><i style="border-color:var(--naranja)"></i>Lo esperado por azar (binomial con p = 0,05)</span></div>
+      <div class="box ok" id="frase" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => { if (!isFinite(v)) return "—"; let s = (+v).toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, anchor = "middle") => { const t = el("text", { x, y, class: "tick", "text-anchor": anchor }, p); t.textContent = s; };
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// Beta incompleta regularizada (Numerical Recipes), para los valores p de t y F.
+function lgamma(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, .1208650973866179e-2, -.5395239384953e-5]; let y = x, t = x + 5.5; t -= (x + .5) * Math.log(t); let s = 1.000000000190015; for (const ci of c) s += ci / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
+function betacf(a, b, x) { let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d; let h = d;
+  for (let m = 1; m <= 200; m++) { const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2)); d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2)); d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 3e-12) break; } return h; }
+function betai(a, b, x) { if (x <= 0) return 0; if (x >= 1) return 1; const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x)); return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b; }
+const pT = (t, df) => betai(df / 2, .5, df / (df + t * t));            // dos colas
+const pF = (F, d1, d2) => betai(d2 / 2, d1 / 2, d2 / (d2 + d1 * F));    // cola superior
+
+const NOMBRES = ["Edad", "Mujer", "Libros leídos", "Pregrado en economía", "Horas de trabajo", "Promedio acumulado", "Estrato", "Vive con hijos", "Años de experiencia", "Inglés", "Usa transporte público", "Hermanos", "Ingreso del hogar", "Hace deporte", "Duerme más de 6 h", "Lee noticias", "Trabaja en el sector público", "Tiene posgrado", "Edad de los padres", "Celular con datos"];
+let modo = "sorteo", semilla = 20270110;
+
+// Una realización: X ~ N(0,1) independientes; D por sorteo o por llegada.
+function realiza(r, N, k) {
+  const nrm = () => Math.sqrt(-2 * Math.log(r() || 1e-12)) * Math.cos(2 * Math.PI * r());
+  const X = Array.from({ length: N }, () => Array.from({ length: k }, nrm));
+  let D;
+  if (modo === "sorteo") D = X.map(() => (r() < .5 ? 1 : 0));
+  else { // llegan primero quienes tienen más de las dos primeras variables, con mucho ruido; la primera mitad queda tratada
+    const lleg = X.map(x => .35 * x[0] + .35 * x[1] + nrm()), orden = lleg.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
+    D = Array(N).fill(0); orden.slice(0, Math.floor(N / 2)).forEach(([, i]) => D[i] = 1);
+  }
+  return { X, D };
+}
+function balance({ X, D }, k) {
+  const N = D.length, n1 = D.reduce((a, b) => a + b, 0), n0 = N - n1, filas = [];
+  for (let j = 0; j < k; j++) {
+    let s1 = 0, s0 = 0; for (let i = 0; i < N; i++) D[i] ? s1 += X[i][j] : s0 += X[i][j];
+    const m1 = s1 / n1, m0 = s0 / n0; let ss = 0; for (let i = 0; i < N; i++) ss += (X[i][j] - (D[i] ? m1 : m0)) ** 2;
+    const sp = Math.sqrt(ss / (N - 2) * (1 / n1 + 1 / n0)), t = (m1 - m0) / sp;
+    filas.push({ m1, m0, dif: m1 - m0, p: pT(t, N - 2) });
+  }
+  return { filas, n1, n0, F: conjunta(X, D, k), N };
+}
+// Prueba conjunta: R² de D contra las k variables (MCO con constante), F = (R²/k)/((1−R²)/(N−k−1)).
+function conjunta(X, D, k) {
+  const N = D.length, K = k + 1, A = Array.from({ length: K }, () => Array(K + 1).fill(0));
+  for (let i = 0; i < N; i++) { const z = [1, ...X[i].slice(0, k)]; for (let a = 0; a < K; a++) { for (let b = 0; b < K; b++) A[a][b] += z[a] * z[b]; A[a][K] += z[a] * D[i]; } }
+  for (let c = 0; c < K; c++) { let piv = c; for (let r2 = c + 1; r2 < K; r2++) if (Math.abs(A[r2][c]) > Math.abs(A[piv][c])) piv = r2; [A[c], A[piv]] = [A[piv], A[c]];
+    for (let r2 = 0; r2 < K; r2++) if (r2 !== c) { const f = A[r2][c] / A[c][c]; for (let q = c; q <= K; q++) A[r2][q] -= f * A[c][q]; } }
+  const b = A.map((fila, a) => fila[K] / fila[a]); const md = D.reduce((s, v) => s + v, 0) / N; let sse = 0, sst = 0;
+  for (let i = 0; i < N; i++) { const z = [1, ...X[i].slice(0, k)]; const yh = z.reduce((s, v, a) => s + v * b[a], 0); sse += (D[i] - yh) ** 2; sst += (D[i] - md) ** 2; }
+  const R2 = 1 - sse / sst, F = (R2 / k) / ((1 - R2) / (N - k - 1));
+  return { F, p: pF(F, k, N - k - 1), d1: k, d2: N - k - 1 };
+}
+const comb = (n, x) => { let c = 1; for (let i = 1; i <= x; i++) c = c * (n - x + i) / i; return c; };
+
+function dibujar() {
+  const N = +$("n").value, k = +$("k").value; $("o-n").textContent = N; $("o-k").textContent = k;
+  if (N - k - 1 < 5) { $("frase").textContent = "Con tantas variables y tan pocas personas, la prueba conjunta no tiene grados de libertad."; return; }
+  // Un sorteo
+  const B = balance(realiza(rng(semilla), N, k), k);
+  $("tabla").innerHTML = B.filas.map((f, j) => `<tr class="${f.p < .05 ? "rech" : ""}"><td>${NOMBRES[j]}</td><td class="n">${fmt(f.m1)}</td><td class="n">${fmt(f.m0)}</td><td class="n">${fmt(f.dif)}</td><td class="n">${fmt(f.p, 3)}</td></tr>`).join("");
+  const nr = B.filas.filter(f => f.p < .05).length;
+  $("conj").innerHTML = `${B.n1} tratados y ${B.n0} controles. Variables con diferencia al 5%: <b>${nr} de ${k}</b> (se esperan ${fmt(.05 * k, 1)}). Prueba conjunta, D contra las ${k} variables: F(${B.F.d1}, ${B.F.d2}) = ${fmt(B.F.F)}, valor p = <b>${fmt(B.F.p, 3)}</b>. Variables estandarizadas: media 0, desviación 1.`;
+  // 1.000 sorteos
+  const R = 1000, r = rng(semilla * 7 + 1), cuenta = Array(k + 1).fill(0); let conjRech = 0;
+  for (let s = 0; s < R; s++) { const b = balance(realiza(r, N, k), k); cuenta[b.filas.filter(f => f.p < .05).length]++; if (b.F.p < .05) conjRech++; }
+  const svg = $("hist"); svg.innerHTML = "";
+  const W = 520, H = 260, M = { l: 44, r: 12, t: 14, b: 32 }, xmax = Math.min(k, Math.max(6, cuenta.findLastIndex(c => c > 0) + 1));
+  const esperado = Array.from({ length: xmax + 1 }, (_, x) => R * comb(k, x) * .05 ** x * .95 ** (k - x));
+  const ymax = Math.max(...cuenta.slice(0, xmax + 1), ...esperado) * 1.1, bw = (W - M.l - M.r) / (xmax + 1);
+  const sy = v => H - M.b - v / ymax * (H - M.t - M.b);
+  for (let t = 0; t <= ymax; t += ymax > 600 ? 200 : 100) { el("line", { x1: M.l, x2: W - M.r, y1: sy(t), y2: sy(t), class: "gridl" }, svg); txt(svg, M.l - 6, sy(t) + 4, String(t), "end"); }
+  for (let x = 0; x <= xmax; x++) { const c = cuenta[x]; if (c) el("rect", { x: M.l + x * bw + 3, y: sy(c), width: bw - 6, height: sy(0) - sy(c), class: "bar" }, svg); txt(svg, M.l + (x + .5) * bw, H - M.b + 15, String(x)); }
+  el("polyline", { points: esperado.map((v, x) => `${M.l + (x + .5) * bw},${sy(v)}`).join(" "), class: "esp" }, svg);
+  el("line", { x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, class: "axl" }, svg);
+  txt(svg, W - M.r, H - 2, "variables con diferencia al 5%", "end"); txt(svg, 4, 10, "sorteos", "start");
+  const alMenosUna = R - cuenta[0];
+  $("frase").textContent = modo === "sorteo"
+    ? `En un sorteo bien hecho, ${fmt(100 * alMenosUna / R, 0)}% de los sorteos tiene al menos una variable «distinta» al 5% (con k = ${k}, la binomial da ${fmt(100 * (1 - .95 ** k), 0)}%). Es azar, no sesgo. La prueba conjunta rechaza en ${fmt(100 * conjRech / R, 1)}% de los sorteos, cerca del 5% que promete.`
+    : `Por llegada: quienes llegan primero tienden a tener más de «${NOMBRES[0]}» y de «${NOMBRES[1]}». Variable por variable, la diferencia a veces no alcanza a ser significativa; la prueba conjunta rechaza en ${fmt(100 * conjRech / R, 1)}% de las asignaciones, muy por encima del 5%. Lo que no se ve de quienes madrugan tampoco está balanceado, y eso ninguna tabla lo muestra.`;
+}
+document.querySelectorAll("#modos button").forEach(b => b.addEventListener("click", () => { modo = b.dataset.m; document.querySelectorAll("#modos button").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar(); }));
+document.querySelector('#modos [data-m="sorteo"]').setAttribute("aria-pressed", "true");
+["n", "k"].forEach(id => { $(id).addEventListener("input", () => { $("o-" + id).textContent = $(id).value; }); $(id).addEventListener("change", dibujar); });
+$("otra").addEventListener("click", () => { semilla = (semilla * 1103515245 + 12345) >>> 0; dibujar(); });
+dibujar();
+})();
+</script>
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: document.documentElement.scrollHeight}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>

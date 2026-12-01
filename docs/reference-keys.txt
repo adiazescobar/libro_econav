@@ -4,3 +4,4 @@ regresion-multiple
 supuestos
 errores-estandar
 parametros-causales
+sorteo

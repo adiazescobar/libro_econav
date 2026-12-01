@@ -1,0 +1,205 @@
+# El sorteo: por qué funciona y cómo se analiza {#sorteo}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted escribe el setup y los supuestos de un experimento con asignación aleatoria, explica por qué el sorteo hace que la comparación con-sin sea el ATE, lee una tabla de balance sin sobreinterpretarla y analiza el experimento con una regresión, con y sin controles y estratos. Distingue la unidad de aleatorización individual de la grupal y sabe qué implica cada una para el error estándar, y reconoce los tipos de asignación aleatoria que se usan en la práctica.
+
+::: {.boxinfo}
+**Lecturas**
+
+- [Bernal y Peña — capítulo 4 (PDF)](https://www.dropbox.com/s/vxpgxt22pvphwx3/Capitulo%204%20Bernal%20y%20Pe%C3%B1a.pdf?dl=1).
+- [Cunningham — capítulo 4: Potential Outcomes Causal Model](https://mixtape-1ed.netlify.app/04-potential_outcomes), secciones 4.1.4 (independencia) y 4.1.5 (SUTVA).
+- Duflo, Glennerster y Kremer (2007), «Using Randomization in Development Economics Research: A Toolkit», *Handbook of Development Economics*, vol. 4.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** El experimento se corre en clase con la app. El libro usa una base de ejemplo con el mismo formato del archivo que descarga la app: [CSV](dofile/F7_experimento/F7_experimento.csv), generada por [F7_simular.do](dofile/F7_experimento/F7_simular.do). El análisis está en [Stata](dofile/F7_experimento/F7_experimento.do), [R](dofile/F7_experimento/F7_experimento.R) o [Python](dofile/F7_experimento/F7_experimento.py); con los datos de la clase basta reemplazar el CSV.
+:::
+
+## La pregunta {-}
+
+En la sesión 6 vimos que, si \(\big(Y_i(D=1),Y_i(D=0)\big)\perp D_i\), la comparación con-sin es el ATE, y que casi ninguna decisión humana cumple ese supuesto. Hoy lo conseguimos a propósito: al empezar la clase, la app sorteó a cada uno de ustedes entre dos materiales para aprender seis palabras, y después todos respondieron las mismas seis preguntas. ¿Cuál material funciona mejor, y cómo lo sabemos?
+
+## El experimento de hoy {-}
+
+- **Tratamiento (\(D_i=1\)).** Una lista con las seis palabras y su definición.
+- **Control (\(D_i=0\)).** Un texto corto que usa las mismas seis palabras en contexto, sin definirlas.
+- **Resultado (\(Y_i\)).** Número de aciertos en seis preguntas de «¿qué significa…?», de 0 a 6.
+- **Línea de base.** Antes del sorteo, cuántos libros leyó en el último año y si su pregrado es en economía.
+- **Asignación.** Cada estudiante, por separado, con probabilidad 1/2: la app calcula \(D_i\) con una función de su usuario y una semilla fija. Nadie elige su grupo y la asignación se puede reproducir.
+
+Con la ficha de la sesión 6: la decisión es qué material usar para enseñar vocabulario técnico; para quién, estudiantes de este curso; la alternativa es el texto; el resultado, aciertos inmediatamente después de leer; el parámetro, el ATE de recibir la lista en lugar del texto. Todos recibieron el material que les tocó, así que asignar y recibir coinciden.
+
+## Setup y supuestos {-}
+
+**Setup.**
+
+1. Unidades \(i=1,\dots,N\).
+2. Tratamiento \(D_i\in\{0,1\}\), asignado de manera aleatoria.
+3. Resultados potenciales \(Y_i(D=0)\) y \(Y_i(D=1)\).
+4. Resultado observado \(Y_i=D_iY_i(D=1)+(1-D_i)Y_i(D=0)\).
+5. \(N_1=\sum_{i=1}^{N}D_i\) unidades tratadas y \(N_0=N-N_1\) en el grupo de control.
+
+**Supuestos.**
+
+1. **Asignación aleatoria (Bernoulli).** Cada observación se asigna al tratamiento independientemente de las demás, con probabilidad \(p\). En el experimento de hoy, \(p=1/2\).
+2. **Independencia:** \(\big(Y_i(D=1),Y_i(D=0)\big)\perp D_i\). La consigue el sorteo: quién recibe la lista no depende de cuánto habría aprendido con uno u otro material.
+3. **SUTVA.** Los resultados potenciales de cada persona no se ven afectados por el tratamiento de los demás: no hay externalidades ni efectos de equilibrio general. Hoy fallaría si alguien le mostrara su lista al vecino del otro grupo.
+
+## Implicaciones {-}
+
+Con independencia, los promedios de cada resultado potencial son iguales en los dos grupos:
+
+\[
+\begin{aligned}
+E[Y_i(D=1)\mid D_i=1]&=E[Y_i(D=1)\mid D_i=0]=E[Y_i(D=1)],\\
+E[Y_i(D=0)\mid D_i=1]&=E[Y_i(D=0)\mid D_i=0]=E[Y_i(D=0)].
+\end{aligned}
+\]
+
+En la identidad de la sesión 6, el sesgo de selección se vuelve cero y el ATT es igual al ATU:
+
+\[
+\begin{aligned}
+\text{Con-sin}&=E[Y_i(D=1)-Y_i(D=0)\mid D_i=1]+\underbrace{E[Y_i(D=0)]-E[Y_i(D=0)]}_{0}\\
+&=\text{ATT}=E[Y_i(D=1)-Y_i(D=0)]=\text{ATE}.
+\end{aligned}
+\]
+
+El estimador es la diferencia de promedios,
+
+\[
+\hat\tau_{\text{ATE}}=\frac{1}{N_1}\sum_{i=1}^{N}D_iY_i-\frac{1}{N_0}\sum_{i=1}^{N}(1-D_i)Y_i=\bar y_{D=1}-\bar y_{D=0},
+\]
+
+que es insesgado para el ATE: la Monte Carlo de la sesión 6 lo mostró con 1.000 sorteos. Lo que el sorteo garantiza es que los grupos son iguales **en promedio sobre sorteos posibles**, no que lo sean en cada sorteo: en una realización hay diferencias de azar.
+
+**En la regresión.** \(Y_i=\alpha+\tau D_i+u_i\), con \(u_i=[Y_i(D=0)-E\,Y(D=0)]+D_i(\tau_i-\tau)\) (sesión 6). El sorteo hace que \(E[u_i\mid D_i]=0\): la exogeneidad de la sesión 4 se cumple por diseño, y \(\hat\tau\) estima el ATE. No hace a \(u\) independiente de \(D\): si los efectos varían entre personas, la parte \(D_i(\tau_i-\tau)\) cambia con \(D\), y por eso conviene el error estándar robusto.
+
+## La tabla de balance {-}
+
+El sorteo no se puede comprobar con el resultado, pero sí con lo que se midió **antes** del sorteo: si fue un sorteo, la línea de base no debería predecir quién quedó en cada grupo. La tabla de balance compara los promedios de cada variable de línea de base entre los dos grupos.
+
+```
+. ttest libros, by(D)          diff = -.2724   Pr(|T| > |t|) = 0.3928
+. ttest econ, by(D)            diff = -.0433   Pr(|T| > |t|) = 0.7971
+
+. reg D libros econ, vce(robust)
+. test libros econ
+       F(  2,    33) =    0.42
+            Prob > F =    0.6632
+```
+
+En la base de ejemplo, ni los libros leídos ni el pregrado en economía difieren de forma notable entre grupos, y juntos no predicen \(D\) (prueba conjunta, \(p=0{,}66\)). Tres reglas para leer cualquier tabla de balance:
+
+1. **Con \(k\) variables y pruebas al 5%, se esperan unos \(0{,}05k\) rechazos aunque el sorteo sea perfecto.** Con 20 variables, uno es lo normal. Un desbalance en un sorteo bien hecho es mala suerte, no sesgo.
+2. **Mire también la prueba conjunta**: la regresión de \(D\) contra toda la línea de base y su prueba \(F\). Variables que una por una no difieren pueden, juntas, predecir el grupo. Un rechazo conjunto fuerte (un valor \(p\) muy pequeño) es una señal para revisar cómo se hizo la asignación.
+3. **El balance solo mira lo observado.** Lo que hace creíble la comparación en lo que no se observa es el procedimiento de asignación, no la tabla.
+
+## Analizar el experimento: cuatro escenarios {-}
+
+| Escenario | Regresión | Para qué |
+|---|---|---|
+| 1. Sorteo simple | \(Y_i=\alpha+\tau D_i+u_i\) | Identificación por el sorteo: \(\hat\tau=\bar y_{D=1}-\bar y_{D=0}\) |
+| 2. Simple con controles | \(Y_i=\alpha+\tau D_i+\beta'X_i+u_i\) | Más precisión, si \(X\) predice \(Y\) |
+| 3. Estratificado | \(Y_i=\alpha+\tau D_i+\delta'S_i+u_i\) | Respetar el diseño si se sorteó dentro de estratos |
+| 4. Estratificado con controles | \(Y_i=\alpha+\tau D_i+\delta'S_i+\beta'X_i+u_i\) | Diseño y precisión |
+
+En los cuatro, \(\hat\tau\) estima el ATE. Lo que cambia es la precisión.
+
+- **Los controles no son la fuente de identificación**: el sorteo ya la dio. Se incluyen porque absorben varianza del resultado y reducen el error estándar. Solo se controla por variables de **antes** del sorteo: una variable que el tratamiento pudo cambiar es un mal control.
+- **Los estratos**: si el sorteo se hizo dentro de grupos (por ejemplo, por semestre, colegio o región), se incluyen dummies de estrato. Es coherencia entre diseño y análisis, y suele ganar precisión.
+- **La especificación se decide antes de ver los resultados.** Probar controles hasta que el efecto sea significativo invalida la inferencia.
+
+**Con la base de ejemplo** (36 estudiantes, sorteo simple):
+
+```
+. tabstat aciertos, by(D) statistics(mean sd n)
+     D |      Mean        SD         N
+ Texto |  2.894737  1.286457        19
+ Lista |         5  .8660254        17
+
+. reg aciertos D, vce(robust)
+           D |   2.105263   .3624064     5.81   0.000     1.368765    2.841762
+       _cons |   2.894737   .2955899     9.79   0.000     2.294026    3.495448
+
+. reg aciertos D libros econ, vce(robust)
+           D |   2.025238   .3921176     5.16   0.000      1.22652    2.823955
+```
+
+Recibir la lista en lugar del texto aumenta los aciertos en 2,1 de 6 en promedio, con un intervalo de \([1{,}4;\,2{,}8]\). Con controles, 2,0: casi lo mismo, como debe ser en un sorteo; aquí los controles predicen poco los aciertos y no ganan precisión. Es el resultado de una base inventada: el de la clase sale de sus propias respuestas.
+
+**Efectos diferentes por grupo.** Para saber si la lista ayuda más a quienes leen menos, se interactúa el tratamiento con una variable de línea de base: \(Y_i=\alpha+\tau D_i+\theta Z_i+\gamma D_iZ_i+u_i\). El efecto es \(\tau\) para \(Z=0\) y \(\tau+\gamma\) para \(Z=1\) (un CATE). Si se centra \(Z\) en su media, \(\tau\) vuelve a ser el ATE. Con 36 personas, esas comparaciones tienen muy poca precisión.
+
+## La unidad de aleatorización {-}
+
+Se puede sortear persona por persona o grupo por grupo.
+
+- **Individual.** Cada persona recibe su propio sorteo, como hoy. Dentro de un mismo grupo (un salón, un barrio) hay tratados y controles.
+- **Grupal.** Se sortean grupos completos (colegios, barrios, municipios), y todas las personas de un grupo quedan en el mismo brazo. Se usa cuando el programa se entrega por grupo o cuando tratar a unos contaminaría a sus vecinos, como en el caso de SUTVA.
+
+La unidad de aleatorización decide el error estándar. Con asignación grupal, \(D\) es igual dentro del grupo (\(\rho_x=1\)) y, si los resultados de un mismo grupo se parecen, el error estándar clásico se queda corto: se agrupa al nivel de la asignación y lo que cuenta es el número de grupos (sesión 5, efecto de diseño \(1+(m-1)\rho\)).
+
+::: {.boxvideo}
+**Pruébelo usted.** Sortee y mire la tabla de balance: cuántas variables «salen distintas» por azar en un sorteo bien hecho y qué tan seguido. Después cambie a «asignación por llegada», en la que los que llegan primero quedan tratados, y mire qué detecta la prueba conjunta.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s7-balance.html" title="Tabla de balance" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s7-balance.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## Tipos de asignación aleatoria {-}
+
+| Tipo | ¿Cuándo? | Ventajas | Desventajas |
+|---|---|---|---|
+| **Lotería simple** | La demanda supera la oferta de cupos | Fácil de implementar; público; los tratados cooperan | El grupo de control puede no cooperar; atrición |
+| **Por etapas** (*phase-in*) | Todos deben recibir el tratamiento, pero no al tiempo | Fácil de implementar; público; tratados y controles cooperan, porque todos lo recibirán | Anticipación; solo da efectos de corto plazo |
+| **Rotación** | Pocos recursos o programa universal | Más observaciones: todos son tratados en algún momento | Solo efectos de corto plazo |
+| **En la burbuja** | La asignación es por mérito o por puntaje | Se percibe justa: los muy apropiados entran directo y los no elegibles quedan fuera; se sortea solo entre puntajes \(z_{\inf}\) y \(z_{\sup}\) | Solo efectos locales, para quienes están en la burbuja |
+
+**Otros tipos de asignación.** En el **tiempo**, se sortea cuándo empieza cada unidad. Con **diseño de incentivos** (*encouragement*), no se sortea el programa sino un empujón para tomarlo, como una invitación o un subsidio. Entonces asignar y recibir ya no coinciden, y lo que el sorteo identifica directamente es el efecto de ofrecer, el ITT (sesiones 8 y 9).
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas. ¿A quién le tocó el cupo?** Una alcaldía abrió un jardín infantil de jornada completa para que madres con hijos menores de cuatro años puedan trabajar. Se inscribieron 300 madres y hay 150 cupos. Seis meses después se mide si cada madre tiene empleo. En las cuatro versiones, las madres con cupo tienen 12 puntos porcentuales más de empleo que las madres sin cupo; solo cambia cómo se repartieron los cupos.
+
+- **Versión A.** Se hizo un sorteo público entre las 300 inscritas.
+- **Versión B.** La coordinadora dio el cupo a las madres que no tenían ningún ingreso en el hogar.
+- **Versión C.** Los cupos se dieron por orden de llegada el día de la inscripción. La fila empezó a las cuatro de la mañana.
+- **Versión D.** La coordinadora asignó los cupos «según su criterio», después de entrevistar a cada madre.
+
+1. ¿En qué versión el sesgo de selección es cero por diseño?
+2. En la versión B, ¿de qué signo es el sesgo de selección? Entonces, ¿el ATT es mayor o menor que 12?
+3. En la versión C, ¿de qué signo es el sesgo de selección? ¿El ATT es mayor o menor que 12?
+4. En la versión D, ¿se puede saber el signo del sesgo? Sí o no, con la razón en una línea.
+5. Con \(Y=\alpha+\beta D+u\), ¿en cuáles versiones \(D\) está correlacionado con \(u\)?
+6. En la versión A, la tabla de balance tiene 20 variables y una sale distinta al 5%. ¿Qué concluye?
+7. Llene la ficha para la versión A. Si algunas madres con cupo no lo usan, ¿qué parámetro estima la comparación entre quienes ganaron y quienes no ganaron el sorteo?
+
+Las respuestas de 1, 2, 3, 6 y 7 se ingresan en la app de clase.
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- Setup: unidades, tratamiento asignado al azar, resultados potenciales, resultado observado, \(N_1\) y \(N_0\). Supuestos: asignación aleatoria (Bernoulli con probabilidad \(p\)), independencia y SUTVA.
+- Con independencia, el sesgo de selección es cero y ATT = ATU = ATE: la diferencia de promedios \(\bar y_{D=1}-\bar y_{D=0}\) es insesgada para el ATE. En la regresión, \(E[u\mid D]=0\) por diseño.
+- El sorteo iguala los grupos en promedio sobre sorteos, no en cada uno. La tabla de balance usa solo variables de antes del sorteo; con \(k\) variables se esperan unos \(0{,}05k\) rechazos; mire también la prueba conjunta.
+- Los controles de antes del sorteo dan precisión, no identificación. Si se sorteó dentro de estratos, se incluyen dummies de estrato. La especificación se fija antes de ver los resultados.
+- Unidad de aleatorización individual o grupal: con asignación grupal, el error estándar se agrupa al nivel de la asignación.
+- Lotería simple, por etapas, rotación, en la burbuja, en el tiempo y con incentivos. Con incentivos, el sorteo identifica el efecto de ofrecer.
+:::
+
+::: {.boxnote}
+**Para la sesión 8.** Un sorteo real, con miles de personas: ¿qué se compara, qué parámetro se estima y qué pasa cuando no todos los que ganan el cupo lo usan?
+:::

@@ -1,0 +1,184 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F7_experimento.do 
+
+. * Sesion 7. Analisis del experimento de palabras.
+. * Lee el CSV de la actividad "Sesion 7 · Experimento: palabras" (o la base de
+>  ejemplo F7_experimento.csv).
+. * D = 1: lista de palabras con su definicion. D = 0: texto que usa las palabr
+> as. Resultado: aciertos (0 a 6).
+. version 19
+
+. clear all
+
+. import delimited using "F7_experimento.csv", varnames(nonames) rowrange(2) st
+> ringcols(_all) clear
+(encoding automatically selected: UTF-8)
+(12 vars, 36 obs)
+
+. rename (v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12) (usuario nombre libros_r econ
+> _r p1 p2 p3 p4 p5 p6 D aciertos)
+
+. destring D aciertos, replace
+D: all characters numeric; replaced as byte
+aciertos: all characters numeric; replaced as byte
+
+. * Linea de base: libros leidos (0 = ninguno, 1 = 1-2, 2 = 3-5, 3 = 6 o mas) y
+>  pregrado en economia
+. gen libros = strpos("abcd", libros_r) - 1
+
+. gen econ = (econ_r == "a")
+
+. label define D 0 "Texto" 1 "Lista"
+
+. label values D D
+
+. tab D
+
+          D |      Freq.     Percent        Cum.
+------------+-----------------------------------
+      Texto |         19       52.78       52.78
+      Lista |         17       47.22      100.00
+------------+-----------------------------------
+      Total |         36      100.00
+
+. 
+. * ---- 1. Balance: variables de antes del sorteo ----
+. ttest libros, by(D)
+
+Two-sample t test with equal variances
+------------------------------------------------------------------------------
+   Group |     Obs        Mean    Std. err.   Std. dev.   [95% conf. interval]
+---------+--------------------------------------------------------------------
+   Texto |      19    1.315789    .2300856     1.00292    .8323976    1.799181
+   Lista |      17    1.588235    .2110691    .8702603    1.140789    2.035682
+---------+--------------------------------------------------------------------
+Combined |      36    1.444444    .1565726    .9394358    1.126585    1.762304
+---------+--------------------------------------------------------------------
+    diff |           -.2724458    .3147594               -.9121138    .3672222
+------------------------------------------------------------------------------
+    diff = mean(Texto) - mean(Lista)                              t =  -0.8656
+H0: diff = 0                                     Degrees of freedom =       34
+
+    Ha: diff < 0                 Ha: diff != 0                 Ha: diff > 0
+ Pr(T < t) = 0.1964         Pr(|T| > |t|) = 0.3928          Pr(T > t) = 0.8036
+
+. ttest econ, by(D)
+
+Two-sample t test with equal variances
+------------------------------------------------------------------------------
+   Group |     Obs        Mean    Std. err.   Std. dev.   [95% conf. interval]
+---------+--------------------------------------------------------------------
+   Texto |      19    .3684211    .1136972    .4955946    .1295521      .60729
+   Lista |      17    .4117647    .1230382    .5072997    .1509353    .6725941
+---------+--------------------------------------------------------------------
+Combined |      36    .3888889    .0824022    .4944132    .2216035    .5561743
+---------+--------------------------------------------------------------------
+    diff |           -.0433437     .167304               -.3833463     .296659
+------------------------------------------------------------------------------
+    diff = mean(Texto) - mean(Lista)                              t =  -0.2591
+H0: diff = 0                                     Degrees of freedom =       34
+
+    Ha: diff < 0                 Ha: diff != 0                 Ha: diff > 0
+ Pr(T < t) = 0.3986         Pr(|T| > |t|) = 0.7971          Pr(T > t) = 0.6014
+
+. * Prueba conjunta: si el sorteo funciono, la linea de base no predice D
+. reg D libros econ, vce(robust)
+
+Linear regression                               Number of obs     =         36
+                                                F(2, 33)          =       0.42
+                                                Prob > F          =     0.6632
+                                                R-squared         =     0.0230
+                                                Root MSE          =     .51541
+
+------------------------------------------------------------------------------
+             |               Robust
+           D | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      libros |   .0781711   .0905997     0.86   0.394    -.1061553    .2624975
+        econ |   .0383481   .1775424     0.22   0.830    -.3228647    .3995609
+       _cons |   .3443953   .1609951     2.14   0.040     .0168482    .6719424
+------------------------------------------------------------------------------
+
+. test libros econ
+
+ ( 1)  libros = 0
+ ( 2)  econ = 0
+
+       F(  2,    33) =    0.42
+            Prob > F =    0.6632
+
+. 
+. * ---- 2. El efecto ----
+. tabstat aciertos, by(D) statistics(mean sd n)
+
+Summary for variables: aciertos
+Group variable: D 
+
+     D |      Mean        SD         N
+-------+------------------------------
+ Texto |  2.894737  1.286457        19
+ Lista |         5  .8660254        17
+-------+------------------------------
+ Total |  3.888889  1.526486        36
+--------------------------------------
+
+. reg aciertos D, vce(robust)
+
+Linear regression                               Number of obs     =         36
+                                                F(1, 34)          =      33.75
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.4876
+                                                Root MSE          =     1.1086
+
+------------------------------------------------------------------------------
+             |               Robust
+    aciertos | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           D |   2.105263   .3624064     5.81   0.000     1.368765    2.841762
+       _cons |   2.894737   .2955899     9.79   0.000     2.294026    3.495448
+------------------------------------------------------------------------------
+
+. * Con controles de antes del sorteo: mismo estimando, mas precision si predic
+> en el resultado
+. reg aciertos D libros econ, vce(robust)
+
+Linear regression                               Number of obs     =         36
+                                                F(3, 32)          =      15.91
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.5207
+                                                Root MSE          =     1.1052
+
+------------------------------------------------------------------------------
+             |               Robust
+    aciertos | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           D |   2.025238   .3921176     5.16   0.000      1.22652    2.823955
+      libros |   .2458148   .2558885     0.96   0.344     -.275413    .7670426
+        econ |   .3011814   .3556756     0.85   0.403     -.423306    1.025669
+       _cons |   2.460335   .3937881     6.25   0.000     1.658215    3.262455
+------------------------------------------------------------------------------
+
+. 
+end of do-file
