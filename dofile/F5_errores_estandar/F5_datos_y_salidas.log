@@ -131,6 +131,7 @@ Number of observations (_N) was 0, now 40.
 
 . gen y = 10 + 2*trat + v + rnormal(0, 4)
 
+. * Correlacion intraclase del resultado y
 . loneway y barrio
 
                       One-way analysis of variance for y: 
@@ -170,6 +171,34 @@ Total                   21361.75    999    21.383134
         trat |   1.754992    .287284     6.11   0.000     1.191242    2.318742
        _cons |   9.789087   .2031404    48.19   0.000     9.390455    10.18772
 ------------------------------------------------------------------------------
+
+. * Correlacion intraclase de los residuos (la de y incluye la variacion del tr
+> atamiento)
+. predict uhat, resid
+
+. loneway uhat barrio
+
+                One-way analysis of variance for uhat: Residuals
+
+                                             Number of obs =        1,000
+                                                 R-squared =       0.2511
+
+    Source                SS         df      MS            F     Prob > F
+-------------------------------------------------------------------------
+Between barrio         5171.5574     39    132.60404      8.26     0.0000
+Within barrio          15420.194    960    16.062702
+-------------------------------------------------------------------------
+Total                  20591.751    999    20.612364
+
+         Intraclass       Asy.        
+         correlation      S.E.       [95% conf. interval]
+         ------------------------------------------------
+            0.22494     0.04583       0.13512     0.31475
+
+         Estimated SD of barrio effect           2.159086
+         Estimated SD within barrio               4.00783
+         Est. reliability of a barrio mean        0.87887
+              (evaluated at n=25.00)
 
 . reg y trat, robust
 
@@ -211,7 +240,6 @@ Efecto de diseno teorico 1 + 24 x 0,2 = 5.8  raiz = 2.4083189
 . keep barrio persona trat y
 
 . export delimited using "F5_barrios.csv", replace
-(file F5_barrios.csv not found)
 file F5_barrios.csv saved
 
 . 

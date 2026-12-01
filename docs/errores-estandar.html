@@ -189,7 +189,7 @@
 <h2>Error estándar no es desviación estándar<a href="#error-est%C3%A1ndar-no-es-desviaci%C3%B3n-est%C3%A1ndar" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Si sacáramos otra muestra de la misma población, <span class="math inline">\(\hat\beta_1\)</span> saldría distinto. La desviación estándar de <span class="math inline">\(\hat\beta_1\)</span> entre todas esas muestras posibles mide cuánto varía el estimador; su estimación con los datos de una muestra es el <strong>error estándar</strong>, <span class="math inline">\(EE(\hat\beta_1)\)</span>. No es la distancia entre una estimación concreta y <span class="math inline">\(\beta_1\)</span>, que nunca conocemos.</p>
 <div class="boxwarning">
-<p><strong>Dos cosas distintas.</strong> La desviación estándar de <span class="math inline">\(y\)</span> describe qué tan distintas son las personas. El error estándar describe qué tan precisa es una estimación. Para un promedio, <span class="math inline">\(EE(\bar y)=DE(y)/\sqrt n\)</span>: con más datos las personas no se parecen más, pero el promedio sí se estima mejor.</p>
+<p><strong>Dos cosas distintas.</strong> La desviación estándar de <span class="math inline">\(y\)</span> describe qué tan distintas son las personas. El error estándar describe qué tan precisa es una estimación. Para un promedio de <span class="math inline">\(n\)</span> observaciones independientes, <span class="math inline">\(EE(\bar y)=DE(y)/\sqrt n\)</span>: con más datos las personas no se parecen más, pero el promedio sí se estima mejor. Si las observaciones vienen en grupos que comparten choques, agregar personas a los mismos grupos ayuda mucho menos; lo vemos al final del capítulo.</p>
 </div>
 </div>
 <div id="estimar-sigma2" class="section level2 unnumbered hasAnchor">
@@ -209,7 +209,7 @@ s^2=\frac{\hat u&#39;\hat u}{n-K}=\frac{\sum_i\hat u_i^2}{n-K},
 \qquad\Longrightarrow\qquad
 \hat u&#39;\hat u=u&#39;M&#39;Mu=u&#39;Mu .
 \]</span></p>
-<p><strong>El valor esperado.</strong> <span class="math inline">\(u&#39;Mu\)</span> es un número, así que es igual a su traza, y la traza permite rotar el orden de los factores:</p>
+<p><strong>El valor esperado.</strong> La traza de una matriz cuadrada es la suma de su diagonal, <span class="math inline">\(\operatorname{tr}(A)=\sum_jA_{jj}\)</span>. Tiene dos propiedades que usamos: es lineal, así que entra y sale de la esperanza, y permite rotar el orden de los factores, <span class="math inline">\(\operatorname{tr}(AB)=\operatorname{tr}(BA)\)</span>. Como <span class="math inline">\(u&#39;Mu\)</span> es un número, es igual a su traza:</p>
 <p><span class="math display">\[
 \begin{aligned}
 E[\hat u&#39;\hat u\mid X]&amp;=E\big[\operatorname{tr}(u&#39;Mu)\mid X\big]=E\big[\operatorname{tr}(M\,uu&#39;)\mid X\big]\\
@@ -245,7 +245,7 @@ EE(\hat\beta_1)=\sqrt{\frac{12{,}13}{40}}=\sqrt{0{,}303}\approx0{,}55 .
 <p><span class="math display">\[
 t_k=\frac{\hat\beta_k-\bar\beta_k}{EE(\hat\beta_k)} .
 \]</span></p>
-<p><strong>Con 1.1 a 1.5</strong>, si <span class="math inline">\(H_0\)</span> es cierta, <span class="math inline">\(t_k\)</span> sigue una distribución <span class="math inline">\(t\)</span> de Student con <span class="math inline">\(n-K\)</span> grados de libertad, exactamente, para cualquier tamaño de muestra (Hayashi, sección 1.4). Sale <span class="math inline">\(t\)</span> y no normal porque en el denominador está <span class="math inline">\(s^2\)</span>, que también se estima. <strong>Sin 1.5</strong>, con muestras grandes y bajo condiciones adicionales, <span class="math inline">\(t_k\)</span> es aproximadamente normal estándar. Con <span class="math inline">\(n-K\)</span> grande las dos distribuciones casi coinciden y el valor crítico al 5% es cercano a 1,96.</p>
+<p><strong>Con 1.1 a 1.5</strong>, si <span class="math inline">\(H_0\)</span> es cierta y <span class="math inline">\(EE\)</span> es el clásico, <span class="math inline">\(t_k\)</span> sigue una distribución <span class="math inline">\(t\)</span> de Student con <span class="math inline">\(n-K\)</span> grados de libertad, exactamente, para cualquier tamaño de muestra (Hayashi, sección 1.4). Sale <span class="math inline">\(t\)</span> y no normal porque en el denominador está <span class="math inline">\(s^2\)</span>, que también se estima. <strong>Sin 1.5</strong>, con muestras grandes y bajo condiciones adicionales, <span class="math inline">\(t_k\)</span> es aproximadamente normal estándar. Con <span class="math inline">\(n-K\)</span> grande las dos distribuciones casi coinciden y el valor crítico al 5% es cercano a 1,96.</p>
 <ul>
 <li><strong>Rechazo al 5%</strong> si <span class="math inline">\(|t_k|\)</span> supera el valor crítico <span class="math inline">\(c\)</span>: 1,96 con muestras grandes; con <span class="math inline">\(n-K=3\)</span>, <span class="math inline">\(c=3{,}18\)</span>.</li>
 <li><strong>Intervalo de confianza al 95%:</strong> <span class="math inline">\(\hat\beta_k\pm c\cdot EE(\hat\beta_k)\)</span>. Rechazar <span class="math inline">\(\beta_k=0\)</span> al 5% es lo mismo que el intervalo no contenga el cero.</li>
@@ -279,7 +279,7 @@ t_k=\frac{\hat\beta_k-\bar\beta_k}{EE(\hat\beta_k)} .
 <p><span class="math display">\[
 \widehat{\operatorname{Var}}_{rob}(\hat\beta\mid X)=(X&#39;X)^{-1}\Big(\sum_i\hat u_i^2\,x_ix_i&#39;\Big)(X&#39;X)^{-1}.
 \]</span></p>
-<p>Cada <span class="math inline">\(\hat u_i^2\)</span> es una estimación pésima de su <span class="math inline">\(\sigma_i^2\)</span>: es un solo número. Pero el relleno es un promedio de <span class="math inline">\(n\)</span> términos, y con muestras grandes ese promedio se acerca al relleno verdadero. Es un resultado para muestras grandes (Hayashi, sección 2.5); con pocos datos el robusto puede ser poco fiable. En la regresión simple, el elemento de la pendiente es</p>
+<p>Cada <span class="math inline">\(\hat u_i^2\)</span> es una estimación pésima de su <span class="math inline">\(\sigma_i^2\)</span>: es un solo número. Lo que se necesita no es estimar cada <span class="math inline">\(\sigma_i^2\)</span> sino el promedio <span class="math inline">\(\frac1n\sum_i\sigma_i^2x_ix_i&#39;\)</span>, y <span class="math inline">\(\frac1n\sum_i\hat u_i^2x_ix_i&#39;\)</span> se acerca a él cuando <span class="math inline">\(n\)</span> crece, bajo condiciones: observaciones independientes, momentos finitos de <span class="math inline">\(x\)</span> y <span class="math inline">\(u\)</span>, <span class="math inline">\(\frac1nX&#39;X\)</span> con inversa en el límite y ninguna observación que domine la suma (White, 1980; Hayashi, sección 2.5). Es un resultado para muestras grandes; con pocos datos el robusto puede ser poco fiable. En la regresión simple, el elemento de la pendiente es</p>
 <p><span class="math display">\[
 \widehat{\operatorname{Var}}_{rob}(\hat\beta_1)=\frac{\sum_i(x_i-\bar x)^2\,\hat u_i^2}{\big[\sum_i(x_i-\bar x)^2\big]^2}.
 \]</span></p>
@@ -317,7 +317,7 @@ EE_{HC1}&amp;=0{,}39\times\sqrt{5/3}\approx0{,}50 .
 </tr>
 </tbody>
 </table>
-<p>Que la varianza no sea constante no garantiza una diferencia grande: el relleno solo cambia mucho cuando los residuos grandes se concentran en los valores extremos de <span class="math inline">\(x\)</span>. Como no se sabe de antemano, en datos de corte transversal se reporta el robusto por defecto.</p>
+<p>Que la varianza no sea constante no garantiza una diferencia grande. Lo que importa es cómo se relacionan los <span class="math inline">\(\hat u_i^2\)</span> con los pesos <span class="math inline">\((x_i-\bar x)^2\)</span>: si los residuos grandes se concentran en los extremos de <span class="math inline">\(x\)</span>, el robusto sale mayor que el clásico; si se concentran cerca del promedio, menor; si no se relacionan, los dos se parecen. Como no se sabe de antemano, en datos de corte transversal se reporta el robusto por defecto.</p>
 </div>
 <div id="agrupado-los-errores-del-mismo-grupo-se-mueven-juntos" class="section level3 unnumbered hasAnchor">
 <h3>Agrupado: los errores del mismo grupo se mueven juntos<a href="errores-estandar.html#agrupado-los-errores-del-mismo-grupo-se-mueven-juntos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -329,17 +329,17 @@ EE_{HC1}&amp;=0{,}39\times\sqrt{5/3}\approx0{,}50 .
 <p><span class="math display">\[
 \widehat{\operatorname{Var}}_{agr}(\hat\beta_1)=\frac{\sum_g\Big(\sum_{i\in g}(x_i-\bar x)\,\hat u_i\Big)^2}{\big[\sum_i(x_i-\bar x)^2\big]^2}.
 \]</span></p>
-<p>Si dentro de un barrio los productos <span class="math inline">\((x_i-\bar x)\hat u_i\)</span> tienden a tener el mismo signo, no se cancelan al sumar y la varianza crece. Stata, con <code>reg y x, cluster(barrio)</code>, multiplica por la corrección <span class="math inline">\(\frac{G}{G-1}\frac{n-1}{n-K}\)</span> y usa <span class="math inline">\(G-1\)</span> grados de libertad para el valor crítico. Lo que cuenta como «muestra grande» aquí es el número de grupos <span class="math inline">\(G\)</span>, no el de personas.</p>
-<p><strong>Cuánto crece: el efecto de diseño.</strong> Con grupos de <span class="math inline">\(m\)</span> personas, si <span class="math inline">\(\rho_u\)</span> es la correlación de los errores dentro del grupo (la correlación intraclase) y <span class="math inline">\(\rho_x\)</span> la de <span class="math inline">\(x\)</span>,</p>
+<p>Si dentro de un barrio los productos <span class="math inline">\((x_i-\bar x)\hat u_i\)</span> tienden a tener el mismo signo, no se cancelan al sumar y la varianza crece. Stata, con <code>reg y x, cluster(barrio)</code>, multiplica por la corrección <span class="math inline">\(\frac{G}{G-1}\frac{n-1}{n-K}\)</span> y usa <span class="math inline">\(G-1\)</span> grados de libertad para el valor crítico; eso mejora la aproximación con pocos grupos, pero no la vuelve exacta. Lo que cuenta como «muestra grande» aquí es el número de grupos <span class="math inline">\(G\)</span>, no el de personas.</p>
+<p><strong>Cuánto crece: el efecto de diseño.</strong> Tome el caso más simple: grupos del mismo tamaño <span class="math inline">\(m\)</span>, independientes entre sí, errores con la misma varianza y la misma correlación <span class="math inline">\(\rho_u\)</span> entre dos personas cualesquiera del mismo grupo (la correlación intraclase del error), y <span class="math inline">\(\rho_x\)</span> la correlación intraclase de <span class="math inline">\(x\)</span>. Entonces (Moulton; Cameron y Miller, 2015)</p>
 <p><span class="math display">\[
 \frac{\operatorname{Var}_{\text{verdadera}}(\hat\beta_1)}{\operatorname{Var}_{\text{clásica}}(\hat\beta_1)}\approx1+(m-1)\,\rho_x\,\rho_u .
 \]</span></p>
-<p>Si <span class="math inline">\(x\)</span> es igual para todos los del grupo, como un programa asignado por barrio, <span class="math inline">\(\rho_x=1\)</span>. Con <span class="math inline">\(m=25\)</span> y <span class="math inline">\(\rho_u=0{,}2\)</span>, la razón es <span class="math inline">\(1+24\times0{,}2=5{,}8\)</span>, y el error estándar clásico se queda corto por un factor <span class="math inline">\(\sqrt{5{,}8}\approx2{,}4\)</span>. Si en cambio <span class="math inline">\(x\)</span> se sortea entre personas, <span class="math inline">\(\rho_x\approx0\)</span> y la fórmula clásica funciona aunque los errores estén correlacionados.</p>
+<p>Si <span class="math inline">\(x\)</span> es igual para todos los del grupo, como un programa asignado por barrio, <span class="math inline">\(\rho_x=1\)</span>. Con <span class="math inline">\(m=25\)</span> y <span class="math inline">\(\rho_u=0{,}2\)</span>, la razón es <span class="math inline">\(1+24\times0{,}2=5{,}8\)</span>, y el error estándar clásico se queda corto por un factor <span class="math inline">\(\sqrt{5{,}8}\approx2{,}4\)</span>. Si en cambio <span class="math inline">\(x\)</span> se sortea entre personas, <span class="math inline">\(\rho_x\approx0\)</span> y la fórmula clásica funciona aunque los errores estén correlacionados. El problema aparece cuando <strong>tanto <span class="math inline">\(x\)</span> como <span class="math inline">\(u\)</span></strong> están correlacionados dentro del grupo. Con grupos de distinto tamaño o correlaciones que varían, la fórmula es solo una guía; el error estándar agrupado no necesita esa estructura.</p>
 </div>
 </div>
 <div id="la-simulación-40-barrios" class="section level2 unnumbered hasAnchor">
 <h2>La simulación: 40 barrios<a href="#la-simulaci%C3%B3n-40-barrios" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Cuarenta barrios de 25 personas. El programa se sortea entre barrios (20 tratados), el efecto verdadero es 2 y cada barrio recibe un choque común con desviación estándar 2; el error de cada persona tiene desviación estándar 4. La correlación intraclase verdadera es <span class="math inline">\(4/(4+16)=0{,}2\)</span>; en esta muestra, <code>loneway</code> la estima en 0,25.</p>
+<p>Cuarenta barrios de 25 personas. El programa se sortea entre barrios (20 tratados), el efecto verdadero es 2 y cada barrio recibe un choque común con desviación estándar 2; el error de cada persona tiene desviación estándar 4. La correlación intraclase verdadera del error es <span class="math inline">\(4/(4+16)=0{,}2\)</span>. En esta muestra, la de los residuos (<code>loneway uhat barrio</code>) es 0,22; la del resultado <span class="math inline">\(y\)</span> es 0,25, más alta porque incluye la diferencia entre barrios tratados y no tratados.</p>
 <pre><code>. reg y trat
            y | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
         trat |   1.754992    .287284     6.11   0.000     1.191242    2.318742
@@ -384,7 +384,7 @@ EE_{HC1}&amp;=0{,}39\times\sqrt{5/3}\approx0{,}50 .
 </tr>
 </tbody>
 </table>
-<p>El coeficiente es el mismo en las tres filas. El robusto no ayuda: permite varianzas distintas entre personas, pero sigue suponiendo que los errores de personas distintas son independientes.<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a> El agrupado es unas 2,5 veces el clásico, cerca del <span class="math inline">\(\sqrt{5{,}8}\approx2{,}4\)</span> del efecto de diseño.</p>
+<p>El coeficiente es el mismo en las tres filas. El robusto no ayuda: permite varianzas distintas entre personas, pero sigue suponiendo que los errores de personas distintas son independientes.<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a> El agrupado es unas 2,5 veces el clásico: con la correlación de los residuos, <span class="math inline">\(\sqrt{1+24\times0{,}22}\approx2{,}5\)</span>.</p>
 <p>En esta muestra, los dos intervalos contienen el 2. ¿Entonces da igual? Para saberlo hay que repetir el experimento muchas veces. El do-file saca 1.000 muestras y cuenta cuántas veces cada intervalo al 95% contiene el efecto verdadero:</p>
 <table style="width:100%;">
 <colgroup>
@@ -424,9 +424,9 @@ EE_{HC1}&amp;=0{,}39\times\sqrt{5/3}\approx0{,}50 .
 </tr>
 </tbody>
 </table>
-<p>Con el sorteo entre barrios, el error estándar clásico promedio (0,28) es menos de la mitad de la dispersión real de <span class="math inline">\(\hat\beta_1\)</span> (0,70), y el intervalo que dice «95%» acierta en 57 de cada 100 muestras. El agrupado acierta en 94. Con el sorteo entre personas, con los mismos choques de barrio, el clásico funciona: lo que importa es que <span class="math inline">\(x\)</span> y el error se muevan juntos dentro del grupo.</p>
+<p>Con el sorteo entre barrios, el error estándar clásico promedio (0,28) es menos de la mitad de la dispersión real de <span class="math inline">\(\hat\beta_1\)</span> (0,70), y el intervalo que dice «95%» acierta en 57 de cada 100 muestras. El agrupado acierta en 94. Con el sorteo entre personas, con los mismos choques de barrio, el clásico funciona: lo que importa es que tanto <span class="math inline">\(x\)</span> como el error estén correlacionados dentro del grupo.</p>
 <div class="boxkey">
-<p><strong>Regla del curso.</strong> Se agrupa al nivel en que se asignó el tratamiento o al nivel en que los errores comparten choques; si hay duda, al nivel más amplio que lo permita el número de grupos. Con pocos grupos (como regla práctica, menos de unos 40) el agrupado también se queda corto y se usan correcciones como el <em>wild bootstrap</em>. Lo vemos en la unidad de diferencias en diferencias.</p>
+<p><strong>Regla del curso.</strong> Se agrupa al nivel en que se asignó el tratamiento o al nivel en que los errores comparten choques; si hay duda, al nivel más amplio que lo permita el número de grupos. Con pocos grupos el agrupado también puede quedarse corto. Como orientación, el riesgo es serio con menos de unos 40 grupos, y mayor si los grupos son muy desiguales en tamaño o si hay pocos grupos tratados. Una alternativa es el <em>wild cluster bootstrap</em>, que mejora la inferencia en esos casos sin ser una solución universal. Lo vemos en la unidad de diferencias en diferencias.</p>
 </div>
 <div class="boxvideo">
 <p><strong>Pruébelo usted.</strong> Elija cómo se sortea el programa, mueva la correlación intraclase, el tamaño de los barrios y el número de barrios, y mire los intervalos de 100 muestras: en coral, los que no contienen el efecto verdadero. La tabla cuenta, sobre 1.000 muestras, cuántas veces acierta cada intervalo. Pruebe también el escenario de heterocedasticidad: ahí el que se queda corto es el clásico, y el robusto lo corrige.</p>
@@ -463,7 +463,7 @@ addEventListener("message", e => {
 <tr class="odd">
 <td>Observaciones independientes, varianza constante</td>
 <td>Nada</td>
-<td>Clásico (el robusto da casi lo mismo)</td>
+<td>Clásico (con muestras grandes, el robusto da casi lo mismo)</td>
 <td><code>reg y x</code></td>
 </tr>
 <tr class="even">
@@ -473,14 +473,15 @@ addEventListener("message", e => {
 <td><code>reg y x, robust</code></td>
 </tr>
 <tr class="odd">
-<td>Personas del mismo grupo comparten choques, o el tratamiento se asignó por grupo</td>
+<td>Errores correlacionados dentro de grupos (choques comunes), independientes entre grupos</td>
 <td>No correlación entre observaciones</td>
 <td>Agrupado al nivel del grupo</td>
 <td><code>reg y x, cluster(g)</code></td>
 </tr>
 </tbody>
 </table>
-<p>El agrupado también permite varianzas distintas: es robusto a la heterocedasticidad y, además, a la correlación dentro del grupo. Ninguno de los tres corrige un sesgo: si falla 1.2, el coeficiente está mal centrado y un intervalo bien calculado alrededor de un número sesgado tampoco contiene el efecto verdadero.</p>
+<p>La asignación por grupo no rompe 1.4 por sí sola: lo que la rompe son los choques comunes. Pero cuando el tratamiento se asignó por grupo, <span class="math inline">\(\rho_x=1\)</span> y cualquier choque común pesa todo el efecto de diseño; por eso se agrupa al nivel de la asignación.</p>
+<p>El agrupado también permite varianzas distintas: es robusto a la heterocedasticidad y, además, a la correlación dentro del grupo. Ninguno de los tres corrige un sesgo: si falla 1.2, se pierde la garantía de insesgamiento, y un intervalo bien calculado alrededor de un estimador sesgado puede dejar de contener el efecto verdadero con la frecuencia que anuncia.</p>
 </div>
 <div id="ejercicios-en-clase-3" class="section level2 unnumbered hasAnchor">
 <h2>Ejercicios en clase<a href="errores-estandar.html#ejercicios-en-clase-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -490,7 +491,7 @@ addEventListener("message", e => {
 <li>Con <span class="math inline">\(x=(1,3,5)\)</span> y <span class="math inline">\(y=(10,6,8)\)</span> de la sesión 1 (<span class="math inline">\(\hat\beta_1=-0{,}5\)</span>, residuos <span class="math inline">\(1,-2,1\)</span>), calcule <span class="math inline">\(s^2\)</span> y el error estándar clásico de <span class="math inline">\(\hat\beta_1\)</span>.</li>
 <li>Calcule el <span class="math inline">\(t\)</span> del ejercicio anterior. Con <span class="math inline">\(n-K=1\)</span> grado de libertad, el valor crítico al 5% es 12,71. ¿Se rechaza <span class="math inline">\(\beta_1=0\)</span>?</li>
 <li>Con la salida de <code>reg empleo meses</code> (<span class="math inline">\(\hat\beta_1=-0{,}0118\)</span>, <span class="math inline">\(EE=0{,}0029\)</span>), calcule el intervalo al 95% en puntos porcentuales.</li>
-<li>Un programa se asigna a 30 colegios de 40 estudiantes, y la correlación intraclase del resultado es 0,1. ¿Por cuánto se multiplica el error estándar clásico?</li>
+<li>Un programa se asigna a 30 colegios de 40 estudiantes, y la correlación intraclase del error es <span class="math inline">\(\rho_u=0{,}1\)</span>. Con la aproximación del efecto de diseño, ¿por cuánto habría que multiplicar el error estándar clásico?</li>
 <li>En la simulación de los barrios, ¿por qué el coeficiente es igual en las tres filas y solo cambia el error estándar? ¿Por qué el robusto no corrige el problema?</li>
 <li>Un informe dice: «el efecto sobre el ingreso no es significativo, así que el programa no funciona». El intervalo es <span class="math inline">\([-20;\,180]\)</span> mil pesos. Corrija la frase en dos líneas.</li>
 </ol>
@@ -503,11 +504,11 @@ addEventListener("message", e => {
 <ul>
 <li>El error estándar estima la desviación estándar de <span class="math inline">\(\hat\beta\)</span> entre muestras. No es la desviación estándar de <span class="math inline">\(y\)</span>.</li>
 <li><span class="math inline">\(s^2=\hat u&#39;\hat u/(n-K)\)</span> es insesgado para <span class="math inline">\(\sigma^2\)</span> con 1.1 a 1.4: <span class="math inline">\(\hat u=Mu\)</span> y <span class="math inline">\(\operatorname{tr}(M)=n-K\)</span>. El error estándar clásico es la raíz de la diagonal de <span class="math inline">\(s^2(X&#39;X)^{-1}\)</span>.</li>
-<li><span class="math inline">\(t=(\hat\beta_k-\bar\beta_k)/EE\)</span>. Con 1.1 a 1.5 sigue una <span class="math inline">\(t\)</span> con <span class="math inline">\(n-K\)</span> grados de libertad; sin 1.5, con muestras grandes, es aproximadamente normal. El intervalo al 95% es <span class="math inline">\(\hat\beta_k\pm c\cdot EE\)</span>.</li>
+<li><span class="math inline">\(t=(\hat\beta_k-\bar\beta_k)/EE\)</span>. Con 1.1 a 1.5 y el EE clásico sigue una <span class="math inline">\(t\)</span> con <span class="math inline">\(n-K\)</span> grados de libertad; sin 1.5, con muestras grandes y bajo condiciones adicionales, es aproximadamente normal. El intervalo al 95% es <span class="math inline">\(\hat\beta_k\pm c\cdot EE\)</span>.</li>
 <li>El valor <span class="math inline">\(p\)</span> no es la probabilidad de que la hipótesis sea cierta. «No significativo» no es «sin efecto» y «significativo» no es «grande»: reporte el intervalo.</li>
 <li>Si falla 1.4, la varianza es un sándwich, <span class="math inline">\((X&#39;X)^{-1}X&#39;\Omega X(X&#39;X)^{-1}\)</span>. El robusto estima el relleno con <span class="math inline">\(\hat u_i^2\)</span>; el agrupado suma dentro de cada grupo antes de elevar al cuadrado. El coeficiente no cambia.</li>
-<li>Con tratamiento asignado por grupo, el error estándar clásico se queda corto por <span class="math inline">\(\sqrt{1+(m-1)\rho}\)</span>. Se agrupa al nivel de la asignación, y lo que cuenta es el número de grupos.</li>
-<li>Ningún error estándar corrige un sesgo.</li>
+<li>Con tratamiento asignado por grupo y errores correlacionados dentro del grupo, el error estándar clásico se queda corto, aproximadamente por <span class="math inline">\(\sqrt{1+(m-1)\rho_u}\)</span>. Se agrupa al nivel de la asignación, y lo que cuenta es el número de grupos.</li>
+<li>Ningún error estándar corrige un sesgo: si falla 1.2, se pierde la garantía de insesgamiento y la cobertura anunciada del intervalo.</li>
 </ul>
 </div>
 <div class="boxnote">
@@ -525,7 +526,7 @@ addEventListener("message", e => {
 <div class="footnotes">
 <hr />
 <ol start="1">
-<li id="fn1"><p>Con un regresor 0/1 y dos grupos del mismo tamaño, como aquí (500 y 500), el HC1 y el clásico coinciden exactamente. En general no.<a href="errores-estandar.html#fnref1" class="footnote-back">↩︎</a></p></li>
+<li id="fn1"><p>En una regresión con constante y un único regresor 0/1 con dos grupos del mismo tamaño, como aquí (500 y 500), el HC1 y el clásico de la <strong>pendiente</strong> coinciden exactamente. No pasa con la constante (0,2031 frente a 0,2053 en el log) ni en general.<a href="errores-estandar.html#fnref1" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
             </section>

@@ -26,7 +26,7 @@ En la sesión 4 vimos que, con los supuestos 1.1 a 1.4, \(\operatorname{Var}(\ha
 Si sacáramos otra muestra de la misma población, \(\hat\beta_1\) saldría distinto. La desviación estándar de \(\hat\beta_1\) entre todas esas muestras posibles mide cuánto varía el estimador; su estimación con los datos de una muestra es el **error estándar**, \(EE(\hat\beta_1)\). No es la distancia entre una estimación concreta y \(\beta_1\), que nunca conocemos.
 
 ::: {.boxwarning}
-**Dos cosas distintas.** La desviación estándar de \(y\) describe qué tan distintas son las personas. El error estándar describe qué tan precisa es una estimación. Para un promedio, \(EE(\bar y)=DE(y)/\sqrt n\): con más datos las personas no se parecen más, pero el promedio sí se estima mejor.
+**Dos cosas distintas.** La desviación estándar de \(y\) describe qué tan distintas son las personas. El error estándar describe qué tan precisa es una estimación. Para un promedio de \(n\) observaciones independientes, \(EE(\bar y)=DE(y)/\sqrt n\): con más datos las personas no se parecen más, pero el promedio sí se estima mejor. Si las observaciones vienen en grupos que comparten choques, agregar personas a los mismos grupos ayuda mucho menos; lo vemos al final del capítulo.
 :::
 
 ## Estimar \(\sigma^2\) {-}
@@ -53,7 +53,7 @@ donde \(K\) es el número de columnas de \(X\) (en la regresión simple, \(K=2\)
 \hat u'\hat u=u'M'Mu=u'Mu .
 \]
 
-**El valor esperado.** \(u'Mu\) es un número, así que es igual a su traza, y la traza permite rotar el orden de los factores:
+**El valor esperado.** La traza de una matriz cuadrada es la suma de su diagonal, \(\operatorname{tr}(A)=\sum_jA_{jj}\). Tiene dos propiedades que usamos: es lineal, así que entra y sale de la esperanza, y permite rotar el orden de los factores, \(\operatorname{tr}(AB)=\operatorname{tr}(BA)\). Como \(u'Mu\) es un número, es igual a su traza:
 
 \[
 \begin{aligned}
@@ -99,7 +99,7 @@ Para probar la hipótesis \(H_0:\beta_k=\bar\beta_k\) (casi siempre \(\bar\beta_
 t_k=\frac{\hat\beta_k-\bar\beta_k}{EE(\hat\beta_k)} .
 \]
 
-**Con 1.1 a 1.5**, si \(H_0\) es cierta, \(t_k\) sigue una distribución \(t\) de Student con \(n-K\) grados de libertad, exactamente, para cualquier tamaño de muestra (Hayashi, sección 1.4). Sale \(t\) y no normal porque en el denominador está \(s^2\), que también se estima. **Sin 1.5**, con muestras grandes y bajo condiciones adicionales, \(t_k\) es aproximadamente normal estándar. Con \(n-K\) grande las dos distribuciones casi coinciden y el valor crítico al 5% es cercano a 1,96.
+**Con 1.1 a 1.5**, si \(H_0\) es cierta y \(EE\) es el clásico, \(t_k\) sigue una distribución \(t\) de Student con \(n-K\) grados de libertad, exactamente, para cualquier tamaño de muestra (Hayashi, sección 1.4). Sale \(t\) y no normal porque en el denominador está \(s^2\), que también se estima. **Sin 1.5**, con muestras grandes y bajo condiciones adicionales, \(t_k\) es aproximadamente normal estándar. Con \(n-K\) grande las dos distribuciones casi coinciden y el valor crítico al 5% es cercano a 1,96.
 
 - **Rechazo al 5%** si \(|t_k|\) supera el valor crítico \(c\): 1,96 con muestras grandes; con \(n-K=3\), \(c=3{,}18\).
 - **Intervalo de confianza al 95%:** \(\hat\beta_k\pm c\cdot EE(\hat\beta_k)\). Rechazar \(\beta_k=0\) al 5% es lo mismo que el intervalo no contenga el cero.
@@ -144,7 +144,7 @@ Si las observaciones son independientes pero la varianza del error es distinta p
 \widehat{\operatorname{Var}}_{rob}(\hat\beta\mid X)=(X'X)^{-1}\Big(\sum_i\hat u_i^2\,x_ix_i'\Big)(X'X)^{-1}.
 \]
 
-Cada \(\hat u_i^2\) es una estimación pésima de su \(\sigma_i^2\): es un solo número. Pero el relleno es un promedio de \(n\) términos, y con muestras grandes ese promedio se acerca al relleno verdadero. Es un resultado para muestras grandes (Hayashi, sección 2.5); con pocos datos el robusto puede ser poco fiable. En la regresión simple, el elemento de la pendiente es
+Cada \(\hat u_i^2\) es una estimación pésima de su \(\sigma_i^2\): es un solo número. Lo que se necesita no es estimar cada \(\sigma_i^2\) sino el promedio \(\frac1n\sum_i\sigma_i^2x_ix_i'\), y \(\frac1n\sum_i\hat u_i^2x_ix_i'\) se acerca a él cuando \(n\) crece, bajo condiciones: observaciones independientes, momentos finitos de \(x\) y \(u\), \(\frac1nX'X\) con inversa en el límite y ninguna observación que domine la suma (White, 1980; Hayashi, sección 2.5). Es un resultado para muestras grandes; con pocos datos el robusto puede ser poco fiable. En la regresión simple, el elemento de la pendiente es
 
 \[
 \widehat{\operatorname{Var}}_{rob}(\hat\beta_1)=\frac{\sum_i(x_i-\bar x)^2\,\hat u_i^2}{\big[\sum_i(x_i-\bar x)^2\big]^2}.
@@ -169,7 +169,7 @@ EE_{HC1}&=0{,}39\times\sqrt{5/3}\approx0{,}50 .
 | `reg empleo meses` | −0,01183 | 0,00293 | 0,00292 |
 | `reg horas meses` | −0,470 | 0,122 | 0,125 |
 
-Que la varianza no sea constante no garantiza una diferencia grande: el relleno solo cambia mucho cuando los residuos grandes se concentran en los valores extremos de \(x\). Como no se sabe de antemano, en datos de corte transversal se reporta el robusto por defecto.
+Que la varianza no sea constante no garantiza una diferencia grande. Lo que importa es cómo se relacionan los \(\hat u_i^2\) con los pesos \((x_i-\bar x)^2\): si los residuos grandes se concentran en los extremos de \(x\), el robusto sale mayor que el clásico; si se concentran cerca del promedio, menor; si no se relacionan, los dos se parecen. Como no se sabe de antemano, en datos de corte transversal se reporta el robusto por defecto.
 
 ### Agrupado: los errores del mismo grupo se mueven juntos {-}
 
@@ -185,19 +185,19 @@ donde \(X_g\) y \(\hat u_g\) son las filas del grupo \(g\). En la regresión sim
 \widehat{\operatorname{Var}}_{agr}(\hat\beta_1)=\frac{\sum_g\Big(\sum_{i\in g}(x_i-\bar x)\,\hat u_i\Big)^2}{\big[\sum_i(x_i-\bar x)^2\big]^2}.
 \]
 
-Si dentro de un barrio los productos \((x_i-\bar x)\hat u_i\) tienden a tener el mismo signo, no se cancelan al sumar y la varianza crece. Stata, con `reg y x, cluster(barrio)`, multiplica por la corrección \(\frac{G}{G-1}\frac{n-1}{n-K}\) y usa \(G-1\) grados de libertad para el valor crítico. Lo que cuenta como «muestra grande» aquí es el número de grupos \(G\), no el de personas.
+Si dentro de un barrio los productos \((x_i-\bar x)\hat u_i\) tienden a tener el mismo signo, no se cancelan al sumar y la varianza crece. Stata, con `reg y x, cluster(barrio)`, multiplica por la corrección \(\frac{G}{G-1}\frac{n-1}{n-K}\) y usa \(G-1\) grados de libertad para el valor crítico; eso mejora la aproximación con pocos grupos, pero no la vuelve exacta. Lo que cuenta como «muestra grande» aquí es el número de grupos \(G\), no el de personas.
 
-**Cuánto crece: el efecto de diseño.** Con grupos de \(m\) personas, si \(\rho_u\) es la correlación de los errores dentro del grupo (la correlación intraclase) y \(\rho_x\) la de \(x\),
+**Cuánto crece: el efecto de diseño.** Tome el caso más simple: grupos del mismo tamaño \(m\), independientes entre sí, errores con la misma varianza y la misma correlación \(\rho_u\) entre dos personas cualesquiera del mismo grupo (la correlación intraclase del error), y \(\rho_x\) la correlación intraclase de \(x\). Entonces (Moulton; Cameron y Miller, 2015)
 
 \[
 \frac{\operatorname{Var}_{\text{verdadera}}(\hat\beta_1)}{\operatorname{Var}_{\text{clásica}}(\hat\beta_1)}\approx1+(m-1)\,\rho_x\,\rho_u .
 \]
 
-Si \(x\) es igual para todos los del grupo, como un programa asignado por barrio, \(\rho_x=1\). Con \(m=25\) y \(\rho_u=0{,}2\), la razón es \(1+24\times0{,}2=5{,}8\), y el error estándar clásico se queda corto por un factor \(\sqrt{5{,}8}\approx2{,}4\). Si en cambio \(x\) se sortea entre personas, \(\rho_x\approx0\) y la fórmula clásica funciona aunque los errores estén correlacionados.
+Si \(x\) es igual para todos los del grupo, como un programa asignado por barrio, \(\rho_x=1\). Con \(m=25\) y \(\rho_u=0{,}2\), la razón es \(1+24\times0{,}2=5{,}8\), y el error estándar clásico se queda corto por un factor \(\sqrt{5{,}8}\approx2{,}4\). Si en cambio \(x\) se sortea entre personas, \(\rho_x\approx0\) y la fórmula clásica funciona aunque los errores estén correlacionados. El problema aparece cuando **tanto \(x\) como \(u\)** están correlacionados dentro del grupo. Con grupos de distinto tamaño o correlaciones que varían, la fórmula es solo una guía; el error estándar agrupado no necesita esa estructura.
 
 ## La simulación: 40 barrios {-}
 
-Cuarenta barrios de 25 personas. El programa se sortea entre barrios (20 tratados), el efecto verdadero es 2 y cada barrio recibe un choque común con desviación estándar 2; el error de cada persona tiene desviación estándar 4. La correlación intraclase verdadera es \(4/(4+16)=0{,}2\); en esta muestra, `loneway` la estima en 0,25.
+Cuarenta barrios de 25 personas. El programa se sortea entre barrios (20 tratados), el efecto verdadero es 2 y cada barrio recibe un choque común con desviación estándar 2; el error de cada persona tiene desviación estándar 4. La correlación intraclase verdadera del error es \(4/(4+16)=0{,}2\). En esta muestra, la de los residuos (`loneway uhat barrio`) es 0,22; la del resultado \(y\) es 0,25, más alta porque incluye la diferencia entre barrios tratados y no tratados.
 
 ```
 . reg y trat
@@ -218,7 +218,7 @@ Cuarenta barrios de 25 personas. El programa se sortea entre barrios (20 tratado
 | Robusto | 1,75 | 0,29 | 6,11 | [1,19; 2,32] |
 | Agrupado por barrio | 1,75 | 0,73 | 2,41 | [0,28; 3,23] |
 
-El coeficiente es el mismo en las tres filas. El robusto no ayuda: permite varianzas distintas entre personas, pero sigue suponiendo que los errores de personas distintas son independientes.^[Con un regresor 0/1 y dos grupos del mismo tamaño, como aquí (500 y 500), el HC1 y el clásico coinciden exactamente. En general no.] El agrupado es unas 2,5 veces el clásico, cerca del \(\sqrt{5{,}8}\approx2{,}4\) del efecto de diseño.
+El coeficiente es el mismo en las tres filas. El robusto no ayuda: permite varianzas distintas entre personas, pero sigue suponiendo que los errores de personas distintas son independientes.^[En una regresión con constante y un único regresor 0/1 con dos grupos del mismo tamaño, como aquí (500 y 500), el HC1 y el clásico de la **pendiente** coinciden exactamente. No pasa con la constante (0,2031 frente a 0,2053 en el log) ni en general.] El agrupado es unas 2,5 veces el clásico: con la correlación de los residuos, \(\sqrt{1+24\times0{,}22}\approx2{,}5\).
 
 En esta muestra, los dos intervalos contienen el 2. ¿Entonces da igual? Para saberlo hay que repetir el experimento muchas veces. El do-file saca 1.000 muestras y cuenta cuántas veces cada intervalo al 95% contiene el efecto verdadero:
 
@@ -227,10 +227,10 @@ En esta muestra, los dos intervalos contienen el 2. ¿Entonces da igual? Para sa
 | Sorteo entre barrios | 0,70 | 0,28 | 0,67 | 56,8% | 94,2% |
 | Sorteo entre personas | 0,28 | 0,28 | 0,28 | 94,6% | 95,1% |
 
-Con el sorteo entre barrios, el error estándar clásico promedio (0,28) es menos de la mitad de la dispersión real de \(\hat\beta_1\) (0,70), y el intervalo que dice «95%» acierta en 57 de cada 100 muestras. El agrupado acierta en 94. Con el sorteo entre personas, con los mismos choques de barrio, el clásico funciona: lo que importa es que \(x\) y el error se muevan juntos dentro del grupo.
+Con el sorteo entre barrios, el error estándar clásico promedio (0,28) es menos de la mitad de la dispersión real de \(\hat\beta_1\) (0,70), y el intervalo que dice «95%» acierta en 57 de cada 100 muestras. El agrupado acierta en 94. Con el sorteo entre personas, con los mismos choques de barrio, el clásico funciona: lo que importa es que tanto \(x\) como el error estén correlacionados dentro del grupo.
 
 ::: {.boxkey}
-**Regla del curso.** Se agrupa al nivel en que se asignó el tratamiento o al nivel en que los errores comparten choques; si hay duda, al nivel más amplio que lo permita el número de grupos. Con pocos grupos (como regla práctica, menos de unos 40) el agrupado también se queda corto y se usan correcciones como el *wild bootstrap*. Lo vemos en la unidad de diferencias en diferencias.
+**Regla del curso.** Se agrupa al nivel en que se asignó el tratamiento o al nivel en que los errores comparten choques; si hay duda, al nivel más amplio que lo permita el número de grupos. Con pocos grupos el agrupado también puede quedarse corto. Como orientación, el riesgo es serio con menos de unos 40 grupos, y mayor si los grupos son muy desiguales en tamaño o si hay pocos grupos tratados. Una alternativa es el *wild cluster bootstrap*, que mejora la inferencia en esos casos sin ser una solución universal. Lo vemos en la unidad de diferencias en diferencias.
 :::
 
 ::: {.boxvideo}
@@ -254,11 +254,13 @@ addEventListener("message", e => {
 
 | Situación | Qué falla de 1.4 | Error estándar | En Stata |
 |---|---|---|---|
-| Observaciones independientes, varianza constante | Nada | Clásico (el robusto da casi lo mismo) | `reg y x` |
+| Observaciones independientes, varianza constante | Nada | Clásico (con muestras grandes, el robusto da casi lo mismo) | `reg y x` |
 | Observaciones independientes, varianza que cambia (MPL, ingresos) | Homocedasticidad | Robusto | `reg y x, robust` |
-| Personas del mismo grupo comparten choques, o el tratamiento se asignó por grupo | No correlación entre observaciones | Agrupado al nivel del grupo | `reg y x, cluster(g)` |
+| Errores correlacionados dentro de grupos (choques comunes), independientes entre grupos | No correlación entre observaciones | Agrupado al nivel del grupo | `reg y x, cluster(g)` |
 
-El agrupado también permite varianzas distintas: es robusto a la heterocedasticidad y, además, a la correlación dentro del grupo. Ninguno de los tres corrige un sesgo: si falla 1.2, el coeficiente está mal centrado y un intervalo bien calculado alrededor de un número sesgado tampoco contiene el efecto verdadero.
+La asignación por grupo no rompe 1.4 por sí sola: lo que la rompe son los choques comunes. Pero cuando el tratamiento se asignó por grupo, \(\rho_x=1\) y cualquier choque común pesa todo el efecto de diseño; por eso se agrupa al nivel de la asignación.
+
+El agrupado también permite varianzas distintas: es robusto a la heterocedasticidad y, además, a la correlación dentro del grupo. Ninguno de los tres corrige un sesgo: si falla 1.2, se pierde la garantía de insesgamiento, y un intervalo bien calculado alrededor de un estimador sesgado puede dejar de contener el efecto verdadero con la frecuencia que anuncia.
 
 ## Ejercicios en clase {-}
 
@@ -268,7 +270,7 @@ El agrupado también permite varianzas distintas: es robusto a la heterocedastic
 1. Con \(x=(1,3,5)\) y \(y=(10,6,8)\) de la sesión 1 (\(\hat\beta_1=-0{,}5\), residuos \(1,-2,1\)), calcule \(s^2\) y el error estándar clásico de \(\hat\beta_1\).
 2. Calcule el \(t\) del ejercicio anterior. Con \(n-K=1\) grado de libertad, el valor crítico al 5% es 12,71. ¿Se rechaza \(\beta_1=0\)?
 3. Con la salida de `reg empleo meses` (\(\hat\beta_1=-0{,}0118\), \(EE=0{,}0029\)), calcule el intervalo al 95% en puntos porcentuales.
-4. Un programa se asigna a 30 colegios de 40 estudiantes, y la correlación intraclase del resultado es 0,1. ¿Por cuánto se multiplica el error estándar clásico?
+4. Un programa se asigna a 30 colegios de 40 estudiantes, y la correlación intraclase del error es \(\rho_u=0{,}1\). Con la aproximación del efecto de diseño, ¿por cuánto habría que multiplicar el error estándar clásico?
 5. En la simulación de los barrios, ¿por qué el coeficiente es igual en las tres filas y solo cambia el error estándar? ¿Por qué el robusto no corrige el problema?
 6. Un informe dice: «el efecto sobre el ingreso no es significativo, así que el programa no funciona». El intervalo es \([-20;\,180]\) mil pesos. Corrija la frase en dos líneas.
 
@@ -280,11 +282,11 @@ El error estándar, el \(t\), el intervalo y el factor del ejercicio 4 se ingres
 ::: {.boxsuccess}
 - El error estándar estima la desviación estándar de \(\hat\beta\) entre muestras. No es la desviación estándar de \(y\).
 - \(s^2=\hat u'\hat u/(n-K)\) es insesgado para \(\sigma^2\) con 1.1 a 1.4: \(\hat u=Mu\) y \(\operatorname{tr}(M)=n-K\). El error estándar clásico es la raíz de la diagonal de \(s^2(X'X)^{-1}\).
-- \(t=(\hat\beta_k-\bar\beta_k)/EE\). Con 1.1 a 1.5 sigue una \(t\) con \(n-K\) grados de libertad; sin 1.5, con muestras grandes, es aproximadamente normal. El intervalo al 95% es \(\hat\beta_k\pm c\cdot EE\).
+- \(t=(\hat\beta_k-\bar\beta_k)/EE\). Con 1.1 a 1.5 y el EE clásico sigue una \(t\) con \(n-K\) grados de libertad; sin 1.5, con muestras grandes y bajo condiciones adicionales, es aproximadamente normal. El intervalo al 95% es \(\hat\beta_k\pm c\cdot EE\).
 - El valor \(p\) no es la probabilidad de que la hipótesis sea cierta. «No significativo» no es «sin efecto» y «significativo» no es «grande»: reporte el intervalo.
 - Si falla 1.4, la varianza es un sándwich, \((X'X)^{-1}X'\Omega X(X'X)^{-1}\). El robusto estima el relleno con \(\hat u_i^2\); el agrupado suma dentro de cada grupo antes de elevar al cuadrado. El coeficiente no cambia.
-- Con tratamiento asignado por grupo, el error estándar clásico se queda corto por \(\sqrt{1+(m-1)\rho}\). Se agrupa al nivel de la asignación, y lo que cuenta es el número de grupos.
-- Ningún error estándar corrige un sesgo.
+- Con tratamiento asignado por grupo y errores correlacionados dentro del grupo, el error estándar clásico se queda corto, aproximadamente por \(\sqrt{1+(m-1)\rho_u}\). Se agrupa al nivel de la asignación, y lo que cuenta es el número de grupos.
+- Ningún error estándar corrige un sesgo: si falla 1.2, se pierde la garantía de insesgamiento y la cobertura anunciada del intervalo.
 :::
 
 ::: {.boxnote}

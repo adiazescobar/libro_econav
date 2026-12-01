@@ -162,9 +162,9 @@ function prepara() {
   if (!esc.agr && ver === "agr") ver = "cl";
   const c = $("controles"); c.innerHTML = "";
   esc.ctr.forEach(k => {
-    vals[k.id] = k.v;
+    if (!(k.id in vals)) vals[k.id] = k.v; // ρ, m y G se conservan al pasar de barrios a personas
     const d = document.createElement("div"); d.className = "ctrl";
-    d.innerHTML = `<label for="c-${k.id}">${k.lab}</label><output id="o-${k.id}">${k.f(k.v)}</output><input type="range" id="c-${k.id}" min="${k.min}" max="${k.max}" step="${k.step}" value="${k.v}">`;
+    d.innerHTML = `<label for="c-${k.id}">${k.lab}</label><output id="o-${k.id}">${k.f(vals[k.id])}</output><input type="range" id="c-${k.id}" min="${k.min}" max="${k.max}" step="${k.step}" value="${vals[k.id]}">`;
     d.querySelector("input").addEventListener("input", e => { vals[k.id] = +e.target.value; d.querySelector("output").textContent = k.f(vals[k.id]); calcula(); });
     c.appendChild(d);
   });
@@ -190,15 +190,15 @@ function dibuja() {
 
   // Modelo y frase
   if (esc.id === "het") {
-    $("modelo").innerHTML = `y = 1 + 2x + u, &nbsp;x ~ N(0, 1), &nbsp;n = ${vals.n}<br>Var(u | x) proporcional a 1 + ${fmt(vals.k, 2)}·x²: crece en los extremos de x<br>Sin barrios: el agrupado no aplica`;
+    $("modelo").innerHTML = `y = 1 + 2x + u, &nbsp;x ~ N(0, 1), &nbsp;n = ${vals.n}<br>Var(u | x) proporcional a 1 + ${fmt(vals.k, 2)}·x²${vals.k === 0 ? ": constante" : ": crece en los extremos de x"}<br>Sin barrios: el agrupado no aplica`;
     $("frase").textContent = vals.k === 0 ? "Varianza constante: el clásico y el robusto aciertan cerca del 95%." :
       `El clásico supone que la varianza es la misma para todos y se queda corto: su intervalo contiene el 2 en ${pct(cob.cl)} de las muestras. El robusto estima el relleno del sándwich con cada û² y vuelve a acercarse al 95% (${pct(cob.rob)}).${vals.n <= 100 ? " Con tan pocas personas, el robusto también puede quedarse corto: es un resultado para muestras grandes." : ""}`;
   } else {
     const { rho, m, G } = vals, def = 1 + (m - 1) * rho;
-    $("modelo").innerHTML = `y = 10 + 2·trat + v<sub>barrio</sub> + e, &nbsp;Var(v + e) = 20, &nbsp;ρ = ${fmt(rho, 2)}<br>${G} barrios de ${m} personas (n = ${G * m})<br>Tratamiento sorteado entre ${esc.id === "barrios" ? "barrios: la mitad de los barrios, todos sus habitantes" : "personas: la mitad de cada barrio, en promedio"}`;
+    $("modelo").innerHTML = `y = 10 + 2·trat + v<sub>barrio</sub> + e, &nbsp;Var(v + e) = 20, &nbsp;ρ = ${fmt(rho, 2)}<br>${G} barrios de ${m} personas (n = ${G * m})<br>Tratamiento sorteado entre ${esc.id === "barrios" ? "barrios: la mitad de los barrios, todos sus habitantes" : "personas: la mitad de la muestra; cada barrio queda con una mezcla al azar"}`;
     if (esc.id === "barrios") $("frase").textContent = rho === 0 ? "Sin choques comunes de barrio, los tres intervalos aciertan cerca del 95%." :
-      `Efecto de diseño 1 + (${m} − 1)(${fmt(rho, 2)}) = ${fmt(def, 2)}: el EE clásico debería ser unas ${fmt(Math.sqrt(def), 1)} veces más grande. El clásico y el robusto contienen el 2 en ${pct(cob.cl)} y ${pct(cob.rob)} de las muestras; el agrupado, en ${pct(cob.agr)}.${G <= 20 ? " Con tan pocos barrios, el agrupado también se queda algo corto." : ""}`;
-    else $("frase").textContent = `Los mismos choques de barrio, pero el tratamiento varía dentro de cada barrio: ρₓ ≈ 0 y el efecto de diseño desaparece. Los tres intervalos aciertan cerca del 95% (clásico ${pct(cob.cl)}, agrupado ${pct(cob.agr)}). Lo que importa es que x y el error se muevan juntos dentro del grupo.`;
+      `Efecto de diseño 1 + (${m} − 1)(${fmt(rho, 2)}) = ${fmt(def, 2)}: el EE clásico debería ser unas ${fmt(Math.sqrt(def), 1)} veces más grande. El clásico y el robusto contienen el 2 en ${pct(cob.cl)} y ${pct(cob.rob)} de las muestras; el agrupado, en ${pct(cob.agr)}.${G <= 20 ? ` Con tan pocos barrios, el agrupado corre el riesgo de quedarse corto${cob.agr < .93 ? ", y aquí se ve" : "; en estas 1.000 muestras no se nota mucho"}.` : ""}`;
+    else $("frase").textContent = `Los mismos choques de barrio, pero el tratamiento se reparte al azar entre personas, así que en promedio no está correlacionado dentro de los barrios: ρₓ ≈ 0 y el efecto de diseño casi desaparece. Clásico ${pct(cob.cl)}, agrupado ${pct(cob.agr)}. Lo que importa es que tanto x como el error estén correlacionados dentro del grupo.`;
   }
 
   // 100 intervalos

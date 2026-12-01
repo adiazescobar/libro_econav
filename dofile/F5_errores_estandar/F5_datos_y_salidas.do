@@ -27,8 +27,12 @@ sort barrio
 expand 25
 bysort barrio: gen persona = _n
 gen y = 10 + 2*trat + v + rnormal(0, 4)
+* Correlacion intraclase del resultado y
 loneway y barrio
 reg y trat
+* Correlacion intraclase de los residuos (la de y incluye la variacion del tratamiento)
+predict uhat, resid
+loneway uhat barrio
 reg y trat, robust
 reg y trat, cluster(barrio)
 display "Efecto de diseno teorico 1 + 24 x 0,2 = " 1 + 24*.2 "  raiz = " sqrt(1 + 24*.2)
