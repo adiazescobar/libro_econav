@@ -3,4 +3,4 @@ formas-funcionales
 regresion-multiple
 supuestos
 errores-estandar
-resultados-potenciales
+parametros-causales

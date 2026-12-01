@@ -1,168 +1,252 @@
-# Resultados potenciales: cuándo una regresión es un efecto {#resultados-potenciales}
+# Parámetros causales y sesgo de selección {#parametros-causales}
 
 ## Objetivos y lecturas {-}
 
-Al terminar esta clase usted escribe un efecto causal con resultados potenciales, distingue el efecto promedio (ATE), el efecto sobre los tratados (ATT) y sobre los no tratados (ATU), y demuestra que la diferencia de medias entre participantes y no participantes es el ATT más un sesgo de selección. Traduce esa identidad a la regresión \(Y_i=\alpha+\tau D_i+u_i\): sabe qué hay dentro de \(u_i\) y por qué hay dos razones distintas para que \(u\) y \(D\) se muevan juntos. Antes de mirar cualquier estimación, llena la ficha de la pregunta: qué decisión se quiere informar y qué parámetro pide esa decisión.
+Al terminar esta clase usted define los resultados potenciales y los parámetros ATE, ATT, ATU y CATE, demuestra que la comparación con-sin es el ATT más un sesgo de selección y la descompone también con el ATE. Sabe qué supuesto hace que la comparación con-sin sea el efecto, escribe la misma idea en una regresión, reconoce el sesgo de selección como un sesgo por variable omitida y predice su dirección. Reproduce todo en Stata con ocho personas, comprueba que copiar esas personas hasta tener 80.000 no corrige el sesgo y que asignar el tratamiento al azar sí lo hace, en promedio. Antes de mirar una estimación, llena la ficha de la pregunta.
 
 ::: {.boxinfo}
 **Lecturas**
 
+- [Bernal y Peña — capítulo 2 (PDF)](https://www.dropbox.com/s/zsqa2gcbbgdi5i3/Capitulo%202%20Bernal%20y%20Pe%C3%B1a.pdf?dl=1) y [capítulo 3 (PDF)](https://www.dropbox.com/s/837u3ea36r7t5me/Capitulo%203%20Bernal%20y%20Pe%C3%B1a.pdf?dl=1).
 - [Cunningham — capítulo 4: Potential Outcomes Causal Model](https://mixtape-1ed.netlify.app/04-potential_outcomes), secciones 4.1.1 a 4.1.5.
 - Angrist y Pischke, *Mastering 'Metrics*, capítulo 1.
 - Lundberg, Johnson y Stewart (2021), «What Is Your Estimand? Defining the Target Quantity Connects Statistical Evidence to Theory», *American Sociological Review* 86(3): 532–565.
 :::
 
 ::: {.boxnote}
-**Reproducir este capítulo.** Base simulada de 2.000 inscritos con los dos resultados de cada persona: [CSV](dofile/F6_resultados_potenciales/F6_inscritos.csv), código en [Stata](dofile/F6_resultados_potenciales/F6_datos_y_salidas.do), [R](dofile/F6_resultados_potenciales/F6_resultados_potenciales.R) o [Python](dofile/F6_resultados_potenciales/F6_resultados_potenciales.py). Los tres dan las mismas cifras. Es opcional: en clase no se usa computador.
+**Reproducir este capítulo.** Las ocho personas: [datos](dofile/F6_parametros/04_data.dta); código en [Stata](dofile/F6_parametros/04_stata.do), [R](dofile/F6_parametros/04_R.R) o [Python](dofile/F6_parametros/04_phyton.ipynb). Los tres hacen la misma demostración: las ocho personas, las mismas personas copiadas hasta 80.000, un sorteo y 1.000 sorteos.
 :::
 
 ## La pregunta {-}
 
-Un programa de capacitación está abierto a los inscritos en la oficina de empleo, y cada uno decide si entra. Un año después, quienes entraron ganan en promedio 942 mil pesos al mes y quienes no entraron, 644 mil.
+¿Cuál es el efecto de participar en un programa de capacitación sobre el salario de las personas elegibles? Para cada persona \(i\), \(D_i=1\) si participa (tratada) y \(D_i=0\) si no (control); \(Y_i\) es su salario en el seguimiento. Con datos, lo primero que uno haría es comparar el salario promedio de quienes participaron con el de quienes no. Esta clase dice cuándo esa comparación es el efecto y qué es cuando no lo es.
 
-```
-. reg y d
-           y | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
--------------+----------------------------------------------------------------
-           d |   297.7817   8.975637    33.18   0.000     280.1791    315.3843
-       _cons |   644.4723   6.308539   102.16   0.000     632.1003    656.8443
-```
+## Resultados potenciales {-}
 
-De la sesión 2 sabemos que el coeficiente de una dummy es una diferencia de medias, y de la sesión 5, que está estimado con precisión. ¿Es el efecto del programa? Para contestar hace falta decir qué es un efecto. Esta sesión lo define, muestra qué parte de los 298 mil pesos es efecto y qué parte no, y conecta todo con lo que ya sabemos de la regresión.
-
-## Dos resultados por persona {-}
-
-Cada persona \(i\) tiene dos resultados posibles: \(Y_i(1)\), su ingreso si entra al programa, y \(Y_i(0)\), su ingreso si no entra. Son los **resultados potenciales**. El efecto del programa para esa persona es
+Cada persona tiene dos resultados posibles: \(Y_i(D=1)\), su salario si participa, y \(Y_i(D=0)\), su salario si no participa. Son los **resultados potenciales**. El resultado observado es
 
 \[
-\tau_i=Y_i(1)-Y_i(0).
+\begin{aligned}
+Y_i&=D_i\,Y_i(D=1)+(1-D_i)\,Y_i(D=0)\\
+&=D_i\,Y_i(D=1)+Y_i(D=0)-D_i\,Y_i(D=0)\\
+&=Y_i(D=0)+D_i\underbrace{\big(Y_i(D=1)-Y_i(D=0)\big)}_{\tau_i} .
+\end{aligned}
 \]
 
-Con \(D_i=1\) si la persona entra y \(D_i=0\) si no, lo que se observa es uno solo de los dos:
-
-\[
-Y_i=D_i\,Y_i(1)+(1-D_i)\,Y_i(0)=Y_i(0)+D_i\,\tau_i .
-\]
-
-Para quien entró vemos \(Y_i(1)\) y nunca \(Y_i(0)\); para quien no entró, al revés. El resultado que falta se llama **contrafactual**. Que no podamos ver los dos para la misma persona es el problema fundamental de la inferencia causal: ningún \(\tau_i\) se observa. Lo que sí se puede aspirar a estimar son promedios de \(\tau_i\).
+Si \(D_i=1\) se observa \(Y_i(D=1)\); si \(D_i=0\), \(Y_i(D=0)\). Nunca los dos para la misma persona en el mismo momento: el que falta es el **contrafactual**. Ese es el problema fundamental de la inferencia causal.
 
 ::: {.boxwarning}
-**Un supuesto escondido en la notación (SUTVA).** Escribir \(Y_i(1)\) y \(Y_i(0)\) supone dos cosas. Primera, que el resultado de \(i\) depende solo de su propio tratamiento, no del de los demás: si los capacitados compiten con los no capacitados por las mismas vacantes, el \(Y_i(0)\) de un no capacitado puede cambiar según cuántos otros se capacitaron, y entonces la notación con dos resultados por persona no basta. Segunda, que hay una sola versión del tratamiento: un curso de tres semanas y uno de seis meses no son el mismo \(D=1\).
+**Un supuesto escondido en la notación (SUTVA).** Escribir \(Y_i(D=1)\) y \(Y_i(D=0)\) supone que el resultado de \(i\) depende solo de su propio tratamiento, no del de los demás (sin derrames ni efectos de equilibrio general), y que hay una sola versión del tratamiento. Lo volvemos a ver con el sorteo, en la sesión 7.
 :::
 
-## Los tres efectos promedio {-}
+## Los parámetros {-}
+
+1. **Efecto causal de \(D\) para \(i\):** \(\tau_i=Y_i(D=1)-Y_i(D=0)\). Nunca se observa.
+2. **Efecto promedio del tratamiento (ATE):**
+\[
+\text{ATE}=E[\tau_i]=E[Y_i(D=1)-Y_i(D=0)]=E[Y_i(D=1)]-E[Y_i(D=0)] .
+\]
+3. **Efecto promedio en los tratados (ATT):**
+\[
+\text{ATT}=E[\tau_i\mid D_i=1]=\underbrace{E[Y_i(D=1)\mid D_i=1]}_{=\bar y_{D=1},\ \text{se observa}}-\underbrace{E[Y_i(D=0)\mid D_i=1]}_{\text{contrafactual, no se observa}} .
+\]
+4. **Efecto promedio en los no tratados (ATU):**
+\[
+\text{ATU}=E[\tau_i\mid D_i=0]=\underbrace{E[Y_i(D=1)\mid D_i=0]}_{\text{contrafactual}}-\underbrace{E[Y_i(D=0)\mid D_i=0]}_{=\bar y_{D=0}} .
+\]
+5. **Efecto condicional (CATE):** \(\text{CATE}(x)=E[\tau_i\mid X_i=x]\), para un grupo definido por una característica \(X\) medida **antes** del programa.
+
+Con \(\pi=P(D_i=1)\), el ATE es un promedio ponderado del ATT y el ATU, \(\text{ATE}=\pi\,\text{ATT}+(1-\pi)\,\text{ATU}\), y también el promedio de los CATE, \(\text{ATE}=E[\text{CATE}(X_i)]\).
+
+## La comparación con-sin {-}
+
+Lo que se puede calcular con datos es la diferencia de promedios entre tratados y controles, la comparación **con-sin** (en inglés, *naive*):
 
 \[
 \begin{aligned}
-\text{ATE}&=E[\tau_i]=E[Y_i(1)-Y_i(0)] &&\text{efecto promedio en toda la población}\\
-\text{ATT}&=E[\tau_i\mid D_i=1] &&\text{efecto promedio en quienes entraron}\\
-\text{ATU}&=E[\tau_i\mid D_i=0] &&\text{efecto promedio en quienes no entraron}
+\text{Con-sin}&=E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]\\
+&=E\big[D_iY_i(D=1)+(1-D_i)Y_i(D=0)\mid D_i=1\big]\\
+&\quad-E\big[D_iY_i(D=1)+(1-D_i)Y_i(D=0)\mid D_i=0\big]\\
+&=E[Y_i(D=1)\mid D_i=1]-E[Y_i(D=0)\mid D_i=0] .
 \end{aligned}
 \]
 
-Si \(p\) es la proporción que entra, el ATE es el promedio ponderado de los otros dos:
+El sueño sería que \(\text{Con-sin}=\text{ATT}=\text{ATU}=\text{ATE}\). En general no lo es.
 
-\[
-\text{ATE}=p\,\text{ATT}+(1-p)\,\text{ATU}.
-\]
+## El sesgo de selección {-}
 
-Los tres coinciden solo si el efecto es igual para todos, o si quienes entran no ganan ni más ni menos que quienes no entran. Si entran los que más ganan, \(\text{ATT}>\text{ATE}>\text{ATU}\).
-
-## A mano con seis personas {-}
-
-Solo en un ejemplo inventado podemos ver las dos columnas. Ingreso mensual en miles de pesos; los números en gris son los que en la vida real no se observan.
-
-| \(i\) | \(Y_i(0)\) | \(Y_i(1)\) | \(\tau_i\) | \(D_i\) | Se observa \(Y_i\) |
-|:-:|:-:|:-:|:-:|:-:|:-:|
-| 1 | <span style="color:#8a8aa3">800</span> | 1.000 | <span style="color:#8a8aa3">200</span> | 1 | 1.000 |
-| 2 | <span style="color:#8a8aa3">900</span> | 1.050 | <span style="color:#8a8aa3">150</span> | 1 | 1.050 |
-| 3 | <span style="color:#8a8aa3">700</span> | 950 | <span style="color:#8a8aa3">250</span> | 1 | 950 |
-| 4 | 500 | <span style="color:#8a8aa3">600</span> | <span style="color:#8a8aa3">100</span> | 0 | 500 |
-| 5 | 600 | <span style="color:#8a8aa3">650</span> | <span style="color:#8a8aa3">50</span> | 0 | 600 |
-| 6 | 400 | <span style="color:#8a8aa3">550</span> | <span style="color:#8a8aa3">150</span> | 0 | 400 |
-
-Con todas las columnas, \(\text{ATE}=900/6=150\), \(\text{ATT}=600/3=200\) y \(\text{ATU}=300/3=100\); con \(p=1/2\), \(\tfrac12(200)+\tfrac12(100)=150\). Con lo que se observa, la diferencia de medias es \(1.000-500=500\): más del triple del ATE. ¿De dónde salen los otros 350?
-
-## La identidad: diferencia de medias = ATT + sesgo de selección {-}
-
-La diferencia de medias usa \(Y(1)\) de los tratados y \(Y(0)\) de los no tratados. Sumamos y restamos \(E[Y_i(0)\mid D_i=1]\), el ingreso que habrían tenido los tratados sin el programa:
+Sumamos y restamos el contrafactual de los tratados, \(E[Y_i(D=0)\mid D_i=1]\):
 
 \[
 \begin{aligned}
-&E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]\\
-&\quad=E[Y_i(1)\mid D_i=1]-E[Y_i(0)\mid D_i=1]+E[Y_i(0)\mid D_i=1]-E[Y_i(0)\mid D_i=0]\\
-&\quad=\underbrace{E[Y_i(1)-Y_i(0)\mid D_i=1]}_{\text{ATT}}
-+\underbrace{E[Y_i(0)\mid D_i=1]-E[Y_i(0)\mid D_i=0]}_{\text{sesgo de selección}} .
+\text{Con-sin}&=E[Y_i(D=1)\mid D_i=1]-E[Y_i(D=0)\mid D_i=1]\\
+&\quad+E[Y_i(D=0)\mid D_i=1]-E[Y_i(D=0)\mid D_i=0]\\
+&=\underbrace{E[Y_i(D=1)-Y_i(D=0)\mid D_i=1]}_{\text{ATT}}\\
+&\quad+\underbrace{E[Y_i(D=0)\mid D_i=1]-E[Y_i(D=0)\mid D_i=0]}_{\text{sesgo de selección}} .
 \end{aligned}
 \]
 
-El **sesgo de selección** es cuánto se habrían diferenciado los dos grupos *sin* el programa. En el ejemplo, \(E[Y(0)\mid D=1]=800\) y \(E[Y(0)\mid D=0]=500\), así que el sesgo es 300 y \(500=200+300\). No es un error de cálculo ni desaparece con más datos: es una diferencia entre las personas que entran y las que no.
+El **sesgo de selección** es cuánto se habrían diferenciado los tratados y los controles **sin** el programa. El primer término no se observa; el segundo es \(\bar y_{D=0}\).
 
-**Con el ATE.** Como \(\text{ATT}-\text{ATE}=\text{ATT}-p\,\text{ATT}-(1-p)\,\text{ATU}=(1-p)(\text{ATT}-\text{ATU})\),
+- **Sesgo de selección \(>0\).** Entran quienes, sin el programa, igual habrían estado mejor en el periodo evaluado: los más motivados, los que tienen más contactos. La comparación con-sin exagera el ATT.
+- **Sesgo de selección \(<0\).** El programa llega a quienes, sin él, seguirían estando peor en el periodo evaluado. La comparación con-sin subestima el ATT y puede incluso cambiarle el signo.
+- **Sesgo de selección \(=0\).** Sin el programa, los dos grupos habrían tenido el mismo salario promedio.
+
+El signo se argumenta con lo que se sabe de quién entra y por qué. Si no se sabe, la respuesta correcta es «no se puede determinar». Más datos no lo corrigen: es una diferencia entre las personas, no un error de muestreo.
+
+## Ocho personas {-}
+
+En un ejemplo inventado podemos ver las dos columnas. \(X\) es una característica de antes del programa: 0 para las cuatro primeras personas, 1 para las cuatro últimas.
+
+| \(i\) | \(Y_i(D=0)\) | \(Y_i(D=1)\) | \(D_i\) | \(X_i\) | \(\tau_i\) | \(Y_i\) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | 10 | 12 | 1 | 0 | 2 | 12 |
+| 2 | 4 | 5 | 0 | 0 | 1 | 4 |
+| 3 | 9 | 10 | 1 | 0 | 1 | 10 |
+| 4 | 10 | 11 | 1 | 0 | 1 | 11 |
+| 5 | 5 | 6 | 0 | 1 | 1 | 5 |
+| 6 | 3 | 2 | 0 | 1 | −1 | 3 |
+| 7 | 12 | 11 | 1 | 1 | −1 | 11 |
+| 8 | 5 | 7 | 0 | 1 | 2 | 5 |
+
+- \(\text{ATE}=E[\tau_i]=6/8=0{,}75\).
+- \(\text{ATT}=E[\tau_i\mid D_i=1]=(2+1+1-1)/4=0{,}75\) y \(\text{ATU}=E[\tau_i\mid D_i=0]=(1+1-1+2)/4=0{,}75\).
+- \(\text{CATE}(0)=(2+1+1+1)/4=1{,}25\) y \(\text{CATE}(1)=(1-1-1+2)/4=0{,}25\); su promedio es 0,75.
+- Con-sin: \(E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]=44/4-17/4=11-4{,}25=6{,}75\).
+
+El efecto promedio es 0,75 para todos los grupos, y la comparación con-sin da 6,75. Con la identidad,
+
+\[
+6{,}75=\text{ATT}+\text{SS}=0{,}75+\text{SS}\quad\Longrightarrow\quad \text{SS}=6 ,
+\]
+
+y efectivamente \(E[Y_i(D=0)\mid D_i=1]=41/4=10{,}25\) y \(E[Y_i(D=0)\mid D_i=0]=4{,}25\): sin el programa, los que entraron habrían ganado 6 más. Casi toda la diferencia observada es selección.
+
+## Con el ATE: tres piezas {-}
+
+Como \(\text{ATE}=\pi\,\text{ATT}+(1-\pi)\,\text{ATU}\), se tiene \(\text{ATT}-\text{ATE}=(1-\pi)(\text{ATT}-\text{ATU})\). Reemplazando el ATT,
 
 \[
 \begin{aligned}
-E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]
-={}&\text{ATE}+\underbrace{E[Y_i(0)\mid D_i=1]-E[Y_i(0)\mid D_i=0]}_{\text{sesgo de selección}}\\
-&+\underbrace{(1-p)(\text{ATT}-\text{ATU})}_{\text{sesgo por efectos heterogéneos}} .
+\text{Con-sin}={}&\text{ATE}+\underbrace{E[Y_i(D=0)\mid D_i=1]-E[Y_i(D=0)\mid D_i=0]}_{\text{sesgo de selección}}\\
+&+\underbrace{(1-\pi)(\text{ATT}-\text{ATU})}_{\text{sesgo por efectos heterogéneos}} .
 \end{aligned}
 \]
 
-En el ejemplo, \(150+300+\tfrac12(100)=500\). Es la descomposición de Cunningham (sección 4.1.3). Las dos piezas responden a preguntas distintas. El sesgo de selección compara a las personas **sin** programa; el segundo término aparece porque quienes entran ganan más con el programa que quienes no.
+Es la descomposición de Cunningham (sección 4.1.3). En las ocho personas, \(6{,}75=0{,}75+6+\tfrac12(0{,}75-0{,}75)\): la tercera pieza es cero porque los tratados y los controles tienen el mismo efecto promedio. Aparece cuando quienes entran ganan más (o menos) con el programa que quienes no entran.
 
-::: {.boxkey}
-**El signo del sesgo de selección se argumenta, no se calcula.** Es positivo si entran quienes igual estarían mejor (los más motivados, los que tienen más contactos). Es negativo si el programa se focaliza en quienes, sin el programa, seguirían estando peor en el periodo evaluado (por ejemplo, los de menor ingreso, si esa desventaja persiste). Una desventaja inicial que se recupera sola no basta para fijar el signo. Si no se puede saber quién entra y por qué, la respuesta correcta es «no se puede determinar».
-:::
+## El supuesto de independencia {-}
+
+\[
+\big(Y_i(D=1),\,Y_i(D=0)\big)\perp D_i .
+\]
+
+Dice que quién recibe el tratamiento no tiene relación con sus resultados potenciales. Casi todas las decisiones humanas lo violan: si cada uno decide entrar cuando le conviene, \(Y_i(D=1)>Y_i(D=0)\Rightarrow D_i=1\) y \(Y_i(D=1)<Y_i(D=0)\Rightarrow D_i=0\), la participación depende justamente de los resultados potenciales.
+
+**Implicaciones.** Con independencia, los promedios de los resultados potenciales son iguales en los dos grupos:
+
+\[
+\begin{aligned}
+E[Y_i(D=1)\mid D_i=1]&=E[Y_i(D=1)\mid D_i=0]=E[Y_i(D=1)] ,\\
+E[Y_i(D=0)\mid D_i=1]&=E[Y_i(D=0)\mid D_i=0]=E[Y_i(D=0)] .
+\end{aligned}
+\]
+
+La segunda línea hace cero el sesgo de selección, y la primera iguala el ATT y el ATU. Entonces
+
+\[
+\text{Con-sin}=\text{ATT}=\text{ATU}=\text{ATE},
+\]
+
+que se estima con
+
+\[
+\hat\tau_{\text{ATE}}=\frac{1}{N_1}\sum_{i=1}^{N}D_iY_i-\frac{1}{N_0}\sum_{i=1}^{N}(1-D_i)Y_i=\bar y_{D=1}-\bar y_{D=0} .
+\]
+
+¿Cómo se consigue que la selección sea independiente de los resultados potenciales? Con un sorteo: es la sesión 7.
 
 ## La misma idea en una regresión {-}
 
-De \(Y_i=Y_i(0)+D_i\tau_i\), sumando y restando \(E[Y_i(0)]\) y \(\tau\equiv\text{ATE}\):
-
 \[
-Y_i=\underbrace{E[Y_i(0)]}_{\alpha}+\tau D_i+\underbrace{\big[Y_i(0)-E[Y_i(0)]\big]+D_i(\tau_i-\tau)}_{u_i} .
+Y_i=\alpha+\tau D_i+u_i .
 \]
 
-Es una regresión con una dummy, y el error tiene dos piezas: lo que distingue a cada persona **sin** el programa, y, para quien entra, cuánto se aparta su efecto del promedio. MCO de \(Y\) contra \(D\) da exactamente la diferencia de medias de la muestra (sesión 2). En la población, la diferencia de medias de \(\alpha+\tau D_i+u_i\) es
+Con \(X=[\mathbf 1\ \ D]\), la fórmula de la sesión 3, \(\hat\beta=(X'X)^{-1}X'y\), da \(\hat\alpha=\bar y_{D=0}\) y \(\hat\tau=\bar y_{D=1}-\bar y_{D=0}\): el coeficiente de la dummy es exactamente la comparación con-sin (sesión 2). Con las ocho personas:
+
+```
+. regress y D, robust
+------------------------------------------------------------------------------
+             |               Robust
+           y | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           D |       6.75   .6291529    10.73   0.000     5.210518    8.289482
+       _cons |       4.25   .4787136     8.88   0.000      3.07863     5.42137
+------------------------------------------------------------------------------
+```
+
+La regresión no sabe nada de resultados potenciales: reproduce el 6,75. El error estándar dice que 6,75 está bien medido, no que sea el efecto.
+
+**Qué hay en el error.** De \(Y_i=Y_i(D=0)+D_i\tau_i\), sumando y restando \(E[Y_i(D=0)]\) y el ATE, \(\tau\):
+
+\[
+Y_i=\underbrace{E[Y_i(D=0)]}_{\alpha}+\tau D_i+\underbrace{\big[Y_i(D=0)-E[Y_i(D=0)]\big]+D_i(\tau_i-\tau)}_{u_i} .
+\]
+
+Son identidades, sin supuestos. En la población, la diferencia de medias es \(\tau+\big(E[u_i\mid D_i=1]-E[u_i\mid D_i=0]\big)\), que vuelve a dar ATE + sesgo de selección + \((\text{ATT}-\text{ATE})\). Hay **dos razones distintas** para que el error se mueva con \(D\), y en un caso concreto pueden sumarse o cancelarse:
+
+1. **Selección en el resultado sin programa.** Los que entran tienen otro \(Y(D=0)\): es el sesgo de selección.
+2. **Selección en las ganancias.** Los que entran tienen otro \(\tau_i\): no sesga el ATT, pero lo separa del ATE.
+
+Que los promedios de \(u\) coincidan en los dos grupos basta para que la pendiente poblacional sea el ATE. Es más débil que la exogeneidad 1.2 de la sesión 4, \(E[u\mid X]=0\) para toda la matriz \(X\); \(\alpha=E[Y(D=0)]\) no tiene por qué ser la constante que estima MCO, y \(u_i\) no es el residuo \(\hat u_i\).
+
+## El sesgo de selección es un sesgo por variable omitida {-}
+
+Suponga que el efecto es el mismo para todos, \(\tau_i=\tau\), y que el salario depende también de algo que no observamos, como la motivación o las habilidades, \(X_r\):
 
 \[
 \begin{aligned}
-E[Y_i\mid D_i=1]-E[Y_i\mid D_i=0]&=\tau+\big(E[u_i\mid D_i=1]-E[u_i\mid D_i=0]\big)\\
-&=\text{ATE}+\underbrace{E[Y_i(0)\mid D_i=1]-E[Y_i(0)\mid D_i=0]}_{\text{sesgo de selección}}\\
-&\quad+\underbrace{(\text{ATT}-\text{ATE})}_{\text{selección en las ganancias}} .
+&(1)\quad Y_i=\alpha+\tau D_i+X_{ri}\beta+\varepsilon_i,\quad E[\varepsilon_i\mid D_i,X_{ri}]=0 &&\text{modelo correcto}\\
+&(2)\quad Y_i=\alpha+\tau D_i+u_i,\quad u_i=X_{ri}\beta+\varepsilon_i &&\text{modelo que se estima}
 \end{aligned}
 \]
 
-Es la misma identidad, escrita con \(u\). Las cuentas no usan ningún supuesto: son identidades. La pendiente poblacional coincide con el ATE si el promedio de \(u\) es igual en los dos grupos. Eso es más débil que la exogeneidad 1.2 de la sesión 4, \(E[u\mid X]=0\) para toda la matriz \(X\) (con muestreo independiente, \(E[u_i\mid D_i]=0\)); aquí \(\alpha=E[Y(0)]\) no tiene por qué ser la constante que estima MCO, y el \(u_i\) de la ecuación no es el residuo \(\hat u_i\). Hay **dos razones distintas** para que los promedios de \(u\) difieran, y en un caso concreto pueden sumarse o cancelarse:
+En el modelo correcto, una vez se tiene en cuenta \(X_r\), lo que queda en el error no se mueve con \(D\): es la forma que toma la independencia en una regresión. Al estimar (2), \(X_r\) queda en el error. Es la sesión 3: si \(\delta\) es la pendiente de \(X_r\) contra \(D\),
 
-1. **Selección en el resultado sin programa.** Quienes entran tienen otro \(Y(0)\). Sesga respecto del ATE y del ATT.
-2. **Selección en las ganancias.** Quienes entran tienen otro \(\tau_i\). No sesga el ATT: cambia qué efecto se está midiendo.
+\[
+E[\hat\tau\mid D,X_r]=\tau+\beta\,\hat\delta,
+\qquad
+\operatorname*{plim}\hat\tau=\tau+\underbrace{\frac{\operatorname{Cov}(D,X_r)}{\operatorname{Var}(D)}\,\beta}_{\text{sesgo de selección}} .
+\]
 
-**Con las seis personas.** \(E[Y(0)]=650\) y \(\tau=150\), así que \(u_i=(Y_i(0)-650)+D_i(\tau_i-150)\):
+Aquí \(\tau\) es a la vez el ATE y el ATT, porque el efecto es igual para todos, y el término que sobra es el sesgo de selección: los tratados tienen otro \(X_r\), y por eso otro \(Y(D=0)\). Si \(\operatorname{Cov}(D,X_r)\neq0\) y \(\beta\neq0\), \(\hat\tau\) es sesgado y además inconsistente: con más datos converge al número equivocado.
 
-| \(i\) | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| \(Y_i(0)-650\) | 150 | 250 | 50 | −150 | −50 | −250 |
-| \(D_i(\tau_i-150)\) | 50 | 0 | 100 | 0 | 0 | 0 |
-| \(u_i\) | 200 | 250 | 150 | −150 | −50 | −250 |
+**Dirección del sesgo.**
 
-El promedio de \(u\) es 200 entre los tratados y −150 entre los no tratados: una diferencia de 350, que son los 300 de selección más los 50 de \(\text{ATT}-\text{ATE}\). Por eso \(\hat\beta=150+350=500\).
+| | \(\operatorname{Cov}(D,X_r)=0\) | \(\operatorname{Cov}(D,X_r)>0\) | \(\operatorname{Cov}(D,X_r)<0\) |
+|---|:-:|:-:|:-:|
+| \(\beta=0\) | 0 | 0 | 0 |
+| \(\beta>0\) | 0 | \(>0\) | \(<0\) |
+| \(\beta<0\) | 0 | \(<0\) | \(>0\) |
 
-**Con la simulación.** En la base de 2.000 inscritos, la motivación sube el ingreso sin el programa y también lo que se gana con él, y los más motivados entran más. Como es una simulación, conocemos los dos resultados de cada persona:
+Ejemplo: si entran los más motivados (\(\operatorname{Cov}>0\)) y la motivación sube el salario (\(\beta>0\)), la comparación con-sin exagera el efecto.
 
-| | Miles de pesos |
-|---|:-:|
-| Diferencia de medias (\(\hat\beta\) de `reg y d`) | 297,78 |
-| ATE | 148,86 |
-| Sesgo de selección | 116,87 |
-| Sesgo por efectos heterogéneos, \((1-p)(\text{ATT}-\text{ATU})\), con \(p=0{,}494\) | 32,05 |
-| ATT · ATU | 180,91 · 117,57 |
+**Errores estándar.** Son los de la sesión 5, con \(D\) como regresor: \(\operatorname{Var}(\hat\tau\mid D)=(X'X)^{-1}X'\operatorname{Var}(u\mid D)X(X'X)^{-1}\), que con homocedasticidad es \(\sigma^2(X'X)^{-1}\); si la varianza cambia entre tratados y controles, se usa el robusto. Ninguno corrige el sesgo de selección.
 
-\(148{,}86+116{,}87+32{,}05=297{,}78\), y también \(180{,}91+116{,}87=297{,}78\). La identidad es exacta con promedios de la muestra, no solo en la población. El error estándar de 9 de la salida es pequeño: el problema no es de precisión. Un intervalo muy estrecho alrededor de 298 sigue lejos de 149.
+## Del papel a Stata: más datos no corrigen la selección; el sorteo sí {-}
 
-**Si el programa se hubiera sorteado.** Con un sorteo, la asignación es independiente de los resultados potenciales \((Y_i(0),Y_i(1))\). Entonces, en la población, \(E[Y(0)\mid D=1]=E[Y(0)\mid D=0]\) y \(\text{ATT}=\text{ATU}=\text{ATE}\), y la diferencia de medias es el ATE. En una muestra concreta, los promedios de los dos grupos no son exactamente iguales: lo que el sorteo garantiza es que las diferencias son azar y valen cero en promedio sobre sorteos posibles. En la simulación, sorteando el programa entre las mismas 2.000 personas, `reg y_sorteo z` da 140,4 frente a un ATE de 148,9: en ese sorteo, el \(Y(0)\) promedio de los sorteados quedó 7,2 por debajo del de los demás y su efecto promedio fue 147,6. Ojo: el sorteo no hace que \(u\) sea independiente de \(D\), porque \(u\) contiene \(D_i(\tau_i-\tau)\), cuya distribución cambia con \(D\) si los efectos son heterogéneos; lo que sí da es que la diferencia de medias identifica el ATE. Por qué funciona el sorteo y qué lo rompe es la sesión 7.
+El do-file reproduce las ocho personas (la tabla de arriba, el `ttest` y la regresión) y después cambia una sola cosa a la vez.
+
+**1. Las mismas ocho personas, copiadas hasta 80.000.** Con `expand 10000` se repiten los mismos perfiles con la misma \(D\). La comparación con-sin sigue en 6,75 y el sesgo de selección en 6; el error estándar robusto cae de 0,63 a 0,005 y el intervalo es \([6{,}739;\,6{,}761]\): un intervalo muy estrecho alrededor del número equivocado. Copiar filas no crea información nueva; aquí se usa a propósito para mostrar que el sesgo es una propiedad de la comparación, no de una muestra pequeña. **Precisión no es identificación.**
+
+**2. Una asignación al azar.** Con las mismas 80.000 filas y los mismos resultados potenciales, se borra la \(D\) observada y se sortea una nueva, `generate D = (runiform() < .5)`. La comparación con-sin da 0,751, frente a un ATE de 0,75.
+
+**3. 1.000 sorteos.** Repetimos solo la asignación. El promedio de las 1.000 comparaciones con-sin es 0,7496, con desviación estándar 0,022: el sorteo no garantiza acertar en cada realización, pero los desbalances no tienen dirección y el estimador se centra en el ATE.
+
+![Comparación con-sin en 1.000 sorteos de las mismas 80.000 personas. La línea es el ATE.](dofile/F6_parametros/sesgo_con_aleatorizacion.png)
 
 ::: {.boxvideo}
-**Pruébelo usted.** Cada punto es una persona, con sus dos resultados. Mueva cuánto depende la decisión de entrar del ingreso sin programa y cuánto de la ganancia, y mire cómo se separan la diferencia de medias, el ATT y el ATE. Encienda «Ver lo que no se ve» para mostrar los contrafactuales, y pruebe «Sorteo».
+**Pruébelo usted.** Con las ocho personas, haga clic en cada una para cambiarla de grupo y mire cómo se mueven la comparación con-sin, el ATT, el ATU y el sesgo de selección; pruebe «Sorteo» varias veces. Con 300 inscritos, mueva cuánto depende la decisión de entrar del salario sin programa y cuánto de la ganancia, y encienda «Ver lo que no se ve».
 :::
 
 ```{=html}
@@ -178,24 +262,9 @@ addEventListener("message", e => {
 </script>
 ```
 
-## Más parámetros para más preguntas {-}
+## Qué parámetro pide la decisión: la ficha {-}
 
-El ATE, el ATT y el ATU no son los únicos. Los que aparecen en el resto del curso:
-
-| Parámetro | Efecto de qué, para quién | Dónde aparece |
-|---|---|---|
-| ATE | Recibir el programa, toda la población | Sorteo con cumplimiento total (sesión 7) |
-| ATT | Recibir el programa, quienes lo recibieron | DiD, emparejamiento |
-| ATU | Recibir el programa, quienes no lo recibieron | Dar el mismo tratamiento a todos los que hoy no participan |
-| ITT | **Ofrecer** o asignar el programa (\(Z\)): se compara a quienes se les asignó con quienes no, y cada uno decide si lo usa. Con cumplimiento total coincide con el efecto de recibirlo | Sorteo (sesiones 7 a 9) |
-| LATE | Recibir el programa, los **cumplidores**: quienes lo toman si se les ofrece y no si no | Sorteo con incumplimiento (sesión 9), variables instrumentales |
-| Efecto local | Recibir el programa, quienes están justo en el corte de una regla; si no todos cumplen la regla, los cumplidores en el corte | Regresión discontinua nítida o difusa |
-
-Cada uno responde una pregunta distinta. Ninguno es «el» efecto. Y el nombre del diseño no garantiza el parámetro: el LATE, por ejemplo, solo se identifica con supuestos adicionales (independencia, exclusión, relevancia y monotonicidad) que se ven en su sesión.
-
-## La ficha de la pregunta {-}
-
-Antes de mirar una estimación, y antes de preguntarse si está sesgada, hay que saber qué tendría que estimar. La ficha tiene cinco casillas fijas.
+ATE, ATT, ATU y CATE responden preguntas distintas, y en el curso aparecen otros: el ITT (efecto de **ofrecer** o asignar el programa; con cumplimiento total coincide con el de recibirlo; sesiones 7 a 9), el LATE (el efecto en los **cumplidores**, que toman el programa si se les ofrece y no si no; sesión 9 y variables instrumentales) y el efecto local de la regresión discontinua (en el corte). Antes de mirar una estimación hay que saber cuál de ellos pide la decisión.
 
 ::: {.boxkey}
 **Ficha de la pregunta**
@@ -204,24 +273,14 @@ Antes de mirar una estimación, y antes de preguntarse si está sesgada, hay que
 2. **Para quién.** ¿A qué población se aplicaría la decisión?
 3. **Frente a qué alternativa.** ¿Qué pasa con esas personas si no se hace? El contrafactual.
 4. **Resultado y horizonte.** ¿Qué se mide y cuánto tiempo después?
-5. **Parámetro.** ATE, ATT, ATU, ITT, LATE o efecto local.
+5. **Parámetro.** ATE, ATT, ATU, CATE, ITT, LATE o efecto local.
 :::
 
-**Ejemplo.** La alcaldía quiere decidir si lleva la capacitación a todos los inscritos que hoy no entran, con el mismo curso, de modo que todos lo reciban.
+**Ejemplo.** La alcaldía decide si lleva el mismo curso a todos los elegibles que hoy no participan, de modo que todos lo reciban. Para quién: los que hoy no participan. Alternativa: que sigan sin capacitación. Resultado: salario a un año. Parámetro: el **ATU**. Reportar el ATT para esa decisión es un **desajuste entre la pregunta y el parámetro**, aunque el ATT esté bien estimado: si entraron los que más ganaban, promete más de lo que dará la ampliación. Y si la alcaldía solo abre más cupos y cada uno decide si entra, lo que pide la decisión es el efecto de ofrecer, un ITT.
 
-1. Decisión: llevar o no el programa a quienes hoy no participan.
-2. Para quién: los inscritos que hoy no participan.
-3. Alternativa: que sigan sin capacitación.
-4. Resultado: ingreso mensual a un año.
-5. Parámetro: el **ATU**, el efecto de recibir el mismo programa en quienes hoy no entran.
+**Las cuatro preguntas del curso.** Con la ficha llena, cada diseño se revisa con las mismas cuatro preguntas:
 
-Si el informe reporta el ATT (181 en la simulación) para esa decisión, promete más de lo que daría la ampliación (118), aunque el ATT estuviera estimado sin sesgo. Ese es un **desajuste entre la pregunta y el parámetro**: un estudio puede estar bien hecho y aun así responder otra pregunta. La ficha también obliga a precisar la decisión. Si la alcaldía solo abre más cupos y cada uno decide si entra, lo que pide la decisión es el efecto de **ofrecer** (un ITT), no el ATU. Y si para que todos lo reciban hay que obligarlos, puede que la obligación misma cambie el tratamiento; eso es un supuesto que hay que discutir, no algo que se pueda dar por hecho en ninguna dirección.
-
-## Las cuatro preguntas del curso {-}
-
-Con la ficha llena, cada diseño del curso se revisa con las mismas cuatro preguntas. Las dos primeras salen de esta sesión; la tercera, de la selección de la muestra (sesión 4); la cuarta, de los errores estándar (sesión 5).
-
-1. **¿La comparación es justa?** ¿Qué supuesto hace válida la comparación que usa este diseño? En el sorteo, que los grupos tengan el mismo \(Y(0)\) en promedio; en otros diseños, la misma evolución de \(Y(0)\), la comparabilidad dados unos controles, la continuidad en un corte o un instrumento válido.
+1. **¿Qué supuesto hace válida la comparación de este diseño?** En el sorteo, la independencia; en otros diseños, tendencias paralelas, independencia dados unos controles, continuidad en un corte o un instrumento válido.
 2. **Si identifica un efecto, ¿qué promedio de efectos es?** ¿Para quién vale, y es el que pide la ficha?
 3. **¿La muestra es la que usted cree?** ¿Quiénes entraron realmente a la estimación?
 4. **¿La incertidumbre es creíble?** ¿El error estándar responde a cómo se asignó el programa?
@@ -229,9 +288,9 @@ Con la ficha llena, cada diseño del curso se revisa con las mismas cuatro pregu
 ## Ejercicios en clase {-}
 
 ::: {.boxejercicio}
-**En parejas.** Ingreso mensual en cientos de miles de pesos.
+**En parejas.** Salario en cientos de miles de pesos.
 
-| \(i\) | \(Y_i(0)\) | \(Y_i(1)\) | \(D_i\) |
+| \(i\) | \(Y_i(D=0)\) | \(Y_i(D=1)\) | \(D_i\) |
 |:-:|:-:|:-:|:-:|
 | 1 | 10 | 14 | 1 |
 | 2 | 8 | 10 | 1 |
@@ -239,28 +298,28 @@ Con la ficha llena, cada diseño del curso se revisa con las mismas cuatro pregu
 | 4 | 4 | 7 | 0 |
 
 1. Calcule el ATE, el ATT y el ATU.
-2. Calcule la diferencia de medias que vería un analista (solo con lo observado) y el sesgo de selección. Compruebe que diferencia = ATT + sesgo.
-3. Compruebe la descomposición ATE + sesgo de selección + \((1-p)(\text{ATT}-\text{ATU})\).
-4. Un programa de vivienda se entrega primero a los hogares con menor ingreso, y sin el programa esos hogares seguirían teniendo menor ingreso en el periodo evaluado. Al comparar el ingreso de beneficiarios y no beneficiarios, ¿de qué signo es el sesgo de selección?
-5. Suponga que quién entra no depende de \(Y(0)\), pero entran los que más ganan con el programa. ¿Qué parámetro estima sin sesgo la diferencia de medias: ATE, ATT o ATU?
-6. El Ministerio de Trabajo evalúa si hacer obligatoria para todos los desempleados una capacitación que hoy es voluntaria. Llene la ficha; la alternativa es mantener el régimen voluntario actual. El informe disponible compara a los inscritos voluntarios con los desempleados que no se inscribieron. Diga qué parámetro pide la decisión y qué problemas tiene la comparación.
-7. Los capacitados compiten con los no capacitados por las mismas vacantes. ¿Qué supuesto se pone en duda? ¿Se puede saber con esta información en qué dirección se mueve la diferencia de medias?
+2. Calcule la comparación con-sin que vería un analista y el sesgo de selección. Compruebe que con-sin = ATT + sesgo de selección.
+3. Compruebe la descomposición ATE + sesgo de selección + \((1-\pi)(\text{ATT}-\text{ATU})\). ¿Por qué aquí la tercera pieza no es cero y en las ocho personas sí?
+4. Con \(X=[\mathbf 1\ \ D]\), muestre que \((X'X)^{-1}X'y\) da \(\hat\alpha=\bar y_{D=0}\) y \(\hat\tau=\bar y_{D=1}-\bar y_{D=0}\).
+5. Use la tabla de dirección. (a) Un curso voluntario al que entran los más motivados, y la motivación sube el salario. (b) Un subsidio que se entrega primero a las personas con menos educación, la educación sube el salario y esa desventaja persiste en el periodo evaluado. ¿De qué signo es el sesgo de selección en cada caso?
+6. El Ministerio de Trabajo evalúa si hacer obligatoria para todos los desempleados una capacitación que hoy es voluntaria; la alternativa es mantener el régimen voluntario. El informe compara a los inscritos voluntarios con los desempleados que no se inscribieron. Llene la ficha y diga qué problemas tiene la comparación.
+7. Los capacitados compiten con los no capacitados por las mismas vacantes. ¿Qué supuesto se pone en duda? ¿Se puede saber con esta información hacia dónde se mueve la comparación con-sin?
 
-Los resultados de los ejercicios 1 y 2 y las respuestas de 4, 5 y 7 se ingresan en la app de clase.
+Los resultados de los ejercicios 1 y 2 y las respuestas de 5 y 7 se ingresan en la app de clase.
 :::
 
 ## Lo esencial {-}
 
 ::: {.boxsuccess}
-- Cada persona tiene dos resultados potenciales, \(Y_i(1)\) y \(Y_i(0)\); se observa uno. El efecto individual \(\tau_i\) nunca se observa: se estiman promedios.
-- ATE para todos, ATT para quienes entraron, ATU para quienes no: \(\text{ATE}=p\,\text{ATT}+(1-p)\,\text{ATU}\).
-- Diferencia de medias = ATT + sesgo de selección = ATE + sesgo de selección + \((1-p)(\text{ATT}-\text{ATU})\). El sesgo de selección es la diferencia en \(Y(0)\) entre los grupos; su signo se argumenta.
-- En la regresión \(Y_i=\alpha+\tau D_i+u_i\), \(u_i=[Y_i(0)-E Y(0)]+D_i(\tau_i-\tau)\). La selección en \(Y(0)\) sesga; la selección en las ganancias cambia qué efecto se mide.
-- Un error estándar pequeño no arregla un sesgo de selección.
-- SUTVA: el resultado de cada uno depende solo de su tratamiento, y hay una sola versión del tratamiento.
+- Cada persona tiene dos resultados potenciales; se observa uno. \(\tau_i\) nunca se observa: se estiman promedios.
+- ATE para todos, ATT para los tratados, ATU para los no tratados, CATE para un grupo: \(\text{ATE}=\pi\,\text{ATT}+(1-\pi)\,\text{ATU}\).
+- Con-sin = ATT + sesgo de selección = ATE + sesgo de selección + \((1-\pi)(\text{ATT}-\text{ATU})\). El sesgo de selección es la diferencia en \(Y(D=0)\) entre los grupos; su signo se argumenta.
+- Con independencia, \((Y(D=1),Y(D=0))\perp D\), con-sin = ATT = ATU = ATE, y \(\bar y_{D=1}-\bar y_{D=0}\) lo estima.
+- En la regresión, el coeficiente de \(D\) es la comparación con-sin. El sesgo de selección es un sesgo por variable omitida, \(\frac{\operatorname{Cov}(D,X_r)}{\operatorname{Var}(D)}\beta\), y no desaparece con más datos.
+- Copiar las mismas personas hasta 80.000 estrecha el intervalo alrededor de 6,75; sortear el tratamiento lo centra en el ATE.
 - Antes de la estimación, la ficha: decisión, para quién, alternativa, resultado y horizonte, parámetro.
 :::
 
 ::: {.boxnote}
-**Para la sesión 7.** Con un sorteo, quién entra no depende de \(Y(0)\) ni de \(\tau_i\). ¿Por qué eso basta para que la diferencia de medias sea el efecto, y qué puede romperlo?
+**Para la sesión 7.** ¿Cómo se consigue en la práctica que \(D\) sea independiente de los resultados potenciales? El sorteo: sus supuestos, la unidad de aleatorización y los tipos de asignación aleatoria.
 :::

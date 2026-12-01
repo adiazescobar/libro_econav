@@ -57,6 +57,7 @@ svg{display:block;width:100%;height:auto}
 table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
 th,td{border:1px solid var(--line);padding:4px 7px;text-align:center}
 td:first-child{text-align:left}
+#t8 td,#t8 th{text-align:center}
 thead th{background:var(--head);font-weight:600}
 td.n{font-family:var(--mono)}
 .seg-ate{fill:var(--verde)} .seg-sel{fill:var(--naranja)} .seg-het{fill:var(--amarillo)} .seg-dif{fill:var(--ink)}
@@ -65,64 +66,138 @@ td.n{font-family:var(--mono)}
 
 <div class="wrap">
   <h1>Lo que no se ve</h1>
-  <p class="sub">Fundamentos · Sesión 6 · 300 inscritos en un programa de capacitación. Cada persona tiene dos ingresos posibles (miles de pesos al mes): sin el programa, Y(0), y con él, Y(1). Cada una decide si entra; de cada persona se ve solo uno de los dos.</p>
-  <div class="box ej">
-    <div class="ctrl"><label for="a">Cuánto depende la decisión de entrar del ingreso sin programa, Y(0)</label><output id="o-a"></output><input type="range" id="a" min="-2" max="2" step=".25" value="1"></div>
-    <div class="ctrl"><label for="b">Cuánto depende de la ganancia del programa, τᵢ</label><output id="o-b"></output><input type="range" id="b" min="-2" max="2" step=".25" value=".5"></div>
-    <div class="botones" style="margin-bottom:0">
-      <button type="button" id="sorteo">Sorteo (los dos en cero)</button>
-      <button type="button" id="ver" aria-pressed="false">Ver lo que no se ve</button>
-    </div>
+  <p class="sub">Fundamentos · Sesión 6 · Cada persona tiene dos salarios posibles: sin el programa, Y(D=0), y con él, Y(D=1). De cada persona se ve solo uno. La comparación con-sin, ¿cuánto es efecto y cuánto es selección?</p>
+  <div class="botones" id="vistas">
+    <button type="button" data-v="ocho">Ocho personas</button>
+    <button type="button" data-v="inscritos">300 inscritos</button>
+    <button type="button" id="ver" aria-pressed="false">Ver lo que no se ve</button>
   </div>
-  <div class="grid">
-    <div class="col">
-      <h3>Las personas: ingreso observado</h3>
-      <svg id="pers" viewBox="0 0 520 250" role="img" aria-label="Ingreso de cada persona según si entró o no al programa"></svg>
-      <div class="legend" id="leyenda"></div>
+
+  <section id="v-ocho">
+    <div class="grid">
+      <div class="col">
+        <h3>Haga clic en D para cambiar a una persona de grupo</h3>
+        <table id="t8">
+          <thead><tr><th>i</th><th>Y(D=0)</th><th>Y(D=1)</th><th>D</th><th>X</th><th>τᵢ</th><th>Y observado</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="botones" style="margin-top:8px">
+          <button type="button" id="nota">Selección de la nota</button>
+          <button type="button" id="sortea8">Sorteo (4 de 8 al azar)</button>
+        </div>
+      </div>
+      <div class="col">
+        <h3>Con-sin = ATE + sesgo de selección + heterogéneos</h3>
+        <svg id="barra8" viewBox="0 0 520 165" role="img" aria-label="Descomposición de la comparación con-sin, ocho personas"></svg>
+        <table style="margin-top:10px"><thead><tr><th></th><th>Ocho personas</th></tr></thead><tbody id="tabla8"></tbody></table>
+        <div class="box ok" id="frase8" aria-live="polite"></div>
+      </div>
     </div>
-    <div class="col">
-      <h3>Diferencia de medias = ATE + sesgo de selección + heterogéneos</h3>
-      <svg id="barra" viewBox="0 0 520 165" role="img" aria-label="Descomposición de la diferencia de medias"></svg>
-      <table style="margin-top:10px">
-        <thead><tr><th></th><th>Miles de pesos</th></tr></thead>
-        <tbody id="tabla"></tbody>
-      </table>
-      <div class="box ok" id="frase" aria-live="polite"></div>
+  </section>
+
+  <section id="v-inscritos" hidden>
+    <div class="box ej">
+      <div class="ctrl"><label for="a">Cuánto depende la decisión de entrar del salario sin programa, Y(D=0)</label><output id="o-a"></output><input type="range" id="a" min="-2" max="2" step=".25" value="1"></div>
+      <div class="ctrl"><label for="b">Cuánto depende de la ganancia del programa, τᵢ</label><output id="o-b"></output><input type="range" id="b" min="-2" max="2" step=".25" value=".5"></div>
+      <div class="botones" style="margin-bottom:0"><button type="button" id="sorteo">Sorteo (los dos en cero)</button></div>
     </div>
-  </div>
+    <div class="grid">
+      <div class="col">
+        <h3>300 inscritos: salario observado (miles de pesos)</h3>
+        <svg id="pers" viewBox="0 0 520 250" role="img" aria-label="Salario de cada persona según si entró o no al programa"></svg>
+        <div class="legend" id="leyenda"></div>
+      </div>
+      <div class="col">
+        <h3>Con-sin = ATE + sesgo de selección + heterogéneos</h3>
+        <svg id="barra" viewBox="0 0 520 165" role="img" aria-label="Descomposición de la comparación con-sin"></svg>
+        <table style="margin-top:10px"><thead><tr><th></th><th>Miles de pesos</th></tr></thead><tbody id="tabla"></tbody></table>
+        <div class="box ok" id="frase" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <script>
 (() => {
 const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
 const fmt = (v, d = 0) => { if (!isFinite(v)) return "—"; let s = (+v).toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); s = s.replace("-", "−").replace(".", ","); return s.replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
-const fmt1 = v => fmt(v, 1);
 const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 const txt = (p, x, y, s, anchor = "middle", cls = "tick") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, p); t.textContent = s; };
 function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const pasoBonito = span => { const b = Math.pow(10, Math.floor(Math.log10(span / 5))), m = span / 5 / b; return b * (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10); };
+let ver = false;
 
-// Las mismas 300 personas siempre: al mover los controles solo cambia quién entra.
-// Y(0) y la ganancia son independientes, para separar los dos canales de selección.
+// Partes comunes: la descomposición de una población con D dada
+function piezas(P) {
+  const T = P.filter(q => q.d), C = P.filter(q => !q.d);
+  if (!T.length || !C.length) return null;
+  const p = T.length / P.length, ate = mean(P.map(q => q.tau)), att = mean(T.map(q => q.tau)), atu = mean(C.map(q => q.tau));
+  const yT = mean(T.map(q => q.y1)), yC = mean(C.map(q => q.y0)), y0T = mean(T.map(q => q.y0)), y1C = mean(C.map(q => q.y1));
+  return { T, C, p, ate, att, atu, yT, yC, y0T, y1C, dif: yT - yC, sel: y0T - yC, het: (1 - p) * (att - atu) };
+}
+function cascada(svgId, R, d) {
+  const B = $(svgId); B.innerHTML = "";
+  const pz = [["ATE", 0, R.ate, "seg-ate"], ["Sesgo de selección", R.ate, R.ate + R.sel, "seg-sel"], ["(1 − π)(ATT − ATU)", R.ate + R.sel, R.dif, "seg-het"], ["Con-sin", 0, R.dif, "seg-dif"]];
+  const ext = pz.flatMap(q => [q[1], q[2]]), vmin = Math.min(0, ...ext), vmax = Math.max(0, ...ext), paso = pasoBonito(Math.max(vmax - vmin, 1e-6));
+  const bmin = Math.floor(vmin / paso + 1e-9) * paso, bmax = Math.ceil(vmax / paso - 1e-9) * paso;
+  const Wb = 520, Lb = 150, Rb = 50, bx = v => Lb + (v - bmin) / (bmax - bmin) * (Wb - Lb - Rb), fila = 34, top = 8;
+  for (let t = bmin; t <= bmax + paso / 1e6; t += paso) { el("line", { x1: bx(t), x2: bx(t), y1: top, y2: top + fila * 4, class: "gridl" }, B); txt(B, bx(t), top + fila * 4 + 14, fmt(t, paso < 1 ? 1 : 0)); }
+  el("line", { x1: bx(0), x2: bx(0), y1: top, y2: top + fila * 4, class: "axl" }, B);
+  pz.forEach(([n, x0, x1, c], k) => {
+    const y = top + k * fila + 7, a0 = bx(Math.min(x0, x1)), a1 = bx(Math.max(x0, x1));
+    el("rect", { x: a0, y, width: Math.max(1.5, a1 - a0), height: fila - 14, class: c }, B);
+    txt(B, Lb - 8, y + (fila - 14) / 2 + 4, n, "end", "rot");
+    txt(B, a1 + 4, y + (fila - 14) / 2 + 4, fmt(x1 - x0, d), "start");
+    if (k < 3) el("line", { x1: bx(x1), x2: bx(x1), y1: y + fila - 14, y2: y + fila, class: "axl", "stroke-dasharray": "2 2" }, B);
+  });
+}
+const tablaNum = (id, R, d) => {
+  const f = [["Con-sin (lo que se ve)", R.dif], ["ATE", R.ate], ["ATT", R.att], ["ATU", R.atu], ["Sesgo de selección, E[Y(D=0)|D=1] − E[Y(D=0)|D=0]", R.sel], [`(1 − π)(ATT − ATU), con π = ${fmt(R.p, 2)}`, R.het]];
+  $(id).innerHTML = f.map(([n, v]) => `<tr><td>${n}</td><td class="n">${fmt(v, d)}</td></tr>`).join("");
+};
+
+// ---- Ocho personas (las de la nota de clase y del do-file) ----
+const D_NOTA = [1, 0, 1, 1, 0, 0, 1, 0];
+const O = [[10, 12], [4, 5], [9, 10], [10, 11], [5, 6], [3, 2], [12, 11], [5, 7]].map(([y0, y1], i) => ({ i: i + 1, y0, y1, tau: y1 - y0, x: i < 4 ? 0 : 1, d: D_NOTA[i] }));
+let sorteado = false;
+function dibujaOcho() {
+  const tb = $("t8").querySelector("tbody");
+  tb.innerHTML = O.map((q, k) => {
+    const oc = v => ver ? `<span style="color:var(--oculto)">${v}</span>` : "?";
+    return `<tr><td>${q.i}</td><td class="n">${q.d ? oc(q.y0) : q.y0}</td><td class="n">${q.d ? q.y1 : oc(q.y1)}</td>` +
+      `<td><button type="button" data-k="${k}" aria-label="Cambiar a la persona ${q.i} de grupo" style="font:600 .82rem var(--mono);min-width:2.2em;padding:2px 6px;border-radius:6px;border:1px solid var(--line);cursor:pointer;background:${q.d ? "var(--ink)" : "var(--paper)"};color:${q.d ? "var(--paper)" : "var(--ink)"}">${q.d}</button></td>` +
+      `<td>${q.x}</td><td class="n">${ver ? fmt(q.tau) : "?"}</td><td class="n">${q.d ? q.y1 : q.y0}</td></tr>`;
+  }).join("");
+  tb.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { const q = O[+b.dataset.k]; q.d = 1 - q.d; sorteado = false; dibujaOcho(); }));
+  const R = piezas(O);
+  if (!R) { $("barra8").innerHTML = ""; $("tabla8").innerHTML = ""; $("frase8").textContent = "Deje al menos una persona en cada grupo."; return; }
+  cascada("barra8", R, 2); tablaNum("tabla8", R, 2);
+  const esNota = O.every((q, k) => q.d === D_NOTA[k]);
+  let f = `Con-sin = ATT + sesgo de selección: ${fmt(R.dif, 2)} = ${fmt(R.att, 2)} + ${fmt(R.sel, 2)}.`;
+  if (esNota) f = `La selección de la nota: el efecto promedio es 0,75 en todos los grupos, pero los que entraron habrían ganado 6 más sin el programa. ` + f;
+  else if (sorteado) f = `Un sorteo: la comparación con-sin (${fmt(R.dif, 2)}) se acerca al ATE (0,75) solo por azar, y con ocho personas el azar pesa mucho. Repita el sorteo: en promedio se centra en 0,75. ` + f;
+  $("frase8").textContent = f;
+}
+$("nota").addEventListener("click", () => { O.forEach((q, k) => q.d = D_NOTA[k]); sorteado = false; dibujaOcho(); });
+$("sortea8").addEventListener("click", () => {
+  const idx = [0, 1, 2, 3, 4, 5, 6, 7]; for (let i = 7; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  O.forEach(q => q.d = 0); idx.slice(0, 4).forEach(k => O[k].d = 1); sorteado = true; dibujaOcho();
+});
+
+// ---- 300 inscritos: las mismas personas siempre; al mover los controles solo cambia quién entra ----
+// Y(D=0) y la ganancia son independientes, para separar los dos canales de selección.
 const N = 300, r = rng(20270108), nrm = () => Math.sqrt(-2 * Math.log(r() || 1e-12)) * Math.cos(2 * Math.PI * r());
 const P = Array.from({ length: N }, () => { const v0 = nrm(), vt = nrm(), y0 = Math.round(700 + 150 * v0), tau = Math.round(150 + 70 * vt); return { v0, vt, e: nrm(), j: r(), y0, y1: y0 + tau, tau }; });
-let ver = false;
-const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
-
-function draw() {
+function dibujaInscritos() {
   const a = +$("a").value, b = +$("b").value;
   $("o-a").textContent = fmt(a, 2); $("o-b").textContent = fmt(b, 2);
   P.forEach(q => { q.d = a * q.v0 + b * q.vt + q.e > 0 ? 1 : 0; });
-  const T = P.filter(q => q.d), C = P.filter(q => !q.d);
-  const svg = $("pers"); svg.innerHTML = "";
-  if (T.length < 2 || C.length < 2) { $("frase").textContent = "Con estos valores casi nadie queda en uno de los grupos."; return; }
-  const p = T.length / N, ate = mean(P.map(q => q.tau)), att = mean(T.map(q => q.tau)), atu = mean(C.map(q => q.tau));
-  const yT = mean(T.map(q => q.y1)), yC = mean(C.map(q => q.y0)), y0T = mean(T.map(q => q.y0)), y1C = mean(C.map(q => q.y1));
-  const dif = yT - yC, sel = y0T - yC, het = (1 - p) * (att - atu);
-
-  // Personas
+  const R = piezas(P), svg = $("pers"); svg.innerHTML = "";
+  if (!R || R.T.length < 2 || R.C.length < 2) { $("frase").textContent = "Con estos valores casi nadie queda en uno de los grupos."; return; }
   const W = 520, H = 250, M = { l: 92, r: 22, t: 14, b: 30 }, todos = P.flatMap(q => [q.y0, q.y1]), lo = Math.floor(Math.min(...todos) / 200) * 200, hi = Math.ceil(Math.max(...todos) / 200) * 200;
   const sx = v => M.l + (v - lo) / (hi - lo) * (W - M.l - M.r);
-  const filas = [{ g: C, y: 70, n: "No entraron", obs: "y0", ocu: "y1", mo: yC, mu: y1C }, { g: T, y: 175, n: "Entraron", obs: "y1", ocu: "y0", mo: yT, mu: y0T }];
+  const filas = [{ g: R.C, y: 70, n: "No entraron", obs: "y0", ocu: "y1", mo: R.yC, mu: R.y1C }, { g: R.T, y: 175, n: "Entraron", obs: "y1", ocu: "y0", mo: R.yT, mu: R.y0T }];
   for (let t = lo; t <= hi; t += 200) { el("line", { x1: sx(t), x2: sx(t), y1: M.t, y2: H - M.b, class: "gridl" }, svg); txt(svg, sx(t), H - M.b + 15, fmt(t)); }
   el("line", { x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, class: "axl" }, svg);
   filas.forEach(f => {
@@ -132,42 +207,33 @@ function draw() {
     el("line", { x1: sx(f.mo), x2: sx(f.mo), y1: f.y - 42, y2: f.y + 42, class: "m-obs" }, svg);
     if (ver) el("line", { x1: sx(f.mu), x2: sx(f.mu), y1: f.y - 42, y2: f.y + 42, class: "m-ocu" }, svg);
   });
-  txt(svg, W - M.r, H - 3, "ingreso, miles de pesos", "end");
-  $("leyenda").innerHTML = `<span><span class="dot" style="background:var(--pt)"></span>Ingreso observado</span><span><i style="border-color:var(--ink)"></i>Promedio observado</span>` +
+  txt(svg, W - M.r, H - 3, "salario, miles de pesos", "end");
+  $("leyenda").innerHTML = `<span><span class="dot" style="background:var(--pt)"></span>Salario observado</span><span><i style="border-color:var(--ink)"></i>Promedio observado</span>` +
     (ver ? `<span><span class="dot" style="border:1.5px solid var(--oculto)"></span>Contrafactual (no se observa)</span><span><i style="border-color:var(--naranja);border-top-style:dashed"></i>Promedio contrafactual</span>` : "");
-
-  // Cascada: una fila por pieza, para que los signos y tamaños se vean aunque haya negativos
-  const B = $("barra"); B.innerHTML = "";
-  const piezas = [["ATE", 0, ate, "seg-ate"], ["Sesgo de selección", ate, ate + sel, "seg-sel"], ["(1 − p)(ATT − ATU)", ate + sel, dif, "seg-het"], ["Diferencia de medias", 0, dif, "seg-dif"]];
-  const ext = piezas.flatMap(q => [q[1], q[2]]), vmin = Math.min(0, ...ext), vmax = Math.max(0, ...ext), span = Math.max(vmax - vmin, 100);
-  const paso = span > 900 ? 200 : span > 400 ? 100 : 50, bmin = Math.floor(vmin / paso) * paso, bmax = Math.ceil(vmax / paso) * paso;
-  const Wb = 520, Lb = 150, Rb = 50, bx = v => Lb + (v - bmin) / (bmax - bmin) * (Wb - Lb - Rb), fila = 34, top = 8;
-  for (let t = bmin; t <= bmax + 1e-9; t += paso) { el("line", { x1: bx(t), x2: bx(t), y1: top, y2: top + fila * 4, class: "gridl" }, B); txt(B, bx(t), top + fila * 4 + 14, fmt(t)); }
-  el("line", { x1: bx(0), x2: bx(0), y1: top, y2: top + fila * 4, class: "axl" }, B);
-  piezas.forEach(([n, x0, x1, c], k) => {
-    const y = top + k * fila + 7, a0 = bx(Math.min(x0, x1)), a1 = bx(Math.max(x0, x1));
-    el("rect", { x: a0, y, width: Math.max(1.5, a1 - a0), height: fila - 14, class: c }, B);
-    txt(B, Lb - 8, y + (fila - 14) / 2 + 4, n, "end", "rot");
-    txt(B, a1 + 4, y + (fila - 14) / 2 + 4, fmt1(x1 - x0), "start");
-    if (k < 3) el("line", { x1: bx(x1), x2: bx(x1), y1: y + fila - 14, y2: y + fila, class: "axl", "stroke-dasharray": "2 2" }, B);
-  });
-  const filasT = [["Diferencia de medias (lo que se ve)", dif], ["ATE", ate], ["Sesgo de selección, E[Y(0)|D=1] − E[Y(0)|D=0]", sel], [`(1 − p)(ATT − ATU), con p = ${fmt(p, 2)}`, het], ["ATT", att], ["ATU", atu]];
-  $("tabla").innerHTML = filasT.map(([n, v]) => `<tr><td>${n}</td><td class="n">${fmt1(v)}</td></tr>`).join("");
-
+  cascada("barra", R, 1); tablaNum("tabla", R, 1);
   let f;
-  if (a === 0 && b === 0) f = `Nadie decide por su Y(0) ni por su ganancia: es un sorteo. El sesgo de selección (${fmt1(sel)}) y el término de heterogéneos (${fmt1(het)}) son solo azar, y la diferencia de medias (${fmt1(dif)}) queda cerca del ATE (${fmt1(ate)}).`;
+  if (a === 0 && b === 0) f = `Nadie decide por su Y(D=0) ni por su ganancia: es un sorteo. El sesgo de selección (${fmt(R.sel, 1)}) y el término de heterogéneos (${fmt(R.het, 1)}) son solo azar, y la comparación con-sin (${fmt(R.dif, 1)}) queda cerca del ATE (${fmt(R.ate, 1)}).`;
   else {
-    const s1 = a > 0 ? "Entran más los que igual ganarían más: el sesgo de selección es positivo." : a < 0 ? "Entran más los que ganarían menos sin el programa, como en un programa focalizado: el sesgo de selección es negativo." : "La decisión no depende de Y(0): el sesgo de selección es solo azar.";
+    const s1 = a > 0 ? "Entran más los que igual ganarían más: el sesgo de selección es positivo." : a < 0 ? "Entran más los que ganarían menos sin el programa, como en un programa focalizado: el sesgo de selección es negativo." : "La decisión no depende de Y(D=0): el sesgo de selección es solo azar.";
     const s2 = b > 0 ? " Entran más los que más ganan con el programa: ATT > ATE > ATU." : b < 0 ? " Entran más los que menos ganan: ATT < ATE < ATU." : " La decisión no depende de la ganancia: ATT, ATE y ATU se parecen.";
-    f = s1 + s2 + ` La diferencia de medias, ${fmt1(dif)}, es ATT + sesgo de selección = ${fmt1(att)} + ${fmt1(sel)}.`;
+    f = s1 + s2 + ` Con-sin = ATT + sesgo de selección: ${fmt(R.dif, 1)} = ${fmt(R.att, 1)} + ${fmt(R.sel, 1)}.`;
   }
   $("frase").textContent = f;
   $("sorteo").setAttribute("aria-pressed", a === 0 && b === 0);
 }
-$("a").addEventListener("input", draw); $("b").addEventListener("input", draw);
-$("sorteo").addEventListener("click", () => { $("a").value = 0; $("b").value = 0; draw(); });
-$("ver").addEventListener("click", () => { ver = !ver; $("ver").setAttribute("aria-pressed", ver); draw(); });
-draw();
+$("a").addEventListener("input", dibujaInscritos); $("b").addEventListener("input", dibujaInscritos);
+$("sorteo").addEventListener("click", () => { $("a").value = 0; $("b").value = 0; dibujaInscritos(); });
+
+// ---- Vistas ----
+let vista = location.hash === "#inscritos" ? "inscritos" : "ocho";
+function muestra() {
+  $("v-ocho").hidden = vista !== "ocho"; $("v-inscritos").hidden = vista !== "inscritos";
+  document.querySelectorAll("#vistas [data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === vista));
+  vista === "ocho" ? dibujaOcho() : dibujaInscritos();
+}
+document.querySelectorAll("#vistas [data-v]").forEach(b => b.addEventListener("click", () => { vista = b.dataset.v; history.replaceState(null, "", "#" + vista); muestra(); }));
+$("ver").addEventListener("click", () => { ver = !ver; $("ver").setAttribute("aria-pressed", ver); muestra(); });
+muestra();
 })();
 </script>
 
