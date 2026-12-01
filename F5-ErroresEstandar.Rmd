@@ -26,7 +26,7 @@ En la sesión 4 vimos que, con los supuestos 1.1 a 1.4, \(\operatorname{Var}(\ha
 Si sacáramos otra muestra de la misma población, \(\hat\beta_1\) saldría distinto. La desviación estándar de \(\hat\beta_1\) entre todas esas muestras posibles mide cuánto varía el estimador; su estimación con los datos de una muestra es el **error estándar**, \(EE(\hat\beta_1)\). No es la distancia entre una estimación concreta y \(\beta_1\), que nunca conocemos.
 
 ::: {.boxwarning}
-**Dos cosas distintas.** La desviación estándar de \(y\) describe qué tan distintas son las personas. El error estándar describe qué tan precisa es una estimación. Para un promedio de \(n\) observaciones independientes, \(EE(\bar y)=DE(y)/\sqrt n\): con más datos las personas no se parecen más, pero el promedio sí se estima mejor. Si las observaciones vienen en grupos que comparten choques, agregar personas a los mismos grupos ayuda mucho menos; lo vemos al final del capítulo.
+**Dos cosas distintas.** La desviación estándar de \(y\) describe qué tan distintas son las personas. El error estándar describe qué tan precisa es una estimación. Para un promedio de \(n\) observaciones independientes e idénticamente distribuidas (i.i.d.) con varianza finita, \(EE(\bar y)=DE(y)/\sqrt n\): con más datos las personas no se parecen más, pero el promedio sí se estima mejor. Si las observaciones vienen en grupos que comparten choques, agregar personas a los mismos grupos ayuda mucho menos; lo vemos al final del capítulo.
 :::
 
 ## Estimar \(\sigma^2\) {-}
@@ -282,7 +282,7 @@ El error estándar, el \(t\), el intervalo y el factor del ejercicio 4 se ingres
 ::: {.boxsuccess}
 - El error estándar estima la desviación estándar de \(\hat\beta\) entre muestras. No es la desviación estándar de \(y\).
 - \(s^2=\hat u'\hat u/(n-K)\) es insesgado para \(\sigma^2\) con 1.1 a 1.4: \(\hat u=Mu\) y \(\operatorname{tr}(M)=n-K\). El error estándar clásico es la raíz de la diagonal de \(s^2(X'X)^{-1}\).
-- \(t=(\hat\beta_k-\bar\beta_k)/EE\). Con 1.1 a 1.5 y el EE clásico sigue una \(t\) con \(n-K\) grados de libertad; sin 1.5, con muestras grandes y bajo condiciones adicionales, es aproximadamente normal. El intervalo al 95% es \(\hat\beta_k\pm c\cdot EE\).
+- \(t=(\hat\beta_k-\bar\beta_k)/EE\). Con 1.1 a 1.5, el EE clásico y \(H_0\) cierta, sigue una \(t\) con \(n-K\) grados de libertad; sin 1.5, con muestras grandes y bajo condiciones adicionales, es aproximadamente normal. El intervalo al 95% es \(\hat\beta_k\pm c\cdot EE\).
 - El valor \(p\) no es la probabilidad de que la hipótesis sea cierta. «No significativo» no es «sin efecto» y «significativo» no es «grande»: reporte el intervalo.
 - Si falla 1.4, la varianza es un sándwich, \((X'X)^{-1}X'\Omega X(X'X)^{-1}\). El robusto estima el relleno con \(\hat u_i^2\); el agrupado suma dentro de cada grupo antes de elevar al cuadrado. El coeficiente no cambia.
 - Con tratamiento asignado por grupo y errores correlacionados dentro del grupo, el error estándar clásico se queda corto, aproximadamente por \(\sqrt{1+(m-1)\rho_u}\). Se agrupa al nivel de la asignación, y lo que cuenta es el número de grupos.
