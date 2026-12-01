@@ -236,9 +236,10 @@
 <p><strong>El modelo.</strong> <span class="math inline">\(y_i=\beta_0+\beta_1D_i+u_i\)</span>, donde <span class="math inline">\(D_i\)</span> vale 1 o 0.</p>
 <p><strong>Qué es <span class="math inline">\(\beta_1\)</span>.</strong> Hay solo dos valores de <span class="math inline">\(D\)</span>, así que el modelo hace solo dos predicciones,</p>
 <p><span class="math display">\[
-E[y\mid D=0]=\beta_0,\qquad E[y\mid D=1]=\beta_0+\beta_1
-\quad\Longrightarrow\quad
-\beta_1=E[y\mid D=1]-E[y\mid D=0].
+\begin{aligned}
+&amp;E[y\mid D=0]=\beta_0,\qquad E[y\mid D=1]=\beta_0+\beta_1\\
+&amp;\Longrightarrow\quad \beta_1=E[y\mid D=1]-E[y\mid D=0].
+\end{aligned}
 \]</span></p>
 <p>Lo mismo sale de la fórmula de MCO de la sesión 1. Hay <span class="math inline">\(n_1\)</span> personas con <span class="math inline">\(D=1\)</span> y <span class="math inline">\(n_0\)</span> con <span class="math inline">\(D=0\)</span>. Llamamos <span class="math inline">\(\bar y_1\)</span> y <span class="math inline">\(\bar y_0\)</span> a los promedios de cada grupo y <span class="math inline">\(p=n_1/n\)</span>, así que <span class="math inline">\(\bar D=p\)</span>.</p>
 <p><em>Numerador.</em> Como <span class="math inline">\(\sum(D_i-\bar D)=0\)</span>, basta con <span class="math inline">\(\sum(D_i-\bar D)y_i\)</span>. Separamos por grupos.</p>
@@ -326,9 +327,10 @@ C:\ \sum_{i}C_i\hat u_i=\sum_{i\in C}\hat u_i=0 .
 \]</span></p>
 <p>Los residuos suman cero dentro de B y dentro de C. Como también suman cero en total, suman cero dentro de A. Dentro de cada ciudad la predicción es una constante, y la única constante cuyos residuos suman cero es el promedio del grupo. Por eso</p>
 <p><span class="math display">\[
-\hat\beta_0=\bar y_A,\qquad \hat\beta_0+\hat\beta_B=\bar y_B,\qquad \hat\beta_0+\hat\beta_C=\bar y_C
-\quad\Longrightarrow\quad
-\hat\beta_B=\bar y_B-\bar y_A,\qquad \hat\beta_C=\bar y_C-\bar y_A .
+\begin{aligned}
+&amp;\hat\beta_0=\bar y_A,\qquad \hat\beta_0+\hat\beta_B=\bar y_B,\qquad \hat\beta_0+\hat\beta_C=\bar y_C\\
+&amp;\Longrightarrow\quad \hat\beta_B=\bar y_B-\bar y_A,\qquad \hat\beta_C=\bar y_C-\bar y_A .
+\end{aligned}
 \]</span></p>
 <p><strong>Por qué no caben las tres dummies.</strong> <span class="math inline">\(A_i+B_i+C_i=1\)</span> para todas las personas, que es exactamente la columna de la constante. Hay infinitas combinaciones de coeficientes que dan las mismas predicciones, así que MCO no tiene una solución única. Stata elimina una categoría y hay que revisar cuál.</p>
 <p><strong>La salida.</strong></p>
@@ -401,11 +403,13 @@ ciudad |  Mean of empleo
 <p><strong>El modelo.</strong> <span class="math inline">\(\ln y_i=\beta_0+\beta_1x_i+u_i\)</span>.</p>
 <p><strong>Qué es <span class="math inline">\(\beta_1\)</span>.</strong> El modelo describe el promedio de <span class="math inline">\(\ln y\)</span> entre quienes tienen el mismo <span class="math inline">\(x\)</span>: <span class="math inline">\(E[\ln y\mid x]=\beta_0+\beta_1x\)</span>. Al devolverse con la exponencial, ese promedio da la <strong>media geométrica</strong> de <span class="math inline">\(y\)</span> en ese grupo, <span class="math inline">\(G(x)=e^{E[\ln y\mid x]}\)</span>, que llamamos el <span class="math inline">\(y\)</span> <strong>típico</strong>. Si <span class="math inline">\(x\)</span> sube <span class="math inline">\(\Delta x\)</span>,</p>
 <p><span class="math display">\[
-\ln G(x_1)-\ln G(x_0)=\beta_1\Delta x
+\begin{aligned}
+&amp;\ln G(x_1)-\ln G(x_0)=\beta_1\Delta x
 \;\Longrightarrow\;
-\frac{G(x_1)}{G(x_0)}=e^{\beta_1\Delta x}
-\;\Longrightarrow\;
+\frac{G(x_1)}{G(x_0)}=e^{\beta_1\Delta x}\\
+&amp;\Longrightarrow\;
 \%\Delta G=100\big(e^{\beta_1\Delta x}-1\big)\approx100\,\beta_1\Delta x .
+\end{aligned}
 \]</span></p>
 <p>El error <span class="math inline">\(u\)</span> no desaparece: el cálculo es exacto para el <span class="math inline">\(y\)</span> típico, no para cada persona.</p>
 <p>Con derivadas: <span class="math inline">\(\dfrac{d\ln y}{dx}=\dfrac{1}{y}\dfrac{dy}{dx}=\beta_1\)</span>, es decir, <span class="math inline">\(\beta_1\)</span> es el cambio <strong>proporcional</strong> de <span class="math inline">\(y\)</span> por unidad de <span class="math inline">\(x\)</span>.</p>

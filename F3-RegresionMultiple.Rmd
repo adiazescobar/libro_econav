@@ -66,9 +66,10 @@ X'X\,\hat\beta=X'y
 ### Comprobación: la inversa de una matriz de \(2\times2\) {-}
 
 \[
-\begin{pmatrix}a&b\\ c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\ -c&a\end{pmatrix}
-\qquad\Longrightarrow\qquad
-(X'X)^{-1}=\frac{1}{n\sum x_i^2-(\sum x_i)^2}\begin{pmatrix}\sum x_i^2&-\sum x_i\\ -\sum x_i&n\end{pmatrix}
+\begin{aligned}
+&\begin{pmatrix}a&b\\ c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\ -c&a\end{pmatrix}\\[4pt]
+&\Longrightarrow\quad (X'X)^{-1}=\frac{1}{n\sum x_i^2-(\sum x_i)^2}\begin{pmatrix}\sum x_i^2&-\sum x_i\\ -\sum x_i&n\end{pmatrix}
+\end{aligned}
 \]
 
 La segunda fila de \((X'X)^{-1}X'y\) da la pendiente.
@@ -82,9 +83,10 @@ Dividiendo arriba y abajo por \(n\) se llega a la fórmula de la sesión 1. Es l
 **Con las cinco personas de la sesión 1.** \(n=5\), \(\sum x=30\), \(\sum x^2=220\), \(\sum y=110\), \(\sum xy=568\).
 
 \[
-X'X=\begin{pmatrix}5&30\\ 30&220\end{pmatrix},\quad
-\det=5\times220-30^2=200,\quad
-\hat\beta=\frac{1}{200}\begin{pmatrix}220&-30\\ -30&5\end{pmatrix}\begin{pmatrix}110\\ 568\end{pmatrix}=\frac{1}{200}\begin{pmatrix}7.160\\ -460\end{pmatrix}=\begin{pmatrix}35{,}8\\ -2{,}3\end{pmatrix}
+\begin{aligned}
+&X'X=\begin{pmatrix}5&30\\ 30&220\end{pmatrix},\qquad \det=5\times220-30^2=200\\[4pt]
+&\hat\beta=\frac{1}{200}\begin{pmatrix}220&-30\\ -30&5\end{pmatrix}\begin{pmatrix}110\\ 568\end{pmatrix}=\frac{1}{200}\begin{pmatrix}7.160\\ -460\end{pmatrix}=\begin{pmatrix}35{,}8\\ -2{,}3\end{pmatrix}
+\end{aligned}
 \]
 
 Los mismos \(35{,}8\) y \(-2{,}3\) de la sesión 1.
@@ -148,11 +150,10 @@ Exactamente el mismo 3,76 de la regresión larga. El error estándar, en cambio,
 Suponga que el modelo verdadero es el largo, pero se estima el corto, sin \(x_2\). Separamos las columnas de \(X\): \(X_1\) tiene la constante y \(x_1\), y \(x_2\) queda aparte.
 
 \[
-\text{Verdadero:}\quad y=X_1\beta+x_2\beta_2+u,
-\qquad
-\beta=\begin{pmatrix}\beta_0\\ \beta_1\end{pmatrix}
-\qquad\qquad
-\text{Estimado:}\quad \tilde\beta=(X_1'X_1)^{-1}X_1'y
+\begin{aligned}
+&\text{Verdadero:}\quad y=X_1\beta+x_2\beta_2+u,\qquad \beta=\begin{pmatrix}\beta_0\\ \beta_1\end{pmatrix}\\[4pt]
+&\text{Estimado:}\quad \tilde\beta=(X_1'X_1)^{-1}X_1'y
+\end{aligned}
 \]
 
 Reemplazamos \(y\) por el modelo verdadero.

@@ -240,9 +240,10 @@ X&#39;X\,\hat\beta=X&#39;y
 <div id="comprobación-la-inversa-de-una-matriz-de-2times2" class="section level3 unnumbered hasAnchor">
 <h3>Comprobación: la inversa de una matriz de <span class="math inline">\(2\times2\)</span><a href="#comprobaci%C3%B3n-la-inversa-de-una-matriz-de-2times2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><span class="math display">\[
-\begin{pmatrix}a&amp;b\\ c&amp;d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&amp;-b\\ -c&amp;a\end{pmatrix}
-\qquad\Longrightarrow\qquad
-(X&#39;X)^{-1}=\frac{1}{n\sum x_i^2-(\sum x_i)^2}\begin{pmatrix}\sum x_i^2&amp;-\sum x_i\\ -\sum x_i&amp;n\end{pmatrix}
+\begin{aligned}
+&amp;\begin{pmatrix}a&amp;b\\ c&amp;d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&amp;-b\\ -c&amp;a\end{pmatrix}\\[4pt]
+&amp;\Longrightarrow\quad (X&#39;X)^{-1}=\frac{1}{n\sum x_i^2-(\sum x_i)^2}\begin{pmatrix}\sum x_i^2&amp;-\sum x_i\\ -\sum x_i&amp;n\end{pmatrix}
+\end{aligned}
 \]</span></p>
 <p>La segunda fila de <span class="math inline">\((X&#39;X)^{-1}X&#39;y\)</span> da la pendiente.</p>
 <p><span class="math display">\[
@@ -251,9 +252,10 @@ X&#39;X\,\hat\beta=X&#39;y
 <p>Dividiendo arriba y abajo por <span class="math inline">\(n\)</span> se llega a la fórmula de la sesión 1. Es la misma.</p>
 <p><strong>Con las cinco personas de la sesión 1.</strong> <span class="math inline">\(n=5\)</span>, <span class="math inline">\(\sum x=30\)</span>, <span class="math inline">\(\sum x^2=220\)</span>, <span class="math inline">\(\sum y=110\)</span>, <span class="math inline">\(\sum xy=568\)</span>.</p>
 <p><span class="math display">\[
-X&#39;X=\begin{pmatrix}5&amp;30\\ 30&amp;220\end{pmatrix},\quad
-\det=5\times220-30^2=200,\quad
-\hat\beta=\frac{1}{200}\begin{pmatrix}220&amp;-30\\ -30&amp;5\end{pmatrix}\begin{pmatrix}110\\ 568\end{pmatrix}=\frac{1}{200}\begin{pmatrix}7.160\\ -460\end{pmatrix}=\begin{pmatrix}35{,}8\\ -2{,}3\end{pmatrix}
+\begin{aligned}
+&amp;X&#39;X=\begin{pmatrix}5&amp;30\\ 30&amp;220\end{pmatrix},\qquad \det=5\times220-30^2=200\\[4pt]
+&amp;\hat\beta=\frac{1}{200}\begin{pmatrix}220&amp;-30\\ -30&amp;5\end{pmatrix}\begin{pmatrix}110\\ 568\end{pmatrix}=\frac{1}{200}\begin{pmatrix}7.160\\ -460\end{pmatrix}=\begin{pmatrix}35{,}8\\ -2{,}3\end{pmatrix}
+\end{aligned}
 \]</span></p>
 <p>Los mismos <span class="math inline">\(35{,}8\)</span> y <span class="math inline">\(-2{,}3\)</span> de la sesión 1.</p>
 <div class="boxwarning">
@@ -306,11 +308,10 @@ X=\begin{pmatrix}1&amp;x_{11}&amp;x_{21}\\ \vdots&amp;\vdots&amp;\vdots\\ 1&amp;
 <h2>El sesgo por variable omitida<a href="regresion-multiple.html#el-sesgo-por-variable-omitida" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Suponga que el modelo verdadero es el largo, pero se estima el corto, sin <span class="math inline">\(x_2\)</span>. Separamos las columnas de <span class="math inline">\(X\)</span>: <span class="math inline">\(X_1\)</span> tiene la constante y <span class="math inline">\(x_1\)</span>, y <span class="math inline">\(x_2\)</span> queda aparte.</p>
 <p><span class="math display">\[
-\text{Verdadero:}\quad y=X_1\beta+x_2\beta_2+u,
-\qquad
-\beta=\begin{pmatrix}\beta_0\\ \beta_1\end{pmatrix}
-\qquad\qquad
-\text{Estimado:}\quad \tilde\beta=(X_1&#39;X_1)^{-1}X_1&#39;y
+\begin{aligned}
+&amp;\text{Verdadero:}\quad y=X_1\beta+x_2\beta_2+u,\qquad \beta=\begin{pmatrix}\beta_0\\ \beta_1\end{pmatrix}\\[4pt]
+&amp;\text{Estimado:}\quad \tilde\beta=(X_1&#39;X_1)^{-1}X_1&#39;y
+\end{aligned}
 \]</span></p>
 <p>Reemplazamos <span class="math inline">\(y\)</span> por el modelo verdadero.</p>
 <p><span class="math display">\[

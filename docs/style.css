@@ -294,6 +294,9 @@ iframe.artefacto { border: 1px solid var(--linea) !important; border-radius: 10p
 .score-recommendation { color: var(--ink); font-weight: 600; }
 
 /* ---------- varios ---------- */
+/* Fórmulas anchas: se desplazan hacia el lado en lugar de cortarse. */
+.book .book-body .page-inner section.normal .MathJax_Display,
+.book .book-body .page-inner section.normal mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 p.caption { color: var(--mut); margin-top: 10px; }
 p code { white-space: inherit; }
 pre { word-break: normal; word-wrap: normal; }
