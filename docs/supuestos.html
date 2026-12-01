@@ -125,6 +125,7 @@
 <li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-pregunta-1"><i class="fa fa-check"></i>La pregunta</a></li>
 <li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#los-cinco-supuestos"><i class="fa fa-check"></i>Los cinco supuestos</a></li>
 <li class="chapter" data-level="" data-path=""><a href="#mco-es-insesgado.-qu%C3%A9-supuestos-usa-la-demostraci%C3%B3n"><i class="fa fa-check"></i>MCO es insesgado. Qué supuestos usa la demostración</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-varianza-de-hatbeta-y-el-teorema-de-gaussmarkov"><i class="fa fa-check"></i>La varianza de <span class="math inline">\(\hat\beta\)</span> y el teorema de Gauss–Markov</a></li>
 <li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-pasa-cuando-falla-cada-supuesto"><i class="fa fa-check"></i>Qué pasa cuando falla cada supuesto</a></li>
 <li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#las-cinco-formas-en-que-falla-la-exogeneidad"><i class="fa fa-check"></i>Las cinco formas en que falla la exogeneidad</a></li>
 <li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#ejercicios-en-clase-2"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
@@ -153,7 +154,7 @@
 <h1><span class="header-section-number">Sesión 4</span> Los supuestos de MCO y qué pasa cuando fallan<a href="supuestos.html#supuestos" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <div id="objetivos-y-lecturas-3" class="section level2 unnumbered hasAnchor">
 <h2>Objetivos y lecturas<a href="supuestos.html#objetivos-y-lecturas-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Al terminar esta clase usted enumera los cinco supuestos del modelo lineal, demuestra con matrices que MCO es insesgado y señala qué supuestos usa esa demostración. Para cada supuesto que falla, distingue si el resultado es un coeficiente sesgado, errores estándar clásicos equivocados o un modelo que no se puede estimar, y separa esas fallas de una pregunta distinta: sobre qué población concluye el estudio. Reconoce las cinco formas en que falla la exogeneidad y sabe por qué la correlación entre residuos y regresores no sirve para detectarlas.</p>
+<p>Al terminar esta clase usted enumera los cinco supuestos del modelo lineal, demuestra con matrices que MCO es insesgado, deriva su varianza <span class="math inline">\(\sigma^2(X&#39;X)^{-1}\)</span> y sabe qué supuestos hacen falta para que MCO sea el mejor estimador lineal insesgado. Para cada supuesto que falla, distingue si el resultado es un coeficiente sesgado, errores estándar clásicos equivocados o un modelo que no se puede estimar, y separa esas fallas de una pregunta distinta: sobre qué población concluye el estudio. Reconoce las cinco formas en que falla la exogeneidad y sabe por qué la correlación entre residuos y regresores no sirve para detectarlas.</p>
 <div class="boxinfo">
 <p><strong>Lecturas</strong></p>
 <ul>
@@ -183,7 +184,68 @@
 <li><strong>1.5 Normalidad.</strong> <span class="math inline">\(u\mid X\sim N(0,\sigma^2I_n)\)</span>.</li>
 </ul>
 </div>
-<p><strong>¿Y el muestreo aleatorio?</strong> No es un supuesto. La demostración de abajo no lo usa en ningún paso. Si además las observaciones son independientes e idénticamente distribuidas, la exogeneidad estricta se reduce a <span class="math inline">\(E[u_i\mid x_i]=0\)</span> para cada persona, el supuesto de la sesión 1.</p>
+<p><strong>Cada libro los nombra distinto.</strong> Los supuestos de este curso vienen de Hayashi. Otros textos los numeran y agrupan de otra forma; lo que importa es qué dice cada uno.</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Contenido</th>
+<th align="center">Hayashi</th>
+<th align="center">Wooldridge</th>
+<th align="center">Greene</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lineal en los parámetros</td>
+<td align="center">1.1</td>
+<td align="center">MLR.1</td>
+<td align="center">A1</td>
+</tr>
+<tr class="even">
+<td>Muestreo aleatorio</td>
+<td align="center">—</td>
+<td align="center">MLR.2</td>
+<td align="center">—</td>
+</tr>
+<tr class="odd">
+<td>Sin multicolinealidad perfecta</td>
+<td align="center">1.3</td>
+<td align="center">MLR.3</td>
+<td align="center">A2 (rango completo)</td>
+</tr>
+<tr class="even">
+<td>El error no se mueve con los regresores</td>
+<td align="center">1.2, <span class="math inline">\(E[u\mid X]=0\)</span></td>
+<td align="center">MLR.4, <span class="math inline">\(E[u\mid x_1,\dots,x_k]=0\)</span></td>
+<td align="center">A3, <span class="math inline">\(E[u\mid X]=0\)</span></td>
+</tr>
+<tr class="odd">
+<td>Homocedasticidad y errores no correlacionados</td>
+<td align="center">1.4</td>
+<td align="center">MLR.5</td>
+<td align="center">A4</td>
+</tr>
+<tr class="even">
+<td>Cómo se generan los regresores</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">A5</td>
+</tr>
+<tr class="odd">
+<td>Normalidad</td>
+<td align="center">1.5</td>
+<td align="center">MLR.6</td>
+<td align="center">A6</td>
+</tr>
+</tbody>
+</table>
+<p>Wooldridge escribe la exogeneidad para cada persona y por eso agrega el muestreo aleatorio; Hayashi y Greene la escriben para toda la matriz <span class="math inline">\(X\)</span>.</p>
 </div>
 <div id="mco-es-insesgado.-qué-supuestos-usa-la-demostración" class="section level2 unnumbered hasAnchor">
 <h2>MCO es insesgado. Qué supuestos usa la demostración<a href="#mco-es-insesgado.-qu%C3%A9-supuestos-usa-la-demostraci%C3%B3n" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -200,7 +262,51 @@ E[\hat\beta\mid X]=\beta+(X&#39;X)^{-1}X&#39;\,\underbrace{E[u\mid X]}_{=0\ \tex
 <p><strong>Lo importante de la demostración.</strong> El insesgamiento usa 1.1, 1.2 y 1.3. <strong>No usa 1.4 ni 1.5.</strong> Por eso un error heterocedástico no sesga los coeficientes. Todo el peso lo carga 1.2. Si 1.2 falla, se pierde la garantía de insesgamiento; en las cinco formas de fallar que vemos abajo, además, el sesgo no desaparece con más datos.</p>
 </div>
 <p><strong>Insesgado no es «acierta».</strong> <span class="math inline">\(E[\hat\beta]=\beta\)</span> dice que, si sacáramos muchas muestras, los <span class="math inline">\(\hat\beta\)</span> se repartirían alrededor de <span class="math inline">\(\beta\)</span>. En una muestra concreta <span class="math inline">\(\hat\beta\)</span> puede caer lejos. Cuánto se dispersan los <span class="math inline">\(\hat\beta\)</span> entre muestras es la desviación estándar del estimador; su estimación es el <strong>error estándar</strong>.</p>
-<p><strong>Para qué sirven 1.4 y 1.5.</strong> Con 1.1 a 1.4, MCO es el estimador lineal insesgado de menor varianza (teorema de Gauss–Markov) y la <strong>fórmula clásica</strong> del error estándar, <span class="math inline">\(\hat\sigma^2(X&#39;X)^{-1}\)</span>, es correcta. Si 1.4 falla, el error estándar sigue existiendo, pero hay que calcularlo con otra fórmula. Con 1.5, las pruebas <span class="math inline">\(t\)</span> y <span class="math inline">\(F\)</span> son exactas aun con muestras pequeñas; con muestras grandes y momentos finitos, el teorema central del límite permite usarlas de forma aproximada sin 1.5. Los errores estándar son la sesión 5.</p>
+</div>
+<div id="la-varianza-de-hatbeta-y-el-teorema-de-gaussmarkov" class="section level2 unnumbered hasAnchor">
+<h2>La varianza de <span class="math inline">\(\hat\beta\)</span> y el teorema de Gauss–Markov<a href="supuestos.html#la-varianza-de-hatbeta-y-el-teorema-de-gaussmarkov" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>El insesgamiento dice dónde está centrado <span class="math inline">\(\hat\beta\)</span>. Ahora, cuánto se dispersa. Partimos otra vez de <span class="math inline">\(\hat\beta-\beta=(X&#39;X)^{-1}X&#39;u\)</span>. La varianza condicional es</p>
+<p><span class="math display">\[
+\operatorname{Var}(\hat\beta\mid X)=E\big[(\hat\beta-\beta)(\hat\beta-\beta)&#39;\mid X\big]
+=(X&#39;X)^{-1}X&#39;\,\underbrace{E[uu&#39;\mid X]}_{=\sigma^2I_n\ \text{por 1.4}}\,X(X&#39;X)^{-1}
+=\sigma^2(X&#39;X)^{-1}X&#39;X(X&#39;X)^{-1}
+=\boxed{\sigma^2(X&#39;X)^{-1}}
+\]</span></p>
+<p>Con un solo regresor, el elemento de la pendiente es</p>
+<p><span class="math display">\[
+\operatorname{Var}(\hat\beta_1\mid X)=\frac{\sigma^2}{\sum_i(x_i-\bar x)^2}.
+\]</span></p>
+<p>Se estima con más precisión cuando hay poco ruido (<span class="math inline">\(\sigma^2\)</span> pequeño), muchos datos y mucha variación en <span class="math inline">\(x\)</span>. Con varios regresores cuenta solo la variación de <span class="math inline">\(x_1\)</span> que los demás no explican, la partición de la sesión 3.</p>
+<div class="boxkey">
+<p><strong>Teorema de Gauss–Markov.</strong> Con 1.1 a 1.4, MCO es <strong>MELI</strong> (en inglés, BLUE): el <strong>m</strong>ejor <strong>e</strong>stimador <strong>l</strong>ineal <strong>i</strong>nsesgado. Entre todos los estimadores que son lineales en <span class="math inline">\(y\)</span> e insesgados, ninguno tiene una varianza menor que <span class="math inline">\(\sigma^2(X&#39;X)^{-1}\)</span>.</p>
+</div>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Resultado</th>
+<th>Supuestos que usa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Insesgado, <span class="math inline">\(E[\hat\beta\mid X]=\beta\)</span></td>
+<td>1.1, 1.2, 1.3</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\operatorname{Var}(\hat\beta\mid X)=\sigma^2(X&#39;X)^{-1}\)</span> y MELI</td>
+<td>1.1 a 1.4</td>
+</tr>
+<tr class="odd">
+<td>Pruebas <span class="math inline">\(t\)</span> y <span class="math inline">\(F\)</span> exactas con muestras pequeñas</td>
+<td>1.1 a 1.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Si falla 1.4</strong>, los coeficientes siguen insesgados, pero MCO deja de ser MELI y la fórmula <span class="math inline">\(\sigma^2(X&#39;X)^{-1}\)</span> deja de ser la varianza: la verdadera es otra, y hay que estimarla con otra fórmula. <strong>Sin 1.5</strong>, con muestras grandes y momentos finitos, el teorema central del límite permite usar <span class="math inline">\(t\)</span> y <span class="math inline">\(F\)</span> de forma aproximada. En la sesión 5 estimamos <span class="math inline">\(\sigma^2\)</span>, calculamos el error estándar a mano y vemos las fórmulas robusta y agrupada.</p>
 <div id="lo-que-dicen-y-lo-que-no-dicen-los-residuos" class="section level3 unnumbered hasAnchor">
 <h3>Lo que dicen y lo que no dicen los residuos<a href="supuestos.html#lo-que-dicen-y-lo-que-no-dicen-los-residuos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>1.2 es un supuesto sobre <span class="math inline">\(u\)</span>, el error, que no observamos. Lo que observamos son los residuos <span class="math inline">\(\hat u\)</span>. En las sesiones 1 y 3 vimos que MCO elige <span class="math inline">\(\hat\beta\)</span> para que</p>
@@ -379,7 +485,8 @@ addEventListener("message", e => {
 <h2>Lo esencial<a href="supuestos.html#lo-esencial-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div class="boxsuccess">
 <ul>
-<li>Cinco supuestos (Hayashi). El insesgamiento, <span class="math inline">\(E[\hat\beta\mid X]=\beta\)</span>, usa solo 1.1, 1.2 y 1.3. 1.4 justifica la fórmula clásica del error estándar y Gauss–Markov; 1.5, las pruebas exactas con muestras pequeñas. El muestreo aleatorio no hace falta.</li>
+<li>Cinco supuestos, con la numeración de Hayashi; otros libros los nombran distinto. El insesgamiento, <span class="math inline">\(E[\hat\beta\mid X]=\beta\)</span>, usa solo 1.1, 1.2 y 1.3.</li>
+<li>Con 1.4 además, <span class="math inline">\(\operatorname{Var}(\hat\beta\mid X)=\sigma^2(X&#39;X)^{-1}\)</span> y MCO es MELI (BLUE): el mejor estimador lineal insesgado. 1.5 da pruebas exactas con muestras pequeñas.</li>
 <li>Insesgado quiere decir que acierta en promedio sobre muchas muestras, no en cada una.</li>
 <li>La exogeneidad falla de cinco formas: variable omitida, causalidad en las dos direcciones, error de medición en <span class="math inline">\(x\)</span>, selección de la muestra y malos controles (que además cambian la pregunta).</li>
 <li>El error de medición clásico en <span class="math inline">\(x\)</span> atenúa: <span class="math inline">\(\tilde\beta_1\xrightarrow{p}\beta_1\,\sigma_x^2/(\sigma_x^2+\sigma_e^2)\)</span>. Un error que se suma a <span class="math inline">\(y\)</span> no sesga; solo resta precisión.</li>
@@ -388,7 +495,7 @@ addEventListener("message", e => {
 </ul>
 </div>
 <div class="boxnote">
-<p><strong>Para la sesión 5.</strong> Si 1.2 se cumple, <span class="math inline">\(\hat\beta\)</span> está bien centrado. ¿Pero cuánto varía de una muestra a otra? Eso es el error estándar, y su fórmula clásica depende de 1.4.</p>
+<p><strong>Para la sesión 5.</strong> Ya sabemos que <span class="math inline">\(\operatorname{Var}(\hat\beta\mid X)=\sigma^2(X&#39;X)^{-1}\)</span>, pero <span class="math inline">\(\sigma^2\)</span> no se conoce. ¿Cómo se estima, cómo se calcula el error estándar a mano y qué fórmula se usa cuando falla 1.4?</p>
 </div>
 
 </div>

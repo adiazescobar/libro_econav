@@ -2,7 +2,7 @@
 
 ## Objetivos y lecturas {-}
 
-Al terminar esta clase usted enumera los cinco supuestos del modelo lineal, demuestra con matrices que MCO es insesgado y señala qué supuestos usa esa demostración. Para cada supuesto que falla, distingue si el resultado es un coeficiente sesgado, errores estándar clásicos equivocados o un modelo que no se puede estimar, y separa esas fallas de una pregunta distinta: sobre qué población concluye el estudio. Reconoce las cinco formas en que falla la exogeneidad y sabe por qué la correlación entre residuos y regresores no sirve para detectarlas.
+Al terminar esta clase usted enumera los cinco supuestos del modelo lineal, demuestra con matrices que MCO es insesgado, deriva su varianza \(\sigma^2(X'X)^{-1}\) y sabe qué supuestos hacen falta para que MCO sea el mejor estimador lineal insesgado. Para cada supuesto que falla, distingue si el resultado es un coeficiente sesgado, errores estándar clásicos equivocados o un modelo que no se puede estimar, y separa esas fallas de una pregunta distinta: sobre qué población concluye el estudio. Reconoce las cinco formas en que falla la exogeneidad y sabe por qué la correlación entre residuos y regresores no sirve para detectarlas.
 
 ::: {.boxinfo}
 **Lecturas**
@@ -34,7 +34,19 @@ Usamos los supuestos de Hayashi (capítulo 1), que se enuncian para la matriz \(
 - **1.5 Normalidad.** \(u\mid X\sim N(0,\sigma^2I_n)\).
 :::
 
-**¿Y el muestreo aleatorio?** No es un supuesto. La demostración de abajo no lo usa en ningún paso. Si además las observaciones son independientes e idénticamente distribuidas, la exogeneidad estricta se reduce a \(E[u_i\mid x_i]=0\) para cada persona, el supuesto de la sesión 1.
+**Cada libro los nombra distinto.** Los supuestos de este curso vienen de Hayashi. Otros textos los numeran y agrupan de otra forma; lo que importa es qué dice cada uno.
+
+| Contenido | Hayashi | Wooldridge | Greene |
+|---|:-:|:-:|:-:|
+| Lineal en los parámetros | 1.1 | MLR.1 | A1 |
+| Muestreo aleatorio | — | MLR.2 | — |
+| Sin multicolinealidad perfecta | 1.3 | MLR.3 | A2 (rango completo) |
+| El error no se mueve con los regresores | 1.2, \(E[u\mid X]=0\) | MLR.4, \(E[u\mid x_1,\dots,x_k]=0\) | A3, \(E[u\mid X]=0\) |
+| Homocedasticidad y errores no correlacionados | 1.4 | MLR.5 | A4 |
+| Cómo se generan los regresores | — | — | A5 |
+| Normalidad | 1.5 | MLR.6 | A6 |
+
+Wooldridge escribe la exogeneidad para cada persona y por eso agrega el muestreo aleatorio; Hayashi y Greene la escriben para toda la matriz \(X\).
 
 ## MCO es insesgado. Qué supuestos usa la demostración {-}
 
@@ -58,7 +70,36 @@ Como esto vale para cualquier \(X\), la ley de esperanzas iteradas da el resulta
 
 **Insesgado no es «acierta».** \(E[\hat\beta]=\beta\) dice que, si sacáramos muchas muestras, los \(\hat\beta\) se repartirían alrededor de \(\beta\). En una muestra concreta \(\hat\beta\) puede caer lejos. Cuánto se dispersan los \(\hat\beta\) entre muestras es la desviación estándar del estimador; su estimación es el **error estándar**.
 
-**Para qué sirven 1.4 y 1.5.** Con 1.1 a 1.4, MCO es el estimador lineal insesgado de menor varianza (teorema de Gauss–Markov) y la **fórmula clásica** del error estándar, \(\hat\sigma^2(X'X)^{-1}\), es correcta. Si 1.4 falla, el error estándar sigue existiendo, pero hay que calcularlo con otra fórmula. Con 1.5, las pruebas \(t\) y \(F\) son exactas aun con muestras pequeñas; con muestras grandes y momentos finitos, el teorema central del límite permite usarlas de forma aproximada sin 1.5. Los errores estándar son la sesión 5.
+## La varianza de \(\hat\beta\) y el teorema de Gauss–Markov {-}
+
+El insesgamiento dice dónde está centrado \(\hat\beta\). Ahora, cuánto se dispersa. Partimos otra vez de \(\hat\beta-\beta=(X'X)^{-1}X'u\). La varianza condicional es
+
+\[
+\operatorname{Var}(\hat\beta\mid X)=E\big[(\hat\beta-\beta)(\hat\beta-\beta)'\mid X\big]
+=(X'X)^{-1}X'\,\underbrace{E[uu'\mid X]}_{=\sigma^2I_n\ \text{por 1.4}}\,X(X'X)^{-1}
+=\sigma^2(X'X)^{-1}X'X(X'X)^{-1}
+=\boxed{\sigma^2(X'X)^{-1}}
+\]
+
+Con un solo regresor, el elemento de la pendiente es
+
+\[
+\operatorname{Var}(\hat\beta_1\mid X)=\frac{\sigma^2}{\sum_i(x_i-\bar x)^2}.
+\]
+
+Se estima con más precisión cuando hay poco ruido (\(\sigma^2\) pequeño), muchos datos y mucha variación en \(x\). Con varios regresores cuenta solo la variación de \(x_1\) que los demás no explican, la partición de la sesión 3.
+
+::: {.boxkey}
+**Teorema de Gauss–Markov.** Con 1.1 a 1.4, MCO es **MELI** (en inglés, BLUE): el **m**ejor **e**stimador **l**ineal **i**nsesgado. Entre todos los estimadores que son lineales en \(y\) e insesgados, ninguno tiene una varianza menor que \(\sigma^2(X'X)^{-1}\).
+:::
+
+| Resultado | Supuestos que usa |
+|---|---|
+| Insesgado, \(E[\hat\beta\mid X]=\beta\) | 1.1, 1.2, 1.3 |
+| \(\operatorname{Var}(\hat\beta\mid X)=\sigma^2(X'X)^{-1}\) y MELI | 1.1 a 1.4 |
+| Pruebas \(t\) y \(F\) exactas con muestras pequeñas | 1.1 a 1.5 |
+
+**Si falla 1.4**, los coeficientes siguen insesgados, pero MCO deja de ser MELI y la fórmula \(\sigma^2(X'X)^{-1}\) deja de ser la varianza: la verdadera es otra, y hay que estimarla con otra fórmula. **Sin 1.5**, con muestras grandes y momentos finitos, el teorema central del límite permite usar \(t\) y \(F\) de forma aproximada. En la sesión 5 estimamos \(\sigma^2\), calculamos el error estándar a mano y vemos las fórmulas robusta y agrupada.
 
 ### Lo que dicen y lo que no dicen los residuos {-}
 
@@ -219,7 +260,8 @@ Los supuestos y la predicción de la atenuación se ingresan en la app de clase.
 ## Lo esencial {-}
 
 ::: {.boxsuccess}
-- Cinco supuestos (Hayashi). El insesgamiento, \(E[\hat\beta\mid X]=\beta\), usa solo 1.1, 1.2 y 1.3. 1.4 justifica la fórmula clásica del error estándar y Gauss–Markov; 1.5, las pruebas exactas con muestras pequeñas. El muestreo aleatorio no hace falta.
+- Cinco supuestos, con la numeración de Hayashi; otros libros los nombran distinto. El insesgamiento, \(E[\hat\beta\mid X]=\beta\), usa solo 1.1, 1.2 y 1.3.
+- Con 1.4 además, \(\operatorname{Var}(\hat\beta\mid X)=\sigma^2(X'X)^{-1}\) y MCO es MELI (BLUE): el mejor estimador lineal insesgado. 1.5 da pruebas exactas con muestras pequeñas.
 - Insesgado quiere decir que acierta en promedio sobre muchas muestras, no en cada una.
 - La exogeneidad falla de cinco formas: variable omitida, causalidad en las dos direcciones, error de medición en \(x\), selección de la muestra y malos controles (que además cambian la pregunta).
 - El error de medición clásico en \(x\) atenúa: \(\tilde\beta_1\xrightarrow{p}\beta_1\,\sigma_x^2/(\sigma_x^2+\sigma_e^2)\). Un error que se suma a \(y\) no sesga; solo resta precisión.
@@ -228,5 +270,5 @@ Los supuestos y la predicción de la atenuación se ingresan en la app de clase.
 :::
 
 ::: {.boxnote}
-**Para la sesión 5.** Si 1.2 se cumple, \(\hat\beta\) está bien centrado. ¿Pero cuánto varía de una muestra a otra? Eso es el error estándar, y su fórmula clásica depende de 1.4.
+**Para la sesión 5.** Ya sabemos que \(\operatorname{Var}(\hat\beta\mid X)=\sigma^2(X'X)^{-1}\), pero \(\sigma^2\) no se conoce. ¿Cómo se estima, cómo se calcula el error estándar a mano y qué fórmula se usa cuando falla 1.4?
 :::
