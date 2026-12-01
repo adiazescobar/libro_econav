@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Sesión 5 Errores estándar: clásicos, robustos y agrupados | Econometría Avanzada</title>
+  <meta name="description" content="Sesión 5 Errores estándar: clásicos, robustos y agrupados | Econometría Avanzada" />
+  <meta name="generator" content="bookdown 0.44 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Sesión 5 Errores estándar: clásicos, robustos y agrupados | Econometría Avanzada" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sesión 5 Errores estándar: clásicos, robustos y agrupados | Econometría Avanzada" />
+  
+  
+  
+
+<meta name="author" content="Ana María Díaz" />
+
+
+<meta name="date" content="2026-12-01" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="supuestos.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="marca-libro"><a href="./"><span class="t">Econometría Avanzada</span><span class="s">Pontificia Universidad Javeriana</span></a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-usar-este-libro"><i class="fa fa-check"></i>Cómo usar este libro</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html"><i class="fa fa-check"></i>Prueba de entrada</a>
+<ul>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#antes-de-comenzar"><i class="fa fa-check"></i>Antes de comenzar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#puntaje-autom%C3%A1tico"><i class="fa fa-check"></i>Puntaje (automático)</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#recursos-para-repasar"><i class="fa fa-check"></i>Recursos para Repasar</a></li>
+</ul></li>
+<li class="part"><span><b>I Fundamentos</b></span></li>
+<li class="chapter" data-level="1" data-path="mco-simple.html"><a href="mco-simple.html"><i class="fa fa-check"></i><b>1</b> La regresión simple y cómo se encuentra MCO</a>
+<ul>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#objetivos-y-lecturas"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#la-pregunta-y-el-modelo"><i class="fa fa-check"></i>La pregunta y el modelo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-se-encuentra-la-recta.-m%C3%ADnimos-cuadrados"><i class="fa fa-check"></i>Cómo se encuentra la recta. Mínimos cuadrados</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#a-mano-con-cinco-personas"><i class="fa fa-check"></i>A mano con cinco personas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cu%C3%A1nto-explica-la-recta.-el-r2"><i class="fa fa-check"></i>Cuánto explica la recta. El <span class="math inline">\(R^2\)</span></a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#leer-la-salida-de-stata"><i class="fa fa-check"></i>Leer la salida de Stata</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#ejercicio-en-clase"><i class="fa fa-check"></i>Ejercicio en clase</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#lo-esencial"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="formas-funcionales.html"><a href="formas-funcionales.html"><i class="fa fa-check"></i><b>2</b> Leer cada forma de regresión</a>
+<ul>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#objetivos-y-lecturas-1"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-m%C3%A9todo-de-todo-el-cap%C3%ADtulo"><i class="fa fa-check"></i>El método de todo el capítulo</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#una-variable-dummy"><i class="fa fa-check"></i>1. Una variable dummy</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#resultado-binario.-el-modelo-de-probabilidad-lineal"><i class="fa fa-check"></i>2. Resultado binario. El modelo de probabilidad lineal</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#una-variable-con-varias-categor%C3%ADas"><i class="fa fa-check"></i>3. Una variable con varias categorías</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#logaritmos"><i class="fa fa-check"></i>4. Logaritmos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-t%C3%A9rmino-cuadr%C3%A1tico"><i class="fa fa-check"></i>5. Un término cuadrático</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#interacciones"><i class="fa fa-check"></i>6. Interacciones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#resumen-qu%C3%A9-es-beta-en-cada-forma"><i class="fa fa-check"></i>Resumen: qué es <span class="math inline">\(\beta\)</span> en cada forma</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#ejercicios-en-clase"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#lo-esencial-1"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="regresion-multiple.html"><a href="regresion-multiple.html"><i class="fa fa-check"></i><b>3</b> Regresión múltiple y sesgo por variable omitida</a>
+<ul>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#objetivos-y-lecturas-2"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#la-pregunta"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-f%C3%B3rmula-escrita-con-matrices"><i class="fa fa-check"></i>La misma fórmula, escrita con matrices</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#con-dos-regresores-misma-f%C3%B3rmula-una-columna-m%C3%A1s"><i class="fa fa-check"></i>Con dos regresores: misma fórmula, una columna más</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#el-sesgo-por-variable-omitida"><i class="fa fa-check"></i>El sesgo por variable omitida</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#ejercicios-en-clase-1"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#lo-esencial-2"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="supuestos.html"><a href="supuestos.html"><i class="fa fa-check"></i><b>4</b> Los supuestos de MCO y qué pasa cuando fallan</a>
+<ul>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#objetivos-y-lecturas-3"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-pregunta-1"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#los-cinco-supuestos"><i class="fa fa-check"></i>Los cinco supuestos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#mco-es-insesgado.-qu%C3%A9-supuestos-usa-la-demostraci%C3%B3n"><i class="fa fa-check"></i>MCO es insesgado. Qué supuestos usa la demostración</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-varianza-de-hatbeta-y-el-teorema-de-gaussmarkov"><i class="fa fa-check"></i>La varianza de <span class="math inline">\(\hat\beta\)</span> y el teorema de Gauss–Markov</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-pasa-cuando-falla-cada-supuesto"><i class="fa fa-check"></i>Qué pasa cuando falla cada supuesto</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#las-cuatro-formas-en-que-falla-la-exogeneidad"><i class="fa fa-check"></i>Las cuatro formas en que falla la exogeneidad</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#ejercicios-en-clase-2"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#lo-esencial-3"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="errores-estandar.html"><a href="errores-estandar.html"><i class="fa fa-check"></i><b>5</b> Errores estándar: clásicos, robustos y agrupados</a>
+<ul>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#objetivos-y-lecturas-4"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#la-pregunta-2"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#error-est%C3%A1ndar-no-es-desviaci%C3%B3n-est%C3%A1ndar"><i class="fa fa-check"></i>Error estándar no es desviación estándar</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#estimar-sigma2"><i class="fa fa-check"></i>Estimar <span class="math inline">\(\sigma^2\)</span></a></li>
+<li class="chapter" data-level="" data-path=""><a href="#del-error-est%C3%A1ndar-al-t-al-valor-p-y-al-intervalo"><i class="fa fa-check"></i>Del error estándar al <span class="math inline">\(t\)</span>, al valor <span class="math inline">\(p\)</span> y al intervalo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cuando-falla-1.4-el-s%C3%A1ndwich"><i class="fa fa-check"></i>Cuando falla 1.4: el sándwich</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-simulaci%C3%B3n-40-barrios"><i class="fa fa-check"></i>La simulación: 40 barrios</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-error-est%C3%A1ndar-usar"><i class="fa fa-check"></i>Qué error estándar usar</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#ejercicios-en-clase-3"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#lo-esencial-4"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="divider"></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Econometría Avanzada</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="errores-estandar" class="section level1 hasAnchor" number="5">
+<h1><span class="header-section-number">Sesión 5</span> Errores estándar: clásicos, robustos y agrupados<a href="errores-estandar.html#errores-estandar" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="objetivos-y-lecturas-4" class="section level2 unnumbered hasAnchor">
+<h2>Objetivos y lecturas<a href="errores-estandar.html#objetivos-y-lecturas-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Al terminar esta clase usted parte de <span class="math inline">\(\operatorname{Var}(\hat\beta\mid X)=\sigma^2(X&#39;X)^{-1}\)</span> (sesión 4), estima <span class="math inline">\(\sigma^2\)</span> y demuestra por qué se divide por <span class="math inline">\(n-K\)</span>, calcula a mano el error estándar clásico, el estadístico <span class="math inline">\(t\)</span> y el intervalo de confianza, y lee esas columnas en una salida de Stata. Explica qué cambia en el error estándar robusto y en el agrupado, cuándo hace falta cada uno y por qué el coeficiente no cambia entre ellos. Interpreta un valor <span class="math inline">\(p\)</span> y un resultado «no significativo» sin los dos errores más comunes de los informes.</p>
+<div class="boxinfo">
+<p><strong>Lecturas</strong></p>
+<ul>
+<li>Hayashi, <em>Econometrics</em>, capítulo 1 (secciones 1.3 y 1.4) y capítulo 2 (sección 2.5, la varianza robusta).</li>
+<li>Wooldridge, <em>Introducción a la econometría</em>, capítulo 4 (inferencia) y capítulo 8 (sección 8.2, errores estándar robustos).</li>
+<li>Cameron y Miller (2015), «A Practitioner’s Guide to Cluster-Robust Inference», <em>Journal of Human Resources</em> 50(2): secciones I a III.</li>
+<li><a href="https://mixtape-1ed.netlify.app/02-probability_and_regression">Cunningham — capítulo 2: Probability and Regression Review</a>, secciones 2.26 y 2.27 (errores estándar robustos y agrupados).</li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Reproducir este capítulo.</strong> Base del curso (<a href="dofile/F1_leer_regresion/F1_inscritos.csv">CSV</a>) y una base simulada de 40 barrios (<a href="dofile/F5_errores_estandar/F5_barrios.csv">CSV</a>); código en <a href="dofile/F5_errores_estandar/F5_datos_y_salidas.do">Stata</a>, <a href="dofile/F5_errores_estandar/F5_errores_estandar.R">R</a> o <a href="dofile/F5_errores_estandar/F5_errores_estandar.py">Python</a>. R y Python calculan las tres fórmulas a mano y dan los mismos errores estándar que Stata. Es opcional: en clase no se usa computador.</p>
+</div>
+</div>
+<div id="la-pregunta-2" class="section level2 unnumbered hasAnchor">
+<h2>La pregunta<a href="errores-estandar.html#la-pregunta-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>En la sesión 4 vimos que, con los supuestos 1.1 a 1.4, <span class="math inline">\(\operatorname{Var}(\hat\beta\mid X)=\sigma^2(X&#39;X)^{-1}\)</span>. Esa es la varianza verdadera, y no la conocemos, porque no conocemos <span class="math inline">\(\sigma^2\)</span>. Hoy la estimamos, la convertimos en un error estándar, un <span class="math inline">\(t\)</span> y un intervalo, y vemos qué hacer cuando 1.4 falla: cuando la varianza del error cambia entre personas o cuando los errores de personas del mismo grupo se mueven juntos. Las tres columnas de error estándar que aparecen en un informe (clásica, robusta, agrupada) salen de la misma fórmula, con un cambio en una sola pieza.</p>
+</div>
+<div id="error-estándar-no-es-desviación-estándar" class="section level2 unnumbered hasAnchor">
+<h2>Error estándar no es desviación estándar<a href="#error-est%C3%A1ndar-no-es-desviaci%C3%B3n-est%C3%A1ndar" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Si sacáramos otra muestra de la misma población, <span class="math inline">\(\hat\beta_1\)</span> saldría distinto. La desviación estándar de <span class="math inline">\(\hat\beta_1\)</span> entre todas esas muestras posibles mide cuánto varía el estimador; su estimación con los datos de una muestra es el <strong>error estándar</strong>, <span class="math inline">\(EE(\hat\beta_1)\)</span>. No es la distancia entre una estimación concreta y <span class="math inline">\(\beta_1\)</span>, que nunca conocemos.</p>
+<div class="boxwarning">
+<p><strong>Dos cosas distintas.</strong> La desviación estándar de <span class="math inline">\(y\)</span> describe qué tan distintas son las personas. El error estándar describe qué tan precisa es una estimación. Para un promedio, <span class="math inline">\(EE(\bar y)=DE(y)/\sqrt n\)</span>: con más datos las personas no se parecen más, pero el promedio sí se estima mejor.</p>
+</div>
+</div>
+<div id="estimar-sigma2" class="section level2 unnumbered hasAnchor">
+<h2>Estimar <span class="math inline">\(\sigma^2\)</span><a href="errores-estandar.html#estimar-sigma2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span class="math inline">\(\sigma^2\)</span> es la varianza de <span class="math inline">\(u\)</span>, que no observamos. Usamos los residuos:</p>
+<p><span class="math display">\[
+s^2=\frac{\hat u&#39;\hat u}{n-K}=\frac{\sum_i\hat u_i^2}{n-K},
+\]</span></p>
+<p>donde <span class="math inline">\(K\)</span> es el número de columnas de <span class="math inline">\(X\)</span> (en la regresión simple, <span class="math inline">\(K=2\)</span>: la constante y <span class="math inline">\(x\)</span>). ¿Por qué <span class="math inline">\(n-K\)</span> y no <span class="math inline">\(n\)</span>? Porque los residuos no son <span class="math inline">\(n\)</span> números libres: MCO los obliga a cumplir <span class="math inline">\(X&#39;\hat u=0\)</span>, que son <span class="math inline">\(K\)</span> ecuaciones. Dividir por <span class="math inline">\(n\)</span> subestimaría <span class="math inline">\(\sigma^2\)</span> en promedio. La demostración usa una matriz nueva.</p>
+<p><strong>La matriz que produce los residuos.</strong> Con <span class="math inline">\(\hat\beta=(X&#39;X)^{-1}X&#39;y\)</span>,</p>
+<p><span class="math display">\[
+\hat u=y-X\hat\beta=\big[I_n-X(X&#39;X)^{-1}X&#39;\big]\,y\equiv M y .
+\]</span></p>
+<p><span class="math inline">\(M\)</span> es simétrica (<span class="math inline">\(M&#39;=M\)</span>) e idempotente (<span class="math inline">\(MM=M\)</span>), y <span class="math inline">\(MX=0\)</span>: aplicada a cualquier columna de <span class="math inline">\(X\)</span>, da cero. Por eso, reemplazando <span class="math inline">\(y=X\beta+u\)</span> (1.1),</p>
+<p><span class="math display">\[
+\hat u=M(X\beta+u)=\underbrace{MX}_{0}\beta+Mu=Mu
+\qquad\Longrightarrow\qquad
+\hat u&#39;\hat u=u&#39;M&#39;Mu=u&#39;Mu .
+\]</span></p>
+<p><strong>El valor esperado.</strong> <span class="math inline">\(u&#39;Mu\)</span> es un número, así que es igual a su traza, y la traza permite rotar el orden de los factores:</p>
+<p><span class="math display">\[
+\begin{aligned}
+E[\hat u&#39;\hat u\mid X]&amp;=E\big[\operatorname{tr}(u&#39;Mu)\mid X\big]=E\big[\operatorname{tr}(M\,uu&#39;)\mid X\big]\\
+&amp;=\operatorname{tr}\big(M\,E[uu&#39;\mid X]\big)=\operatorname{tr}(M\,\sigma^2I_n)\quad\text{por 1.4}\\
+&amp;=\sigma^2\operatorname{tr}(M)=\sigma^2(n-K).
+\end{aligned}
+\]</span></p>
+<p>La última igualdad sale de <span class="math inline">\(\operatorname{tr}(M)=\operatorname{tr}(I_n)-\operatorname{tr}\big((X&#39;X)^{-1}X&#39;X\big)=n-\operatorname{tr}(I_K)=n-K\)</span>. Entonces <span class="math inline">\(E[s^2\mid X]=\sigma^2\)</span>.</p>
+<div class="boxkey">
+<p><strong><span class="math inline">\(s^2\)</span> es insesgado para <span class="math inline">\(\sigma^2\)</span></strong> con 1.1 a 1.4 (1.3 hace falta para que exista <span class="math inline">\((X&#39;X)^{-1}\)</span>). El estimador de la varianza de <span class="math inline">\(\hat\beta\)</span> es</p>
+<p><span class="math display">\[
+\widehat{\operatorname{Var}}(\hat\beta\mid X)=s^2(X&#39;X)^{-1},
+\]</span></p>
+<p>y el <strong>error estándar clásico</strong> de <span class="math inline">\(\hat\beta_k\)</span> es la raíz del elemento <span class="math inline">\(k\)</span> de su diagonal. En la regresión simple,</p>
+<p><span class="math display">\[
+EE(\hat\beta_1)=\sqrt{\frac{s^2}{\sum_i(x_i-\bar x)^2}} .
+\]</span></p>
+</div>
+<p>En la regresión simple el elemento de la pendiente en <span class="math inline">\((X&#39;X)^{-1}\)</span> es, con la inversa de <span class="math inline">\(2\times2\)</span> de la sesión 3, <span class="math inline">\(n/\big(n\sum x_i^2-(\sum x_i)^2\big)=1/\sum(x_i-\bar x)^2\)</span>. Con varios regresores, el elemento <span class="math inline">\(k\)</span> es <span class="math inline">\(1/\big[\sum_i(x_{ki}-\bar x_k)^2(1-R_k^2)\big]\)</span>, donde <span class="math inline">\(R_k^2\)</span> es el de regresar <span class="math inline">\(x_k\)</span> contra los demás regresores: cuenta solo la variación de <span class="math inline">\(x_k\)</span> que los otros no explican, la partición de la sesión 3. Si los otros regresores explican casi todo <span class="math inline">\(x_k\)</span>, el error estándar crece.</p>
+<div id="a-mano-con-las-cinco-personas-de-la-sesión-1" class="section level3 unnumbered hasAnchor">
+<h3>A mano con las cinco personas de la sesión 1<a href="#a-mano-con-las-cinco-personas-de-la-sesi%C3%B3n-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>En la sesión 1, <span class="math inline">\(\hat\beta_1=-2{,}3\)</span>, la suma de residuos al cuadrado fue <span class="math inline">\(36{,}4\)</span> y <span class="math inline">\(\sum(x_i-\bar x)^2=40\)</span>.</p>
+<p><span class="math display">\[
+s^2=\frac{36{,}4}{5-2}=12{,}13,
+\qquad
+EE(\hat\beta_1)=\sqrt{\frac{12{,}13}{40}}=\sqrt{0{,}303}\approx0{,}55 .
+\]</span></p>
+</div>
+</div>
+<div id="del-error-estándar-al-t-al-valor-p-y-al-intervalo" class="section level2 unnumbered hasAnchor">
+<h2>Del error estándar al <span class="math inline">\(t\)</span>, al valor <span class="math inline">\(p\)</span> y al intervalo<a href="#del-error-est%C3%A1ndar-al-t-al-valor-p-y-al-intervalo" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Para probar la hipótesis <span class="math inline">\(H_0:\beta_k=\bar\beta_k\)</span> (casi siempre <span class="math inline">\(\bar\beta_k=0\)</span>),</p>
+<p><span class="math display">\[
+t_k=\frac{\hat\beta_k-\bar\beta_k}{EE(\hat\beta_k)} .
+\]</span></p>
+<p><strong>Con 1.1 a 1.5</strong>, si <span class="math inline">\(H_0\)</span> es cierta, <span class="math inline">\(t_k\)</span> sigue una distribución <span class="math inline">\(t\)</span> de Student con <span class="math inline">\(n-K\)</span> grados de libertad, exactamente, para cualquier tamaño de muestra (Hayashi, sección 1.4). Sale <span class="math inline">\(t\)</span> y no normal porque en el denominador está <span class="math inline">\(s^2\)</span>, que también se estima. <strong>Sin 1.5</strong>, con muestras grandes y bajo condiciones adicionales, <span class="math inline">\(t_k\)</span> es aproximadamente normal estándar. Con <span class="math inline">\(n-K\)</span> grande las dos distribuciones casi coinciden y el valor crítico al 5% es cercano a 1,96.</p>
+<ul>
+<li><strong>Rechazo al 5%</strong> si <span class="math inline">\(|t_k|\)</span> supera el valor crítico <span class="math inline">\(c\)</span>: 1,96 con muestras grandes; con <span class="math inline">\(n-K=3\)</span>, <span class="math inline">\(c=3{,}18\)</span>.</li>
+<li><strong>Intervalo de confianza al 95%:</strong> <span class="math inline">\(\hat\beta_k\pm c\cdot EE(\hat\beta_k)\)</span>. Rechazar <span class="math inline">\(\beta_k=0\)</span> al 5% es lo mismo que el intervalo no contenga el cero.</li>
+<li><strong>Valor <span class="math inline">\(p\)</span>:</strong> la probabilidad de obtener un <span class="math inline">\(|t|\)</span> al menos tan grande como el observado <em>si <span class="math inline">\(H_0\)</span> fuera cierta</em>. No es la probabilidad de que <span class="math inline">\(H_0\)</span> sea cierta.</li>
+</ul>
+<p>Con las cinco personas, <span class="math inline">\(t=-2{,}3/0{,}55\approx-4{,}2\)</span>. Como <span class="math inline">\(|t|&gt;3{,}18\)</span>, se rechaza <span class="math inline">\(\beta_1=0\)</span> al 5%, pero ese <span class="math inline">\(3{,}18\)</span> solo es válido si se cree 1.5, la normalidad del error, que con cinco datos no se puede apoyar en el teorema central del límite.</p>
+<p><strong>Leer la salida.</strong> La salida de la sesión 1, ahora con todas sus columnas:</p>
+<pre><code>. reg horas meses
+------------------------------------------------------------------------------
+       horas | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.4695888   .1224054    -3.84   0.000    -.7099854   -.2291921
+       _cons |   21.66516   1.735554    12.48   0.000     18.25664    25.07369
+------------------------------------------------------------------------------</code></pre>
+<p><span class="math inline">\(t=-0{,}470/0{,}122=-3{,}84\)</span>. El valor crítico con <span class="math inline">\(598\)</span> grados de libertad es 1,96, y el intervalo es <span class="math inline">\(-0{,}470\pm1{,}96\times0{,}122=[-0{,}71;\,-0{,}23]\)</span>. Se rechaza que la asociación sea cero. <code>P&gt;|t|</code> es el valor <span class="math inline">\(p\)</span>: con 0,000 (redondeado), un <span class="math inline">\(t\)</span> tan lejos de cero sería muy raro si la pendiente verdadera fuera cero.</p>
+<div class="boxwarning">
+<p><strong>Dos errores que aparecen en los informes.</strong> «No significativo» no quiere decir «no hay efecto»: puede ser que no haya datos suficientes para distinguirlo de cero, y el intervalo dice qué tan grande podría ser. Y «significativo» no quiere decir «grande»: con muchos datos, un efecto minúsculo es significativo. Reporte siempre el intervalo, en las unidades de <span class="math inline">\(y\)</span>.</p>
+</div>
+</div>
+<div id="cuando-falla-1.4-el-sándwich" class="section level2 unnumbered hasAnchor">
+<h2>Cuando falla 1.4: el sándwich<a href="#cuando-falla-1.4-el-s%C3%A1ndwich" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>En la sesión 4 dejamos escrita la varianza sin usar 1.4:</p>
+<p><span class="math display">\[
+\operatorname{Var}(\hat\beta\mid X)=(X&#39;X)^{-1}\,X&#39;\,\Omega\,X\,(X&#39;X)^{-1},
+\qquad \Omega=E[uu&#39;\mid X].
+\]</span></p>
+<p>Se le dice <strong>sándwich</strong>: <span class="math inline">\((X&#39;X)^{-1}\)</span> es el pan, a cada lado, y <span class="math inline">\(X&#39;\Omega X\)</span> es el relleno. Con 1.4, <span class="math inline">\(\Omega=\sigma^2I_n\)</span>, el relleno es <span class="math inline">\(\sigma^2X&#39;X\)</span> y todo se simplifica a <span class="math inline">\(\sigma^2(X&#39;X)^{-1}\)</span>. Si 1.4 falla, el pan sigue igual y lo que hay que estimar es el relleno. <strong>El coeficiente <span class="math inline">\(\hat\beta=(X&#39;X)^{-1}X&#39;y\)</span> no cambia: solo cambia su error estándar.</strong></p>
+<div id="robusto-la-varianza-cambia-entre-personas" class="section level3 unnumbered hasAnchor">
+<h3>Robusto: la varianza cambia entre personas<a href="errores-estandar.html#robusto-la-varianza-cambia-entre-personas" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Si las observaciones son independientes pero la varianza del error es distinta para cada persona (heterocedasticidad, como en el MPL de la sesión 2), <span class="math inline">\(\Omega\)</span> es diagonal con <span class="math inline">\(\sigma_i^2\)</span> en la diagonal, y el relleno es <span class="math inline">\(X&#39;\Omega X=\sum_i\sigma_i^2\,x_ix_i&#39;\)</span>, donde <span class="math inline">\(x_i&#39;\)</span> es la fila <span class="math inline">\(i\)</span> de <span class="math inline">\(X\)</span>. White propuso reemplazar cada <span class="math inline">\(\sigma_i^2\)</span> por <span class="math inline">\(\hat u_i^2\)</span>:</p>
+<p><span class="math display">\[
+\widehat{\operatorname{Var}}_{rob}(\hat\beta\mid X)=(X&#39;X)^{-1}\Big(\sum_i\hat u_i^2\,x_ix_i&#39;\Big)(X&#39;X)^{-1}.
+\]</span></p>
+<p>Cada <span class="math inline">\(\hat u_i^2\)</span> es una estimación pésima de su <span class="math inline">\(\sigma_i^2\)</span>: es un solo número. Pero el relleno es un promedio de <span class="math inline">\(n\)</span> términos, y con muestras grandes ese promedio se acerca al relleno verdadero. Es un resultado para muestras grandes (Hayashi, sección 2.5); con pocos datos el robusto puede ser poco fiable. En la regresión simple, el elemento de la pendiente es</p>
+<p><span class="math display">\[
+\widehat{\operatorname{Var}}_{rob}(\hat\beta_1)=\frac{\sum_i(x_i-\bar x)^2\,\hat u_i^2}{\big[\sum_i(x_i-\bar x)^2\big]^2}.
+\]</span></p>
+<p>Pesa más a las personas lejos del promedio de <span class="math inline">\(x\)</span> que tienen residuos grandes. Esta es la versión <strong>HC0</strong>. Stata, con <code>reg y x, robust</code>, usa la <strong>HC1</strong>, que multiplica la varianza por <span class="math inline">\(n/(n-K)\)</span>. Con muestras grandes la diferencia es mínima. El robusto puede salir mayor o menor que el clásico.</p>
+<p><strong>Con las cinco personas</strong> (solo para practicar la fórmula: con cinco datos el robusto no es confiable),</p>
+<p><span class="math display">\[
+\begin{aligned}
+\textstyle\sum_i(x_i-\bar x)^2\hat u_i^2&amp;=16(1{,}44)+4(1{,}96)+0(4)+4(21{,}16)+16(7{,}84)=240{,}96\\
+EE_{HC0}&amp;=\sqrt{240{,}96/40^2}=\sqrt{0{,}1506}\approx0{,}39\\
+EE_{HC1}&amp;=0{,}39\times\sqrt{5/3}\approx0{,}50 .
+\end{aligned}
+\]</span></p>
+<p><strong>Con la base del curso.</strong> En el MPL de empleo contra meses, la varianza de <span class="math inline">\(u\)</span> depende de <span class="math inline">\(x\)</span> por construcción (sesión 2), y aun así los dos errores estándar casi coinciden:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Regresión</th>
+<th align="center"><span class="math inline">\(\hat\beta_1\)</span></th>
+<th align="center">EE clásico</th>
+<th align="center">EE robusto (HC1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>reg empleo meses</code></td>
+<td align="center">−0,01183</td>
+<td align="center">0,00293</td>
+<td align="center">0,00292</td>
+</tr>
+<tr class="even">
+<td><code>reg horas meses</code></td>
+<td align="center">−0,470</td>
+<td align="center">0,122</td>
+<td align="center">0,125</td>
+</tr>
+</tbody>
+</table>
+<p>Que la varianza no sea constante no garantiza una diferencia grande: el relleno solo cambia mucho cuando los residuos grandes se concentran en los valores extremos de <span class="math inline">\(x\)</span>. Como no se sabe de antemano, en datos de corte transversal se reporta el robusto por defecto.</p>
+</div>
+<div id="agrupado-los-errores-del-mismo-grupo-se-mueven-juntos" class="section level3 unnumbered hasAnchor">
+<h3>Agrupado: los errores del mismo grupo se mueven juntos<a href="errores-estandar.html#agrupado-los-errores-del-mismo-grupo-se-mueven-juntos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Ahora las personas del mismo barrio comparten choques: una fábrica que cierra, una buena temporada de cosecha. Sus errores están correlacionados, y <span class="math inline">\(\Omega\)</span> ya no es diagonal: tiene bloques, uno por barrio. El relleno se estima sumando primero dentro de cada grupo <span class="math inline">\(g\)</span> y elevando después al cuadrado:</p>
+<p><span class="math display">\[
+\widehat{\operatorname{Var}}_{agr}(\hat\beta\mid X)=(X&#39;X)^{-1}\Big(\sum_{g=1}^{G}X_g&#39;\hat u_g\,\hat u_g&#39;X_g\Big)(X&#39;X)^{-1},
+\]</span></p>
+<p>donde <span class="math inline">\(X_g\)</span> y <span class="math inline">\(\hat u_g\)</span> son las filas del grupo <span class="math inline">\(g\)</span>. En la regresión simple,</p>
+<p><span class="math display">\[
+\widehat{\operatorname{Var}}_{agr}(\hat\beta_1)=\frac{\sum_g\Big(\sum_{i\in g}(x_i-\bar x)\,\hat u_i\Big)^2}{\big[\sum_i(x_i-\bar x)^2\big]^2}.
+\]</span></p>
+<p>Si dentro de un barrio los productos <span class="math inline">\((x_i-\bar x)\hat u_i\)</span> tienden a tener el mismo signo, no se cancelan al sumar y la varianza crece. Stata, con <code>reg y x, cluster(barrio)</code>, multiplica por la corrección <span class="math inline">\(\frac{G}{G-1}\frac{n-1}{n-K}\)</span> y usa <span class="math inline">\(G-1\)</span> grados de libertad para el valor crítico. Lo que cuenta como «muestra grande» aquí es el número de grupos <span class="math inline">\(G\)</span>, no el de personas.</p>
+<p><strong>Cuánto crece: el efecto de diseño.</strong> Con grupos de <span class="math inline">\(m\)</span> personas, si <span class="math inline">\(\rho_u\)</span> es la correlación de los errores dentro del grupo (la correlación intraclase) y <span class="math inline">\(\rho_x\)</span> la de <span class="math inline">\(x\)</span>,</p>
+<p><span class="math display">\[
+\frac{\operatorname{Var}_{\text{verdadera}}(\hat\beta_1)}{\operatorname{Var}_{\text{clásica}}(\hat\beta_1)}\approx1+(m-1)\,\rho_x\,\rho_u .
+\]</span></p>
+<p>Si <span class="math inline">\(x\)</span> es igual para todos los del grupo, como un programa asignado por barrio, <span class="math inline">\(\rho_x=1\)</span>. Con <span class="math inline">\(m=25\)</span> y <span class="math inline">\(\rho_u=0{,}2\)</span>, la razón es <span class="math inline">\(1+24\times0{,}2=5{,}8\)</span>, y el error estándar clásico se queda corto por un factor <span class="math inline">\(\sqrt{5{,}8}\approx2{,}4\)</span>. Si en cambio <span class="math inline">\(x\)</span> se sortea entre personas, <span class="math inline">\(\rho_x\approx0\)</span> y la fórmula clásica funciona aunque los errores estén correlacionados.</p>
+</div>
+</div>
+<div id="la-simulación-40-barrios" class="section level2 unnumbered hasAnchor">
+<h2>La simulación: 40 barrios<a href="#la-simulaci%C3%B3n-40-barrios" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Cuarenta barrios de 25 personas. El programa se sortea entre barrios (20 tratados), el efecto verdadero es 2 y cada barrio recibe un choque común con desviación estándar 2; el error de cada persona tiene desviación estándar 4. La correlación intraclase verdadera es <span class="math inline">\(4/(4+16)=0{,}2\)</span>; en esta muestra, <code>loneway</code> la estima en 0,25.</p>
+<pre><code>. reg y trat
+           y | Coefficient  Std. err.      t    P&gt;|t|     [95% conf. interval]
+        trat |   1.754992    .287284     6.11   0.000     1.191242    2.318742
+
+. reg y trat, robust
+        trat |   1.754992    .287284     6.11   0.000     1.191242    2.318742
+
+. reg y trat, cluster(barrio)
+                                (Std. err. adjusted for 40 clusters in barrio)
+        trat |   1.754992   .7286615     2.41   0.021     .2811348    3.228849</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th align="center"><span class="math inline">\(\hat\beta_1\)</span></th>
+<th align="center">EE</th>
+<th align="center"><span class="math inline">\(t\)</span></th>
+<th align="center">IC 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Clásico</td>
+<td align="center">1,75</td>
+<td align="center">0,29</td>
+<td align="center">6,11</td>
+<td align="center">[1,19; 2,32]</td>
+</tr>
+<tr class="even">
+<td>Robusto</td>
+<td align="center">1,75</td>
+<td align="center">0,29</td>
+<td align="center">6,11</td>
+<td align="center">[1,19; 2,32]</td>
+</tr>
+<tr class="odd">
+<td>Agrupado por barrio</td>
+<td align="center">1,75</td>
+<td align="center">0,73</td>
+<td align="center">2,41</td>
+<td align="center">[0,28; 3,23]</td>
+</tr>
+</tbody>
+</table>
+<p>El coeficiente es el mismo en las tres filas. El robusto no ayuda: permite varianzas distintas entre personas, pero sigue suponiendo que los errores de personas distintas son independientes.<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a> El agrupado es unas 2,5 veces el clásico, cerca del <span class="math inline">\(\sqrt{5{,}8}\approx2{,}4\)</span> del efecto de diseño.</p>
+<p>En esta muestra, los dos intervalos contienen el 2. ¿Entonces da igual? Para saberlo hay que repetir el experimento muchas veces. El do-file saca 1.000 muestras y cuenta cuántas veces cada intervalo al 95% contiene el efecto verdadero:</p>
+<table style="width:100%;">
+<colgroup>
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>1.000 muestras</th>
+<th align="center">DE simulada de <span class="math inline">\(\hat\beta_1\)</span></th>
+<th align="center">EE clásico promedio</th>
+<th align="center">EE agrupado promedio</th>
+<th align="center">IC clásico contiene el 2</th>
+<th align="center">IC agrupado contiene el 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sorteo entre barrios</td>
+<td align="center">0,70</td>
+<td align="center">0,28</td>
+<td align="center">0,67</td>
+<td align="center">56,8%</td>
+<td align="center">94,2%</td>
+</tr>
+<tr class="even">
+<td>Sorteo entre personas</td>
+<td align="center">0,28</td>
+<td align="center">0,28</td>
+<td align="center">0,28</td>
+<td align="center">94,6%</td>
+<td align="center">95,1%</td>
+</tr>
+</tbody>
+</table>
+<p>Con el sorteo entre barrios, el error estándar clásico promedio (0,28) es menos de la mitad de la dispersión real de <span class="math inline">\(\hat\beta_1\)</span> (0,70), y el intervalo que dice «95%» acierta en 57 de cada 100 muestras. El agrupado acierta en 94. Con el sorteo entre personas, con los mismos choques de barrio, el clásico funciona: lo que importa es que <span class="math inline">\(x\)</span> y el error se muevan juntos dentro del grupo.</p>
+<div class="boxkey">
+<p><strong>Regla del curso.</strong> Se agrupa al nivel en que se asignó el tratamiento o al nivel en que los errores comparten choques; si hay duda, al nivel más amplio que lo permita el número de grupos. Con pocos grupos (como regla práctica, menos de unos 40) el agrupado también se queda corto y se usan correcciones como el <em>wild bootstrap</em>. Lo vemos en la unidad de diferencias en diferencias.</p>
+</div>
+<div class="boxvideo">
+<p><strong>Pruébelo usted.</strong> Elija cómo se sortea el programa, mueva la correlación intraclase, el tamaño de los barrios y el número de barrios, y mire los intervalos de 100 muestras: en coral, los que no contienen el efecto verdadero. La tabla cuenta, sobre 1.000 muestras, cuántas veces acierta cada intervalo. Pruebe también el escenario de heterocedasticidad: ahí el que se queda corto es el clásico, y el robusto lo corrige.</p>
+</div>
+<iframe class="artefacto" src="artefactos/s5-intervalos.html" title="¿Cubre el intervalo?" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s5-intervalos.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+</div>
+<div id="qué-error-estándar-usar" class="section level2 unnumbered hasAnchor">
+<h2>Qué error estándar usar<a href="#qu%C3%A9-error-est%C3%A1ndar-usar" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situación</th>
+<th>Qué falla de 1.4</th>
+<th>Error estándar</th>
+<th>En Stata</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Observaciones independientes, varianza constante</td>
+<td>Nada</td>
+<td>Clásico (el robusto da casi lo mismo)</td>
+<td><code>reg y x</code></td>
+</tr>
+<tr class="even">
+<td>Observaciones independientes, varianza que cambia (MPL, ingresos)</td>
+<td>Homocedasticidad</td>
+<td>Robusto</td>
+<td><code>reg y x, robust</code></td>
+</tr>
+<tr class="odd">
+<td>Personas del mismo grupo comparten choques, o el tratamiento se asignó por grupo</td>
+<td>No correlación entre observaciones</td>
+<td>Agrupado al nivel del grupo</td>
+<td><code>reg y x, cluster(g)</code></td>
+</tr>
+</tbody>
+</table>
+<p>El agrupado también permite varianzas distintas: es robusto a la heterocedasticidad y, además, a la correlación dentro del grupo. Ninguno de los tres corrige un sesgo: si falla 1.2, el coeficiente está mal centrado y un intervalo bien calculado alrededor de un número sesgado tampoco contiene el efecto verdadero.</p>
+</div>
+<div id="ejercicios-en-clase-3" class="section level2 unnumbered hasAnchor">
+<h2>Ejercicios en clase<a href="errores-estandar.html#ejercicios-en-clase-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxejercicio">
+<p><strong>En parejas.</strong> Valores críticos: use 1,96 salvo que se indique otra cosa.</p>
+<ol style="list-style-type: decimal">
+<li>Con <span class="math inline">\(x=(1,3,5)\)</span> y <span class="math inline">\(y=(10,6,8)\)</span> de la sesión 1 (<span class="math inline">\(\hat\beta_1=-0{,}5\)</span>, residuos <span class="math inline">\(1,-2,1\)</span>), calcule <span class="math inline">\(s^2\)</span> y el error estándar clásico de <span class="math inline">\(\hat\beta_1\)</span>.</li>
+<li>Calcule el <span class="math inline">\(t\)</span> del ejercicio anterior. Con <span class="math inline">\(n-K=1\)</span> grado de libertad, el valor crítico al 5% es 12,71. ¿Se rechaza <span class="math inline">\(\beta_1=0\)</span>?</li>
+<li>Con la salida de <code>reg empleo meses</code> (<span class="math inline">\(\hat\beta_1=-0{,}0118\)</span>, <span class="math inline">\(EE=0{,}0029\)</span>), calcule el intervalo al 95% en puntos porcentuales.</li>
+<li>Un programa se asigna a 30 colegios de 40 estudiantes, y la correlación intraclase del resultado es 0,1. ¿Por cuánto se multiplica el error estándar clásico?</li>
+<li>En la simulación de los barrios, ¿por qué el coeficiente es igual en las tres filas y solo cambia el error estándar? ¿Por qué el robusto no corrige el problema?</li>
+<li>Un informe dice: «el efecto sobre el ingreso no es significativo, así que el programa no funciona». El intervalo es <span class="math inline">\([-20;\,180]\)</span> mil pesos. Corrija la frase en dos líneas.</li>
+</ol>
+<p>El error estándar, el <span class="math inline">\(t\)</span>, el intervalo y el factor del ejercicio 4 se ingresan en la app de clase.</p>
+</div>
+</div>
+<div id="lo-esencial-4" class="section level2 unnumbered hasAnchor">
+<h2>Lo esencial<a href="errores-estandar.html#lo-esencial-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxsuccess">
+<ul>
+<li>El error estándar estima la desviación estándar de <span class="math inline">\(\hat\beta\)</span> entre muestras. No es la desviación estándar de <span class="math inline">\(y\)</span>.</li>
+<li><span class="math inline">\(s^2=\hat u&#39;\hat u/(n-K)\)</span> es insesgado para <span class="math inline">\(\sigma^2\)</span> con 1.1 a 1.4: <span class="math inline">\(\hat u=Mu\)</span> y <span class="math inline">\(\operatorname{tr}(M)=n-K\)</span>. El error estándar clásico es la raíz de la diagonal de <span class="math inline">\(s^2(X&#39;X)^{-1}\)</span>.</li>
+<li><span class="math inline">\(t=(\hat\beta_k-\bar\beta_k)/EE\)</span>. Con 1.1 a 1.5 sigue una <span class="math inline">\(t\)</span> con <span class="math inline">\(n-K\)</span> grados de libertad; sin 1.5, con muestras grandes, es aproximadamente normal. El intervalo al 95% es <span class="math inline">\(\hat\beta_k\pm c\cdot EE\)</span>.</li>
+<li>El valor <span class="math inline">\(p\)</span> no es la probabilidad de que la hipótesis sea cierta. «No significativo» no es «sin efecto» y «significativo» no es «grande»: reporte el intervalo.</li>
+<li>Si falla 1.4, la varianza es un sándwich, <span class="math inline">\((X&#39;X)^{-1}X&#39;\Omega X(X&#39;X)^{-1}\)</span>. El robusto estima el relleno con <span class="math inline">\(\hat u_i^2\)</span>; el agrupado suma dentro de cada grupo antes de elevar al cuadrado. El coeficiente no cambia.</li>
+<li>Con tratamiento asignado por grupo, el error estándar clásico se queda corto por <span class="math inline">\(\sqrt{1+(m-1)\rho}\)</span>. Se agrupa al nivel de la asignación, y lo que cuenta es el número de grupos.</li>
+<li>Ningún error estándar corrige un sesgo.</li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Para la sesión 6.</strong> Ya sabemos estimar, cuándo el coeficiente está bien centrado y qué tan preciso es. Falta la pregunta del curso: ¿cuándo es un <em>efecto</em>, y de qué efecto se trata?</p>
+</div>
+
+</div>
+</div>
+
+
+
+
+
+
+<div class="footnotes">
+<hr />
+<ol start="1">
+<li id="fn1"><p>Con un regresor 0/1 y dos grupos del mismo tamaño, como aquí (500 y 500), el HC1 y el clásico coinciden exactamente. En general no.<a href="errores-estandar.html#fnref1" class="footnote-back">↩︎</a></p></li>
+</ol>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="supuestos.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": null,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection",
+    "scroll_highlight": true,
+    "depth": 2
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

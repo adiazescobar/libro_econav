@@ -13,3 +13,4 @@ rmd_files:
   - F2-FormasFuncionales.Rmd  # Fundamentos s2: leer cada forma de regresión
   - F3-RegresionMultiple.Rmd  # Fundamentos s3: regresión múltiple y sesgo por variable omitida
   - F4-Supuestos.Rmd         # Fundamentos s4: supuestos e insesgamiento
+  - F5-ErroresEstandar.Rmd   # Fundamentos s5: errores estándar clásicos, robustos y agrupados

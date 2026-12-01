@@ -1,0 +1,311 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F5_datos_y_salidas.do 
+
+. * Sesion 5. Errores estandar: clasico, robusto y agrupado.
+. * Parte 1 usa la base del curso (F1). Partes 2 y 3 simulan barrios.
+. * Exporta F5_barrios.csv para replicar en R o Python.
+. version 19
+
+. clear all
+
+. 
+. * ---- 1. Base del curso: clasico contra robusto ----
+. import delimited using "../F1_leer_regresion/F1_inscritos.csv", clear
+(encoding automatically selected: ISO-8859-1)
+(10 vars, 600 obs)
+
+. * MPL: la varianza de u depende de x (sesion 2)
+. reg empleo meses
+
+      Source |       SS           df       MS      Number of obs   =       600
+-------------+----------------------------------   F(1, 598)       =     16.27
+       Model |  3.78146482         1  3.78146482   Prob > F        =    0.0001
+    Residual |  138.958535       598  .232372132   R-squared       =    0.0265
+-------------+----------------------------------   Adj R-squared   =    0.0249
+       Total |      142.74       599  .238297162   Root MSE        =    .48205
+
+------------------------------------------------------------------------------
+      empleo | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.0118296   .0029325    -4.03   0.000    -.0175888   -.0060705
+       _cons |   .5377523   .0415787    12.93   0.000     .4560942    .6194104
+------------------------------------------------------------------------------
+
+. reg empleo meses, robust
+
+Linear regression                               Number of obs     =        600
+                                                F(1, 598)         =      16.37
+                                                Prob > F          =     0.0001
+                                                R-squared         =     0.0265
+                                                Root MSE          =     .48205
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.0118296   .0029236    -4.05   0.000    -.0175715   -.0060878
+       _cons |   .5377523   .0423513    12.70   0.000     .4545768    .6209277
+------------------------------------------------------------------------------
+
+. reg horas meses
+
+      Source |       SS           df       MS      Number of obs   =       600
+-------------+----------------------------------   F(1, 598)       =     14.72
+       Model |  5958.70602         1  5958.70602   Prob > F        =    0.0001
+    Residual |  242113.294       598  404.871729   R-squared       =    0.0240
+-------------+----------------------------------   Adj R-squared   =    0.0224
+       Total |      248072       599  414.143573   Root MSE        =    20.121
+
+------------------------------------------------------------------------------
+       horas | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.4695888   .1224054    -3.84   0.000    -.7099854   -.2291921
+       _cons |   21.66516   1.735554    12.48   0.000     18.25664    25.07369
+------------------------------------------------------------------------------
+
+. reg horas meses, robust
+
+Linear regression                               Number of obs     =        600
+                                                F(1, 598)         =      14.16
+                                                Prob > F          =     0.0002
+                                                R-squared         =     0.0240
+                                                Root MSE          =     20.121
+
+------------------------------------------------------------------------------
+             |               Robust
+       horas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       meses |  -.4695888   .1247855    -3.76   0.000    -.7146598   -.2245178
+       _cons |   21.66516   1.794762    12.07   0.000     18.14036    25.18997
+------------------------------------------------------------------------------
+
+. 
+. * ---- 2. Una muestra: 40 barrios de 25 personas ----
+. * y = 10 + 2 trat + v (choque del barrio, DE 2) + e (DE 4)
+. * Correlacion intraclase teorica: 4/(4 + 16) = 0,2
+. clear
+
+. set seed 20270105
+
+. set obs 40
+Number of observations (_N) was 0, now 40.
+
+. gen barrio = _n
+
+. gen v = rnormal(0, 2)
+
+. gen r = runiform()
+
+. sort r
+
+. gen trat = _n <= 20
+
+. sort barrio
+
+. expand 25
+(960 observations created)
+
+. bysort barrio: gen persona = _n
+
+. gen y = 10 + 2*trat + v + rnormal(0, 4)
+
+. loneway y barrio
+
+                      One-way analysis of variance for y: 
+
+                                             Number of obs =        1,000
+                                                 R-squared =       0.2781
+
+    Source                SS         df      MS            F     Prob > F
+-------------------------------------------------------------------------
+Between barrio         5941.5564     39     152.3476      9.48     0.0000
+Within barrio          15420.194    960    16.062702
+-------------------------------------------------------------------------
+Total                   21361.75    999    21.383134
+
+         Intraclass       Asy.        
+         correlation      S.E.       [95% conf. interval]
+         ------------------------------------------------
+            0.25339     0.04885       0.15764     0.34914
+
+         Estimated SD of barrio effect           2.334822
+         Estimated SD within barrio               4.00783
+         Est. reliability of a barrio mean        0.89457
+              (evaluated at n=25.00)
+
+. reg y trat
+
+      Source |       SS           df       MS      Number of obs   =     1,000
+-------------+----------------------------------   F(1, 998)       =     37.32
+       Model |  769.999083         1  769.999083   Prob > F        =    0.0000
+    Residual |  20591.7514       998  20.6330174   R-squared       =    0.0360
+-------------+----------------------------------   Adj R-squared   =    0.0351
+       Total |  21361.7505       999  21.3831336   Root MSE        =    4.5424
+
+------------------------------------------------------------------------------
+           y | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        trat |   1.754992    .287284     6.11   0.000     1.191242    2.318742
+       _cons |   9.789087   .2031404    48.19   0.000     9.390455    10.18772
+------------------------------------------------------------------------------
+
+. reg y trat, robust
+
+Linear regression                               Number of obs     =      1,000
+                                                F(1, 998)         =      37.32
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0360
+                                                Root MSE          =     4.5424
+
+------------------------------------------------------------------------------
+             |               Robust
+           y | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        trat |   1.754992    .287284     6.11   0.000     1.191242    2.318742
+       _cons |   9.789087    .205339    47.67   0.000     9.386141    10.19203
+------------------------------------------------------------------------------
+
+. reg y trat, cluster(barrio)
+
+Linear regression                               Number of obs     =      1,000
+                                                F(1, 39)          =       5.80
+                                                Prob > F          =     0.0208
+                                                R-squared         =     0.0360
+                                                Root MSE          =     4.5424
+
+                                (Std. err. adjusted for 40 clusters in barrio)
+------------------------------------------------------------------------------
+             |               Robust
+           y | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        trat |   1.754992   .7286615     2.41   0.021     .2811348    3.228849
+       _cons |   9.789087   .5765029    16.98   0.000        8.623    10.95517
+------------------------------------------------------------------------------
+
+. display "Efecto de diseno teorico 1 + 24 x 0,2 = " 1 + 24*.2 "  raiz = " sqrt
+> (1 + 24*.2)
+Efecto de diseno teorico 1 + 24 x 0,2 = 5.8  raiz = 2.4083189
+
+. keep barrio persona trat y
+
+. export delimited using "F5_barrios.csv", replace
+(file F5_barrios.csv not found)
+file F5_barrios.csv saved
+
+. 
+. * ---- 3. 1.000 muestras: cuantas veces el IC al 95% contiene el 2 ----
+. capture program drop una
+
+. program define una, rclass
+  1.     syntax [, porpersona]
+  2.     drop _all
+  3.     set obs 40
+  4.     gen barrio = _n
+  5.     gen v = rnormal(0, 2)
+  6.     if "`porpersona'" == "" {
+  7.         gen r = runiform()
+  8.         sort r
+  9.         gen trat = _n <= 20
+ 10.     }
+ 11.     expand 25
+ 12.     if "`porpersona'" != "" {
+ 13.         gen r = runiform()
+ 14.         sort r
+ 15.         gen trat = _n <= 500
+ 16.     }
+ 17.     gen y = 10 + 2*trat + v + rnormal(0, 4)
+ 18.     quietly reg y trat
+ 19.     return scalar b = _b[trat]
+ 20.     return scalar ee_cl = _se[trat]
+ 21.     return scalar cubre_cl = abs(_b[trat] - 2) <= invttail(e(df_r), .025)*
+> _se[trat]
+ 22.     quietly reg y trat, robust
+ 23.     return scalar ee_rob = _se[trat]
+ 24.     return scalar cubre_rob = abs(_b[trat] - 2) <= invttail(e(df_r), .025)
+> *_se[trat]
+ 25.     quietly reg y trat, cluster(barrio)
+ 26.     return scalar ee_agr = _se[trat]
+ 27.     return scalar cubre_agr = abs(_b[trat] - 2) <= invttail(e(df_r), .025)
+> *_se[trat]
+ 28. end
+
+. 
+. * 3a. Tratamiento sorteado entre barrios
+. simulate b=r(b) ee_cl=r(ee_cl) ee_rob=r(ee_rob) ee_agr=r(ee_agr) ///
+>     cubre_cl=r(cubre_cl) cubre_rob=r(cubre_rob) cubre_agr=r(cubre_agr), ///
+>     reps(1000) seed(20270106) nodots: una
+
+      Command: una
+            b: r(b)
+        ee_cl: r(ee_cl)
+       ee_rob: r(ee_rob)
+       ee_agr: r(ee_agr)
+     cubre_cl: r(cubre_cl)
+    cubre_rob: r(cubre_rob)
+    cubre_agr: r(cubre_agr)
+
+
+. summarize b ee_cl ee_rob ee_agr cubre_cl cubre_rob cubre_agr, separator(0)
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+           b |      1,000    1.962176    .6992683  -.0247708    4.28931
+       ee_cl |      1,000    .2810374    .0088749   .2585493   .3081696
+      ee_rob |      1,000    .2810374    .0088749   .2585493   .3081696
+      ee_agr |      1,000    .6663403    .0782228    .463753   .9244715
+    cubre_cl |      1,000        .568    .4956023          0          1
+   cubre_rob |      1,000        .568    .4956023          0          1
+   cubre_agr |      1,000        .942    .2338604          0          1
+
+. 
+. * 3b. Tratamiento sorteado entre personas, mismos choques de barrio
+. simulate b=r(b) ee_cl=r(ee_cl) ee_rob=r(ee_rob) ee_agr=r(ee_agr) ///
+>     cubre_cl=r(cubre_cl) cubre_rob=r(cubre_rob) cubre_agr=r(cubre_agr), ///
+>     reps(1000) seed(20270107) nodots: una, porpersona
+
+      Command: una, porpersona
+            b: r(b)
+        ee_cl: r(ee_cl)
+       ee_rob: r(ee_rob)
+       ee_agr: r(ee_agr)
+     cubre_cl: r(cubre_cl)
+    cubre_rob: r(cubre_rob)
+    cubre_agr: r(cubre_agr)
+
+
+. summarize b ee_cl ee_rob ee_agr cubre_cl cubre_rob cubre_agr, separator(0)
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+           b |      1,000    1.986294    .2799266   .9213088   2.901371
+       ee_cl |      1,000    .2825343    .0088116   .2583963   .3136346
+      ee_rob |      1,000    .2825343    .0088116   .2583963   .3136346
+      ee_agr |      1,000    .2808925    .0350027   .1780452   .4054961
+    cubre_cl |      1,000        .946    .2261308          0          1
+   cubre_rob |      1,000        .946    .2261308          0          1
+   cubre_agr |      1,000        .951     .215976          0          1
+
+. 
+end of do-file

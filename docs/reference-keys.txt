@@ -2,3 +2,4 @@ mco-simple
 formas-funcionales
 regresion-multiple
 supuestos
+errores-estandar

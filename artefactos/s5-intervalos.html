@@ -1,0 +1,220 @@
+<title>¿Cubre el intervalo?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Escenarios arriba; a la izquierda, 100 intervalos; a la derecha, la cobertura en 1.000 muestras. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.30 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#27ae60; --verde-bg:#e8f8f5;
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275); --barra:oklch(0.62 0.07 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); --barra:oklch(0.60 0.08 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); --barra:oklch(0.60 0.08 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.vistas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.vistas button,.ees button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.vistas button[aria-pressed="true"],.ees button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ees{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.ees button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{min-width:0}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+p{margin:0 0 8px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.gridl{stroke:var(--grid)} .axl{stroke:var(--muted)}
+.l-true{stroke:var(--verde);stroke-width:2.5;stroke-dasharray:6 5}
+.ic{stroke:var(--barra);stroke-width:2}
+.ic.fuera{stroke:var(--naranja);stroke-width:2.4}
+.pto{fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:18px;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.box{border:1px solid;border-radius:8px;padding:.7em 1em;margin:10px 0}
+.box.key{border-width:2px;border-color:var(--azul);background:var(--azul-bg)}
+.box.ej{border-color:var(--naranja);background:var(--naranja-bg)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:.9rem;margin-bottom:6px}
+.ctrl input{grid-column:1/-1;width:100%;accent-color:var(--naranja)}
+.ctrl output{font:500 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:4px 7px;text-align:center}
+thead th{background:var(--head);font-weight:600}
+td.n{font-family:var(--mono)}
+td.mal{color:var(--naranja);font-weight:700}
+td:first-child{text-align:left}
+.modelo{font-family:var(--mono);font-size:.86rem;line-height:1.7}
+</style>
+
+<div class="wrap">
+  <h1>¿Cubre el intervalo?</h1>
+  <p class="sub">Fundamentos · Sesión 5 · El efecto verdadero es 2. Cada escenario saca 1.000 muestras, estima MCO en cada una y calcula tres intervalos al 95%: con el error estándar clásico, el robusto (HC1) y el agrupado por barrio (CR1, como Stata). Un buen intervalo al 95% contiene el 2 en unas 95 de cada 100 muestras.</p>
+  <div class="vistas" id="vistas"></div>
+  <div class="grid">
+    <div class="col">
+      <div class="box key modelo" id="modelo"></div>
+      <h3>Las primeras 100 muestras: β̂₁ y su intervalo</h3>
+      <div class="ees" id="ees" role="group" aria-label="Error estándar del intervalo"></div>
+      <svg id="ics" role="img" aria-label="Intervalos de confianza de 100 muestras"></svg>
+      <div class="legend"><span><i style="border-color:var(--verde);border-top-style:dashed"></i>Efecto verdadero (2)</span><span><i style="border-color:var(--barra)"></i>Contiene el 2</span><span><i style="border-color:var(--naranja)"></i>No lo contiene</span></div>
+    </div>
+    <div class="col">
+      <div class="box ej" id="controles"></div>
+      <table>
+        <thead><tr><th>1.000 muestras</th><th>EE promedio</th><th>El IC contiene el 2</th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+      <p class="sub" style="margin-top:6px" id="de"></p>
+      <div class="box ok" id="frase" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => { if (!isFinite(v)) return "—"; let s = (+v).toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const pct = v => fmt(100 * v, 1) + "%";
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, anchor = "middle") => { const t = el("text", { x, y, class: "tick", "text-anchor": anchor }, p); t.textContent = s; };
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// Valor crítico t al 97,5% (expansión de Cornish-Fisher; error < 0,001 con 9 o más grados de libertad).
+const tcrit = v => { const z = 1.959964, z3 = z ** 3, z5 = z ** 5, z7 = z ** 7; return z + (z3 + z) / (4 * v) + (5 * z5 + 16 * z3 + 3 * z) / (96 * v * v) + (3 * z7 + 19 * z5 + 17 * z3 - 15 * z) / (384 * v ** 3); };
+
+const R = 1000, B1 = 2, SIG2 = 20; // varianza total del error: 20, como en el capítulo
+const ESC = [
+  { id: "barrios", n: "Sorteo entre barrios", agr: true,
+    ctr: [{ id: "rho", lab: "Correlación intraclase del error (ρ)", min: 0, max: .5, step: .05, v: .2, f: v => fmt(v, 2) },
+          { id: "m", lab: "Personas por barrio (m)", min: 5, max: 50, step: 5, v: 25, f: v => fmt(v, 0) },
+          { id: "G", lab: "Número de barrios (G)", min: 10, max: 80, step: 10, v: 40, f: v => fmt(v, 0) }] },
+  { id: "personas", n: "Sorteo entre personas", agr: true,
+    ctr: [{ id: "rho", lab: "Correlación intraclase del error (ρ)", min: 0, max: .5, step: .05, v: .2, f: v => fmt(v, 2) },
+          { id: "m", lab: "Personas por barrio (m)", min: 5, max: 50, step: 5, v: 25, f: v => fmt(v, 0) },
+          { id: "G", lab: "Número de barrios (G)", min: 10, max: 80, step: 10, v: 40, f: v => fmt(v, 0) }] },
+  { id: "het", n: "Heterocedasticidad", agr: false,
+    ctr: [{ id: "k", lab: "Qué tanto crece la varianza del error con |x|", min: 0, max: 3, step: .25, v: 2, f: v => fmt(v, 2) },
+          { id: "n", lab: "Personas (n)", min: 50, max: 1000, step: 50, v: 200, f: v => fmt(v, 0) }] },
+];
+const EE = [{ id: "cl", n: "Clásico" }, { id: "rob", n: "Robusto" }, { id: "agr", n: "Agrupado" }];
+let esc = ESC.find(e => "#" + e.id === location.hash) || ESC[0], ver = "cl";
+const vals = {};
+
+// Una regresión simple con los tres errores estándar.
+function ajusta(x, y, g, G) {
+  const n = x.length; let mx = 0, my = 0; for (let i = 0; i < n; i++) { mx += x[i]; my += y[i]; } mx /= n; my /= n;
+  let sxy = 0, sxx = 0; for (let i = 0; i < n; i++) { const dx = x[i] - mx; sxy += dx * (y[i] - my); sxx += dx * dx; }
+  const b = sxy / sxx, a = my - b * mx; let ssr = 0, rel = 0; const sg = g ? new Float64Array(G) : null;
+  for (let i = 0; i < n; i++) { const u = y[i] - a - b * x[i], dx = x[i] - mx; ssr += u * u; rel += dx * dx * u * u; if (g) sg[g[i]] += dx * u; }
+  const cl = Math.sqrt(ssr / (n - 2) / sxx), rob = Math.sqrt(n / (n - 2) * rel / (sxx * sxx));
+  let agr = NaN; if (g) { let s = 0; for (let j = 0; j < G; j++) s += sg[j] * sg[j]; agr = Math.sqrt(G / (G - 1) * (n - 1) / (n - 2) * s / (sxx * sxx)); }
+  return { b, cl, rob, agr };
+}
+
+function simula() {
+  const r = rng(20270105), nrm = () => Math.sqrt(-2 * Math.log(r() || 1e-12)) * Math.cos(2 * Math.PI * r());
+  const out = [];
+  if (esc.id === "het") {
+    const n = vals.n, k = vals.k, x = new Float64Array(n), y = new Float64Array(n);
+    for (let s = 0; s < R; s++) {
+      for (let i = 0; i < n; i++) { const xi = nrm(), sd = Math.sqrt(SIG2 * (1 + k * xi * xi) / (1 + k)); x[i] = xi; y[i] = 1 + B1 * xi + sd * nrm(); }
+      out.push(ajusta(x, y));
+    }
+    return { out, dfc: n - 2, dfa: NaN };
+  }
+  const { rho, m, G } = vals, n = m * G, sv = Math.sqrt(rho * SIG2), se = Math.sqrt((1 - rho) * SIG2);
+  const x = new Float64Array(n), y = new Float64Array(n), g = new Int32Array(n), v = new Float64Array(G);
+  const baraja = (k, uno) => { const a = Array.from({ length: k }, (_, i) => i < uno ? 1 : 0); for (let i = k - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  for (let s = 0; s < R; s++) {
+    for (let j = 0; j < G; j++) v[j] = sv * nrm();
+    const t = esc.id === "barrios" ? baraja(G, G / 2) : baraja(n, n / 2);
+    for (let i = 0; i < n; i++) { const j = Math.floor(i / m); g[i] = j; x[i] = esc.id === "barrios" ? t[j] : t[i]; y[i] = 10 + B1 * x[i] + v[j] + se * nrm(); }
+    out.push(ajusta(x, y, g, G));
+  }
+  return { out, dfc: n - 2, dfa: G - 1 };
+}
+
+// Botones
+const vistas = $("vistas");
+ESC.forEach(e => { const b = document.createElement("button"); b.type = "button"; b.textContent = e.n; b.setAttribute("aria-pressed", e === esc); b.addEventListener("click", () => { esc = e; history.replaceState(null, "", "#" + e.id); vistas.querySelectorAll("button").forEach((x, i) => x.setAttribute("aria-pressed", ESC[i] === e)); prepara(); }); vistas.appendChild(b); });
+const ees = $("ees");
+EE.forEach(e => { const b = document.createElement("button"); b.type = "button"; b.textContent = e.n; b.dataset.id = e.id; b.addEventListener("click", () => { ver = e.id; marca(); dibuja(); }); ees.appendChild(b); });
+const marca = () => ees.querySelectorAll("button").forEach(b => { b.disabled = b.dataset.id === "agr" && !esc.agr; b.setAttribute("aria-pressed", b.dataset.id === ver); });
+
+function prepara() {
+  if (!esc.agr && ver === "agr") ver = "cl";
+  const c = $("controles"); c.innerHTML = "";
+  esc.ctr.forEach(k => {
+    vals[k.id] = k.v;
+    const d = document.createElement("div"); d.className = "ctrl";
+    d.innerHTML = `<label for="c-${k.id}">${k.lab}</label><output id="o-${k.id}">${k.f(k.v)}</output><input type="range" id="c-${k.id}" min="${k.min}" max="${k.max}" step="${k.step}" value="${k.v}">`;
+    d.querySelector("input").addEventListener("input", e => { vals[k.id] = +e.target.value; d.querySelector("output").textContent = k.f(vals[k.id]); calcula(); });
+    c.appendChild(d);
+  });
+  marca(); calcula();
+}
+
+let res = null;
+function calcula() { res = simula(); dibuja(); }
+
+function dibuja() {
+  const { out, dfc, dfa } = res, crit = { cl: tcrit(dfc), rob: tcrit(dfc), agr: tcrit(dfa) };
+  const bs = out.map(o => o.b), mb = bs.reduce((s, v) => s + v, 0) / R, de = Math.sqrt(bs.reduce((s, v) => s + (v - mb) ** 2, 0) / (R - 1));
+  const cubre = id => out.reduce((s, o) => s + (Math.abs(o.b - B1) <= crit[id] * o[id] ? 1 : 0), 0) / R;
+  const prom = id => out.reduce((s, o) => s + o[id], 0) / R;
+  const cob = {}; $("tabla").innerHTML = "";
+  EE.forEach(e => {
+    const ok = e.id !== "agr" || esc.agr; cob[e.id] = ok ? cubre(e.id) : NaN;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${e.n}</td><td class="n">${ok ? fmt(prom(e.id), 3) : "no aplica"}</td><td class="n${ok && cob[e.id] < .9 ? " mal" : ""}">${ok ? pct(cob[e.id]) : "—"}</td>`;
+    $("tabla").appendChild(tr);
+  });
+  $("de").textContent = `Desviación estándar simulada de β̂₁ entre las 1.000 muestras: ${fmt(de, 3)}. Es lo que cada error estándar intenta estimar.`;
+
+  // Modelo y frase
+  if (esc.id === "het") {
+    $("modelo").innerHTML = `y = 1 + 2x + u, &nbsp;x ~ N(0, 1), &nbsp;n = ${vals.n}<br>Var(u | x) proporcional a 1 + ${fmt(vals.k, 2)}·x²: crece en los extremos de x<br>Sin barrios: el agrupado no aplica`;
+    $("frase").textContent = vals.k === 0 ? "Varianza constante: el clásico y el robusto aciertan cerca del 95%." :
+      `El clásico supone que la varianza es la misma para todos y se queda corto: su intervalo contiene el 2 en ${pct(cob.cl)} de las muestras. El robusto estima el relleno del sándwich con cada û² y vuelve a acercarse al 95% (${pct(cob.rob)}).${vals.n <= 100 ? " Con tan pocas personas, el robusto también puede quedarse corto: es un resultado para muestras grandes." : ""}`;
+  } else {
+    const { rho, m, G } = vals, def = 1 + (m - 1) * rho;
+    $("modelo").innerHTML = `y = 10 + 2·trat + v<sub>barrio</sub> + e, &nbsp;Var(v + e) = 20, &nbsp;ρ = ${fmt(rho, 2)}<br>${G} barrios de ${m} personas (n = ${G * m})<br>Tratamiento sorteado entre ${esc.id === "barrios" ? "barrios: la mitad de los barrios, todos sus habitantes" : "personas: la mitad de cada barrio, en promedio"}`;
+    if (esc.id === "barrios") $("frase").textContent = rho === 0 ? "Sin choques comunes de barrio, los tres intervalos aciertan cerca del 95%." :
+      `Efecto de diseño 1 + (${m} − 1)(${fmt(rho, 2)}) = ${fmt(def, 2)}: el EE clásico debería ser unas ${fmt(Math.sqrt(def), 1)} veces más grande. El clásico y el robusto contienen el 2 en ${pct(cob.cl)} y ${pct(cob.rob)} de las muestras; el agrupado, en ${pct(cob.agr)}.${G <= 20 ? " Con tan pocos barrios, el agrupado también se queda algo corto." : ""}`;
+    else $("frase").textContent = `Los mismos choques de barrio, pero el tratamiento varía dentro de cada barrio: ρₓ ≈ 0 y el efecto de diseño desaparece. Los tres intervalos aciertan cerca del 95% (clásico ${pct(cob.cl)}, agrupado ${pct(cob.agr)}). Lo que importa es que x y el error se muevan juntos dentro del grupo.`;
+  }
+
+  // 100 intervalos
+  const svg = $("ics"); svg.innerHTML = "";
+  const N = 100, W = 520, H = 360, M = { l: 12, r: 12, t: 8, b: 28 }, dy = (H - M.t - M.b) / N;
+  const sub = out.slice(0, N), c = crit[ver];
+  const lo0 = Math.min(...sub.map(o => o.b - c * o[ver])), hi0 = Math.max(...sub.map(o => o.b + c * o[ver]));
+  const span = Math.max(B1 - lo0, hi0 - B1, .5), paso = span > 4 ? 2 : span > 2 ? 1 : .5, lim = Math.ceil(span / paso) * paso, lo = B1 - lim, hi = B1 + lim;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const sx = v => M.l + (v - lo) / (hi - lo) * (W - M.l - M.r);
+  for (let t = lo; t <= hi + 1e-9; t += paso) { el("line", { x1: sx(t), x2: sx(t), y1: M.t, y2: H - M.b, class: "gridl" }, svg); txt(svg, sx(t), H - M.b + 15, fmt(t, paso < 1 ? 1 : 0)); }
+  el("line", { x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, class: "axl" }, svg);
+  sub.forEach((o, i) => {
+    const a = o.b - c * o[ver], b = o.b + c * o[ver], y = M.t + (i + .5) * dy, fuera = Math.abs(o.b - B1) > c * o[ver];
+    el("line", { x1: sx(a), x2: sx(b), y1: y, y2: y, class: "ic" + (fuera ? " fuera" : "") }, svg);
+    el("circle", { cx: sx(o.b), cy: y, r: 1.3, class: "pto" }, svg);
+  });
+  el("line", { x1: sx(B1), x2: sx(B1), y1: M.t, y2: H - M.b, class: "l-true" }, svg);
+  const fuera = sub.filter(o => Math.abs(o.b - B1) > c * o[ver]).length;
+  txt(svg, W - M.r, H - 3, `${fuera} de 100 no contienen el 2`, "end");
+}
+prepara();
+})();
+</script>
