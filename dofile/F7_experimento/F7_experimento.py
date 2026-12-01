@@ -14,10 +14,10 @@ print(d.D.value_counts())
 # 1. Balance
 for v in ["libros", "econ"]:
     print(v, stats.ttest_ind(d.loc[d.D == 1, v], d.loc[d.D == 0, v]))
-m0 = smf.ols("D ~ libros + econ", d).fit(cov_type="HC1")
+m0 = smf.ols("D ~ libros + econ", d).fit(cov_type="HC1", use_t=True)
 print(m0.f_test("libros = 0, econ = 0"))  # prueba conjunta
 
 # 2. El efecto
 print(d.groupby("D").aciertos.mean())
-print(smf.ols("aciertos ~ D", d).fit(cov_type="HC1").summary().tables[1])
-print(smf.ols("aciertos ~ D + libros + econ", d).fit(cov_type="HC1").summary().tables[1])
+print(smf.ols("aciertos ~ D", d).fit(cov_type="HC1", use_t=True).summary().tables[1])
+print(smf.ols("aciertos ~ D + libros + econ", d).fit(cov_type="HC1", use_t=True).summary().tables[1])

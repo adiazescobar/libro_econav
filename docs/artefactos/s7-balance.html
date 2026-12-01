@@ -120,6 +120,7 @@ function realiza(r, N, k) {
 }
 function balance({ X, D }, k) {
   const N = D.length, n1 = D.reduce((a, b) => a + b, 0), n0 = N - n1, filas = [];
+  if (n1 < 2 || n0 < 2) return null; // un grupo vacío (o con una sola persona): no hay comparación
   for (let j = 0; j < k; j++) {
     let s1 = 0, s0 = 0; for (let i = 0; i < N; i++) D[i] ? s1 += X[i][j] : s0 += X[i][j];
     const m1 = s1 / n1, m0 = s0 / n0; let ss = 0; for (let i = 0; i < N; i++) ss += (X[i][j] - (D[i] ? m1 : m0)) ** 2;
@@ -142,19 +143,29 @@ function conjunta(X, D, k) {
 const comb = (n, x) => { let c = 1; for (let i = 1; i <= x; i++) c = c * (n - x + i) / i; return c; };
 
 function dibujar() {
-  const N = +$("n").value, k = +$("k").value; $("o-n").textContent = N; $("o-k").textContent = k;
-  if (N - k - 1 < 5) { $("frase").textContent = "Con tantas variables y tan pocas personas, la prueba conjunta no tiene grados de libertad."; return; }
+  const N = +$("n").value, k = +$("k").value, d2 = N - k - 1; $("o-n").textContent = N; $("o-k").textContent = k;
+  if (d2 < 1) {
+    $("tabla").innerHTML = ""; $("conj").textContent = ""; $("hist").innerHTML = "";
+    $("frase").textContent = `Con ${k} variables y ${N} personas la prueba conjunta no tiene grados de libertad (N − k − 1 = ${d2}). Suba N o baje k.`;
+    return;
+  }
+  const poco = d2 < 10 ? ` Ojo: la prueba conjunta tiene solo ${d2} grados de libertad; con tan poca información sus valores p son poco confiables.` : "";
   // Un sorteo
   const B = balance(realiza(rng(semilla), N, k), k);
-  $("tabla").innerHTML = B.filas.map((f, j) => `<tr class="${f.p < .05 ? "rech" : ""}"><td>${NOMBRES[j]}</td><td class="n">${fmt(f.m1)}</td><td class="n">${fmt(f.m0)}</td><td class="n">${fmt(f.dif)}</td><td class="n">${fmt(f.p, 3)}</td></tr>`).join("");
-  const nr = B.filas.filter(f => f.p < .05).length;
-  $("conj").innerHTML = `${B.n1} tratados y ${B.n0} controles. Variables con diferencia al 5%: <b>${nr} de ${k}</b> (se esperan ${fmt(.05 * k, 1)}). Prueba conjunta, D contra las ${k} variables: F(${B.F.d1}, ${B.F.d2}) = ${fmt(B.F.F)}, valor p = <b>${fmt(B.F.p, 3)}</b>. Variables estandarizadas: media 0, desviación 1.`;
-  // 1.000 sorteos
-  const R = 1000, r = rng(semilla * 7 + 1), cuenta = Array(k + 1).fill(0); let conjRech = 0;
-  for (let s = 0; s < R; s++) { const b = balance(realiza(r, N, k), k); cuenta[b.filas.filter(f => f.p < .05).length]++; if (b.F.p < .05) conjRech++; }
+  if (!B) {
+    $("tabla").innerHTML = ""; $("conj").textContent = "En este sorteo un grupo quedó vacío: no hay con qué comparar. Sortee de nuevo.";
+  } else {
+    $("tabla").innerHTML = B.filas.map((f, j) => `<tr class="${f.p < .05 ? "rech" : ""}"><td>${NOMBRES[j]}</td><td class="n">${fmt(f.m1)}</td><td class="n">${fmt(f.m0)}</td><td class="n">${fmt(f.dif)}</td><td class="n">${fmt(f.p, 3)}</td></tr>`).join("");
+    const nr = B.filas.filter(f => f.p < .05).length;
+    $("conj").innerHTML = `${B.n1} tratados y ${B.n0} controles. Variables con diferencia al 5%: <b>${nr} de ${k}</b> (con asignación aleatoria se esperarían ${fmt(.05 * k, 1)}). Prueba conjunta, D contra las ${k} variables: F(${B.F.d1}, ${B.F.d2}) = ${fmt(B.F.F)}, valor p = <b>${fmt(B.F.p, 3)}</b>. Las variables son artificiales e independientes, N(0, 1) en la población; los nombres solo ilustran.`;
+  }
+  // 1.000 sorteos; los que dejan un grupo vacío no se pueden analizar y se cuentan aparte
+  const R = 1000, r = rng(semilla * 7 + 1), cuenta = Array(k + 1).fill(0); let conjRech = 0, vacios = 0;
+  for (let s = 0; s < R; s++) { const b = balance(realiza(r, N, k), k); if (!b) { vacios++; continue; } cuenta[b.filas.filter(f => f.p < .05).length]++; if (b.F.p < .05) conjRech++; }
+  const V = R - vacios;
   const svg = $("hist"); svg.innerHTML = "";
   const W = 520, H = 260, M = { l: 44, r: 12, t: 14, b: 32 }, xmax = Math.min(k, Math.max(6, cuenta.findLastIndex(c => c > 0) + 1));
-  const esperado = Array.from({ length: xmax + 1 }, (_, x) => R * comb(k, x) * .05 ** x * .95 ** (k - x));
+  const esperado = Array.from({ length: xmax + 1 }, (_, x) => V * comb(k, x) * .05 ** x * .95 ** (k - x));
   const ymax = Math.max(...cuenta.slice(0, xmax + 1), ...esperado) * 1.1, bw = (W - M.l - M.r) / (xmax + 1);
   const sy = v => H - M.b - v / ymax * (H - M.t - M.b);
   for (let t = 0; t <= ymax; t += ymax > 600 ? 200 : 100) { el("line", { x1: M.l, x2: W - M.r, y1: sy(t), y2: sy(t), class: "gridl" }, svg); txt(svg, M.l - 6, sy(t) + 4, String(t), "end"); }
@@ -162,10 +173,10 @@ function dibujar() {
   el("polyline", { points: esperado.map((v, x) => `${M.l + (x + .5) * bw},${sy(v)}`).join(" "), class: "esp" }, svg);
   el("line", { x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, class: "axl" }, svg);
   txt(svg, W - M.r, H - 2, "variables con diferencia al 5%", "end"); txt(svg, 4, 10, "sorteos", "start");
-  const alMenosUna = R - cuenta[0];
-  $("frase").textContent = modo === "sorteo"
-    ? `En un sorteo bien hecho, ${fmt(100 * alMenosUna / R, 0)}% de los sorteos tiene al menos una variable «distinta» al 5% (con k = ${k}, la binomial da ${fmt(100 * (1 - .95 ** k), 0)}%). Es azar, no sesgo. La prueba conjunta rechaza en ${fmt(100 * conjRech / R, 1)}% de los sorteos, cerca del 5% que promete.`
-    : `Por llegada: quienes llegan primero tienden a tener más de «${NOMBRES[0]}» y de «${NOMBRES[1]}». Variable por variable, la diferencia a veces no alcanza a ser significativa; la prueba conjunta rechaza en ${fmt(100 * conjRech / R, 1)}% de las asignaciones, muy por encima del 5%. Lo que no se ve de quienes madrugan tampoco está balanceado, y eso ninguna tabla lo muestra.`;
+  const alMenosUna = V - cuenta[0], tasa = 100 * conjRech / V, nota = vacios ? ` (${vacios} sorteos dejaron un grupo vacío y no se cuentan).` : "";
+  $("frase").textContent = (modo === "sorteo"
+    ? `En un sorteo bien hecho, ${fmt(100 * alMenosUna / V, 0)}% de los sorteos tiene al menos una variable «distinta» al 5% (con k = ${k}, la binomial da ${fmt(100 * (1 - .95 ** k), 0)}%). Es azar, no sesgo. La prueba conjunta rechaza en ${fmt(tasa, 1)}% de los sorteos, cerca del 5% que promete.`
+    : `Por llegada: quienes llegan primero tienden a tener más de «${NOMBRES[0]}» y de «${NOMBRES[1]}». La línea naranja es lo que se esperaría con un sorteo; aquí no aplica. La prueba conjunta rechaza en ${fmt(tasa, 1)}% de las asignaciones, frente al 5% que daría un sorteo. ${tasa < 30 ? "Con estos N y k tiene poca potencia: la mayoría de las veces deja pasar la selección." : "Con estos N y k detecta la selección casi siempre."} Lo que no se ve de quienes madrugan tampoco está balanceado, y eso ninguna tabla lo muestra.`) + nota + poco;
 }
 document.querySelectorAll("#modos button").forEach(b => b.addEventListener("click", () => { modo = b.dataset.m; document.querySelectorAll("#modos button").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar(); }));
 document.querySelector('#modos [data-m="sorteo"]').setAttribute("aria-pressed", "true");
