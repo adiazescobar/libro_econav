@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-/* Mismo sistema visual del libro («Tinta y marcador»). Arriba, cómo se asigna; a la izquierda, un sorteo; a la derecha, 1.000 sorteos. */
+/* Mismo sistema visual del libro («Tinta y marcador»). Arriba, cómo se asigna; a la izquierda, una asignación aleatoria; a la derecha, 1.000 asignaciones aleatorias. */
 :root{
   --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
   --azul:oklch(0.30 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#27ae60; --verde-bg:#e8f8f5;
@@ -61,26 +61,26 @@ tr.rech td{color:var(--naranja);font-weight:700}
 
 <div class="wrap">
   <h1>Tabla de balance</h1>
-  <p class="sub">Fundamentos · Sesión 7 · Antes del sorteo se midieron varias variables de línea de base. Si el sorteo funcionó, ninguna debería predecir quién quedó tratado. ¿Cuántas «salen distintas» por puro azar?</p>
+  <p class="sub">Fundamentos · Sesión 7 · Antes de la asignación aleatoria se midieron varias variables de línea de base. Si la asignación aleatoria funcionó, ninguna debería predecir quién quedó tratado. ¿Cuántas «salen distintas» por puro azar?</p>
   <div class="botones" id="modos">
-    <button type="button" data-m="sorteo">Sorteo bien hecho</button>
+    <button type="button" data-m="sorteo">Asignación aleatoria bien hecha</button>
     <button type="button" data-m="llegada">Asignación por llegada</button>
   </div>
   <div class="box ej">
     <div class="ctrl"><label for="n">Personas (N)</label><output id="o-n"></output><input type="range" id="n" min="20" max="400" step="10" value="40"></div>
     <div class="ctrl"><label for="k">Variables de línea de base (k)</label><output id="o-k"></output><input type="range" id="k" min="2" max="20" step="1" value="10"></div>
-    <div class="botones" style="margin-bottom:0"><button type="button" class="accion" id="otra">Sortear de nuevo</button></div>
+    <div class="botones" style="margin-bottom:0"><button type="button" class="accion" id="otra">Asignar aleatoriamente de nuevo</button></div>
   </div>
   <div class="grid">
     <div class="col">
-      <h3>Este sorteo</h3>
+      <h3>Esta asignación aleatoria</h3>
       <table><thead><tr><th>Variable</th><th>Tratados</th><th>Control</th><th>Diferencia</th><th>Valor p</th></tr></thead><tbody id="tabla"></tbody></table>
       <p class="sub" style="margin-top:6px" id="conj"></p>
     </div>
     <div class="col">
-      <h3>1.000 sorteos: ¿cuántas variables salen distintas al 5%?</h3>
-      <svg id="hist" viewBox="0 0 520 260" role="img" aria-label="Número de variables con diferencia significativa en 1.000 sorteos"></svg>
-      <div class="legend"><span><span class="sq"></span>1.000 sorteos</span><span><i style="border-color:var(--naranja)"></i>Lo esperado por azar (binomial con p = 0,05)</span></div>
+      <h3>1.000 asignaciones aleatorias: ¿cuántas variables salen distintas al 5%?</h3>
+      <svg id="hist" viewBox="0 0 520 260" role="img" aria-label="Número de variables con diferencia significativa en 1.000 asignaciones aleatorias"></svg>
+      <div class="legend"><span><span class="sq"></span>1.000 asignaciones aleatorias</span><span><i style="border-color:var(--naranja)"></i>Lo esperado por azar (binomial con p = 0,05)</span></div>
       <div class="box ok" id="frase" aria-live="polite"></div>
     </div>
   </div>
@@ -106,7 +106,7 @@ const pF = (F, d1, d2) => betai(d2 / 2, d1 / 2, d2 / (d2 + d1 * F));    // cola 
 const NOMBRES = ["Edad", "Mujer", "Libros leídos", "Pregrado en economía", "Horas de trabajo", "Promedio acumulado", "Estrato", "Vive con hijos", "Años de experiencia", "Inglés", "Usa transporte público", "Hermanos", "Ingreso del hogar", "Hace deporte", "Duerme más de 6 h", "Lee noticias", "Trabaja en el sector público", "Tiene posgrado", "Edad de los padres", "Celular con datos"];
 let modo = "sorteo", semilla = 20270110;
 
-// Una realización: X ~ N(0,1) independientes; D por sorteo o por llegada.
+// Una realización: X ~ N(0,1) independientes; D por asignación aleatoria o por llegada.
 function realiza(r, N, k) {
   const nrm = () => Math.sqrt(-2 * Math.log(r() || 1e-12)) * Math.cos(2 * Math.PI * r());
   const X = Array.from({ length: N }, () => Array.from({ length: k }, nrm));
@@ -150,16 +150,16 @@ function dibujar() {
     return;
   }
   const poco = d2 < 10 ? ` Ojo: la prueba conjunta tiene solo ${d2} grados de libertad; con tan poca información sus valores p son poco confiables.` : "";
-  // Un sorteo
+  // Una asignación aleatoria
   const B = balance(realiza(rng(semilla), N, k), k);
   if (!B) {
-    $("tabla").innerHTML = ""; $("conj").textContent = "En este sorteo un grupo quedó vacío: no hay con qué comparar. Sortee de nuevo.";
+    $("tabla").innerHTML = ""; $("conj").textContent = "En esta asignación aleatoria un grupo quedó vacío: no hay con qué comparar. Vuelva a asignar aleatoriamente.";
   } else {
     $("tabla").innerHTML = B.filas.map((f, j) => `<tr class="${f.p < .05 ? "rech" : ""}"><td>${NOMBRES[j]}</td><td class="n">${fmt(f.m1)}</td><td class="n">${fmt(f.m0)}</td><td class="n">${fmt(f.dif)}</td><td class="n">${fmt(f.p, 3)}</td></tr>`).join("");
     const nr = B.filas.filter(f => f.p < .05).length;
     $("conj").innerHTML = `${B.n1} tratados y ${B.n0} controles. Variables con diferencia al 5%: <b>${nr} de ${k}</b> (con asignación aleatoria se esperarían ${fmt(.05 * k, 1)}). Prueba conjunta, D contra las ${k} variables: F(${B.F.d1}, ${B.F.d2}) = ${fmt(B.F.F)}, valor p = <b>${fmt(B.F.p, 3)}</b>. Las variables son artificiales e independientes, N(0, 1) en la población; los nombres solo ilustran.`;
   }
-  // 1.000 sorteos; los que dejan un grupo vacío no se pueden analizar y se cuentan aparte
+  // 1.000 asignaciones aleatorias; los que dejan un grupo vacío no se pueden analizar y se cuentan aparte
   const R = 1000, r = rng(semilla * 7 + 1), cuenta = Array(k + 1).fill(0); let conjRech = 0, vacios = 0;
   for (let s = 0; s < R; s++) { const b = balance(realiza(r, N, k), k); if (!b) { vacios++; continue; } cuenta[b.filas.filter(f => f.p < .05).length]++; if (b.F.p < .05) conjRech++; }
   const V = R - vacios;
@@ -172,11 +172,11 @@ function dibujar() {
   for (let x = 0; x <= xmax; x++) { const c = cuenta[x]; if (c) el("rect", { x: M.l + x * bw + 3, y: sy(c), width: bw - 6, height: sy(0) - sy(c), class: "bar" }, svg); txt(svg, M.l + (x + .5) * bw, H - M.b + 15, String(x)); }
   el("polyline", { points: esperado.map((v, x) => `${M.l + (x + .5) * bw},${sy(v)}`).join(" "), class: "esp" }, svg);
   el("line", { x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, class: "axl" }, svg);
-  txt(svg, W - M.r, H - 2, "variables con diferencia al 5%", "end"); txt(svg, 4, 10, "sorteos", "start");
-  const alMenosUna = V - cuenta[0], tasa = 100 * conjRech / V, nota = vacios ? ` (${vacios} sorteos dejaron un grupo vacío y no se cuentan).` : "";
+  txt(svg, W - M.r, H - 2, "variables con diferencia al 5%", "end"); txt(svg, 4, 10, "asignaciones aleatorias", "start");
+  const alMenosUna = V - cuenta[0], tasa = 100 * conjRech / V, nota = vacios ? ` (${vacios} asignaciones aleatorias dejaron un grupo vacío y no se cuentan).` : "";
   $("frase").textContent = (modo === "sorteo"
-    ? `En un sorteo bien hecho, ${fmt(100 * alMenosUna / V, 0)}% de los sorteos tiene al menos una variable «distinta» al 5% (con k = ${k}, la binomial da ${fmt(100 * (1 - .95 ** k), 0)}%). Es azar, no sesgo. La prueba conjunta rechaza en ${fmt(tasa, 1)}% de los sorteos, cerca del 5% que promete.`
-    : `Por llegada: quienes llegan primero tienden a tener más de «${NOMBRES[0]}» y de «${NOMBRES[1]}». La línea naranja es lo que se esperaría con un sorteo; aquí no aplica. La prueba conjunta rechaza en ${fmt(tasa, 1)}% de las asignaciones, frente al 5% que daría un sorteo. ${tasa < 30 ? "Con estos N y k tiene poca potencia: la mayoría de las veces deja pasar la selección." : "Con estos N y k detecta la selección casi siempre."} Lo que no se ve de quienes madrugan tampoco está balanceado, y eso ninguna tabla lo muestra.`) + nota + poco;
+    ? `En una asignación aleatoria bien hecha, ${fmt(100 * alMenosUna / V, 0)}% de las asignaciones aleatorias tiene al menos una variable «distinta» al 5% (con k = ${k}, la binomial da ${fmt(100 * (1 - .95 ** k), 0)}%). Es azar, no sesgo. La prueba conjunta rechaza en ${fmt(tasa, 1)}% de las asignaciones aleatorias, cerca del 5% que promete.`
+    : `Por llegada: quienes llegan primero tienden a tener más de «${NOMBRES[0]}» y de «${NOMBRES[1]}». La línea naranja es lo que se esperaría con una asignación aleatoria; aquí no aplica. La prueba conjunta rechaza en ${fmt(tasa, 1)}% de las asignaciones, frente al 5% que daría una asignación aleatoria. ${tasa < 30 ? "Con estos N y k tiene poca potencia: la mayoría de las veces deja pasar la selección." : "Con estos N y k detecta la selección casi siempre."} Lo que no se ve de quienes madrugan tampoco está balanceado, y eso ninguna tabla lo muestra.`) + nota + poco;
 }
 document.querySelectorAll("#modos button").forEach(b => b.addEventListener("click", () => { modo = b.dataset.m; document.querySelectorAll("#modos button").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar(); }));
 document.querySelector('#modos [data-m="sorteo"]').setAttribute("aria-pressed", "true");

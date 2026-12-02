@@ -83,7 +83,7 @@ td.n{font-family:var(--mono)}
         </table>
         <div class="botones" style="margin-top:8px">
           <button type="button" id="nota">Selección de la nota</button>
-          <button type="button" id="sortea8">Sorteo (4 de 8 al azar)</button>
+          <button type="button" id="sortea8">Asignación aleatoria (4 de 8 al azar)</button>
         </div>
       </div>
       <div class="col">
@@ -99,7 +99,7 @@ td.n{font-family:var(--mono)}
     <div class="box ej">
       <div class="ctrl"><label for="a">Cuánto depende la decisión de entrar del salario sin programa, Y(D=0)</label><output id="o-a"></output><input type="range" id="a" min="-2" max="2" step=".25" value="1"></div>
       <div class="ctrl"><label for="b">Cuánto depende de la ganancia del programa, τᵢ</label><output id="o-b"></output><input type="range" id="b" min="-2" max="2" step=".25" value=".5"></div>
-      <div class="botones" style="margin-bottom:0"><button type="button" id="sorteo">Sorteo (los dos en cero)</button></div>
+      <div class="botones" style="margin-bottom:0"><button type="button" id="sorteo">Asignación aleatoria (los dos en cero)</button></div>
     </div>
     <div class="grid">
       <div class="col">
@@ -176,7 +176,7 @@ function dibujaOcho() {
   const esNota = O.every((q, k) => q.d === D_NOTA[k]);
   let f = `Con-sin = ATT + sesgo de selección: ${fmt(R.dif, 2)} = ${fmt(R.att, 2)} + ${fmt(R.sel, 2)}.`;
   if (esNota) f = `La selección de la nota: ATE, ATT y ATU coinciden en 0,75, pero los que entraron habrían ganado 6 más sin el programa. ` + f;
-  else if (sorteado) f = `Un sorteo: esta realización da ${fmt(R.dif, 2)}, a ${fmt(Math.abs(R.dif - R.ate), 2)} del ATE (0,75). Con ocho personas el azar pesa mucho y una realización puede quedar lejos; el promedio sobre todos los sorteos posibles es 0,75. ` + f;
+  else if (sorteado) f = `Una asignación aleatoria: esta realización da ${fmt(R.dif, 2)}, a ${fmt(Math.abs(R.dif - R.ate), 2)} del ATE (0,75). Con ocho personas el azar pesa mucho y una realización puede quedar lejos; el promedio sobre todos las asignaciones aleatorias posibles es 0,75. ` + f;
   $("frase8").textContent = f;
 }
 $("nota").addEventListener("click", () => { O.forEach((q, k) => q.d = D_NOTA[k]); sorteado = false; dibujaOcho(); });
@@ -212,7 +212,7 @@ function dibujaInscritos() {
     (ver ? `<span><span class="dot" style="border:1.5px solid var(--oculto)"></span>Contrafactual (no se observa)</span><span><i style="border-color:var(--naranja);border-top-style:dashed"></i>Promedio contrafactual</span>` : "");
   cascada("barra", R, 1); tablaNum("tabla", R, 1);
   let f;
-  if (a === 0 && b === 0) f = `Nadie decide por su Y(D=0) ni por su ganancia: es un sorteo. El sesgo de selección (${fmt(R.sel, 1)}) y el término de heterogéneos (${fmt(R.het, 1)}) son solo azar, y la comparación con-sin (${fmt(R.dif, 1)}) queda cerca del ATE (${fmt(R.ate, 1)}).`;
+  if (a === 0 && b === 0) f = `Nadie decide por su Y(D=0) ni por su ganancia: es una asignación aleatoria. El sesgo de selección (${fmt(R.sel, 1)}) y el término de heterogéneos (${fmt(R.het, 1)}) son solo azar, y la comparación con-sin (${fmt(R.dif, 1)}) queda cerca del ATE (${fmt(R.ate, 1)}).`;
   else {
     const s1 = a > 0 ? "Entran más los que igual ganarían más: el sesgo de selección es positivo." : a < 0 ? "Entran más los que ganarían menos sin el programa, como en un programa focalizado: el sesgo de selección es negativo." : "La decisión no depende de Y(D=0): el sesgo de selección es solo azar.";
     const s2 = b > 0 ? " Entran más los que más ganan con el programa: ATT > ATE > ATU." : b < 0 ? " Entran más los que menos ganan: ATT < ATE < ATU." : " La decisión no depende de la ganancia: ATT, ATE y ATU se parecen.";

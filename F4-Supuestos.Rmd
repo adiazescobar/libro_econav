@@ -257,7 +257,7 @@ addEventListener("message", e => {
 2. Las horas trabajadas, la variable \(y\), se digitaron con errores al azar que se suman. Esos errores tienen media cero, la misma varianza para todos, son independientes entre personas y no tienen relación con \(x\) ni con \(u\).
 3. Se incluyen la constante y las dummies de las tres ciudades.
 4. Se estima un MPL de empleo contra meses de búsqueda con errores estándar clásicos. El modelo está bien especificado (1.1 a 1.3 se cumplen) y la probabilidad de empleo baja de 0,5 a 0,2 a medida que suben los meses.
-5. 600 personas de 20 barrios. Todas las de un barrio reciben el mismo choque del mercado laboral, que sube o baja el empleo de todo el barrio a la vez. El programa (\(x\)) se sorteó entre barrios. Se usan errores estándar clásicos.
+5. 600 personas de 20 barrios. Todas las de un barrio reciben el mismo choque del mercado laboral, que sube o baja el empleo de todo el barrio a la vez. El programa (\(x\)) se asignó aleatoriamente entre barrios. Se usan errores estándar clásicos.
 6. Regresión de la tasa de desempleo municipal contra el número de oficinas de empleo. Las oficinas se asignaron según el desempleo del año anterior, y los choques de desempleo duran varios años.
 7. La encuesta se hizo solo en Bogotá y el informe concluye sobre todo el país.
 8. Un consultor dice que 1.2 se cumple porque los residuos no están correlacionados con \(x\). ¿Qué responde?

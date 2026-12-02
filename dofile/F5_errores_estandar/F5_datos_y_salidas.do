@@ -71,13 +71,13 @@ program define una, rclass
     return scalar cubre_agr = abs(_b[trat] - 2) <= invttail(e(df_r), .025)*_se[trat]
 end
 
-* 3a. Tratamiento sorteado entre barrios
+* 3a. Tratamiento asignado aleatoriamente entre barrios
 simulate b=r(b) ee_cl=r(ee_cl) ee_rob=r(ee_rob) ee_agr=r(ee_agr) ///
     cubre_cl=r(cubre_cl) cubre_rob=r(cubre_rob) cubre_agr=r(cubre_agr), ///
     reps(1000) seed(20270106) nodots: una
 summarize b ee_cl ee_rob ee_agr cubre_cl cubre_rob cubre_agr, separator(0)
 
-* 3b. Tratamiento sorteado entre personas, mismos choques de barrio
+* 3b. Tratamiento asignado aleatoriamente entre personas, mismos choques de barrio
 simulate b=r(b) ee_cl=r(ee_cl) ee_rob=r(ee_rob) ee_agr=r(ee_agr) ///
     cubre_cl=r(cubre_cl) cubre_rob=r(cubre_rob) cubre_agr=r(cubre_agr), ///
     reps(1000) seed(20270107) nodots: una, porpersona

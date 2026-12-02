@@ -12,7 +12,7 @@ gen nombre = "Estudiante " + string(_n)
 gen u = runiform()
 gen libros = cond(u < .2, "a", cond(u < .55, "b", cond(u < .85, "c", "d")))
 gen econ = cond(runiform() < .4, "a", "b")
-* Sorteo Bernoulli(1/2)
+* Asignacion aleatoria Bernoulli(1/2)
 gen D = runiform() < .5
 * Cada pregunta se acierta con probabilidad que sube con D y con los libros leidos
 gen nlib = strpos("abcd", libros) - 1

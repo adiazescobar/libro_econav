@@ -14,7 +14,7 @@ Al terminar esta clase usted define los resultados potenciales y los parámetros
 :::
 
 ::: {.boxnote}
-**Reproducir este capítulo.** Las ocho personas: [datos](dofile/F6_parametros/04_data.dta); código en [Stata](dofile/F6_parametros/04_stata.do), [R](dofile/F6_parametros/04_R.R) o [Python](dofile/F6_parametros/04_phyton.ipynb). Los tres hacen la misma demostración: las ocho personas, las mismas personas copiadas hasta 80.000, un sorteo y 1.000 sorteos.
+**Reproducir este capítulo.** Las ocho personas: [datos](dofile/F6_parametros/04_data.dta); código en [Stata](dofile/F6_parametros/04_stata.do), [R](dofile/F6_parametros/04_R.R) o [Python](dofile/F6_parametros/04_phyton.ipynb). Los tres hacen la misma demostración: las ocho personas, las mismas personas copiadas hasta 80.000, una asignación aleatoria y 1.000 asignaciones aleatorias.
 :::
 
 ## La pregunta {-}
@@ -36,7 +36,7 @@ Y_i&=D_i\,Y_i(D=1)+(1-D_i)\,Y_i(D=0)\\
 Si \(D_i=1\) se observa \(Y_i(D=1)\); si \(D_i=0\), \(Y_i(D=0)\). Nunca los dos para la misma persona en el mismo momento: el que falta es el **contrafactual**. Ese es el problema fundamental de la inferencia causal.
 
 ::: {.boxwarning}
-**Un supuesto escondido en la notación (SUTVA).** Escribir \(Y_i(D=1)\) y \(Y_i(D=0)\) supone que el resultado de \(i\) depende solo de su propio tratamiento, no del de los demás (sin derrames ni efectos de equilibrio general), y que hay una sola versión del tratamiento. Lo volvemos a ver con el sorteo, en la sesión 7.
+**Un supuesto escondido en la notación (SUTVA).** Escribir \(Y_i(D=1)\) y \(Y_i(D=0)\) supone que el resultado de \(i\) depende solo de su propio tratamiento, no del de los demás (sin derrames ni efectos de equilibrio general), y que hay una sola versión del tratamiento. Lo volvemos a ver con la asignación aleatoria, en la sesión 7.
 :::
 
 ## Los parámetros {-}
@@ -164,7 +164,7 @@ que se estima con
 \hat\tau_{\text{ATE}}=\frac{1}{N_1}\sum_{i=1}^{N}D_iY_i-\frac{1}{N_0}\sum_{i=1}^{N}(1-D_i)Y_i=\bar y_{D=1}-\bar y_{D=0} .
 \]
 
-¿Cómo se consigue que la selección sea independiente de los resultados potenciales? Con un sorteo: es la sesión 7.
+¿Cómo se consigue que la selección sea independiente de los resultados potenciales? Con una asignación aleatoria: es la sesión 7.
 
 ## La misma idea en una regresión {-}
 
@@ -233,20 +233,20 @@ Ejemplo: si entran los más motivados (\(\operatorname{Cov}>0\)) y la motivació
 
 **Errores estándar.** Son los de la sesión 5, con \(X=[\mathbf 1\ \ D]\): la varianza del vector \((\hat\alpha,\hat\tau)'\) es \((X'X)^{-1}X'\operatorname{Var}(u\mid D)X(X'X)^{-1}\), y la de \(\hat\tau\) es su elemento \((2,2)\). Con \(\operatorname{Var}(u\mid D)=\sigma^2I_n\) (varianza constante y sin correlación entre observaciones) queda \(\sigma^2(X'X)^{-1}\); si la varianza cambia entre tratados y controles, se usa el robusto, con las condiciones de la sesión 5. Ninguno corrige el sesgo de selección.
 
-## Del papel a Stata: más datos no corrigen la selección; el sorteo sí {-}
+## Del papel a Stata: más datos no corrigen la selección; la asignación aleatoria sí {-}
 
 El do-file reproduce las ocho personas (la tabla de arriba, el `ttest` y la regresión) y después cambia una sola cosa a la vez.
 
 **1. Las mismas ocho personas, copiadas hasta 80.000.** Con `expand 10000` se repiten los mismos perfiles con la misma \(D\). La comparación con-sin sigue en 6,75 y el sesgo de selección en 6. El error estándar robusto que reporta Stata cae de 0,63 a 0,005 y el intervalo a \([6{,}739;\,6{,}761]\), porque Stata trata las 80.000 copias como observaciones independientes. No es precisión real: copiar filas no crea información, y ese intervalo no tiene la cobertura que anuncia para las ocho personas. Se usa a propósito para mostrar dos cosas: el sesgo es una propiedad de la comparación, no de una muestra pequeña, y un intervalo estrecho puede quedar alrededor del número equivocado. **Un error estándar pequeño no es identificación.**
 
-**2. Una asignación al azar.** Con las mismas 80.000 filas y los mismos resultados potenciales, se borra la \(D\) observada y se sortea una nueva, `generate D = (runiform() < .5)`. La comparación con-sin da 0,751, frente a un ATE de 0,75.
+**2. Una asignación al azar.** Con las mismas 80.000 filas y los mismos resultados potenciales, se borra la \(D\) observada y se asigna aleatoriamente una nueva, `generate D = (runiform() < .5)`. La comparación con-sin da 0,751, frente a un ATE de 0,75.
 
-**3. 1.000 sorteos.** Repetimos solo la asignación. El promedio de las 1.000 comparaciones con-sin es 0,7496, con desviación estándar 0,022: el sorteo no garantiza acertar en cada realización, pero los desbalances no tienen dirección y el estimador se centra en el ATE.
+**3. 1.000 asignaciones aleatorias.** Repetimos solo la asignación. El promedio de las 1.000 comparaciones con-sin es 0,7496, con desviación estándar 0,022: la asignación aleatoria no garantiza acertar en cada realización, pero los desbalances no tienen dirección y el estimador se centra en el ATE.
 
-![Comparación con-sin en 1.000 sorteos de las mismas 80.000 personas. La línea es el ATE.](dofile/F6_parametros/sesgo_con_aleatorizacion.png)
+![Comparación con-sin en 1.000 asignaciones aleatorias de las mismas 80.000 personas. La línea es el ATE.](dofile/F6_parametros/sesgo_con_aleatorizacion.png)
 
 ::: {.boxvideo}
-**Pruébelo usted.** Con las ocho personas, haga clic en cada una para cambiarla de grupo y mire cómo se mueven la comparación con-sin, el ATT, el ATU y el sesgo de selección; pruebe «Sorteo» varias veces. Con 300 inscritos, mueva cuánto depende la decisión de entrar del salario sin programa y cuánto de la ganancia, y encienda «Ver lo que no se ve».
+**Pruébelo usted.** Con las ocho personas, haga clic en cada una para cambiarla de grupo y mire cómo se mueven la comparación con-sin, el ATT, el ATU y el sesgo de selección; pruebe «Asignación aleatoria» varias veces. Con 300 inscritos, mueva cuánto depende la decisión de entrar del salario sin programa y cuánto de la ganancia, y encienda «Ver lo que no se ve».
 :::
 
 ```{=html}
@@ -280,7 +280,7 @@ ATE, ATT, ATU y CATE responden preguntas distintas, y en el curso aparecen otros
 
 **Las cuatro preguntas del curso.** Con la ficha llena, cada diseño se revisa con las mismas cuatro preguntas:
 
-1. **¿Qué supuesto hace válida la comparación de este diseño?** En el sorteo, la independencia; en otros diseños, tendencias paralelas, independencia dados unos controles, continuidad en un corte o un instrumento válido.
+1. **¿Qué supuesto hace válida la comparación de este diseño?** En la asignación aleatoria, la independencia; en otros diseños, tendencias paralelas, independencia dados unos controles, continuidad en un corte o un instrumento válido.
 2. **Si identifica un efecto, ¿qué promedio de efectos es?** ¿Para quién vale, y es el que pide la ficha?
 3. **¿La muestra es la que usted cree?** ¿Quiénes entraron realmente a la estimación?
 4. **¿La incertidumbre es creíble?** ¿El error estándar responde a cómo se asignó el programa?
@@ -316,10 +316,10 @@ Los resultados de los ejercicios 1 y 2 y las respuestas de 5 y 7 se ingresan en 
 - Con-sin = ATT + sesgo de selección = ATE + sesgo de selección + \((1-\pi)(\text{ATT}-\text{ATU})\). El sesgo de selección es la diferencia en \(Y(D=0)\) entre los grupos; su signo se argumenta.
 - Con independencia, \((Y(D=1),Y(D=0))\perp D\), con-sin = ATT = ATU = ATE, y \(\bar y_{D=1}-\bar y_{D=0}\) lo estima.
 - En la regresión, el coeficiente de \(D\) es la comparación con-sin. El sesgo de selección es un sesgo por variable omitida, \(\frac{\operatorname{Cov}(D,X_r)}{\operatorname{Var}(D)}\beta\), y no desaparece con más datos.
-- Copiar las mismas personas hasta 80.000 deja la comparación en 6,75 y hace que Stata reporte un intervalo estrecho, que no es precisión real; sortear el tratamiento centra el estimador en el ATE.
+- Copiar las mismas personas hasta 80.000 deja la comparación en 6,75 y hace que Stata reporte un intervalo estrecho, que no es precisión real; asignar aleatoriamente el tratamiento centra el estimador en el ATE.
 - Antes de la estimación, la ficha: decisión, para quién, alternativa, resultado y horizonte, parámetro.
 :::
 
 ::: {.boxnote}
-**Para la sesión 7.** ¿Cómo se consigue en la práctica que \(D\) sea independiente de los resultados potenciales? El sorteo: sus supuestos, la unidad de aleatorización y los tipos de asignación aleatoria.
+**Para la sesión 7.** ¿Cómo se consigue en la práctica que \(D\) sea independiente de los resultados potenciales? La asignación aleatoria: sus supuestos, la unidad de aleatorización y los tipos de asignación aleatoria.
 :::

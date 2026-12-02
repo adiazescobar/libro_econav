@@ -193,11 +193,11 @@ Si dentro de un barrio los productos \((x_i-\bar x)\hat u_i\) tienden a tener el
 \frac{\operatorname{Var}_{\text{verdadera}}(\hat\beta_1)}{\operatorname{Var}_{\text{clásica}}(\hat\beta_1)}\approx1+(m-1)\,\rho_x\,\rho_u .
 \]
 
-Si \(x\) es igual para todos los del grupo, como un programa asignado por barrio, \(\rho_x=1\). Con \(m=25\) y \(\rho_u=0{,}2\), la razón es \(1+24\times0{,}2=5{,}8\), y el error estándar clásico se queda corto por un factor \(\sqrt{5{,}8}\approx2{,}4\). Si en cambio \(x\) se sortea entre personas, \(\rho_x\approx0\) y la fórmula clásica funciona aunque los errores estén correlacionados. El problema aparece cuando **tanto \(x\) como \(u\)** están correlacionados dentro del grupo. Con grupos de distinto tamaño o correlaciones que varían, la fórmula es solo una guía; el error estándar agrupado no necesita esa estructura.
+Si \(x\) es igual para todos los del grupo, como un programa asignado por barrio, \(\rho_x=1\). Con \(m=25\) y \(\rho_u=0{,}2\), la razón es \(1+24\times0{,}2=5{,}8\), y el error estándar clásico se queda corto por un factor \(\sqrt{5{,}8}\approx2{,}4\). Si en cambio \(x\) se asigna aleatoriamente entre personas, \(\rho_x\approx0\) y la fórmula clásica funciona aunque los errores estén correlacionados. El problema aparece cuando **tanto \(x\) como \(u\)** están correlacionados dentro del grupo. Con grupos de distinto tamaño o correlaciones que varían, la fórmula es solo una guía; el error estándar agrupado no necesita esa estructura.
 
 ## La simulación: 40 barrios {-}
 
-Cuarenta barrios de 25 personas. El programa se sortea entre barrios (20 tratados), el efecto verdadero es 2 y cada barrio recibe un choque común con desviación estándar 2; el error de cada persona tiene desviación estándar 4. La correlación intraclase verdadera del error es \(4/(4+16)=0{,}2\). En esta muestra, la de los residuos (`loneway uhat barrio`) es 0,22; la del resultado \(y\) es 0,25, más alta porque incluye la diferencia entre barrios tratados y no tratados.
+Cuarenta barrios de 25 personas. El programa se asigna aleatoriamente entre barrios (20 tratados), el efecto verdadero es 2 y cada barrio recibe un choque común con desviación estándar 2; el error de cada persona tiene desviación estándar 4. La correlación intraclase verdadera del error es \(4/(4+16)=0{,}2\). En esta muestra, la de los residuos (`loneway uhat barrio`) es 0,22; la del resultado \(y\) es 0,25, más alta porque incluye la diferencia entre barrios tratados y no tratados.
 
 ```
 . reg y trat
@@ -224,17 +224,17 @@ En esta muestra, los dos intervalos contienen el 2. ¿Entonces da igual? Para sa
 
 | 1.000 muestras | DE simulada de \(\hat\beta_1\) | EE clásico promedio | EE agrupado promedio | IC clásico contiene el 2 | IC agrupado contiene el 2 |
 |---|:-:|:-:|:-:|:-:|:-:|
-| Sorteo entre barrios | 0,70 | 0,28 | 0,67 | 56,8% | 94,2% |
-| Sorteo entre personas | 0,28 | 0,28 | 0,28 | 94,6% | 95,1% |
+| Asignación aleatoria entre barrios | 0,70 | 0,28 | 0,67 | 56,8% | 94,2% |
+| Asignación aleatoria entre personas | 0,28 | 0,28 | 0,28 | 94,6% | 95,1% |
 
-Con el sorteo entre barrios, el error estándar clásico promedio (0,28) es menos de la mitad de la dispersión real de \(\hat\beta_1\) (0,70), y el intervalo que dice «95%» acierta en 57 de cada 100 muestras. El agrupado acierta en 94. Con el sorteo entre personas, con los mismos choques de barrio, el clásico funciona: lo que importa es que tanto \(x\) como el error estén correlacionados dentro del grupo.
+Con la asignación aleatoria entre barrios, el error estándar clásico promedio (0,28) es menos de la mitad de la dispersión real de \(\hat\beta_1\) (0,70), y el intervalo que dice «95%» acierta en 57 de cada 100 muestras. El agrupado acierta en 94. Con la asignación aleatoria entre personas, con los mismos choques de barrio, el clásico funciona: lo que importa es que tanto \(x\) como el error estén correlacionados dentro del grupo.
 
 ::: {.boxkey}
 **Regla del curso.** Se agrupa al nivel en que se asignó el tratamiento o al nivel en que los errores comparten choques; si hay duda, al nivel más amplio que lo permita el número de grupos. Con pocos grupos el agrupado también puede quedarse corto. Como orientación, el riesgo es serio con menos de unos 40 grupos, y mayor si los grupos son muy desiguales en tamaño o si hay pocos grupos tratados. Una alternativa es el *wild cluster bootstrap*, que mejora la inferencia en esos casos sin ser una solución universal. Lo vemos en la unidad de diferencias en diferencias.
 :::
 
 ::: {.boxvideo}
-**Pruébelo usted.** Elija cómo se sortea el programa, mueva la correlación intraclase, el tamaño de los barrios y el número de barrios, y mire los intervalos de 100 muestras: en coral, los que no contienen el efecto verdadero. La tabla cuenta, sobre 1.000 muestras, cuántas veces acierta cada intervalo. Pruebe también el escenario de heterocedasticidad: ahí el que se queda corto es el clásico, y el robusto lo corrige.
+**Pruébelo usted.** Elija cómo se asigna aleatoriamente el programa, mueva la correlación intraclase, el tamaño de los barrios y el número de barrios, y mire los intervalos de 100 muestras: en coral, los que no contienen el efecto verdadero. La tabla cuenta, sobre 1.000 muestras, cuántas veces acierta cada intervalo. Pruebe también el escenario de heterocedasticidad: ahí el que se queda corto es el clásico, y el robusto lo corrige.
 :::
 
 ```{=html}

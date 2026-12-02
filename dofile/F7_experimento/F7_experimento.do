@@ -13,15 +13,15 @@ label define D 0 "Texto" 1 "Lista"
 label values D D
 tab D
 
-* ---- 1. Balance: variables de antes del sorteo ----
+* ---- 1. Balance: variables de antes de la asignacion aleatoria ----
 ttest libros, by(D)
 ttest econ, by(D)
-* Prueba conjunta: si el sorteo funciono, la linea de base no predice D
+* Prueba conjunta: si la asignacion aleatoria funciono, la linea de base no predice D
 reg D libros econ, vce(robust)
 test libros econ
 
 * ---- 2. El efecto ----
 tabstat aciertos, by(D) statistics(mean sd n)
 reg aciertos D, vce(robust)
-* Con controles de antes del sorteo: mismo estimando, mas precision si predicen el resultado
+* Con controles de antes de la asignacion aleatoria: mismo estimando, mas precision si predicen el resultado
 reg aciertos D libros econ, vce(robust)
