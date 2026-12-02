@@ -227,7 +227,7 @@ addEventListener("message", e => {
 :::
 
 ::: {.boxwarning}
-**Más controles no siempre es mejor.** La identidad corta = larga + \(\hat\beta_2\hat\delta_1\) vale para cualquier \(x_2\): es álgebra. Lo que cambia es cuál de las dos regresiones responde la pregunta. Si \(x_2\) es una consecuencia de \(x_1\), como un ascenso que llega gracias a la capacitación, la larga ya no mide el efecto total de la capacitación: le quita la parte que pasa por el ascenso, y \(\hat\beta_2\hat\delta_1\) deja de ser un sesgo para ser parte del efecto. Son los **malos controles** y los vemos en la unidad de aleatorización.
+**Más controles no siempre es mejor.** La identidad corta = larga + \(\hat\beta_2\hat\delta_1\) vale para cualquier \(x_2\): es álgebra. Lo que cambia es cuál de las dos regresiones responde la pregunta. Si \(x_2\) es una consecuencia de \(x_1\), como un ascenso que llega gracias a la capacitación, la larga ya no mide el efecto total de la capacitación: le quita la parte que pasa por el ascenso, y \(\hat\beta_2\hat\delta_1\) deja de ser un sesgo para ser parte del efecto. Son los **malos controles** y los vemos en la unidad de asignación aleatoria.
 :::
 
 ## Ejercicios en clase {-}

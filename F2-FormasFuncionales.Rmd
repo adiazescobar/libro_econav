@@ -370,7 +370,7 @@ Es el cambio porcentual de \(y\) dividido por el cambio porcentual de \(x\): una
 **Dos trampas de los logaritmos.**
 
 - **El logaritmo de cero no existe.** Las horas de quien no trabaja son cero, así que \(\ln(\text{horas})\) deja por fuera a todos los que no trabajan. Cambiar la forma funcional cambió la muestra sin avisar.
-- **Selección de la muestra.** El ingreso solo existe para quien trabaja. Si los meses de búsqueda cambian quién consigue trabajo, los ocupados con muchos y con pocos meses no son comparables. Vuelve en la unidad de aleatorización.
+- **Selección de la muestra.** El ingreso solo existe para quien trabaja. Si los meses de búsqueda cambian quién consigue trabajo, los ocupados con muchos y con pocos meses no son comparables. Vuelve en la unidad de asignación aleatoria.
 :::
 
 ## 5. Un término cuadrático {-}
