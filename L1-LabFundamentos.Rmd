@@ -2,22 +2,38 @@
 
 **Jueves 18 de febrero de 2027 · sala de cómputo · individual · IA permitida.**
 
-El martes, en la sesión 7, la app le asignó aleatoriamente a cada uno una lista de seis palabras con su definición o un texto que las usaba sin definirlas, y luego todos respondieron seis preguntas. En este laboratorio trabaja con esos datos, los de su propia clase, sin nombres ni usuarios.
+El martes, en la sesión 7, la app le asignó aleatoriamente a cada uno una lista de seis palabras con su definición o un texto que las usaba sin definirlas, y luego todos respondieron seis preguntas. Hoy trabaja con esos datos, en dos tiempos.
 
-Un asistente los analizó y escribió un informe de cinco afirmaciones. Algunas son correctas y otras no. Su trabajo es comprobar cada una con los datos y escribir, para cada afirmación:
+## Primera hora: del CSV al resultado (sin nota) {-}
+
+La profesora hace el análisis en Stata, paso a paso, con **datos de ejemplo** de la misma forma que los de la clase. Usted lo sigue en el programa que prefiera. Los tres guiones tienen los mismos siete pasos y dan los mismos números:
+
+- Datos: [palabras_ejemplo.csv](dofile/L1_laboratorio/palabras_ejemplo.csv)
+- Guiones: [Stata](dofile/L1_laboratorio/L1_guiado.do) · [R](dofile/L1_laboratorio/L1_guiado.R) · [Python](dofile/L1_laboratorio/L1_guiado.py)
+
+1. Abrir el CSV y mirarlo.
+2. Pasar letras a números: `libros` de 0 a 3; acertar una palabra es haber marcado a.
+3. Promedios por grupo y su resta.
+4. La regresión de `aciertos` contra `D`, y \(\widehat{\text{Cov}}(D,y)/\widehat{\text{Var}}(D)\) a mano (sesión 1): tienen que dar lo mismo que la resta.
+5. Error estándar clásico y robusto, e intervalo de 95% (sesión 5).
+6. Balance: `lib` y `economia` contra `D`, una por una y la prueba conjunta (sesión 7).
+7. Con controles medidos antes; y qué pasa si se controla por algo que el tratamiento afecta (sesión 3).
+
+Después de cada paso, anote el número y compárelo con el de alguien que use otro programa.
+
+::: {.boxnote}
+**Con IA: escribir código sí, decidir no.** Pídale a la IA el código de un paso, no la conclusión. Antes de creerle: \(\hat\tau\) tiene que ser la resta de los dos promedios; el error estándar robusto de Stata es HC1, así que si la IA da otro número, pregúntele qué tipo usó; y si «controla» por algo medido después del tratamiento, el número ya no es el efecto.
+:::
+
+## Segunda hora: ¿es cierto lo que dice el informe? (con nota) {-}
+
+Ahora con **los datos de su clase**. Un asistente los analizó y escribió un informe de cinco afirmaciones. Algunas son correctas y otras no. Con el guion de la primera hora, compruebe cada una y escriba:
 
 1. si es correcta o no;
 2. la operación que hizo (comando, fórmula o pasos), de modo que otra persona pueda repetirla;
 3. el número correcto o la razón por la que la afirmación falla.
 
-Las afirmaciones usan lo de las sesiones 1 a 7: la diferencia de medias como regresión, la fórmula de \(\hat\beta_1\), los errores estándar, la tabla de balance, los controles buenos y malos, y la ficha de la pregunta. Una afirmación puede tener el número bien y la conclusión mal; en ese caso es incorrecta.
-
-## Cómo funciona {-}
-
-- Cada estudiante recibe una versión distinta del informe y su propia base, `palabras_vXX.csv`.
-- Puede usar el lenguaje que prefiera (Stata, R, Python, Excel) y una IA, como GitHub Copilot. «Lo dijo la IA» no es evidencia: copie la operación y el número.
-- Cada afirmación vale 1 punto: la mitad por el veredicto, la mitad por la evidencia.
-- Al final, en tres líneas: qué se puede afirmar con estos datos (parámetro, para quién, con qué precisión).
+Una afirmación puede tener el número bien y la conclusión mal; en ese caso es incorrecta. Cada estudiante recibe una versión distinta del informe y su propia base, `palabras_vXX.csv`. Cada afirmación vale 1 punto: la mitad por el veredicto, la mitad por la evidencia. «Lo dijo la IA» no es evidencia. Al final, en tres líneas: qué se puede afirmar con estos datos (parámetro, para quién, con qué precisión).
 
 ## La base {-}
 
@@ -25,30 +41,30 @@ Las afirmaciones usan lo de las sesiones 1 a 7: la diferencia de medias como reg
 |---|---|
 | `id` | identificador (no es su usuario) |
 | `libros` | libros leídos completos en 12 meses: a = ninguno, b = 1 o 2, c = 3 a 5, d = 6 o más |
-| `economia` | pregrado en economía (Sí, No) |
+| `economia` | 1 = pregrado en economía, 0 = otro |
 | `r_exiguo` … `r_inocuo` | opción marcada en cada palabra; la correcta era siempre la a |
 | `D` | 1 = lista, 0 = texto |
 | `aciertos` | palabras acertadas, de 0 a 6 |
 
-## Operaciones útiles {-}
+## Tarjeta de operaciones {-}
 
-La tarjeta no le dice qué comprobar; le dice cómo hacer las operaciones.
+Un resumen para la segunda hora. No le dice qué comprobar; le dice cómo hacer las operaciones.
 
 ```stata
-import delimited "palabras_vXX.csv", clear
+import delimited "palabras_vXX.csv", clear case(preserve)
 gen lib = strpos("abcd", libros) - 1
-gen econ = economia == "Sí"
 tabstat aciertos, by(D) stat(n mean sd)
 reg aciertos D, vce(robust)
 correlate D aciertos, covariance
-reg D lib econ, vce(robust)
+reg D lib economia, vce(robust)
 ```
 
 ```r
-library(fixest)
+library(sandwich); library(lmtest)
 d <- read.csv("palabras_vXX.csv")
 d$lib <- match(d$libros, c("a", "b", "c", "d")) - 1
-feols(aciertos ~ D, d, vcov = "hetero")
+m <- lm(aciertos ~ D, d)
+coeftest(m, vcov = vcovHC(m, type = "HC1"))
 cov(d$D, d$aciertos); var(d$D)
 ```
 

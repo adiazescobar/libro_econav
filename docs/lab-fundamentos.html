@@ -243,9 +243,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="8" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html"><i class="fa fa-check"></i><b>8</b> Laboratorio de fundamentos: ¿es cierto lo que dice el informe?</a>
 <ul>
-<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-funciona"><i class="fa fa-check"></i>Cómo funciona</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#primera-hora-del-csv-al-resultado-sin-nota"><i class="fa fa-check"></i>Primera hora: del CSV al resultado (sin nota)</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#segunda-hora-es-cierto-lo-que-dice-el-informe-con-nota"><i class="fa fa-check"></i>Segunda hora: ¿es cierto lo que dice el informe? (con nota)</a></li>
 <li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#la-base"><i class="fa fa-check"></i>La base</a></li>
-<li class="chapter" data-level="" data-path=""><a href="#operaciones-%C3%BAtiles"><i class="fa fa-check"></i>Operaciones útiles</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#tarjeta-de-operaciones"><i class="fa fa-check"></i>Tarjeta de operaciones</a></li>
 </ul></li>
 <li class="divider"></li>
 
@@ -269,22 +270,37 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="lab-fundamentos" class="section level1 hasAnchor" number="8">
 <h1><span class="header-section-number">Sesión 8</span> Laboratorio de fundamentos: ¿es cierto lo que dice el informe?<a href="lab-fundamentos.html#lab-fundamentos" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <p><strong>Jueves 18 de febrero de 2027 · sala de cómputo · individual · IA permitida.</strong></p>
-<p>El martes, en la sesión 7, la app le asignó aleatoriamente a cada uno una lista de seis palabras con su definición o un texto que las usaba sin definirlas, y luego todos respondieron seis preguntas. En este laboratorio trabaja con esos datos, los de su propia clase, sin nombres ni usuarios.</p>
-<p>Un asistente los analizó y escribió un informe de cinco afirmaciones. Algunas son correctas y otras no. Su trabajo es comprobar cada una con los datos y escribir, para cada afirmación:</p>
+<p>El martes, en la sesión 7, la app le asignó aleatoriamente a cada uno una lista de seis palabras con su definición o un texto que las usaba sin definirlas, y luego todos respondieron seis preguntas. Hoy trabaja con esos datos, en dos tiempos.</p>
+<div id="primera-hora-del-csv-al-resultado-sin-nota" class="section level2 unnumbered hasAnchor">
+<h2>Primera hora: del CSV al resultado (sin nota)<a href="lab-fundamentos.html#primera-hora-del-csv-al-resultado-sin-nota" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>La profesora hace el análisis en Stata, paso a paso, con <strong>datos de ejemplo</strong> de la misma forma que los de la clase. Usted lo sigue en el programa que prefiera. Los tres guiones tienen los mismos siete pasos y dan los mismos números:</p>
+<ul>
+<li>Datos: <a href="dofile/L1_laboratorio/palabras_ejemplo.csv">palabras_ejemplo.csv</a></li>
+<li>Guiones: <a href="dofile/L1_laboratorio/L1_guiado.do">Stata</a> · <a href="dofile/L1_laboratorio/L1_guiado.R">R</a> · <a href="dofile/L1_laboratorio/L1_guiado.py">Python</a></li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>Abrir el CSV y mirarlo.</li>
+<li>Pasar letras a números: <code>libros</code> de 0 a 3; acertar una palabra es haber marcado a.</li>
+<li>Promedios por grupo y su resta.</li>
+<li>La regresión de <code>aciertos</code> contra <code>D</code>, y <span class="math inline">\(\widehat{\text{Cov}}(D,y)/\widehat{\text{Var}}(D)\)</span> a mano (sesión 1): tienen que dar lo mismo que la resta.</li>
+<li>Error estándar clásico y robusto, e intervalo de 95% (sesión 5).</li>
+<li>Balance: <code>lib</code> y <code>economia</code> contra <code>D</code>, una por una y la prueba conjunta (sesión 7).</li>
+<li>Con controles medidos antes; y qué pasa si se controla por algo que el tratamiento afecta (sesión 3).</li>
+</ol>
+<p>Después de cada paso, anote el número y compárelo con el de alguien que use otro programa.</p>
+<div class="boxnote">
+<p><strong>Con IA: escribir código sí, decidir no.</strong> Pídale a la IA el código de un paso, no la conclusión. Antes de creerle: <span class="math inline">\(\hat\tau\)</span> tiene que ser la resta de los dos promedios; el error estándar robusto de Stata es HC1, así que si la IA da otro número, pregúntele qué tipo usó; y si «controla» por algo medido después del tratamiento, el número ya no es el efecto.</p>
+</div>
+</div>
+<div id="segunda-hora-es-cierto-lo-que-dice-el-informe-con-nota" class="section level2 unnumbered hasAnchor">
+<h2>Segunda hora: ¿es cierto lo que dice el informe? (con nota)<a href="lab-fundamentos.html#segunda-hora-es-cierto-lo-que-dice-el-informe-con-nota" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Ahora con <strong>los datos de su clase</strong>. Un asistente los analizó y escribió un informe de cinco afirmaciones. Algunas son correctas y otras no. Con el guion de la primera hora, compruebe cada una y escriba:</p>
 <ol style="list-style-type: decimal">
 <li>si es correcta o no;</li>
 <li>la operación que hizo (comando, fórmula o pasos), de modo que otra persona pueda repetirla;</li>
 <li>el número correcto o la razón por la que la afirmación falla.</li>
 </ol>
-<p>Las afirmaciones usan lo de las sesiones 1 a 7: la diferencia de medias como regresión, la fórmula de <span class="math inline">\(\hat\beta_1\)</span>, los errores estándar, la tabla de balance, los controles buenos y malos, y la ficha de la pregunta. Una afirmación puede tener el número bien y la conclusión mal; en ese caso es incorrecta.</p>
-<div id="cómo-funciona" class="section level2 unnumbered hasAnchor">
-<h2>Cómo funciona<a href="#c%C3%B3mo-funciona" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<ul>
-<li>Cada estudiante recibe una versión distinta del informe y su propia base, <code>palabras_vXX.csv</code>.</li>
-<li>Puede usar el lenguaje que prefiera (Stata, R, Python, Excel) y una IA, como GitHub Copilot. «Lo dijo la IA» no es evidencia: copie la operación y el número.</li>
-<li>Cada afirmación vale 1 punto: la mitad por el veredicto, la mitad por la evidencia.</li>
-<li>Al final, en tres líneas: qué se puede afirmar con estos datos (parámetro, para quién, con qué precisión).</li>
-</ul>
+<p>Una afirmación puede tener el número bien y la conclusión mal; en ese caso es incorrecta. Cada estudiante recibe una versión distinta del informe y su propia base, <code>palabras_vXX.csv</code>. Cada afirmación vale 1 punto: la mitad por el veredicto, la mitad por la evidencia. «Lo dijo la IA» no es evidencia. Al final, en tres líneas: qué se puede afirmar con estos datos (parámetro, para quién, con qué precisión).</p>
 </div>
 <div id="la-base" class="section level2 unnumbered hasAnchor">
 <h2>La base<a href="lab-fundamentos.html#la-base" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -310,7 +326,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tr>
 <tr class="odd">
 <td><code>economia</code></td>
-<td>pregrado en economía (Sí, No)</td>
+<td>1 = pregrado en economía, 0 = otro</td>
 </tr>
 <tr class="even">
 <td><code>r_exiguo</code> … <code>r_inocuo</code></td>
@@ -327,21 +343,21 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tbody>
 </table>
 </div>
-<div id="operaciones-útiles" class="section level2 unnumbered hasAnchor">
-<h2>Operaciones útiles<a href="#operaciones-%C3%BAtiles" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>La tarjeta no le dice qué comprobar; le dice cómo hacer las operaciones.</p>
-<div class="sourceCode" id="cb32"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb32-1"><a href="lab-fundamentos.html#cb32-1" tabindex="-1"></a>import delimited <span class="st">&quot;palabras_vXX.csv&quot;</span>, <span class="kw">clear</span></span>
+<div id="tarjeta-de-operaciones" class="section level2 unnumbered hasAnchor">
+<h2>Tarjeta de operaciones<a href="lab-fundamentos.html#tarjeta-de-operaciones" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Un resumen para la segunda hora. No le dice qué comprobar; le dice cómo hacer las operaciones.</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb32-1"><a href="lab-fundamentos.html#cb32-1" tabindex="-1"></a>import delimited <span class="st">&quot;palabras_vXX.csv&quot;</span>, <span class="kw">clear</span> <span class="kw">case</span>(<span class="kw">preserve</span>)</span>
 <span id="cb32-2"><a href="lab-fundamentos.html#cb32-2" tabindex="-1"></a><span class="kw">gen</span> lib = <span class="fu">strpos</span>(<span class="st">&quot;abcd&quot;</span>, libros) - 1</span>
-<span id="cb32-3"><a href="lab-fundamentos.html#cb32-3" tabindex="-1"></a><span class="kw">gen</span> econ = economia == <span class="st">&quot;Sí&quot;</span></span>
-<span id="cb32-4"><a href="lab-fundamentos.html#cb32-4" tabindex="-1"></a><span class="kw">tabstat</span> aciertos, <span class="kw">by</span>(D) stat(n <span class="kw">mean</span> <span class="fu">sd</span>)</span>
-<span id="cb32-5"><a href="lab-fundamentos.html#cb32-5" tabindex="-1"></a><span class="kw">reg</span> aciertos D, <span class="kw">vce</span>(<span class="kw">robust</span>)</span>
-<span id="cb32-6"><a href="lab-fundamentos.html#cb32-6" tabindex="-1"></a>correlate D aciertos, <span class="kw">covariance</span></span>
-<span id="cb32-7"><a href="lab-fundamentos.html#cb32-7" tabindex="-1"></a><span class="kw">reg</span> D lib econ, <span class="kw">vce</span>(<span class="kw">robust</span>)</span></code></pre></div>
-<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="lab-fundamentos.html#cb33-1" tabindex="-1"></a><span class="fu">library</span>(fixest)</span>
+<span id="cb32-3"><a href="lab-fundamentos.html#cb32-3" tabindex="-1"></a><span class="kw">tabstat</span> aciertos, <span class="kw">by</span>(D) stat(n <span class="kw">mean</span> <span class="fu">sd</span>)</span>
+<span id="cb32-4"><a href="lab-fundamentos.html#cb32-4" tabindex="-1"></a><span class="kw">reg</span> aciertos D, <span class="kw">vce</span>(<span class="kw">robust</span>)</span>
+<span id="cb32-5"><a href="lab-fundamentos.html#cb32-5" tabindex="-1"></a>correlate D aciertos, <span class="kw">covariance</span></span>
+<span id="cb32-6"><a href="lab-fundamentos.html#cb32-6" tabindex="-1"></a><span class="kw">reg</span> D lib economia, <span class="kw">vce</span>(<span class="kw">robust</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="lab-fundamentos.html#cb33-1" tabindex="-1"></a><span class="fu">library</span>(sandwich); <span class="fu">library</span>(lmtest)</span>
 <span id="cb33-2"><a href="lab-fundamentos.html#cb33-2" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;palabras_vXX.csv&quot;</span>)</span>
 <span id="cb33-3"><a href="lab-fundamentos.html#cb33-3" tabindex="-1"></a>d<span class="sc">$</span>lib <span class="ot">&lt;-</span> <span class="fu">match</span>(d<span class="sc">$</span>libros, <span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>, <span class="st">&quot;c&quot;</span>, <span class="st">&quot;d&quot;</span>)) <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb33-4"><a href="lab-fundamentos.html#cb33-4" tabindex="-1"></a><span class="fu">feols</span>(aciertos <span class="sc">~</span> D, d, <span class="at">vcov =</span> <span class="st">&quot;hetero&quot;</span>)</span>
-<span id="cb33-5"><a href="lab-fundamentos.html#cb33-5" tabindex="-1"></a><span class="fu">cov</span>(d<span class="sc">$</span>D, d<span class="sc">$</span>aciertos); <span class="fu">var</span>(d<span class="sc">$</span>D)</span></code></pre></div>
+<span id="cb33-4"><a href="lab-fundamentos.html#cb33-4" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">lm</span>(aciertos <span class="sc">~</span> D, d)</span>
+<span id="cb33-5"><a href="lab-fundamentos.html#cb33-5" tabindex="-1"></a><span class="fu">coeftest</span>(m, <span class="at">vcov =</span> <span class="fu">vcovHC</span>(m, <span class="at">type =</span> <span class="st">&quot;HC1&quot;</span>))</span>
+<span id="cb33-6"><a href="lab-fundamentos.html#cb33-6" tabindex="-1"></a><span class="fu">cov</span>(d<span class="sc">$</span>D, d<span class="sc">$</span>aciertos); <span class="fu">var</span>(d<span class="sc">$</span>D)</span></code></pre></div>
 <div class="sourceCode" id="cb34"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb34-1"><a href="lab-fundamentos.html#cb34-1" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd, statsmodels.formula.api <span class="im">as</span> smf</span>
 <span id="cb34-2"><a href="lab-fundamentos.html#cb34-2" tabindex="-1"></a>d <span class="op">=</span> pd.read_csv(<span class="st">&quot;palabras_vXX.csv&quot;</span>)</span>
 <span id="cb34-3"><a href="lab-fundamentos.html#cb34-3" tabindex="-1"></a>d[<span class="st">&quot;lib&quot;</span>] <span class="op">=</span> d.libros.<span class="bu">map</span>({<span class="st">&quot;a&quot;</span>: <span class="dv">0</span>, <span class="st">&quot;b&quot;</span>: <span class="dv">1</span>, <span class="st">&quot;c&quot;</span>: <span class="dv">2</span>, <span class="st">&quot;d&quot;</span>: <span class="dv">3</span>})</span>

@@ -1,0 +1,326 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do L1_guiado.do 
+
+. * Laboratorio de fundamentos, primera hora: del CSV al resultado (Stata).
+. * Datos de ejemplo con la misma estructura que los de la clase.
+. * Los mismos siete pasos estan en L1_guiado.R y L1_guiado.py.
+. clear all
+
+. set more off
+
+. 
+. * ---- 1. Abrir el CSV y mirarlo ----
+. import delimited "palabras_ejemplo.csv", clear encoding(utf8) case(preserve)
+(11 vars, 36 obs)
+
+. describe
+
+Contains data
+ Observations:            36                  
+    Variables:            11                  
+-------------------------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+-------------------------------------------------------------------------------
+id              int     %8.0g                 
+libros          str1    %9s                   
+economia        byte    %8.0g                 
+r_exiguo        str1    %9s                   
+r_soslayar      str1    %9s                   
+r_conspicuo     str1    %9s                   
+r_perentorio    str1    %9s                   
+r_dilapidar     str1    %9s                   
+r_inocuo        str1    %9s                   
+D               byte    %8.0g                 
+aciertos        byte    %8.0g                 
+-------------------------------------------------------------------------------
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. list in 1/5
+
+     +---------------------------------------------------------------------+
+  1. |  id | libros | economia | r_exiguo | r_sosl~r | r_cons~o | r_pere~o |
+     | 883 |      b |        1 |        a |        a |        a |        c |
+     |---------------------------------------------------------------------|
+     |     r_dila~r     |     r_inocuo     |     D     |     aciertos      |
+     |            a     |            a     |     1     |            5      |
+     +---------------------------------------------------------------------+
+
+     +---------------------------------------------------------------------+
+  2. |  id | libros | economia | r_exiguo | r_sosl~r | r_cons~o | r_pere~o |
+     | 939 |      a |        1 |        b |        a |        c |        d |
+     |---------------------------------------------------------------------|
+     |     r_dila~r     |     r_inocuo     |     D     |     aciertos      |
+     |            d     |            a     |     0     |            2      |
+     +---------------------------------------------------------------------+
+
+     +---------------------------------------------------------------------+
+  3. |  id | libros | economia | r_exiguo | r_sosl~r | r_cons~o | r_pere~o |
+     | 193 |      a |        0 |        a |        b |        d |        c |
+     |---------------------------------------------------------------------|
+     |     r_dila~r     |     r_inocuo     |     D     |     aciertos      |
+     |            d     |            b     |     0     |            1      |
+     +---------------------------------------------------------------------+
+
+     +---------------------------------------------------------------------+
+  4. |  id | libros | economia | r_exiguo | r_sosl~r | r_cons~o | r_pere~o |
+     | 788 |      c |        0 |        b |        a |        a |        b |
+     |---------------------------------------------------------------------|
+     |     r_dila~r     |     r_inocuo     |     D     |     aciertos      |
+     |            a     |            a     |     0     |            4      |
+     +---------------------------------------------------------------------+
+
+     +---------------------------------------------------------------------+
+  5. |  id | libros | economia | r_exiguo | r_sosl~r | r_cons~o | r_pere~o |
+     | 101 |      d |        0 |        c |        a |        a |        d |
+     |---------------------------------------------------------------------|
+     |     r_dila~r     |     r_inocuo     |     D     |     aciertos      |
+     |            a     |            a     |     0     |            4      |
+     +---------------------------------------------------------------------+
+
+. tab D
+
+          D |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |         19       52.78       52.78
+          1 |         17       47.22      100.00
+------------+-----------------------------------
+      Total |         36      100.00
+
+. 
+. * ---- 2. Preparar: letras a numeros ----
+. gen lib = strpos("abcd", libros) - 1
+
+. rename economia econ
+
+. gen ok_exiguo = r_exiguo == "a"
+
+. tab libros lib
+
+           |                     lib
+    libros |         0          1          2          3 |     Total
+-----------+--------------------------------------------+----------
+         a |         5          0          0          0 |         5 
+         b |         0         16          0          0 |        16 
+         c |         0          0          9          0 |         9 
+         d |         0          0          0          6 |         6 
+-----------+--------------------------------------------+----------
+     Total |         5         16          9          6 |        36 
+
+. 
+. * ---- 3. Promedios por grupo y su diferencia ----
+. tabstat aciertos, by(D) stat(n mean sd)
+
+Summary for variables: aciertos
+Group variable: D 
+
+       D |         N      Mean        SD
+---------+------------------------------
+       0 |        19  2.894737  1.286457
+       1 |        17         5  .8660254
+---------+------------------------------
+   Total |        36  3.888889  1.526486
+----------------------------------------
+
+. summarize aciertos if D == 1
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+    aciertos |         17           5    .8660254          3          6
+
+. scalar m1 = r(mean)
+
+. summarize aciertos if D == 0
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+    aciertos |         19    2.894737    1.286457          0          5
+
+. scalar m0 = r(mean)
+
+. display "diferencia lista - texto = " m1 - m0
+diferencia lista - texto = 2.1052632
+
+. 
+. * ---- 4. La regresion es la diferencia; beta = Cov(D,y)/Var(D) (sesion 1) --
+> --
+. reg aciertos D
+
+      Source |       SS           df       MS      Number of obs   =        36
+-------------+----------------------------------   F(1, 34)        =     32.35
+       Model |  39.7660819         1  39.7660819   Prob > F        =    0.0000
+    Residual |  41.7894737        34  1.22910217   R-squared       =    0.4876
+-------------+----------------------------------   Adj R-squared   =    0.4725
+       Total |  81.5555556        35  2.33015873   Root MSE        =    1.1086
+
+------------------------------------------------------------------------------
+    aciertos | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           D |   2.105263   .3701212     5.69   0.000     1.353086     2.85744
+       _cons |   2.894737   .2543415    11.38   0.000     2.377853    3.411621
+------------------------------------------------------------------------------
+
+. correlate D aciertos, covariance
+(obs=36)
+
+             |        D aciertos
+-------------+------------------
+           D |  .256349
+    aciertos |  .539683  2.33016
+
+
+. matrix C = r(C)
+
+. display "Cov(D,y)/Var(D) = " C[2,1] / C[1,1]
+Cov(D,y)/Var(D) = 2.1052632
+
+. 
+. * ---- 5. Errores estandar: clasico y robusto (sesion 5) ----
+. reg aciertos D
+
+      Source |       SS           df       MS      Number of obs   =        36
+-------------+----------------------------------   F(1, 34)        =     32.35
+       Model |  39.7660819         1  39.7660819   Prob > F        =    0.0000
+    Residual |  41.7894737        34  1.22910217   R-squared       =    0.4876
+-------------+----------------------------------   Adj R-squared   =    0.4725
+       Total |  81.5555556        35  2.33015873   Root MSE        =    1.1086
+
+------------------------------------------------------------------------------
+    aciertos | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           D |   2.105263   .3701212     5.69   0.000     1.353086     2.85744
+       _cons |   2.894737   .2543415    11.38   0.000     2.377853    3.411621
+------------------------------------------------------------------------------
+
+. reg aciertos D, vce(robust)
+
+Linear regression                               Number of obs     =         36
+                                                F(1, 34)          =      33.75
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.4876
+                                                Root MSE          =     1.1086
+
+------------------------------------------------------------------------------
+             |               Robust
+    aciertos | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           D |   2.105263   .3624064     5.81   0.000     1.368765    2.841762
+       _cons |   2.894737   .2955899     9.79   0.000     2.294026    3.495448
+------------------------------------------------------------------------------
+
+. 
+. * ---- 6. Balance: una por una y conjunta (sesion 7) ----
+. reg lib D, vce(robust)
+
+Linear regression                               Number of obs     =         36
+                                                F(1, 34)          =       0.76
+                                                Prob > F          =     0.3890
+                                                R-squared         =     0.0216
+                                                Root MSE          =     .94282
+
+------------------------------------------------------------------------------
+             |               Robust
+         lib | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           D |   .2724458   .3122488     0.87   0.389      -.36212    .9070116
+       _cons |   1.315789   .2304415     5.71   0.000     .8474761    1.784103
+------------------------------------------------------------------------------
+
+. reg econ D, vce(robust)
+
+Linear regression                               Number of obs     =         36
+                                                F(1, 34)          =       0.07
+                                                Prob > F          =     0.7974
+                                                R-squared         =     0.0020
+                                                Root MSE          =     .50114
+
+------------------------------------------------------------------------------
+             |               Robust
+        econ | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           D |   .0433437   .1674906     0.26   0.797    -.2970382    .3837255
+       _cons |   .3684211   .1138731     3.24   0.003     .1370031     .599839
+------------------------------------------------------------------------------
+
+. reg D lib econ, vce(robust)
+
+Linear regression                               Number of obs     =         36
+                                                F(2, 33)          =       0.42
+                                                Prob > F          =     0.6632
+                                                R-squared         =     0.0230
+                                                Root MSE          =     .51541
+
+------------------------------------------------------------------------------
+             |               Robust
+           D | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         lib |   .0781711   .0905997     0.86   0.394    -.1061553    .2624975
+        econ |   .0383481   .1775424     0.22   0.830    -.3228647    .3995609
+       _cons |   .3443953   .1609951     2.14   0.040     .0168482    .6719424
+------------------------------------------------------------------------------
+
+. 
+. * ---- 7. Controles de antes; no controlar por algo que el tratamiento afecta
+>  (sesion 3) ----
+. reg aciertos D lib econ, vce(robust)
+
+Linear regression                               Number of obs     =         36
+                                                F(3, 32)          =      15.91
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.5207
+                                                Root MSE          =     1.1052
+
+------------------------------------------------------------------------------
+             |               Robust
+    aciertos | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           D |   2.025238   .3921176     5.16   0.000      1.22652    2.823955
+         lib |   .2458148   .2558885     0.96   0.344     -.275413    .7670426
+        econ |   .3011814   .3556756     0.85   0.403     -.423306    1.025669
+       _cons |   2.460335   .3937881     6.25   0.000     1.658215    3.262455
+------------------------------------------------------------------------------
+
+. reg aciertos D lib econ ok_exiguo, vce(robust)
+
+Linear regression                               Number of obs     =         36
+                                                F(4, 31)          =      12.08
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.5255
+                                                Root MSE          =     1.1172
+
+------------------------------------------------------------------------------
+             |               Robust
+    aciertos | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           D |   1.951069   .3648304     5.35   0.000     1.206993    2.695146
+         lib |   .2727621   .2519014     1.08   0.287    -.2409941    .7865183
+        econ |   .2900883   .3551214     0.82   0.420    -.4341865    1.014363
+   ok_exiguo |   .2312802   .3526778     0.66   0.517    -.4880109    .9505712
+       _cons |   2.319411   .4845782     4.79   0.000     1.331107    3.307715
+------------------------------------------------------------------------------
+
+. 
+end of do-file
