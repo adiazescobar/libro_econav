@@ -1,7 +1,10 @@
 # Laboratorio de fundamentos, primera hora: del CSV al resultado (R).
 # Datos de ejemplo con la misma estructura que los de la clase.
 # Los mismos siete pasos estan en L1_guiado.do y L1_guiado.py.
-library(sandwich)   # install.packages(c("sandwich", "lmtest")) si no los tiene
+# En VS Code: ponga el cursor en una linea (o seleccione varias) y pulse Ctrl+Enter
+# (Cmd+Enter en Mac). La linea se envia a la terminal de R, abajo.
+# Primera vez: corra instalar_paquetes.R
+library(sandwich)
 library(lmtest)
 
 # ---- 1. Abrir el CSV y mirarlo ----

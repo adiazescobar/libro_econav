@@ -4,6 +4,18 @@
 
 El martes, en la sesión 7, la app le asignó aleatoriamente a cada uno una lista de seis palabras con su definición o un texto que las usaba sin definirlas, y luego todos respondieron seis preguntas. Hoy trabaja con esos datos, en dos tiempos.
 
+## Antes del jueves: VS Code listo {-}
+
+Llegue con esto funcionando; la primera hora no alcanza para instalar. Guía para imprimir: [guia_vscode.pdf](dofile/L1_laboratorio/guia_vscode.pdf).
+
+1. Instale [VS Code](https://code.visualstudio.com). Descargue [lab_fundamentos.zip](dofile/L1_laboratorio/lab_fundamentos.zip), descomprímalo en una carpeta propia y en VS Code use **File → Open Folder** sobre esa carpeta (la carpeta, no solo el archivo: así encuentra el CSV).
+2. **Python:** instale Python desde python.org (en Windows marque «Add python.exe to PATH»); en VS Code, las extensiones **Python** y **Jupyter** de Microsoft; en **Terminal → New Terminal**, `py -m pip install -r requirements.txt` (Windows) o `python3 -m pip install -r requirements.txt` (Mac). En `L1_guiado.py`, cada bloque `# %%` tiene encima **Run Cell**.
+3. **R:** instale R desde CRAN y la extensión **R** (REditorSupport). Abra `instalar_paquetes.R`, seleccione todo y pulse Ctrl+Enter (Cmd+Enter en Mac). En `L1_guiado.R`, Ctrl+Enter corre la línea donde está el cursor.
+4. **Stata:** use el editor de do-files de Stata (seleccione líneas y Ctrl+D). VS Code puede quedar al lado solo para Copilot.
+5. **Copilot:** cuenta en github.com con su correo de la Javeriana y solicitud a GitHub Education (la aprobación puede tardar días; mientras tanto sirve el plan gratuito). En VS Code, extensión **GitHub Copilot** e inicio de sesión.
+
+**Prueba:** corra el paso 1. Si ve 36 estudiantes y 17 con \(D=1\), está listo.
+
 ## Primera hora: del CSV al resultado (sin nota) {-}
 
 La profesora hace el análisis en Stata, paso a paso, con **datos de ejemplo** de la misma forma que los de la clase. Usted lo sigue en el programa que prefiera. Los tres guiones tienen los mismos siete pasos y dan los mismos números:

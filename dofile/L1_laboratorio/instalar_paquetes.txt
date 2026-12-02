@@ -1,0 +1,3 @@
+Python, una sola vez, en la terminal de VS Code (Terminal > New Terminal):
+  Windows:  py -m pip install -r requirements.txt
+  Mac:      python3 -m pip install -r requirements.txt
