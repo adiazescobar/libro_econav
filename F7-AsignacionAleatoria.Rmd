@@ -201,5 +201,5 @@ Las respuestas de 1, 2, 3, 6 y 7 se ingresan en la app de clase.
 :::
 
 ::: {.boxnote}
-**Para la sesión 8.** Una asignación aleatoria real, con miles de personas: ¿qué se compara, qué parámetro se estima y qué pasa cuando no todos los que ganan el cupo lo usan?
+**Para el jueves.** Laboratorio en la sala de cómputo con los datos del experimento de hoy (ver [Laboratorio de fundamentos](#lab-fundamentos)). Llegue con el programa instalado o con GitHub Copilot listo.
 :::

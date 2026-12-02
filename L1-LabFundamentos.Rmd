@@ -1,0 +1,70 @@
+# Laboratorio de fundamentos: ¿es cierto lo que dice el informe? {#lab-fundamentos}
+
+**Jueves 18 de febrero de 2027 · sala de cómputo · individual · IA permitida.**
+
+El martes, en la sesión 7, la app le asignó aleatoriamente a cada uno una lista de seis palabras con su definición o un texto que las usaba sin definirlas, y luego todos respondieron seis preguntas. En este laboratorio trabaja con esos datos, los de su propia clase, sin nombres ni usuarios.
+
+Un asistente los analizó y escribió un informe de cinco afirmaciones. Algunas son correctas y otras no. Su trabajo es comprobar cada una con los datos y escribir, para cada afirmación:
+
+1. si es correcta o no;
+2. la operación que hizo (comando, fórmula o pasos), de modo que otra persona pueda repetirla;
+3. el número correcto o la razón por la que la afirmación falla.
+
+Las afirmaciones usan lo de las sesiones 1 a 7: la diferencia de medias como regresión, la fórmula de \(\hat\beta_1\), los errores estándar, la tabla de balance, los controles buenos y malos, y la ficha de la pregunta. Una afirmación puede tener el número bien y la conclusión mal; en ese caso es incorrecta.
+
+## Cómo funciona {-}
+
+- Cada estudiante recibe una versión distinta del informe y su propia base, `palabras_vXX.csv`.
+- Puede usar el lenguaje que prefiera (Stata, R, Python, Excel) y una IA, como GitHub Copilot. «Lo dijo la IA» no es evidencia: copie la operación y el número.
+- Cada afirmación vale 1 punto: la mitad por el veredicto, la mitad por la evidencia.
+- Al final, en tres líneas: qué se puede afirmar con estos datos (parámetro, para quién, con qué precisión).
+
+## La base {-}
+
+| Variable | Qué es |
+|---|---|
+| `id` | identificador (no es su usuario) |
+| `libros` | libros leídos completos en 12 meses: a = ninguno, b = 1 o 2, c = 3 a 5, d = 6 o más |
+| `economia` | pregrado en economía (Sí, No) |
+| `r_exiguo` … `r_inocuo` | opción marcada en cada palabra; la correcta era siempre la a |
+| `D` | 1 = lista, 0 = texto |
+| `aciertos` | palabras acertadas, de 0 a 6 |
+
+## Operaciones útiles {-}
+
+La tarjeta no le dice qué comprobar; le dice cómo hacer las operaciones.
+
+```stata
+import delimited "palabras_vXX.csv", clear
+gen lib = strpos("abcd", libros) - 1
+gen econ = economia == "Sí"
+tabstat aciertos, by(D) stat(n mean sd)
+reg aciertos D, vce(robust)
+correlate D aciertos, covariance
+reg D lib econ, vce(robust)
+```
+
+```r
+library(fixest)
+d <- read.csv("palabras_vXX.csv")
+d$lib <- match(d$libros, c("a", "b", "c", "d")) - 1
+feols(aciertos ~ D, d, vcov = "hetero")
+cov(d$D, d$aciertos); var(d$D)
+```
+
+```python
+import pandas as pd, statsmodels.formula.api as smf
+d = pd.read_csv("palabras_vXX.csv")
+d["lib"] = d.libros.map({"a": 0, "b": 1, "c": 2, "d": 3})
+smf.ols("aciertos ~ D", d).fit(cov_type="HC1", use_t=True).summary()
+```
+
+En Excel: `=PROMEDIO.SI(D;1;aciertos)`, `=COVARIANZA.M(D;aciertos)`, `=VAR.S(D)`. Para el error estándar robusto use otro programa.
+
+::: {.boxnote}
+**Antes de llegar.** Tenga instalado el programa que va a usar o una cuenta de GitHub con Copilot (gratis para estudiantes) y la sesión iniciada. Revise que sabe abrir un CSV.
+:::
+
+::: {.boxnote}
+**Para la sesión 9.** Una asignación aleatoria real, con miles de personas: ¿qué se compara, qué parámetro se estima y qué pasa cuando no todos los que ganan el cupo lo usan?
+:::

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Sesión 8 Laboratorio de fundamentos: ¿es cierto lo que dice el informe? | Econometría Avanzada</title>
+  <meta name="description" content="Sesión 8 Laboratorio de fundamentos: ¿es cierto lo que dice el informe? | Econometría Avanzada" />
+  <meta name="generator" content="bookdown 0.44 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Sesión 8 Laboratorio de fundamentos: ¿es cierto lo que dice el informe? | Econometría Avanzada" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sesión 8 Laboratorio de fundamentos: ¿es cierto lo que dice el informe? | Econometría Avanzada" />
+  
+  
+  
+
+<meta name="author" content="Ana María Díaz" />
+
+
+<meta name="date" content="2026-12-02" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="asignacion-aleatoria.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="marca-libro"><a href="./"><span class="t">Econometría Avanzada</span><span class="s">Pontificia Universidad Javeriana</span></a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-usar-este-libro"><i class="fa fa-check"></i>Cómo usar este libro</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html"><i class="fa fa-check"></i>Prueba de entrada</a>
+<ul>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#antes-de-comenzar"><i class="fa fa-check"></i>Antes de comenzar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#puntaje-autom%C3%A1tico"><i class="fa fa-check"></i>Puntaje (automático)</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#recursos-para-repasar"><i class="fa fa-check"></i>Recursos para Repasar</a></li>
+</ul></li>
+<li class="part"><span><b>I Fundamentos</b></span></li>
+<li class="chapter" data-level="1" data-path="mco-simple.html"><a href="mco-simple.html"><i class="fa fa-check"></i><b>1</b> La regresión simple y cómo se encuentra MCO</a>
+<ul>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#objetivos-y-lecturas"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#la-pregunta-y-el-modelo"><i class="fa fa-check"></i>La pregunta y el modelo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-se-encuentra-la-recta.-m%C3%ADnimos-cuadrados"><i class="fa fa-check"></i>Cómo se encuentra la recta. Mínimos cuadrados</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#a-mano-con-cinco-personas"><i class="fa fa-check"></i>A mano con cinco personas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cu%C3%A1nto-explica-la-recta.-el-r2"><i class="fa fa-check"></i>Cuánto explica la recta. El <span class="math inline">\(R^2\)</span></a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#leer-la-salida-de-stata"><i class="fa fa-check"></i>Leer la salida de Stata</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#ejercicio-en-clase"><i class="fa fa-check"></i>Ejercicio en clase</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#lo-esencial"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="formas-funcionales.html"><a href="formas-funcionales.html"><i class="fa fa-check"></i><b>2</b> Leer cada forma de regresión</a>
+<ul>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#objetivos-y-lecturas-1"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-m%C3%A9todo-de-todo-el-cap%C3%ADtulo"><i class="fa fa-check"></i>El método de todo el capítulo</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#una-variable-dummy"><i class="fa fa-check"></i>1. Una variable dummy</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#resultado-binario.-el-modelo-de-probabilidad-lineal"><i class="fa fa-check"></i>2. Resultado binario. El modelo de probabilidad lineal</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#una-variable-con-varias-categor%C3%ADas"><i class="fa fa-check"></i>3. Una variable con varias categorías</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#logaritmos"><i class="fa fa-check"></i>4. Logaritmos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-t%C3%A9rmino-cuadr%C3%A1tico"><i class="fa fa-check"></i>5. Un término cuadrático</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#interacciones"><i class="fa fa-check"></i>6. Interacciones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#resumen-qu%C3%A9-es-beta-en-cada-forma"><i class="fa fa-check"></i>Resumen: qué es <span class="math inline">\(\beta\)</span> en cada forma</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#ejercicios-en-clase"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#lo-esencial-1"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="regresion-multiple.html"><a href="regresion-multiple.html"><i class="fa fa-check"></i><b>3</b> Regresión múltiple y sesgo por variable omitida</a>
+<ul>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#objetivos-y-lecturas-2"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#la-pregunta"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-f%C3%B3rmula-escrita-con-matrices"><i class="fa fa-check"></i>La misma fórmula, escrita con matrices</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#con-dos-regresores-misma-f%C3%B3rmula-una-columna-m%C3%A1s"><i class="fa fa-check"></i>Con dos regresores: misma fórmula, una columna más</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#el-sesgo-por-variable-omitida"><i class="fa fa-check"></i>El sesgo por variable omitida</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#ejercicios-en-clase-1"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#lo-esencial-2"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="supuestos.html"><a href="supuestos.html"><i class="fa fa-check"></i><b>4</b> Los supuestos de MCO y qué pasa cuando fallan</a>
+<ul>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#objetivos-y-lecturas-3"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-pregunta-1"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#los-cinco-supuestos"><i class="fa fa-check"></i>Los cinco supuestos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#mco-es-insesgado.-qu%C3%A9-supuestos-usa-la-demostraci%C3%B3n"><i class="fa fa-check"></i>MCO es insesgado. Qué supuestos usa la demostración</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-varianza-de-hatbeta-y-el-teorema-de-gaussmarkov"><i class="fa fa-check"></i>La varianza de <span class="math inline">\(\hat\beta\)</span> y el teorema de Gauss–Markov</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-pasa-cuando-falla-cada-supuesto"><i class="fa fa-check"></i>Qué pasa cuando falla cada supuesto</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#las-cuatro-formas-en-que-falla-la-exogeneidad"><i class="fa fa-check"></i>Las cuatro formas en que falla la exogeneidad</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#ejercicios-en-clase-2"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#lo-esencial-3"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="errores-estandar.html"><a href="errores-estandar.html"><i class="fa fa-check"></i><b>5</b> Errores estándar: clásicos, robustos y agrupados</a>
+<ul>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#objetivos-y-lecturas-4"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#la-pregunta-2"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#error-est%C3%A1ndar-no-es-desviaci%C3%B3n-est%C3%A1ndar"><i class="fa fa-check"></i>Error estándar no es desviación estándar</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#estimar-sigma2"><i class="fa fa-check"></i>Estimar <span class="math inline">\(\sigma^2\)</span></a></li>
+<li class="chapter" data-level="" data-path=""><a href="#del-error-est%C3%A1ndar-al-t-al-valor-p-y-al-intervalo"><i class="fa fa-check"></i>Del error estándar al <span class="math inline">\(t\)</span>, al valor <span class="math inline">\(p\)</span> y al intervalo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cuando-falla-1.4-el-s%C3%A1ndwich"><i class="fa fa-check"></i>Cuando falla 1.4: el sándwich</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-simulaci%C3%B3n-40-barrios"><i class="fa fa-check"></i>La simulación: 40 barrios</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-error-est%C3%A1ndar-usar"><i class="fa fa-check"></i>Qué error estándar usar</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#ejercicios-en-clase-3"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#lo-esencial-4"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="parametros-causales.html"><a href="parametros-causales.html"><i class="fa fa-check"></i><b>6</b> Parámetros causales y sesgo de selección</a>
+<ul>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#objetivos-y-lecturas-5"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#la-pregunta-3"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#resultados-potenciales"><i class="fa fa-check"></i>Resultados potenciales</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#los-par%C3%A1metros"><i class="fa fa-check"></i>Los parámetros</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-comparaci%C3%B3n-con-sin"><i class="fa fa-check"></i>La comparación con-sin</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-sesgo-de-selecci%C3%B3n"><i class="fa fa-check"></i>El sesgo de selección</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#ocho-personas"><i class="fa fa-check"></i>Ocho personas</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#con-el-ate-tres-piezas"><i class="fa fa-check"></i>Con el ATE: tres piezas</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#el-supuesto-de-independencia"><i class="fa fa-check"></i>El supuesto de independencia</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-idea-en-una-regresi%C3%B3n"><i class="fa fa-check"></i>La misma idea en una regresión</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-sesgo-de-selecci%C3%B3n-es-un-sesgo-por-variable-omitida"><i class="fa fa-check"></i>El sesgo de selección es un sesgo por variable omitida</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#del-papel-a-stata-m%C3%A1s-datos-no-corrigen-la-selecci%C3%B3n-la-asignaci%C3%B3n-aleatoria-s%C3%AD"><i class="fa fa-check"></i>Del papel a Stata: más datos no corrigen la selección; la asignación aleatoria sí</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-par%C3%A1metro-pide-la-decisi%C3%B3n-la-ficha"><i class="fa fa-check"></i>Qué parámetro pide la decisión: la ficha</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#ejercicios-en-clase-4"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#lo-esencial-5"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html"><i class="fa fa-check"></i><b>7</b> La asignación aleatoria: por qué funciona y cómo se analiza</a>
+<ul>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#objetivos-y-lecturas-6"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#la-pregunta-4"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#el-experimento-de-hoy"><i class="fa fa-check"></i>El experimento de hoy</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#setup-y-supuestos"><i class="fa fa-check"></i>Setup y supuestos</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#implicaciones"><i class="fa fa-check"></i>Implicaciones</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#la-tabla-de-balance"><i class="fa fa-check"></i>La tabla de balance</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#analizar-el-experimento-cuatro-escenarios"><i class="fa fa-check"></i>Analizar el experimento: cuatro escenarios</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-unidad-de-aleatorizaci%C3%B3n"><i class="fa fa-check"></i>La unidad de aleatorización</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#tipos-de-asignaci%C3%B3n-aleatoria"><i class="fa fa-check"></i>Tipos de asignación aleatoria</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#ejercicios-en-clase-5"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#lo-esencial-6"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html"><i class="fa fa-check"></i><b>8</b> Laboratorio de fundamentos: ¿es cierto lo que dice el informe?</a>
+<ul>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-funciona"><i class="fa fa-check"></i>Cómo funciona</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#la-base"><i class="fa fa-check"></i>La base</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#operaciones-%C3%BAtiles"><i class="fa fa-check"></i>Operaciones útiles</a></li>
+</ul></li>
+<li class="divider"></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Econometría Avanzada</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="lab-fundamentos" class="section level1 hasAnchor" number="8">
+<h1><span class="header-section-number">Sesión 8</span> Laboratorio de fundamentos: ¿es cierto lo que dice el informe?<a href="lab-fundamentos.html#lab-fundamentos" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><strong>Jueves 18 de febrero de 2027 · sala de cómputo · individual · IA permitida.</strong></p>
+<p>El martes, en la sesión 7, la app le asignó aleatoriamente a cada uno una lista de seis palabras con su definición o un texto que las usaba sin definirlas, y luego todos respondieron seis preguntas. En este laboratorio trabaja con esos datos, los de su propia clase, sin nombres ni usuarios.</p>
+<p>Un asistente los analizó y escribió un informe de cinco afirmaciones. Algunas son correctas y otras no. Su trabajo es comprobar cada una con los datos y escribir, para cada afirmación:</p>
+<ol style="list-style-type: decimal">
+<li>si es correcta o no;</li>
+<li>la operación que hizo (comando, fórmula o pasos), de modo que otra persona pueda repetirla;</li>
+<li>el número correcto o la razón por la que la afirmación falla.</li>
+</ol>
+<p>Las afirmaciones usan lo de las sesiones 1 a 7: la diferencia de medias como regresión, la fórmula de <span class="math inline">\(\hat\beta_1\)</span>, los errores estándar, la tabla de balance, los controles buenos y malos, y la ficha de la pregunta. Una afirmación puede tener el número bien y la conclusión mal; en ese caso es incorrecta.</p>
+<div id="cómo-funciona" class="section level2 unnumbered hasAnchor">
+<h2>Cómo funciona<a href="#c%C3%B3mo-funciona" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ul>
+<li>Cada estudiante recibe una versión distinta del informe y su propia base, <code>palabras_vXX.csv</code>.</li>
+<li>Puede usar el lenguaje que prefiera (Stata, R, Python, Excel) y una IA, como GitHub Copilot. «Lo dijo la IA» no es evidencia: copie la operación y el número.</li>
+<li>Cada afirmación vale 1 punto: la mitad por el veredicto, la mitad por la evidencia.</li>
+<li>Al final, en tres líneas: qué se puede afirmar con estos datos (parámetro, para quién, con qué precisión).</li>
+</ul>
+</div>
+<div id="la-base" class="section level2 unnumbered hasAnchor">
+<h2>La base<a href="lab-fundamentos.html#la-base" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>identificador (no es su usuario)</td>
+</tr>
+<tr class="even">
+<td><code>libros</code></td>
+<td>libros leídos completos en 12 meses: a = ninguno, b = 1 o 2, c = 3 a 5, d = 6 o más</td>
+</tr>
+<tr class="odd">
+<td><code>economia</code></td>
+<td>pregrado en economía (Sí, No)</td>
+</tr>
+<tr class="even">
+<td><code>r_exiguo</code> … <code>r_inocuo</code></td>
+<td>opción marcada en cada palabra; la correcta era siempre la a</td>
+</tr>
+<tr class="odd">
+<td><code>D</code></td>
+<td>1 = lista, 0 = texto</td>
+</tr>
+<tr class="even">
+<td><code>aciertos</code></td>
+<td>palabras acertadas, de 0 a 6</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="operaciones-útiles" class="section level2 unnumbered hasAnchor">
+<h2>Operaciones útiles<a href="#operaciones-%C3%BAtiles" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>La tarjeta no le dice qué comprobar; le dice cómo hacer las operaciones.</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb32-1"><a href="lab-fundamentos.html#cb32-1" tabindex="-1"></a>import delimited <span class="st">&quot;palabras_vXX.csv&quot;</span>, <span class="kw">clear</span></span>
+<span id="cb32-2"><a href="lab-fundamentos.html#cb32-2" tabindex="-1"></a><span class="kw">gen</span> lib = <span class="fu">strpos</span>(<span class="st">&quot;abcd&quot;</span>, libros) - 1</span>
+<span id="cb32-3"><a href="lab-fundamentos.html#cb32-3" tabindex="-1"></a><span class="kw">gen</span> econ = economia == <span class="st">&quot;Sí&quot;</span></span>
+<span id="cb32-4"><a href="lab-fundamentos.html#cb32-4" tabindex="-1"></a><span class="kw">tabstat</span> aciertos, <span class="kw">by</span>(D) stat(n <span class="kw">mean</span> <span class="fu">sd</span>)</span>
+<span id="cb32-5"><a href="lab-fundamentos.html#cb32-5" tabindex="-1"></a><span class="kw">reg</span> aciertos D, <span class="kw">vce</span>(<span class="kw">robust</span>)</span>
+<span id="cb32-6"><a href="lab-fundamentos.html#cb32-6" tabindex="-1"></a>correlate D aciertos, <span class="kw">covariance</span></span>
+<span id="cb32-7"><a href="lab-fundamentos.html#cb32-7" tabindex="-1"></a><span class="kw">reg</span> D lib econ, <span class="kw">vce</span>(<span class="kw">robust</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="lab-fundamentos.html#cb33-1" tabindex="-1"></a><span class="fu">library</span>(fixest)</span>
+<span id="cb33-2"><a href="lab-fundamentos.html#cb33-2" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;palabras_vXX.csv&quot;</span>)</span>
+<span id="cb33-3"><a href="lab-fundamentos.html#cb33-3" tabindex="-1"></a>d<span class="sc">$</span>lib <span class="ot">&lt;-</span> <span class="fu">match</span>(d<span class="sc">$</span>libros, <span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>, <span class="st">&quot;c&quot;</span>, <span class="st">&quot;d&quot;</span>)) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb33-4"><a href="lab-fundamentos.html#cb33-4" tabindex="-1"></a><span class="fu">feols</span>(aciertos <span class="sc">~</span> D, d, <span class="at">vcov =</span> <span class="st">&quot;hetero&quot;</span>)</span>
+<span id="cb33-5"><a href="lab-fundamentos.html#cb33-5" tabindex="-1"></a><span class="fu">cov</span>(d<span class="sc">$</span>D, d<span class="sc">$</span>aciertos); <span class="fu">var</span>(d<span class="sc">$</span>D)</span></code></pre></div>
+<div class="sourceCode" id="cb34"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb34-1"><a href="lab-fundamentos.html#cb34-1" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd, statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb34-2"><a href="lab-fundamentos.html#cb34-2" tabindex="-1"></a>d <span class="op">=</span> pd.read_csv(<span class="st">&quot;palabras_vXX.csv&quot;</span>)</span>
+<span id="cb34-3"><a href="lab-fundamentos.html#cb34-3" tabindex="-1"></a>d[<span class="st">&quot;lib&quot;</span>] <span class="op">=</span> d.libros.<span class="bu">map</span>({<span class="st">&quot;a&quot;</span>: <span class="dv">0</span>, <span class="st">&quot;b&quot;</span>: <span class="dv">1</span>, <span class="st">&quot;c&quot;</span>: <span class="dv">2</span>, <span class="st">&quot;d&quot;</span>: <span class="dv">3</span>})</span>
+<span id="cb34-4"><a href="lab-fundamentos.html#cb34-4" tabindex="-1"></a>smf.ols(<span class="st">&quot;aciertos ~ D&quot;</span>, d).fit(cov_type<span class="op">=</span><span class="st">&quot;HC1&quot;</span>, use_t<span class="op">=</span><span class="va">True</span>).summary()</span></code></pre></div>
+<p>En Excel: <code>=PROMEDIO.SI(D;1;aciertos)</code>, <code>=COVARIANZA.M(D;aciertos)</code>, <code>=VAR.S(D)</code>. Para el error estándar robusto use otro programa.</p>
+<div class="boxnote">
+<p><strong>Antes de llegar.</strong> Tenga instalado el programa que va a usar o una cuenta de GitHub con Copilot (gratis para estudiantes) y la sesión iniciada. Revise que sabe abrir un CSV.</p>
+</div>
+<div class="boxnote">
+<p><strong>Para la sesión 9.</strong> Una asignación aleatoria real, con miles de personas: ¿qué se compara, qué parámetro se estima y qué pasa cuando no todos los que ganan el cupo lo usan?</p>
+</div>
+
+</div>
+</div>
+
+
+
+
+
+
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="asignacion-aleatoria.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": null,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection",
+    "scroll_highlight": true,
+    "depth": 2
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

@@ -5,3 +5,4 @@ supuestos
 errores-estandar
 parametros-causales
 asignacion-aleatoria
+lab-fundamentos

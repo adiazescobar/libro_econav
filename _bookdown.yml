@@ -16,3 +16,4 @@ rmd_files:
   - F5-ErroresEstandar.Rmd   # Fundamentos s5: errores estándar clásicos, robustos y agrupados
   - F6-ParametrosCausales.Rmd    # Fundamentos s6: parámetros causales y sesgo de selección (notas de clase de Ana + do-file 04)
   - F7-AsignacionAleatoria.Rmd  # Asignación aleatoria s7: setup, supuestos, balance, cuatro escenarios, unidad y tipos de asignación; experimento de palabras en la app
+  - L1-LabFundamentos.Rmd   # Laboratorio de fundamentos (jueves 18-feb-2027, sala de cómputo): verificar un informe con los datos del experimento de S7
