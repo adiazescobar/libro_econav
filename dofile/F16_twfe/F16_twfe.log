@@ -1,0 +1,568 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F16_twfe.do 
+
+. * Sesion 16. Diferencias en diferencias con muchos anios: estudio de eventos 
+> y entradas en momentos distintos.
+. * Caso ficticio: Ruta Empleo llega a 50 municipios en 2016 y a otros 50 en 20
+> 19; 100 municipios nunca lo reciben.
+. * Resultado: tasa de empleo formal juvenil del municipio (%), 2014-2021. Tend
+> encias paralelas se cumplen por construccion.
+. * Escenario C: el efecto es 3 puntos desde el primer anio, siempre.
+. * Escenario D: el efecto crece con el tiempo en el programa: 1 punto el prime
+> r anio y 1,5 mas cada anio.
+. * Correr desde esta carpeta: exporta F16_twfe.csv y dos figuras.
+. version 19
+
+. clear all
+
+. set seed 20270318
+
+. set obs 200
+Number of observations (_N) was 0, now 200.
+
+. gen muni = _n
+
+. gen a = rnormal(0, 3)                       // lo propio de cada municipio, f
+> ijo en el tiempo
+
+. gen cohorte = 0                             // anio de entrada; 0 = nunca ent
+> ra
+
+. replace cohorte = 2016 if _n <= 50
+(50 real changes made)
+
+. replace cohorte = 2019 if _n > 50 & _n <= 100
+(50 real changes made)
+
+. replace a = a + 6 if cohorte == 2016        // los primeros en entrar tenian 
+> mas empleo
+(50 real changes made)
+
+. replace a = a + 3 if cohorte == 2019
+(50 real changes made)
+
+. expand 8
+(1,400 observations created)
+
+. bysort muni: gen anio = 2013 + _n
+
+. gen choque = rnormal(0, 1.5)
+
+. gen d = cohorte > 0 & anio >= cohorte       // 1 = ese anio el municipio ya t
+> iene el programa
+
+. gen k = anio - cohorte if cohorte > 0       // anios desde la entrada (negati
+> vo = antes)
+(800 missing values generated)
+
+. gen y0 = 30 + a + 0.8*(anio - 2014) + choque
+
+. gen efC = 3*d
+
+. gen efD = cond(d, 1 + 1.5*k, 0)
+
+. gen yC = y0 + efC
+
+. gen yD = y0 + efD
+
+. xtset muni anio
+
+Panel variable: muni (strongly balanced)
+ Time variable: anio, 2014 to 2021
+         Delta: 1 unit
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 1. Quien entra cuando: medias por grupo y anio (escenario D)
+. * ---------------------------------------------------------------
+. tab cohorte if anio == 2014
+
+    cohorte |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |        100       50.00       50.00
+       2016 |         50       25.00       75.00
+       2019 |         50       25.00      100.00
+------------+-----------------------------------
+      Total |        200      100.00
+
+. preserve
+
+. collapse (mean) yD, by(cohorte anio)
+
+. reshape wide yD, i(anio) j(cohorte)
+(j = 0 2016 2019)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               24   ->   8           
+Number of variables                   3   ->   4           
+j variable (3 values)           cohorte   ->   (dropped)
+xij variables:
+                                     yD   ->   yD0 yD2016 yD2019
+-----------------------------------------------------------------------------
+
+. list, noobs sep(0)
+
+  +---------------------------------------+
+  | anio        yD0     yD2016     yD2019 |
+  |---------------------------------------|
+  | 2014   30.48011   35.94696   33.35363 |
+  | 2015   30.84288   36.91936   33.69114 |
+  | 2016   32.08303   38.41165   35.20443 |
+  | 2017   32.57146   40.66516   35.50354 |
+  | 2018    33.6348   43.52393   36.20515 |
+  | 2019    34.2677   45.23346   38.50813 |
+  | 2020   35.04093   47.35649   40.38897 |
+  | 2021   35.85024   49.95824   42.65063 |
+  +---------------------------------------+
+
+. twoway (connected yD2016 anio) (connected yD2019 anio) (connected yD0 anio), 
+> ///
+>     xline(2015.5 2018.5, lpattern(dash)) xlabel(2014(1)2021) ///
+>     legend(order(1 "Entran en 2016" 2 "Entran en 2019" 3 "Nunca entran") rows
+> (1) position(6)) ///
+>     ytitle("Empleo formal juvenil (%)") xtitle("") graphregion(margin(medium)
+> ) name(g1, replace)
+
+. graph export F16_grupos.png, replace width(1400)
+file F16_grupos.png written in PNG format
+
+. restore
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 2. Efecto constante (escenario C): la regresion con efectos fijos ac
+> ierta
+. * ---------------------------------------------------------------
+. xtreg yC d i.anio, fe vce(cluster muni)
+
+Fixed-effects (within) regression               Number of obs     =      1,600
+Group variable: muni                            Number of groups  =        200
+
+R-squared:                                      Obs per group:
+     Within  = 0.7646                                         min =          8
+     Between = 0.5407                                         avg =        8.0
+     Overall = 0.4326                                         max =          8
+
+                                                F(8, 199)         =     569.85
+corr(u_i, Xb) = 0.2145                          Prob > F          =     0.0000
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yC | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   2.972034   .1339781    22.18   0.000     2.707835    3.236233
+             |
+        anio |
+       2015  |   .5088628   .1581527     3.22   0.002     .1969925    .8207331
+       2016  |   1.637324   .1517766    10.79   0.000     1.338027    1.936621
+       2017  |   2.144696   .1650356    13.00   0.000     1.819253    2.470139
+       2018  |   3.191463   .1505606    21.20   0.000     2.894564    3.488362
+       2019  |   3.893028   .1701952    22.87   0.000      3.55741    4.228645
+       2020  |   4.530613   .1636607    27.68   0.000     4.207882    4.853345
+       2021  |   5.401122   .1600632    33.74   0.000     5.085484     5.71676
+             |
+       _cons |    32.5652   .1009715   322.52   0.000     32.36609    32.76431
+-------------+----------------------------------------------------------------
+     sigma_u |   3.814989
+     sigma_e |  1.4739967
+         rho |  .87010873   (fraction of variance due to u_i)
+------------------------------------------------------------------------------
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 3. Estudio de eventos (escenario D): un coeficiente por anio desde l
+> a entrada
+. * Referencia: el anio antes de entrar (k = -1). Los que nunca entran tambien 
+> van en la referencia.
+. * ---------------------------------------------------------------
+. gen e = k + 10 if cohorte > 0               // k = -5...5 se vuelve 5...15
+(800 missing values generated)
+
+. replace e = 9 if cohorte == 0               // 9 es k = -1
+(800 real changes made)
+
+. xtreg yD ib9.e i.anio, fe vce(cluster muni)
+
+Fixed-effects (within) regression               Number of obs     =      1,600
+Group variable: muni                            Number of groups  =        200
+
+R-squared:                                      Obs per group:
+     Within  = 0.8371                                         min =          8
+     Between = 0.5959                                         avg =        8.0
+     Overall = 0.5501                                         max =          8
+
+                                                F(17, 199)        =     415.49
+corr(u_i, Xb) = 0.2487                          Prob > F          =     0.0000
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yD | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           e |
+          5  |   .0421534   .3223605     0.13   0.896    -.5935276    .6778344
+          6  |  -.1594273    .287819    -0.55   0.580    -.7269938    .4081392
+          7  |   .3610926   .3147001     1.15   0.253    -.2594823    .9816675
+          8  |  -.0806695   .2642109    -0.31   0.760     -.601682    .4403429
+         10  |   .9942503   .2673335     3.72   0.000     .4670802     1.52142
+         11  |   2.405386   .2241455    10.73   0.000      1.96338    2.847391
+         12  |   4.117437   .2348935    17.53   0.000     3.654237    4.580637
+         13  |   5.145523    .344844    14.92   0.000     4.465505     5.82554
+         14  |   6.596502   .3410381    19.34   0.000      5.92399    7.269014
+         15  |   8.475508   .3300992    25.68   0.000     7.824567    9.126449
+             |
+        anio |
+       2015  |   .5390906   .1881042     2.87   0.005     .1681573    .9100239
+       2016  |   1.531868   .1818923     8.42   0.000     1.173184    1.890552
+       2017  |   2.171897   .1778045    12.22   0.000     1.821274     2.52252
+       2018  |   3.145483   .1816558    17.32   0.000     2.787266      3.5037
+       2019  |   3.959473   .2088471    18.96   0.000     3.547635     4.37131
+       2020  |   4.631529   .1923594    24.08   0.000     4.252205    5.010854
+       2021  |   5.354274   .1892237    28.30   0.000     4.981133    5.727415
+             |
+       _cons |   32.57483   .1571461   207.29   0.000     32.26494    32.88472
+-------------+----------------------------------------------------------------
+     sigma_u |  3.8329375
+     sigma_e |  1.4753854
+         rho |  .87095448   (fraction of variance due to u_i)
+------------------------------------------------------------------------------
+
+. matrix B = r(table)
+
+. preserve
+
+. clear
+
+. set obs 11
+Number of observations (_N) was 0, now 11.
+
+. gen k = _n - 6
+
+. gen b = .
+(11 missing values generated)
+
+. gen li = .
+(11 missing values generated)
+
+. gen ls = .
+(11 missing values generated)
+
+. forvalues j = 1/11 {
+  2.     local cat = `j' + 4
+  3.     if `cat' != 9 {
+  4.         quietly replace b  = B[1, colnumb(B, "`cat'.e")] in `j'
+  5.         quietly replace li = B[5, colnumb(B, "`cat'.e")] in `j'
+  6.         quietly replace ls = B[6, colnumb(B, "`cat'.e")] in `j'
+  7.     }
+  8.     else quietly replace b = 0 in `j'
+  9. }
+
+. gen verdadero = cond(k >= 0, 1 + 1.5*k, 0)
+
+. list, noobs sep(0)
+
+  +--------------------------------------------------+
+  |  k           b          li         ls   verdad~o |
+  |--------------------------------------------------|
+  | -5    .0421534   -.5935276   .6778344          0 |
+  | -4   -.1594273   -.7269939   .4081392          0 |
+  | -3    .3610926   -.2594823   .9816675          0 |
+  | -2   -.0806695    -.601682   .4403429          0 |
+  | -1           0           .          .          0 |
+  |  0    .9942503    .4670802    1.52142          1 |
+  |  1    2.405386     1.96338   2.847391        2.5 |
+  |  2    4.117437    3.654237   4.580637          4 |
+  |  3    5.145523    4.465505    5.82554        5.5 |
+  |  4    6.596502     5.92399   7.269014          7 |
+  |  5    8.475508    7.824566    9.12645        8.5 |
+  +--------------------------------------------------+
+
+. twoway (rcap li ls k) (scatter b k) (line verdadero k, lpattern(dash)), ///
+>     xline(-0.5, lpattern(dot)) yline(0) xlabel(-5(1)5) ///
+>     legend(order(2 "Estimado" 1 "IC 95%" 3 "Efecto verdadero") rows(1) positi
+> on(6)) ///
+>     xtitle("Años desde la entrada al programa") ytitle("Puntos de empleo") //
+> /
+>     graphregion(margin(medium)) name(g2, replace)
+
+. graph export F16_eventos.png, replace width(1400)
+file F16_eventos.png written in PNG format
+
+. restore
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 4. Un solo numero (escenario D): la regresion con efectos fijos se e
+> quivoca
+. * ---------------------------------------------------------------
+. xtreg yD d i.anio, fe vce(cluster muni)
+
+Fixed-effects (within) regression               Number of obs     =      1,600
+Group variable: muni                            Number of groups  =        200
+
+R-squared:                                      Obs per group:
+     Within  = 0.7431                                         min =          8
+     Between = 0.6053                                         avg =        8.0
+     Overall = 0.4249                                         max =          8
+
+                                                F(8, 199)         =     334.04
+corr(u_i, Xb) = 0.1890                          Prob > F          =     0.0000
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yD | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   2.667686   .1728119    15.44   0.000     2.326909    3.008464
+             |
+        anio |
+       2015  |   .5088628   .1581527     3.22   0.002     .1969925    .8207331
+       2016  |   1.213411   .1665273     7.29   0.000     .8850265    1.541796
+       2017  |   2.095783   .1674985    12.51   0.000     1.765484    2.426083
+       2018  |    3.51755   .1601143    21.97   0.000     3.201811    3.833288
+       2019  |   4.170202   .1969434    21.17   0.000     3.781838    4.558566
+       2020  |   5.557787   .2134892    26.03   0.000     5.136796    5.978779
+       2021  |   7.178296   .2493104    28.79   0.000     6.686667    7.669925
+             |
+       _cons |    32.5652   .1136222   286.61   0.000     32.34114    32.78926
+-------------+----------------------------------------------------------------
+     sigma_u |  4.2051917
+     sigma_e |  1.8470716
+         rho |  .83827338   (fraction of variance due to u_i)
+------------------------------------------------------------------------------
+
+. summarize efD if d                          // el efecto promedio verdadero e
+> n los tratados
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+         efD |        450           4    2.452216          1        8.5
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 5. Por que: la regresion promedia cuatro comparaciones 2x2
+. * ---------------------------------------------------------------
+. xtdidregress (yD) (d), group(muni) time(anio) vce(cluster muni)
+
+Treatment and time information
+
+Time variable: anio
+Control:       d = 0
+Treatment:     d = 1
+-----------------------------------
+             |   Control  Treatment
+-------------+---------------------
+Group        |
+        muni |       100        100
+-------------+---------------------
+Time         |
+     Minimum |      2014       2016
+     Maximum |      2014       2019
+-----------------------------------
+
+Difference-in-differences regression                     Number of obs = 1,600
+Data type: Longitudinal
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yD | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ATET         |
+           d |
+   (1 vs 0)  |   2.667686   .1728119    15.44   0.000     2.326909    3.008464
+------------------------------------------------------------------------------
+Note: ATET estimate adjusted for panel effects and time effects.
+Note: Treatment occurs at different times.
+
+. estat bdecomp
+
+DID treatment-effect decomposition
+
+ATET = 2.667686                                      Number of obs     = 1,600
+                                                     Number of groups  =   200
+                                                     Number of cohorts =     3
+
+ATET decomposition summary                ATET component                Weight
+------------------------------------------------------------------------------
+Treated vs never treated                       3.4462647              0.782609
+Treated earlier vs later                       2.3184315              0.086957
+Treated later vs earlier                      -1.7709478              0.130435
+------------------------------------------------------------------------------
+
+Full ATET decomposition                  2x2 coefficient                Weight
+------------------------------------------------------------------------------
+Treated vs never treated
+  2016 vs never treated                         4.511803              0.347826
+  2019 vs never treated                         2.593834              0.434783
+
+Treated earlier vs later
+  2016 vs 2019                                 2.3184315              0.086957
+
+Treated later vs earlier
+  2019 vs 2016                                -1.7709478              0.130435
+------------------------------------------------------------------------------
+Note: Number of cohorts includes never treated.
+Note: The ATET reported by xtdidregress is a weighted average of the ATET
+      components. If any component is substantially different from the ATET
+      reported by xtdidregress and the weight is large, consider accounting
+      for treatment-effect heterogeneity by using xthdidregress.
+
+. * La misma cuenta a mano para la comparacion problematica: entran en 2019 fre
+> nte a los de 2016,
+. * entre 2016-2018 (antes) y 2019-2021 (despues). Los de 2016 ya tienen el pro
+> grama y su efecto sigue creciendo.
+. quietly summarize yD if cohorte == 2019 & inrange(anio, 2019, 2021)
+
+. scalar t1 = r(mean)
+
+. quietly summarize yD if cohorte == 2019 & inrange(anio, 2016, 2018)
+
+. scalar t0 = r(mean)
+
+. quietly summarize yD if cohorte == 2016 & inrange(anio, 2019, 2021)
+
+. scalar c1 = r(mean)
+
+. quietly summarize yD if cohorte == 2016 & inrange(anio, 2016, 2018)
+
+. scalar c0 = r(mean)
+
+. display "2019 frente a 2016 (los de 2016 como control): " %6.2f (t1 - t0) - (
+> c1 - c0)
+2019 frente a 2016 (los de 2016 como control):  -1.77
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 6. La alternativa: comparar cada grupo solo con los que nunca entran
+>  (Callaway y Sant'Anna)
+. * ---------------------------------------------------------------
+. xthdidregress ra (yD) (d), group(muni) controlgroup(never) vce(cluster muni)
+note: variable _did_cohort, containing cohort indicators formed by treatment
+      variable d and group variable muni, was added to the dataset using the
+      estimation sample.
+
+Computing ATET for each cohort and time:
+Cohort 2016 (7): ....... done
+Cohort 2019 (7): ....... done
+
+Treatment and time information
+
+Time variable: anio
+Time interval: 2014 to 2021
+Control:       _did_cohort = 0
+Treatment:     _did_cohort > 0
+-------------------------------
+                  | _did_cohort
+------------------+------------
+Number of cohorts |           3
+------------------+------------
+Number of obs     |
+    Never treated |         800
+             2016 |         400
+             2019 |         400
+-------------------------------
+
+Heterogeneous-treatment-effects regression            Number of obs    = 1,600
+                                                      Number of panels =   200
+Estimator:       Regression adjustment
+Panel variable:  muni
+Treatment level: muni
+Control group:   Never treated
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+Cohort       |       ATET   std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+2016         |
+        anio |
+       2015  |   .6096281   .3810179     1.60   0.110    -.1371532    1.356409
+       2016  |   .2521488   .3556302     0.71   0.478    -.4448735    .9491712
+       2017  |   2.017221   .2985351     6.76   0.000     1.432103    2.602339
+       2018  |    3.81266   .3967219     9.61   0.000     3.035099     4.59022
+       2019  |   4.889285   .3847523    12.71   0.000     4.135184    5.643386
+       2020  |   6.239091   .3839629    16.25   0.000     5.486538    6.991645
+       2021  |   8.031528   .3766482    21.32   0.000     7.293311    8.769745
+-------------+----------------------------------------------------------------
+2019         |
+        anio |
+       2015  |  -.0252612   .3965461    -0.06   0.949    -.8024774    .7519549
+       2016  |   .2731528   .3618365     0.75   0.450    -.4360337    .9823393
+       2017  |  -.1893346   .3464185    -0.55   0.585    -.8683024    .4896332
+       2018  |    -.36172   .3706417    -0.98   0.329    -1.088164    .3647244
+       2019  |   1.670076   .3708327     4.50   0.000      .943257    2.396895
+       2020  |   2.777693   .3434336     8.09   0.000     2.104575     3.45081
+       2021  |   4.230037    .326702    12.95   0.000     3.589713    4.870361
+------------------------------------------------------------------------------
+Note: Base time for pretreatment ATETs is the previous period.
+
+. estat aggregation                           // un numero: promedio sobre muni
+> cipios-anio tratados
+
+Overall ATET                                             Number of obs = 1,600
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yD |       ATET   std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |
+   (1 vs 0)  |    3.76886   .2191641    17.20   0.000     3.339306    4.198414
+------------------------------------------------------------------------------
+Note: Aggregation weights vary across times and cohorts.
+
+. estat aggregation, dynamic                  // por anios desde la entrada
+
+Duration of exposure ATET                                Number of obs = 1,600
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+    Exposure |       ATET   std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+          -4 |  -.0252612   .3965461    -0.06   0.949    -.8024774    .7519549
+          -3 |   .2731528   .3618365     0.75   0.450    -.4360337    .9823393
+          -2 |  -.1893346   .3464185    -0.55   0.585    -.8683024    .4896332
+          -1 |   .1239541   .2616835     0.47   0.636    -.3889363    .6368444
+           0 |   .9611123   .2704768     3.55   0.000     .4309875    1.491237
+           1 |   2.397457   .2260851    10.60   0.000     1.954338    2.840576
+           2 |   4.021348   .2333878    17.23   0.000     3.563917     4.47878
+           3 |   4.889285   .3847523    12.71   0.000     4.135184    5.643386
+           4 |   6.239091   .3839629    16.25   0.000     5.486538    6.991645
+           5 |   8.031528   .3766482    21.32   0.000     7.293311    8.769745
+------------------------------------------------------------------------------
+Note: Base time for pretreatment ATETs is the previous period.
+Note: Exposure is the number of periods since the first treatment time.
+Note: Aggregation weights vary across times and cohorts.
+
+. 
+. export delimited muni anio cohorte d k yC yD using "F16_twfe.csv", replace
+file F16_twfe.csv saved
+
+. 
+end of do-file

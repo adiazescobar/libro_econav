@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Comparaciones escondidas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Arriba, el efecto en cada grupo por año; abajo, las cuatro comparaciones que promedia la regresión con efectos fijos. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.42 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#1e8a4c; --verde-bg:#e8f8f5;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.52 0.16 320);
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px;max-width:75ch}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.botones button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:6px 0 4px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;font-size:.85rem}
+.ctrl input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--ink)}
+.ctrl output{font:500 13px var(--mono)}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+p{margin:0 0 8px}
+.box{border:1px solid var(--line);border-radius:8px;padding:.6em .85em;margin:8px 0;background:var(--paper)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.box.mal{border-color:var(--naranja);background:var(--naranja-bg)}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.ley i{display:inline-block;width:16px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.lab{fill:var(--ink);font:500 12px var(--body)}
+.val{fill:var(--ink);font:500 12px var(--mono)}
+.gridl{stroke:var(--grid)}
+table.comp{width:100%;border-collapse:collapse;font-size:.86rem}
+table.comp th{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.comp th:first-child,table.comp td:first-child{text-align:left}
+table.comp td{padding:6px;border-bottom:1px solid var(--grid);text-align:right;font-family:var(--mono)}
+table.comp td:first-child{font-family:var(--body)}
+table.comp tr.tot td{font-weight:600;border-bottom:0}
+.malo{color:var(--naranja)} .bueno{color:var(--verde)}
+.nota{color:var(--muted);font-size:.78rem}
+</style>
+
+<div class="wrap">
+  <h1>Comparaciones escondidas</h1>
+  <p class="sub">Sesión 16 · Diferencias en diferencias con entradas en momentos distintos. Un grupo de municipios recibe Ruta Empleo en 2016 y otro más tarde; los demás nunca. Tendencias paralelas se cumple y no hay error de muestreo: todo lo que se aleje del efecto viene de cómo compara la regresión.</p>
+  <div class="botones" id="presets">
+    <button type="button" data-p="cte">Efecto constante</button>
+    <button type="button" data-p="crece">Efecto que crece</button>
+    <button type="button" data-p="sin">Sin municipios que nunca entran</button>
+    <button type="button" data-p="cae">Efecto que se desvanece</button>
+  </div>
+  <div class="ctrls">
+    <label class="ctrl">Efecto el año de entrada <output id="o-e0"></output><input type="range" id="e0" min="0" max="6" step="0.5"></label>
+    <label class="ctrl">Cambio del efecto por cada año en el programa <output id="o-g"></output><input type="range" id="g" min="-1" max="2" step="0.25"></label>
+    <label class="ctrl">Municipios que nunca entran <output id="o-pu"></output><input type="range" id="pu" min="0" max="80" step="10"></label>
+    <label class="ctrl">Año de entrada del segundo grupo <output id="o-L"></output><input type="range" id="L" min="2017" max="2021" step="1"></label>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>El efecto verdadero en cada grupo, por año</h3>
+      <svg id="graf" viewBox="0 0 520 250" role="img" aria-label="Efecto del programa en cada grupo de municipios, por año"></svg>
+      <div class="ley">
+        <span><i style="border-color:var(--azul)"></i>Entran en 2016</span>
+        <span><i style="border-color:var(--naranja)"></i><span id="ley-L">Entran en 2019</span></span>
+        <span><i style="border-color:var(--gris)"></i>Nunca entran (efecto cero)</span>
+      </div>
+      <div class="box" id="frase" aria-live="polite"></div>
+    </div>
+    <div>
+      <h3>Lo que promedia la regresión con efectos fijos</h3>
+      <table class="comp" id="tabla"></table>
+      <p class="nota">Cada fila es un DiD de dos grupos y dos periodos. Los pesos (Goodman-Bacon, 2021) suman 1 y dependen del tamaño de los grupos y de cuántos años pasa cada uno con el programa, no del efecto.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => { let s = (+v).toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, cls = "tick", anchor = "middle") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, p); t.textContent = s; return t; };
+const T0 = 2014, T1 = 2021, AN = []; for (let t = T0; t <= T1; t++) AN.push(t);
+const K = 2016;                                     // el primer grupo entra en 2016
+const PRESETS = {
+  cte: { e0: 3, g: 0, pu: 50, L: 2019 },
+  crece: { e0: 1, g: 1.5, pu: 50, L: 2019 },
+  sin: { e0: 1, g: 1.5, pu: 0, L: 2019 },
+  cae: { e0: 4, g: -0.75, pu: 50, L: 2019 }
+};
+let E = { ...PRESETS.crece };
+const SL = ["e0", "g", "pu", "L"];
+const poner = () => SL.forEach(k => $(k).value = E[k]);
+const leer = () => SL.forEach(k => E[k] = +$(k).value);
+
+// Efecto verdadero del grupo que entra en el año G, en el año t
+const tau = (G, t) => (G && t >= G) ? E.e0 + E.g * (t - G) : 0;
+const media = (G, a, b) => { let s = 0, n = 0; for (let t = a; t <= b; t++) { s += tau(G, t); n++; } return s / n; };
+// DiD 2x2: grupo tratado G frente a control C, antes [a0,a1] y después [b0,b1]
+const dd = (G, C, a0, a1, b0, b1) => (media(G, b0, b1) - media(G, a0, a1)) - (media(C, b0, b1) - media(C, a0, a1));
+
+// Regresión con efectos fijos de grupo y año sobre las medias de celda (panel balanceado: da lo mismo que con municipios)
+function twfe(grupos) {
+  const cols = grupos.length + (AN.length - 1) + 1, XtX = Array.from({ length: cols }, () => Array(cols + 1).fill(0));
+  grupos.forEach(([G, n], gi) => AN.forEach((t, ti) => {
+    const x = Array(cols).fill(0); x[gi] = 1; if (ti > 0) x[grupos.length + ti - 1] = 1; x[cols - 1] = (G && t >= G) ? 1 : 0;
+    const y = tau(G, t);
+    for (let i = 0; i < cols; i++) { for (let j = 0; j < cols; j++) XtX[i][j] += n * x[i] * x[j]; XtX[i][cols] += n * x[i] * y; }
+  }));
+  for (let c = 0; c < cols; c++) {                   // Gauss-Jordan
+    let p = c; for (let r = c + 1; r < cols; r++) if (Math.abs(XtX[r][c]) > Math.abs(XtX[p][c])) p = r;
+    [XtX[c], XtX[p]] = [XtX[p], XtX[c]];
+    for (let r = 0; r < cols; r++) if (r !== c) { const f = XtX[r][c] / XtX[c][c]; for (let j = c; j <= cols; j++) XtX[r][j] -= f * XtX[c][j]; }
+  }
+  return XtX[cols - 1][cols] / XtX[cols - 1][cols - 1];
+}
+
+function calcular() {
+  const L = E.L, nU = E.pu / 100, nk = (1 - nU) / 2, nl = nk, NT = AN.length;
+  const Dk = (T1 - K + 1) / NT, Dl = (T1 - L + 1) / NT;
+  const filas = [];
+  if (nU > 0) {
+    filas.push({ n: "2016 frente a nunca", que: "los de 2016, contra los que nunca entran", v: dd(K, 0, T0, K - 1, K, T1), w: (nk + nU) ** 2 * (nk / (nk + nU)) * (nU / (nk + nU)) * Dk * (1 - Dk), limpia: true });
+    filas.push({ n: `${L} frente a nunca`, que: `los de ${L}, contra los que nunca entran`, v: dd(L, 0, T0, L - 1, L, T1), w: (nl + nU) ** 2 * (nl / (nl + nU)) * (nU / (nl + nU)) * Dl * (1 - Dl), limpia: true });
+  }
+  const nkl = nk / (nk + nl);
+  filas.push({ n: `2016 frente a ${L}, antes de ${L}`, que: `los de ${L} todavía no tienen el programa`, v: dd(K, L, T0, K - 1, K, L - 1), w: ((nk + nl) * (1 - Dl)) ** 2 * nkl * (1 - nkl) * ((Dk - Dl) / (1 - Dl)) * ((1 - Dk) / (1 - Dl)), limpia: true });
+  filas.push({ n: `${L} frente a 2016, desde 2016`, que: "los de 2016 ya tienen el programa: sirven de control", v: dd(L, K, K, L - 1, L, T1), w: ((nk + nl) * Dk) ** 2 * nkl * (1 - nkl) * (Dl / Dk) * ((Dk - Dl) / Dk), limpia: false });
+  const sw = filas.reduce((s, f) => s + f.w, 0); filas.forEach(f => f.w /= sw);
+  const grupos = [[K, nk], [L, nl]]; if (nU > 0) grupos.push([0, nU]);
+  const b = twfe(grupos);
+  // Efecto promedio verdadero en los municipios-año con programa
+  let s = 0, n = 0; [[K, nk], [L, nl]].forEach(([G, w]) => AN.forEach(t => { if (t >= G) { s += w * tau(G, t); n += w; } }));
+  return { filas, b, att: s / n, L, nU };
+}
+
+function dibujar() {
+  $("o-e0").textContent = fmt(E.e0, 1); $("o-g").textContent = (E.g > 0 ? "+" : "") + fmt(E.g, 2);
+  $("o-pu").textContent = E.pu + "%"; $("o-L").textContent = E.L; $("ley-L").textContent = "Entran en " + E.L;
+  const R = calcular(), L = R.L;
+  // Gráfico: efecto verdadero por año en cada grupo
+  const svg = $("graf"); svg.textContent = "";
+  const W = 520, H = 250, M = { l: 36, r: 12, t: 14, b: 26 };
+  const vals = AN.flatMap(t => [tau(K, t), tau(L, t)]);
+  const lo = Math.min(0, Math.floor(Math.min(...vals))) - 0.5, hi = Math.max(1, Math.ceil(Math.max(...vals))) + 0.5;
+  const sx = t => M.l + (t - T0) / (T1 - T0) * (W - M.l - M.r), sy = v => M.t + (hi - v) / (hi - lo) * (H - M.t - M.b);
+  const paso = hi - lo > 10 ? 2 : 1;
+  for (let v = Math.ceil(lo / paso) * paso; v <= hi; v += paso) { el("line", { x1: M.l, x2: W - M.r, y1: sy(v), y2: sy(v), class: "gridl" }, svg); txt(svg, M.l - 6, sy(v) + 4, fmt(v, 0), "tick", "end"); }
+  AN.forEach(t => txt(svg, sx(t), H - 8, String(t)));
+  [[K, "var(--azul)"], [L, "var(--naranja)"]].forEach(([G, col]) => {
+    const x = sx(G) - (sx(1) - sx(0)) / 2 * 0 - 0.5 * (sx(T0 + 1) - sx(T0));
+    el("line", { x1: x, x2: x, y1: M.t, y2: H - M.b, stroke: col, "stroke-dasharray": "3 4", "stroke-opacity": .7 }, svg);
+  });
+  el("polyline", { points: AN.map(t => `${sx(t)},${sy(0)}`).join(" "), fill: "none", stroke: "var(--gris)", "stroke-width": 2 }, svg);
+  [[K, "var(--azul)"], [L, "var(--naranja)"]].forEach(([G, col]) => {
+    el("polyline", { points: AN.map(t => `${sx(t)},${sy(tau(G, t))}`).join(" "), fill: "none", stroke: col, "stroke-width": 2.5 }, svg);
+    AN.forEach(t => el("circle", { cx: sx(t), cy: sy(tau(G, t)), r: 3.3, fill: col }, svg));
+  });
+  // Tabla
+  $("tabla").innerHTML = `<tr><th>Comparación</th><th>Da</th><th>Peso</th></tr>` +
+    R.filas.map(f => `<tr><td>${f.n}<br><span class="nota">${f.que}</span></td><td class="${f.limpia ? "" : (Math.abs(f.v - media(L, L, T1)) > 0.005 ? "malo" : "")}">${fmt(f.v)}</td><td>${fmt(f.w)}</td></tr>`).join("") +
+    `<tr class="tot"><td>Regresión con efectos fijos (suma de da × peso)</td><td>${fmt(R.b)}</td><td></td></tr>` +
+    `<tr class="tot"><td class="bueno">Efecto promedio verdadero en los tratados</td><td class="bueno">${fmt(R.att)}</td><td></td></tr>`;
+  // Frase
+  const mala = R.filas[R.filas.length - 1], partes = [], err = R.b - R.att;
+  const caja = $("frase"); caja.className = "box " + (Math.abs(err) < 0.005 ? "ok" : "mal");
+  if (Math.abs(E.g) < 1e-9) partes.push(`Con un efecto que no cambia con el tiempo, todas las comparaciones dan ${fmt(E.e0)} y la regresión acierta, aun usando a los de 2016 como control.`);
+  else {
+    partes.push(`La regresión da ${fmt(R.b)} y el efecto promedio es ${fmt(R.att)}.`);
+    partes.push(`Dos cosas la alejan. La última fila compara a los de ${L} con los de 2016, que ya tienen el programa: entre 2016–${L - 1} y ${L}–2021 el efecto de los de 2016 ${E.g > 0 ? "sigue creciendo" : "se va desvaneciendo"}, y la regresión le ${E.g > 0 ? "resta" : "suma"} ese cambio al efecto de los de ${L}. Esa fila da ${fmt(mala.v)}; con un control limpio daría ${fmt(media(L, L, T1))}.`);
+    if (mala.v < 0 && E.e0 > 0) partes.push("Es negativa aunque el programa nunca hace daño.");
+    partes.push("Además, los pesos no reparten como el promedio en los tratados: favorecen a los grupos que pasan cerca de la mitad del periodo con programa.");
+    if (R.b < 0 && R.att > 0) partes.push("¡La regresión entera queda negativa!");
+  }
+  if (R.nU === 0) partes.push(`Sin municipios que nunca entran, después de ${L} no queda nadie sin programa para comparar: el efecto en esos años no se puede saber con DiD, solo suponer.`);
+  else if (Math.abs(E.g) > 1e-9) partes.push("La alternativa (Callaway y Sant'Anna) compara cada grupo solo con los que nunca entran o aún no han entrado; aquí recupera el efecto verdadero.");
+  caja.textContent = partes.join(" ");
+}
+document.querySelectorAll("#presets button").forEach(b => b.addEventListener("click", () => {
+  E = { ...PRESETS[b.dataset.p] }; poner();
+  document.querySelectorAll("#presets button").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar();
+}));
+document.querySelectorAll(".ctrls input").forEach(i => i.addEventListener("input", () => { leer(); document.querySelectorAll("#presets button").forEach(x => x.setAttribute("aria-pressed", false)); dibujar(); }));
+poner(); document.querySelector('#presets button[data-p="crece"]').setAttribute("aria-pressed", true); dibujar();
+})();
+</script>
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>

@@ -1,0 +1,168 @@
+# Muchos años, entradas en momentos distintos: estudio de eventos y efectos fijos {#did-twfe}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted escribe y lee la regresión de diferencias en diferencias con efectos fijos de unidad y año; lee un estudio de eventos, antes y después de la entrada al programa; explica por qué esa regresión puede equivocarse cuando las unidades entran en años distintos y el efecto cambia con el tiempo; calcula la alternativa que compara cada grupo solo con quienes no tienen el programa; y dice qué se puede saber, y qué no, con los años que hay.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Goodman-Bacon, A. y Marcus, J. (2020). «Using Difference-in-Differences to Identify Causal Effects of COVID-19 Policies». *Survey Research Methods* 14(2), 153–158. Recomendaciones 1, 3 y 5, que completan la receta de la sesión 13.
+- Goodman-Bacon, A. (2021). «Difference-in-Differences with Variation in Treatment Timing». *Journal of Econometrics* 225(2), 254–277. Secciones 1–3.
+- Callaway, B. y Sant'Anna, P. (2021). «Difference-in-Differences with Multiple Time Periods». *Journal of Econometrics* 225(2), 200–230. Secciones 1–3.
+- Angrist, J. y Pischke, J.-S. (2009). *Mostly Harmless Econometrics*. Princeton University Press, sección 5.2 (la regresión con efectos fijos y los años previos).
+- Para más detalle (pesos negativos, `csdid`, `did_multiplegt`, Sun y Abraham, `jwdid`): la [clase teórica](https://www.adiazescobar.com/libro_cortes/datos-de-panel-did-y-twfe-en-stata.html) y la [clase en Stata](https://www.adiazescobar.com/libro_cortes/panel-twfe-stata.html) del libro anterior.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F16_twfe.do](dofile/F16_twfe/F16_twfe.do), que simula los datos y exporta [F16_twfe.csv](dofile/F16_twfe/F16_twfe.csv). Las versiones en [R](dofile/F16_twfe/F16_twfe.R) y [Python](dofile/F16_twfe/F16_twfe.py) leen ese archivo y dan los mismos números; los pesos de la descomposición solo los da Stata.
+:::
+
+## La pregunta {-}
+
+Caso ficticio: Ruta Empleo llega en dos olas. En 2016 entran 50 municipios; en 2019, otros 50; 100 municipios nunca lo reciben. Hay datos de empleo formal juvenil de 2014 a 2021. Ahora el efecto puede ser distinto según el grupo y el año:
+
+\[
+\text{ATT}(g,t)=E\big[Y_t(1)-Y_t(0)\mid \text{entró en } g\big],
+\]
+
+el efecto en el año \(t\) en los municipios que entraron en el año \(g\). Hay muchos: uno por grupo y año con programa. La pregunta de la clase es cómo resumirlos sin equivocarse.
+
+En la simulación, tendencias paralelas se cumple por construcción. Hay dos escenarios. En el **C**, el efecto es 3 puntos siempre. En el **D**, el efecto crece con el tiempo en el programa: 1 punto el año de entrada y 1,5 más cada año (1; 2,5; 4; 5,5; 7; 8,5). El promedio de los efectos en los municipios-año con programa es 4,00.
+
+![Escenario D: empleo promedio por grupo. Las líneas discontinuas marcan las dos entradas.](dofile/F16_twfe/F16_grupos.png)
+
+## Una regresión para muchos años {-}
+
+La regresión de la sesión 13 tenía una dummy de grupo y una de después. Con muchos años y muchos municipios, se reemplazan por un efecto fijo de cada municipio y uno de cada año:
+
+\[
+Y_{it}=\alpha_i+\lambda_t+\delta\,D_{it}+u_{it},
+\]
+
+con \(D_{it}=1\) si el municipio \(i\) ya tiene el programa en el año \(t\). \(\alpha_i\) recoge lo propio de cada municipio, fijo en el tiempo (la diferencia de nivel); \(\lambda_t\), lo que le pasa a todos en cada año (la tendencia común). Se le llama **TWFE** (*two-way fixed effects*). Con dos grupos y dos años, \(\delta\) es exactamente el DiD de la sesión 13.
+
+En el escenario C, con efecto constante, `xtreg yC d i.anio, fe vce(cluster muni)` da \(\delta\) = 2,97 (EE 0,13). Acierta.
+
+## Estudio de eventos: un coeficiente por año {-}
+
+La primera recomendación de Goodman-Bacon y Marcus es mirar la dinámica. En lugar de un solo \(\delta\), se pone un coeficiente por cada año desde la entrada, \(k=t-g\):
+
+\[
+Y_{it}=\alpha_i+\lambda_t+\sum_{k\neq -1}\theta_k\,\mathbf 1[t-g_i=k]+u_{it}.
+\]
+
+El año antes de entrar (\(k=-1\)) es la referencia: cada \(\theta_k\) es la diferencia con ese año, frente a los que no entraron. Los municipios que nunca entran tienen todas las dummies en cero.
+
+![Escenario D: estudio de eventos. Puntos e intervalos estimados; línea discontinua, el efecto verdadero.](dofile/F16_twfe/F16_eventos.png)
+
+Se lee en dos partes:
+
+- **Antes (\(k<0\)):** 0,04; −0,16; 0,36; −0,08. Cerca de cero: los grupos se movían igual antes de entrar. Si hubiera anticipación o causalidad inversa (sesión 13), aparecería aquí. Que sean cero no prueba que las tendencias habrían seguido paralelas después, y con poca precisión «no significativo» no es «cero» (sesión 12).
+- **Después (\(k\geq 0\)):** 0,99; 2,41; 4,12; 5,15; 6,60; 8,48. El efecto crece año a año, como el verdadero.
+
+Aquí funciona porque el efecto depende solo de los años desde la entrada y es igual en los dos grupos. Si los grupos tuvieran efectos distintos, cada \(\theta_k\) mezclaría efectos de otros años (Sun y Abraham, 2021); la alternativa de abajo también da su propio estudio de eventos.
+
+## Un solo número: cuidado con la regresión {-}
+
+En el escenario D, la regresión con un solo \(\delta\) da **2,67** (EE 0,17). El efecto promedio en los tratados es 4,00. Tendencias paralelas se cumple y la regresión se equivoca en 1,3 puntos. Es la tercera recomendación del artículo: cuidado con la regresión DD.
+
+Goodman-Bacon (2021) muestra que \(\delta\) es un promedio ponderado de todos los DiD de dos grupos y dos periodos que se pueden armar con los datos. Aquí son cuatro (`estat bdecomp` después de `xtdidregress`):
+
+| Comparación | Antes → después | DiD | Peso |
+|---|---|:-:|:-:|
+| Entran en 2016 frente a nunca | 2014–15 → 2016–21 | 4,51 | 0,35 |
+| Entran en 2019 frente a nunca | 2014–18 → 2019–21 | 2,59 | 0,43 |
+| 2016 frente a 2019, mientras los de 2019 esperan | 2014–15 → 2016–18 | 2,32 | 0,09 |
+| **2019 frente a 2016, que ya tienen el programa** | 2016–18 → 2019–21 | **−1,77** | 0,13 |
+| Regresión con efectos fijos | | 2,67 | |
+
+Las tres primeras son comparaciones limpias: el control no tiene el programa. La cuarta usa como control a los municipios de 2016, que ya lo tienen. Entre 2016–18 y 2019–21, su empleo sube por la tendencia común **y porque su efecto sigue creciendo**. La regresión le resta ese crecimiento al efecto de los de 2019: la comparación da −1,77, negativa aunque el programa nunca hace daño.
+
+Hay un segundo problema: los pesos no son los del promedio en los tratados. Dependen del tamaño de los grupos y de cuántos años pasa cada uno con el programa, y favorecen a los que lo tienen cerca de la mitad del periodo. Por eso, aun sin la cuarta fila, el promedio no daría 4,00.
+
+Los pesos de esta descomposición son todos positivos. En el libro anterior aparecen también «pesos negativos»: son otra forma de ver lo mismo (de Chaisemartin y D'Haultfœuille, 2020), los pesos con que entra cada \(\text{ATT}(g,t)\) en \(\delta\).
+
+Si el efecto no cambia con el tiempo, la cuarta comparación no hace daño: el cambio de los de 2016 entre los dos periodos es solo la tendencia común. Por eso en el escenario C la regresión acierta.
+
+::: {.boxvideo}
+**Pruébelo usted.** Ponga el efecto constante: todas las comparaciones dan lo mismo. Haga que crezca y mire la última fila. Quite los municipios que nunca entran y mire qué le pasa a la regresión.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s16-twfe.html" title="Comparaciones escondidas: la regresión con efectos fijos" loading="lazy" style="width:100%;height:780px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s16-twfe.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## La alternativa: comparar solo con quien no tiene el programa {-}
+
+Callaway y Sant'Anna (2021) evitan la cuarta comparación. Calculan cada \(\text{ATT}(g,t)\) con un DiD de la sesión 13: el grupo que entró en \(g\) frente a los que nunca entran (o todavía no han entrado), entre el año antes de entrar, \(g-1\), y el año \(t\):
+
+\[
+\widehat{\text{ATT}}(g,t)=\big(\bar Y_{g,t}-\bar Y_{g,g-1}\big)-\big(\bar Y_{\text{nunca},t}-\bar Y_{\text{nunca},g-1}\big).
+\]
+
+Después los promedian como uno decida, y lo dice:
+
+- **Un número**, promedio sobre los municipios-año con programa: **3,77** (EE 0,22), cerca de 4,00. La diferencia es error de muestreo.
+- **Por años desde la entrada**, su propio estudio de eventos: 0,96; 2,40; 4,02; 4,89; 6,24; 8,03.
+
+En Stata: `xthdidregress ra (yD) (d), group(muni) controlgroup(never)` y luego `estat aggregation` (un número) o `estat aggregation, dynamic` (por años). En R, el paquete `did`; en Python, `csdid`. Los guiones del curso lo hacen a mano, con promedios, para que se vea que no hay magia.
+
+## Qué se puede saber {-}
+
+La quinta recomendación de Goodman-Bacon y Marcus: ser claro sobre lo que los datos permiten decir.
+
+- **El efecto es en los que recibieron el programa.** El 3,77 es para los 100 municipios que entraron, no para los 100 que no. No dice cuánto daría llevarlo a todo el departamento.
+- **Los años lejanos vienen de pocos.** Los efectos a 3, 4 y 5 años salen solo de los de 2016: los de 2019 llegan, como mucho, a 2 años en 2021. Si los dos grupos difieren, el estudio de eventos cambia de composición a la derecha.
+- **Sin un grupo que nunca entra, hay años sin comparación.** Si no hubiera municipios que nunca entran, desde 2019 todos tendrían el programa: de ese año en adelante el efecto no se podría estimar con DiD, solo suponer.
+- **Un nulo de corto plazo no es un nulo.** El primer año el efecto es 1 punto; al quinto, 8,5. Una evaluación que parara en el primer año, y con poca precisión, podría concluir que el programa no sirve.
+
+Con esto se cierra la fila «momentos distintos» de la receta de la sesión 13.
+
+## En la sala {-}
+
+Cada pareja corre `F16_twfe.do` bloque por bloque en el programa que prefiera; antes de cada uno, predice.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | Quién entra cuándo; medias por grupo y año | 50 en 2016, 50 en 2019, 100 nunca |
+| 2 | Escenario C: `xtreg yC d i.anio, fe vce(cluster muni)` | 2,97 (EE 0,13) |
+| 3 | Escenario D: estudio de eventos y figura | antes, cerca de 0; después, de 0,99 a 8,48 |
+| 4 | Escenario D: un solo \(\delta\) | 2,67 (EE 0,17); verdadero 4,00 |
+| 5 | `estat bdecomp` y la comparación problemática a mano | 4,51; 2,59; 2,32; −1,77 |
+| 6 | `xthdidregress` y `estat aggregation` | 3,77 (EE 0,22); por años, de 0,96 a 8,03 |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.** Cinco preguntas.
+
+1. Dos municipios, tres años. E entra en el año 2; L, en el año 3. Empleo: E, 10 → 13 → 18; L, 20 → 21 → 24. Sin programa, los dos habrían subido 1 punto por año. (a) ¿Cuál es el efecto verdadero en E en los años 2 y 3, y en L en el año 3? (b) Calcule el DiD de E frente a L entre los años 1 y 2. (c) Calcule el DiD de L frente a E entre los años 2 y 3. (d) La regresión con efectos fijos da exactamente 0. ¿Cómo puede ser, si el programa siempre ayuda?
+2. Dos estudios de eventos, con \(k=-3,-2,-1,0,1,2\). A: 0,1; −0,2; 0; 1,1; 2,0; 2,9. B: −1,6; −0,9; 0; 1,0; 1,8; 2,7. ¿A cuál le cree? En B, si la tendencia de antes siguiera, ¿cuánto del 2,7 de \(k=2\) sería tendencia y no efecto?
+3. Con los grupos de 2016 y 2019 y datos hasta 2021: ¿qué años desde la entrada se estiman con los dos grupos? ¿Se puede decir cuánto tendrán los de 2019 cinco años después de entrar?
+4. Un informe concluye: «El programa no funciona: el efecto del primer año es 0,3 (EE 0,4)». ¿Qué le respondería?
+5. Si el efecto fuera 3 puntos siempre, ¿la comparación de L frente a E del ejercicio 1 daría bien? ¿Por qué?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- Con muchos años, la regresión de DiD lleva un efecto fijo por unidad y uno por año (TWFE). Con dos grupos y dos años es la de la sesión 13.
+- El estudio de eventos pone un coeficiente por año desde la entrada: antes, sirve para buscar anticipación y tendencias distintas; después, muestra cómo cambia el efecto.
+- Cuando las unidades entran en años distintos y el efecto cambia con el tiempo, un solo \(\delta\) promedia comparaciones que usan como control a quienes ya tienen el programa. Puede alejarse mucho del efecto, y hasta cambiar de signo.
+- La alternativa (Callaway y Sant'Anna) compara cada grupo solo con los que no tienen el programa y promedia de forma explícita.
+- Diga para quién vale el número, de qué años viene y qué no se puede ver: un nulo de corto plazo no es un nulo.
+:::
+
+::: {.boxnote}
+**Para la sesión 17.** Semana Santa: no hay clase del 22 al 26 de marzo. Seguimos el martes 30 de marzo.
+:::
