@@ -101,6 +101,7 @@ td.fuerte{font-weight:700}
 <script>
 (() => {
 const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const sg = v => (v < 0 ? "− " : "+ ") + fmt(Math.abs(v));
 const fmt = (v, d = 2) => { if (!isFinite(v)) return "—"; let s = (+v).toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
 const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 const txt = (p, x, y, s, anchor = "middle") => { const t = el("text", { x, y, class: "tick", "text-anchor": anchor }, p); t.textContent = s; };
@@ -130,7 +131,7 @@ function resumen(N, D) {
   const v1 = m(1, p => p.v), v0 = m(0, p => p.v), a1 = m(1, p => p.y0), a0 = m(0, p => p.y0), o1 = m(1, p => p.y1), o0 = a0;
   const Dm = media(D), vm = media(P.slice(0, N).map(p => p.v));
   const cov = P.slice(0, N).reduce((s, p, i) => s + (D[i] - Dm) * (p.v - vm), 0) / (N - 1);
-  return { g, v1, v0, a1, a0, o1, o0, cs: o1 - o0, sesgo: a1 - a0, cov };
+  return { g, v1, v0, a1, a0, o1, o0, cs: o1 - o0, sesgo: a1 - a0, att: m(1, p => p.y1 - p.y0), cov };
 }
 const ATEde = N => media(P.slice(0, N).map(p => p.y1 - p.y0));
 
@@ -176,10 +177,11 @@ function dibujar() {
     fr.forEach((f, k) => f.forEach((v, a) => { if (v > 0) el("rect", { x: M.l + a * bw + (k ? bw / 2 : 4), y: sy(v), width: bw / 2 - 4, height: sy(0) - sy(v), class: "t" + k }, svg); })); }
 
   // 4. Con-sin en 200 realizaciones del mismo escenario
-  { const svg = $("rep"), R = 200, r = rng(semilla * 31 + 5), cs = [];
-    for (let s = 0; s < R; s++) { const z = resumen(N, asigna(r, N)); if (z) cs.push(z.cs); }
-    $("t-rep").textContent = modo === "azar" ? "Con-sin en 200 asignaciones aleatorias" : "Con-sin en 200 elecciones";
-    const lo = Math.min(-.5, ATE - 2.5), hi = Math.max(4.5, ...cs), nb = 32, w = (hi - lo) / nb, cnt = Array(nb).fill(0);
+  { const svg = $("rep"), R = 200, r = rng(semilla * 31 + 5), cs = [], ss = [];
+    for (let s = 0; s < 5 * R && cs.length < R; s++) { const z = resumen(N, asigna(r, N)); if (z) { cs.push(z.cs); ss.push(z.sesgo); } }
+    S.R = cs.length;
+    $("t-rep").textContent = `Con-sin en ${S.R} ${modo === "azar" ? "asignaciones aleatorias" : "elecciones"}`;
+    const lo = Math.min(-.5, ATE - 2.5, Math.floor(Math.min(...cs) * 2) / 2), hi = Math.max(4.5, Math.ceil(Math.max(...cs) * 2) / 2), nb = 32, w = (hi - lo) / nb, cnt = Array(nb).fill(0);
     cs.forEach(c => cnt[Math.min(nb - 1, Math.max(0, Math.floor((c - lo) / w)))]++);
     const sxr = v => M.l + (v - lo) / (hi - lo) * (W - M.l - M.r), ymax = Math.max(...cnt) * 1.12, sy = c => H - M.b - c / ymax * (H - M.t - M.b);
     const paso = ymax > 80 ? 40 : ymax > 40 ? 20 : 10;
@@ -188,7 +190,8 @@ function dibujar() {
     cnt.forEach((c, b) => { if (c) el("rect", { x: sxr(lo + b * w) + 1, y: sy(c), width: Math.max(1, sxr(lo + (b + 1) * w) - sxr(lo + b * w) - 2), height: sy(0) - sy(c), class: "hb" }, svg); });
     el("line", { x1: sxr(ATE), x2: sxr(ATE), y1: sy(0), y2: M.t, class: "ate" }, svg);
     txt(svg, sxr(ATE) + 4, M.t + 10, "ATE " + fmt(ATE), "start");
-    S.mcs = media(cs); S.sdcs = Math.sqrt(cs.reduce((t, c) => t + (c - S.mcs) ** 2, 0) / (cs.length - 1)); }
+    const sd = a => { const m = media(a); return Math.sqrt(a.reduce((t, c) => t + (c - m) ** 2, 0) / (a.length - 1)); };
+    S.mcs = media(cs); S.sdcs = sd(cs); S.sdss = sd(ss); }
 
   // Tabla y frase
   $("tabla").innerHTML = [
@@ -196,14 +199,15 @@ function dibujar() {
     ["Aciertos sin la lista, Y(D=0)", S.a1, S.a0, "sesgo de selección"],
     ["Aciertos observados", S.o1, S.o0, "con-sin"],
   ].map(([n, a, b, nota]) => `<tr><td>${n}</td><td class="n">${fmt(a)}</td><td class="n">${fmt(b)}</td><td class="n fuerte">${fmt(a - b)}${nota ? ` <span style="font:400 .8rem var(--body);color:var(--muted)">(${nota})</span>` : ""}</td></tr>`).join("")
-    + `<tr><td colspan="4" style="text-align:left;color:var(--muted)">${S.g[1].length} con la lista y ${S.g[0].length} con el texto. ATE en estas ${N} personas: <b>${fmt(ATE)}</b>. Cov(D, vocabulario) = ${fmt(S.cov, 3)}.</td></tr>`;
+    + `<tr><td colspan="4" style="text-align:left;color:var(--muted)">${S.g[1].length} con la lista y ${S.g[0].length} con el texto. ATE en estas ${N} personas: <b>${fmt(ATE)}</b>; ATT (efecto promedio en quienes tienen la lista): ${fmt(S.att)}. Con-sin = ATE + sesgo de selección + (ATT − ATE): ${fmt(S.cs)} = ${fmt(ATE)} ${sg(S.sesgo)} ${sg(S.att - ATE)}. Cov(D, vocabulario) = ${fmt(S.cov, 3)}.</td></tr>`;
   const chico = N < 100 ? ` Con ${N} personas las curvas bailan de una asignación a otra; suba N y casi se superponen.` : "";
   $("frase").textContent = modo === "elige"
-    ? `Quienes eligieron la lista conocían más palabras desde antes (diferencia ${fmt(S.v1 - S.v0)}), y sin la lista habrían acertado ${fmt(S.sesgo)} más: es el sesgo de selección. Por eso la comparación con-sin da ${fmt(S.cs)}, frente a un ATE de ${fmt(ATE)}. Repetir la elección no lo arregla: en 200 elecciones, la comparación con-sin promedia ${fmt(S.mcs)}.`
-    : (Math.abs(S.cs - ATE) < S.sdcs
-      ? `Las dos curvas del vocabulario previo se parecen, aunque nadie lo midió: la asignación aleatoria iguala toda la distribución, no solo el promedio. Sin la lista, los dos grupos acertarían parecido (sesgo ${fmt(S.sesgo)} en esta asignación) y la comparación con-sin da ${fmt(S.cs)}, frente a un ATE de ${fmt(ATE)}. `
-      : `Esta asignación aleatoria salió desbalanceada por azar: sin la lista, un grupo acertaría ${fmt(Math.abs(S.sesgo))} más que el otro, y la comparación con-sin da ${fmt(S.cs)}, lejos del ATE de ${fmt(ATE)}. No es selección: nadie eligió. `)
-      + `En 200 asignaciones aleatorias, la comparación con-sin promedia ${fmt(S.mcs)}, con una desviación estándar de ${fmt(S.sdcs)} de una asignación a otra: la asignación aleatoria acierta en promedio, no en cada realización.${chico}`;
+    ? `Quienes eligieron la lista conocían más palabras desde antes (diferencia ${fmt(S.v1 - S.v0)}), y sin la lista habrían acertado ${fmt(S.sesgo)} más: es el sesgo de selección. Por eso la comparación con-sin da ${fmt(S.cs)}, frente a un ATE de ${fmt(ATE)}. Repetir la elección no lo arregla: en ${S.R} elecciones, la comparación con-sin promedia ${fmt(S.mcs)}.`
+    : `En promedio sobre asignaciones aleatorias, la asignación aleatoria iguala la distribución del vocabulario previo y de Y(D=0) entre grupos, aunque nadie los midió; en cada realización quedan diferencias de azar. `
+      + (Math.abs(S.sesgo) <= 2 * S.sdss
+        ? `En esta, sin la lista los dos grupos acertarían parecido (sesgo de selección ${fmt(S.sesgo)}, dentro de lo habitual entre asignaciones). `
+        : `Esta salió desbalanceada por azar en Y(D=0): sin la lista, un grupo acertaría ${fmt(Math.abs(S.sesgo))} más que el otro, más de lo habitual entre asignaciones. No es selección: nadie eligió. `)
+      + `La comparación con-sin da ${fmt(S.cs)} frente a un ATE de ${fmt(ATE)}: la distancia, ${fmt(S.cs - ATE)}, es ${fmt(S.sesgo)} de sesgo de selección más ${fmt(S.att - ATE)} de diferencia entre ATT y ATE, las dos de azar. En ${S.R} asignaciones aleatorias, la comparación con-sin promedia ${fmt(S.mcs)}, con una desviación estándar de ${fmt(S.sdcs)}: acierta en promedio, no en cada realización.${chico}`;
 }
 document.querySelectorAll("#modos button").forEach(b => b.addEventListener("click", () => { modo = b.dataset.m; document.querySelectorAll("#modos button").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar(); }));
 document.querySelector('#modos [data-m="elige"]').setAttribute("aria-pressed", "true");

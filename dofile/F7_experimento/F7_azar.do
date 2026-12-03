@@ -69,9 +69,9 @@ foreach e in elige azar {
            xlabel(0/6) legend(order(1 "Texto" 2 "Lista") rows(1) pos(6)) name(h_`e', replace) nodraw
     restore
 }
-graph combine s_elige s_azar, rows(1) ycommon xcommon xsize(10) ysize(4.5)
+graph combine s_elige s_azar, rows(1) ycommon xcommon xsize(10) ysize(4.8) graphregion(margin(medium))
 graph export "F7_azar_dispersion.png", replace width(1800)
-graph combine k_elige k_azar, rows(1) ycommon xcommon xsize(10) ysize(4.5)
+graph combine k_elige k_azar, rows(1) ycommon xcommon xsize(10) ysize(4.8) graphregion(margin(medium))
 graph export "F7_azar_densidad.png", replace width(1800)
-graph combine h_elige h_azar, rows(1) ycommon xcommon xsize(10) ysize(4.5)
+graph combine h_elige h_azar, rows(1) ycommon xcommon xsize(10) ysize(4.8) graphregion(margin(medium))
 graph export "F7_azar_y0.png", replace width(1800)

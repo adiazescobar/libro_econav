@@ -178,17 +178,20 @@ file F7_azar.csv saved
  11.     restore
  12. }
 
-. graph combine s_elige s_azar, rows(1) ycommon xcommon xsize(10) ysize(4.5)
+. graph combine s_elige s_azar, rows(1) ycommon xcommon xsize(10) ysize(4.8) gr
+> aphregion(margin(medium))
 
 . graph export "F7_azar_dispersion.png", replace width(1800)
 file F7_azar_dispersion.png written in PNG format
 
-. graph combine k_elige k_azar, rows(1) ycommon xcommon xsize(10) ysize(4.5)
+. graph combine k_elige k_azar, rows(1) ycommon xcommon xsize(10) ysize(4.8) gr
+> aphregion(margin(medium))
 
 . graph export "F7_azar_densidad.png", replace width(1800)
 file F7_azar_densidad.png written in PNG format
 
-. graph combine h_elige h_azar, rows(1) ycommon xcommon xsize(10) ysize(4.5)
+. graph combine h_elige h_azar, rows(1) ycommon xcommon xsize(10) ysize(4.8) gr
+> aphregion(margin(medium))
 
 . graph export "F7_azar_y0.png", replace width(1800)
 file F7_azar_y0.png written in PNG format
