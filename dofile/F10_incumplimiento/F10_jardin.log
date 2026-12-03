@@ -1,0 +1,184 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F10_jardin.do 
+
+. * F10_jardin.do
+. * Sesion 10: el jardin con incumplimiento. Lee F10_jardin.csv (300 madres).
+. * cupo = 1 si se le asigno aleatoriamente un cupo; usa = 1 si usa un jardin; 
+> empleo = 1 si trabaja a los seis meses;
+. * abuela = 1 si vive con una abuela que puede cuidar al nino (medida antes de
+>  la asignacion).
+. 
+. import delimited "F10_jardin.csv", clear
+(encoding automatically selected: ISO-8859-2)
+(5 vars, 300 obs)
+
+. 
+. * 1. Comparacion por uso (as-treated): no es un efecto causal
+. reg empleo usa, vce(robust)
+
+Linear regression                               Number of obs     =        300
+                                                F(1, 298)         =       9.78
+                                                Prob > F          =     0.0019
+                                                R-squared         =     0.0321
+                                                Root MSE          =     .49109
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         usa |   .1868132    .059749     3.13   0.002     .0692298    .3043965
+       _cons |   .3846154    .034956    11.00   0.000     .3158235    .4534073
+------------------------------------------------------------------------------
+
+. 
+. * 2. El ITT: efecto de asignar el cupo
+. reg empleo cupo, vce(robust)
+
+Linear regression                               Number of obs     =        300
+                                                F(1, 298)         =       1.09
+                                                Prob > F          =     0.2979
+                                                R-squared         =     0.0036
+                                                Root MSE          =     .49825
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        cupo |        .06   .0575332     1.04   0.298    -.0532228    .1732228
+       _cons |        .42   .0404339    10.39   0.000     .3404279    .4995721
+------------------------------------------------------------------------------
+
+. scalar itt = _b[cupo]
+
+. 
+. * 3. La primera etapa: cuanto aumenta el uso al asignar el cupo
+. reg usa cupo, vce(robust)
+
+Linear regression                               Number of obs     =        300
+                                                F(1, 298)         =     112.88
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.2747
+                                                Root MSE          =     .40756
+
+------------------------------------------------------------------------------
+             |               Robust
+         usa | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        cupo |         .5   .0470613    10.62   0.000     .4073854    .5926146
+       _cons |         .1    .024577     4.07   0.000     .0516336    .1483664
+------------------------------------------------------------------------------
+
+. scalar fe = _b[cupo]
+
+. 
+. * 4. El cociente de Wald: el LATE, el efecto en las cumplidoras
+. display "LATE = ITT / primera etapa = " %6.3f itt/fe
+LATE = ITT / primera etapa =  0.120
+
+. 
+. * 5. Cuantas son de cada tipo
+. summarize usa if cupo==0
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+         usa |        150          .1     .301005          0          1
+
+. scalar pi_s = r(mean)
+
+. summarize usa if cupo==1
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+         usa |        150          .6    .4915392          0          1
+
+. scalar pi_n = 1 - r(mean)
+
+. display "Siempre: " %5.2f pi_s "   Nunca: " %5.2f pi_n "   Cumplidoras: " %5.
+> 2f 1-pi_s-pi_n
+Siempre:  0.10   Nunca:  0.40   Cumplidoras:  0.50
+
+. 
+. * 6. Como son las cumplidoras: proporcion que vive con abuela
+. *    siempre: las que usan sin cupo; nunca: las que no usan con cupo; cumplid
+> oras: con la formula
+. summarize abuela if cupo==0 & usa==1
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      abuela |         15          .2    .4140393          0          1
+
+. summarize abuela if cupo==1 & usa==0
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      abuela |         60          .7    .4621248          0          1
+
+. gen abuela_usa = abuela*usa
+
+. summarize abuela_usa if cupo==1
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+  abuela_usa |        150         .16    .3678342          0          1
+
+. scalar a1 = r(mean)
+
+. summarize abuela_usa if cupo==0
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+  abuela_usa |        150         .02     .140469          0          1
+
+. display "Cumplidoras que viven con abuela: " %5.2f (a1 - r(mean))/fe
+Cumplidoras que viven con abuela:  0.28
+
+. 
+. * 7. Tabla de promedios por cupo y uso (para la version a mano)
+. table cupo usa, statistic(frequency) statistic(mean empleo abuela)
+
+--------------------------------------------
+              |              usa            
+              |         0          1   Total
+--------------+-----------------------------
+cupo          |                             
+  0           |                             
+    Frequency |       135         15     150
+    Mean      |                             
+      empleo  |        .4         .6     .42
+      abuela  |  .4666667         .2     .44
+  1           |                             
+    Frequency |        60         90     150
+    Mean      |                             
+      empleo  |       .35   .5666667     .48
+      abuela  |        .7   .2666667     .44
+  Total       |                             
+    Frequency |       195        105     300
+    Mean      |                             
+      empleo  |  .3846154   .5714286     .45
+      abuela  |  .5384615   .2571429     .44
+--------------------------------------------
+
+. 
+end of do-file

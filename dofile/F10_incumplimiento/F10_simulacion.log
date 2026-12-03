@@ -1,0 +1,289 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F10_incumplimiento/F10_simulacion.do 
+
+. * F10_simulacion.do
+. * Econometria Avanzada, sesion 10: incumplimiento. Simulacion en vivo.
+. * Correr bloque por bloque. Antes de cada bloque, pedir la prediccion al salo
+> n.
+. * Caso ficticio: se asigna aleatoriamente la oferta de un programa de empleo.
+. * Exporta F10_simulacion.csv (z, d, y) para R y Python.
+. 
+. clear all
+
+. set seed 20261123
+
+. set obs 10000
+Number of observations (_N) was 0, now 10,000.
+
+. 
+. * Tres tipos de personas, que nadie observa en los datos reales
+. gen u = runiform()
+
+. gen tipo = cond(u < .08, 1, cond(u < .44, 2, 3))
+
+. label define tipo 1 "Siempre participa" 2 "Nunca participa" 3 "Cumplidor"
+
+. label values tipo tipo
+
+. 
+. * Empleo sin programa, distinto por tipo
+. gen p0 = cond(tipo==1, .45, cond(tipo==2, .20, .35))
+
+. * Efecto del programa: 9 puntos para cumplidores, 12 para quienes siempre par
+> ticipan
+. gen efecto = cond(tipo==1, .12, cond(tipo==3, .09, 0))
+
+. 
+. * La asignacion aleatoria de la oferta
+. gen z = runiform() < .5
+
+. * Quien participa
+. gen d = (tipo==1) | (tipo==3 & z==1)
+
+. * Resultado observado (empleo, 0 o 100)
+. gen y = 100*(runiform() < p0 + d*efecto)
+
+. 
+. * BLOQUE 1. PREDIGA: participantes contra no participantes (as-treated), mayo
+> r o menor que 9?
+. reg y d, robust
+
+Linear regression                               Number of obs     =     10,000
+                                                F(1, 9998)        =     390.73
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0402
+                                                Root MSE          =     46.292
+
+------------------------------------------------------------------------------
+             |               Robust
+           y | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   19.80069   1.001704    19.77   0.000     17.83714    21.76423
+       _cons |   26.60878   .5503409    48.35   0.000        25.53    27.68756
+------------------------------------------------------------------------------
+
+. 
+. * BLOQUE 2. PREDIGA: los que cumplieron lo asignado (per-protocol): asignados
+>  que participaron contra asignados al control que no participaron
+. reg y z if (z==1 & d==1) | (z==0 & d==0), robust
+
+Linear regression                               Number of obs     =      7,799
+                                                F(1, 7797)        =     222.01
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0286
+                                                Root MSE          =     47.411
+
+------------------------------------------------------------------------------
+             |               Robust
+           y | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           z |   16.53857   1.109962    14.90   0.000     14.36275     18.7144
+       _cons |   29.58388   .6720174    44.02   0.000     28.26654    30.90121
+------------------------------------------------------------------------------
+
+. 
+. * BLOQUE 3. El ITT. PREDIGA: mayor o menor que 9?
+. reg y z, robust
+
+Linear regression                               Number of obs     =     10,000
+                                                F(1, 9998)        =      30.98
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0031
+                                                Root MSE          =     47.179
+
+------------------------------------------------------------------------------
+             |               Robust
+           y | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           z |   5.250964   .9434512     5.57   0.000      3.40161    7.100318
+       _cons |   31.00402   .6554652    47.30   0.000     29.71917    32.28886
+------------------------------------------------------------------------------
+
+. 
+. * BLOQUE 4. La primera etapa y el cociente de Wald
+. reg d z, robust
+
+Linear regression                               Number of obs     =     10,000
+                                                F(1, 9998)        =    5254.88
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.3435
+                                                Root MSE          =     .38777
+
+------------------------------------------------------------------------------
+             |               Robust
+           d | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           z |   .5609682   .0077385    72.49   0.000     .5457992    .5761372
+       _cons |    .073494   .0036981    19.87   0.000      .066245     .080743
+------------------------------------------------------------------------------
+
+. display "Primera etapa = " _b[z]
+Primera etapa = .56096818
+
+. quietly reg y z
+
+. local itt = _b[z]
+
+. quietly reg d z
+
+. display "ITT / primera etapa = " `itt'/_b[z]
+ITT / primera etapa = 9.3605382
+
+. 
+. * BLOQUE 5. Lo mismo con variables instrumentales (se ve en la unidad de VI)
+. ivregress 2sls y (d = z), robust
+
+Instrumental-variables 2SLS regression            Number of obs   =     10,000
+                                                  Wald chi2(1)    =      31.81
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.0290
+                                                  Root MSE        =     46.557
+
+------------------------------------------------------------------------------
+             |               Robust
+           y | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   9.360538   1.659739     5.64   0.000     6.107509    12.61357
+       _cons |   30.31607   .7431355    40.79   0.000     28.85955    31.77259
+------------------------------------------------------------------------------
+Endogenous: d
+Exogenous:  z
+
+. 
+. * BLOQUE 6. Lo que solo la simulacion deja ver: los tipos y el efecto verdade
+> ro de cada uno
+. tab tipo z, col nofreq
+
+                  |           z
+             tipo |         0          1 |     Total
+------------------+----------------------+----------
+Siempre participa |      7.35       7.83 |      7.59 
+  Nunca participa |     35.48      36.55 |     36.02 
+        Cumplidor |     57.17      55.62 |     56.39 
+------------------+----------------------+----------
+            Total |    100.00     100.00 |    100.00 
+
+. gen efecto_pp = 100*efecto
+
+. table tipo, statistic(mean efecto_pp)
+
+-----------------------------
+                    |    Mean
+--------------------+--------
+tipo                |        
+  Siempre participa |      12
+  Nunca participa   |       0
+  Cumplidor         |       9
+  Total             |  5.9859
+-----------------------------
+
+. summarize efecto_pp
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+   efecto_pp |     10,000      5.9859    4.558133          0         12
+
+. display "ATE verdadero = " r(mean)
+ATE verdadero = 5.9859
+
+. 
+. * BLOQUE 7. Lo que los datos SI dicen de cada tipo, sin saber quien es quien
+. * Proporciones: siempre = P(D=1 | Z=0); nunca = P(D=0 | Z=1); cumplidores = e
+> l resto
+. quietly summarize d if z==0
+
+. local pi_s = r(mean)
+
+. quietly summarize d if z==1
+
+. local pi_n = 1 - r(mean)
+
+. local pi_c = 1 - `pi_s' - `pi_n'
+
+. display "Siempre: " %5.3f `pi_s' "   Nunca: " %5.3f `pi_n' "   Cumplidores: "
+>  %5.3f `pi_c'
+Siempre: 0.073   Nunca: 0.366   Cumplidores: 0.561
+
+. * Empleo de quienes siempre participan (con programa) y de quienes nunca part
+> icipan (sin programa)
+. quietly summarize y if z==0 & d==1
+
+. display "Empleo de quienes siempre participan, con programa: " %5.1f r(mean)
+Empleo de quienes siempre participan, con programa:  48.9
+
+. quietly summarize y if z==1 & d==0
+
+. display "Empleo de quienes nunca participan, sin programa: " %5.1f r(mean)
+Empleo de quienes nunca participan, sin programa:  19.1
+
+. * Cumplidores: E[Y(1)|c] y E[Y(0)|c] con promedios de Y*D y de Y*(1-D)
+. gen yd = y*d
+
+. gen yn = y*(1-d)
+
+. quietly summarize yd if z==1
+
+. local a = r(mean)
+
+. quietly summarize yd if z==0
+
+. local y1c = (`a' - r(mean))/`pi_c'
+
+. quietly summarize yn if z==0
+
+. local b = r(mean)
+
+. quietly summarize yn if z==1
+
+. local y0c = (`b' - r(mean))/`pi_c'
+
+. display "Cumplidores: empleo con programa " %5.1f `y1c' ", sin programa " %5.
+> 1f `y0c' ", diferencia " %5.2f `y1c'-`y0c'
+Cumplidores: empleo con programa  45.8, sin programa  36.4, diferencia  9.36
+
+. * Valores verdaderos, para comparar
+. gen y0_pp = 100*p0
+
+. gen y1_pp = 100*(p0+efecto)
+
+. table tipo, statistic(mean y0_pp y1_pp)
+
+---------------------------------------
+                    |   y0_pp     y1_pp
+--------------------+------------------
+tipo                |                  
+  Siempre participa |      45        57
+  Nunca participa   |      20        20
+  Cumplidor         |      35        44
+  Total             |  30.356   36.3419
+---------------------------------------
+
+. 
+. export delimited z d y using "F10_simulacion.csv", replace
+(file F10_simulacion.csv not found)
+file F10_simulacion.csv saved
+
+. 
+end of do-file
