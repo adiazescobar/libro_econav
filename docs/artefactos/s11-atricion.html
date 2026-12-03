@@ -226,7 +226,7 @@ function dibujar() {
     else if (!cerca(sesgo, 0)) partes.push(`La comparación entre encontrados, ${fmt(R.comp)}, se aleja del efecto en quienes siempre responden, ${fmt(R.tauS)}, en ${fmt(sesgo)}: los grupos encontrados tienen composiciones distintas (mire las celdas).`);
     else partes.push(`La comparación entre encontrados coincide con el efecto en quienes siempre responden, ${fmt(R.tauS)}${ambos ? "; con los dos tipos presentes, puede ser una compensación" : ""}.`);
     const anchoL = R.lee[1] - R.lee[0], anchoM = R.man[1] - R.man[0];
-    const compara = anchoM > anchoL + 1e-9 ? `contienen el ATE y son más anchas (${fmt(anchoM)} frente a ${fmt(anchoL)})` : "contienen el ATE y aquí tienen el mismo ancho";
+    const compara = Math.abs(anchoM - anchoL) < 1e-9 ? "contienen el ATE y aquí tienen el mismo ancho" : `contienen el ATE y son ${anchoM > anchoL ? "más anchas" : "más angostas"} (${fmt(anchoM)} frente a ${fmt(anchoL)})`;
     if (!ambos) partes.push(dentro(R.lee, R.tauS) ? `Las cotas de Lee, [${fmt(R.lee[0])}; ${fmt(R.lee[1])}], contienen ese efecto; las de Manski, [${fmt(R.man[0])}; ${fmt(R.man[1])}], ${compara}.`
       : `Ojo: las cotas de Lee no contienen el efecto en quienes siempre responden; revise los valores extremos.`);
     if (!cerca(R.ate, R.tauS)) partes.push(`El ATE de todos, ${fmt(R.ate)}, es distinto del efecto en quienes siempre responden: Lee acota a estos últimos, no a todos.`);
