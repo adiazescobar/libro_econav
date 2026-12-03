@@ -83,7 +83,7 @@ table.comp tr.tot td{font-weight:600;border-bottom:0}
       <h3>Después de 2018</h3>
       <table class="comp" id="tabla"></table>
       <div class="box" id="frase" aria-live="polite"></div>
-      <p class="nota">Versión simple de la idea de Rambachan y Roth (2023): acotar cuánto puede fallar tendencias paralelas después según lo que se ve antes. Ellos además ensanchan el intervalo de confianza; aquí solo se mueve el punto.</p>
+      <p class="nota">Cuenta de punto: prolonga en línea recta la pendiente de antes, multiplicada por M. Rambachan y Roth (2023) restringen la falla de otras formas (saltos acotados por el mayor salto previo, o pendientes que cambian poco) y reportan intervalos; su M no es este.</p>
     </div>
   </div>
 </div>
@@ -142,9 +142,9 @@ function dibujar() {
   if (serie === "simple") {
     partes.push(M === 0 ? "Con M = 0 se supone que esa diferencia de tendencias se detiene justo en 2018: es el DiD de siempre, 4,09." :
       `Si ${M === 1 ? "siguiera igual" : "fuera " + fmt(M, 1) + " veces la de antes"}, entre 2017 y 2019 sumaría ${fmt(sesgo(1))} puntos, y el efecto quedaría en ${fmt(b1 - sesgo(1))}.`);
-    partes.push(`Para que el efecto de 2019 desapareciera, la diferencia de tendencias tendría que ser ${fmt(Mcero, 1)} veces la de antes. Firmado: el sesgo empuja hacia arriba; ${M < Mcero ? "con este M el efecto sigue siendo positivo" : "con este M ya no queda efecto: hay que defender por qué la diferencia de tendencias no sería tan grande"}.`);
+    partes.push(`Para que el efecto de 2019 desapareciera, la diferencia de tendencias tendría que ser ${fmt(Mcero, 1)} veces la de antes. Firmado: si la diferencia sigue, el sesgo empuja hacia arriba. ${(() => { const c = b1 - sesgo(1); return Math.abs(c) < 0.005 ? "Con este M el efecto de 2019 queda en cero." : c > 0 ? "Con este M el efecto de 2019 sigue siendo positivo." : `Con este M el efecto de 2019 queda negativo (${fmt(c)}): habría que defender por qué la diferencia de tendencias no sería tan grande.`; })()}`);
   } else {
-    partes.push(`Comparando urbanos con urbanos y rurales con rurales, los años previos quedan casi planos: el sesgo que se puede firmar es pequeño (${fmt(sesgo(1))} en 2019 con M = ${fmt(M, 1)}), y el efecto queda cerca de 3.`);
+    partes.push(`Comparando urbanos con urbanos y rurales con rurales, los años previos quedan casi planos. Con M = ${fmt(M, 1)}, el sesgo supuesto en 2019 es ${fmt(sesgo(1))} y el efecto queda en ${fmt(b1 - sesgo(1))}.`);
   }
   const caja = $("frase"); caja.className = "box " + (b1 - sesgo(1) > 0 ? "ok" : "mal"); caja.textContent = partes.join(" ");
 }

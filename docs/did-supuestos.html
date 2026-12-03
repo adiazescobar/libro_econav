@@ -376,7 +376,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div class="boxinfo">
 <p><strong>Lecturas</strong></p>
 <ul>
-<li>Roth, J., Sant’Anna, P., Bilinski, A. y Poe, J. (2023). «What’s Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature». <em>Journal of Econometrics</em> 235(2), 2218–2244. Secciones 4 (covariables) y 5 (cuando tendencias paralelas falla).</li>
+<li>Roth, J., Sant’Anna, P., Bilinski, A. y Poe, J. (2023). «What’s Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature». <em>Journal of Econometrics</em> 235(2), 2218–2244. Sección 4, en particular 4.2 (covariables) y 4.5 (sensibilidad a fallas de tendencias paralelas).</li>
 <li>Rambachan, A. y Roth, J. (2023). «A More Credible Approach to Parallel Trends». <em>Review of Economic Studies</em> 90(5), 2555–2591. Secciones 1 y 2.</li>
 <li>Gruber, J. (1994). «The Incidence of Mandated Maternity Benefits». <em>American Economic Review</em> 84(3), 622–641. El ejemplo clásico de triple diferencias.</li>
 <li>Goodman-Bacon, A. y Marcus, J. (2020), de la sesión 13: la recomendación de firmar el sesgo.</li>
@@ -403,12 +403,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="firmar-el-sesgo-y-acotarlo" class="section level2 unnumbered hasAnchor">
 <h2>Firmar el sesgo, y acotarlo<a href="did-supuestos.html#firmar-el-sesgo-y-acotarlo" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>La sesión 13 pedía firmar el sesgo: decir hacia dónde empuja. Aquí empuja hacia arriba, porque los tratados ya venían subiendo más. Con los años previos se puede dar un paso más: decir <strong>cuánto</strong>.</p>
+<p>La sesión 13 pedía firmar el sesgo: decir hacia dónde empuja. Si la diferencia de tendencias de antes sigue después, empuja hacia arriba, porque los tratados ya venían subiendo más. Los años previos no dicen si sigue: podría detenerse o invertirse en 2018. Que siga es un supuesto, y aquí es el que hay que defender. Con los años previos se puede dar un paso más: decir <strong>cuánto</strong>.</p>
 <ul>
-<li>Si la diferencia de tendencias siguiera igual después de 2018, entre 2017 y 2019 sumaría <span class="math inline">\(2\times0{,}54=1{,}08\)</span> puntos. El efecto quedaría en <span class="math inline">\(4{,}09-1{,}08=3{,}02\)</span>.</li>
+<li>Si la diferencia de tendencias siguiera igual después de 2018, entre 2017 y 2019 sumaría <span class="math inline">\(2\times0{,}54=1{,}08\)</span> puntos. El efecto quedaría en <span class="math inline">\(4{,}09-1{,}08\approx3{,}01\)</span> (3,02 sin redondear).</li>
 <li>Para que el efecto de 2019 fuera cero, la diferencia de tendencias tendría que ser <span class="math inline">\(4{,}09/2=2{,}05\)</span> puntos por año: 3,8 veces la que se ve antes.</li>
 </ul>
-<p>La primera cuenta supone que la tendencia sigue en línea recta; la segunda pregunta qué tan grande tendría que ser la falla para cambiar la conclusión. Rambachan y Roth (2023) formalizan esta idea: en vez de suponer tendencias paralelas exactas, suponen que la falla después no es mayor que <span class="math inline">\(M\)</span> veces la de antes, y reportan el efecto, con su intervalo, para varios <span class="math inline">\(M\)</span>. En R y Stata existe el paquete <code>HonestDiD</code> (<code>honestdid</code> en Stata).</p>
+<p>La primera cuenta supone que la tendencia sigue en línea recta; la segunda pregunta qué tan grande tendría que ser la falla, con esa forma, para cambiar la conclusión. Son cuentas de punto, sin intervalo. Rambachan y Roth (2023) llevan esta idea más lejos: en vez de suponer tendencias paralelas exactas, restringen cuánto puede fallar después. Por ejemplo, que el salto de un año a otro después no supere <span class="math inline">\(M\)</span> veces el mayor salto de antes (magnitudes relativas), o que la pendiente de la falla no cambie mucho (suavidad). Para cada restricción reportan un intervalo para el efecto. Su <span class="math inline">\(M\)</span> no es el número de esta sección: con el mayor salto previo (0,62) en vez de la pendiente promedio, el umbral de punto bajaría a cerca de 3,3. En R y Stata existe el paquete <code>HonestDiD</code> (<code>honestdid</code> en Stata).</p>
 <div class="boxvideo">
 <p><strong>Pruébelo usted.</strong> Mueva <span class="math inline">\(M\)</span>: con 0 se supone que la diferencia de tendencias se detiene en 2018; con 1, que sigue igual. Busque el <span class="math inline">\(M\)</span> en que el efecto de 2019 desaparece. Después cambie a «Con año distinto para urbanos y rurales».</p>
 </div>
@@ -476,14 +476,14 @@ addEventListener("message", e => {
 <ul>
 <li>DiD de los jóvenes: <strong>6,09</strong> (EE 0,20). Suma el programa (3), las oficinas (2) y la tendencia urbana (cerca de 1).</li>
 <li>DiD de los adultos, que no pueden entrar al programa: <strong>3,09</strong> (EE 0,21). Suma las oficinas y la tendencia urbana, sin programa.</li>
-<li>Triple diferencia: <span class="math inline">\(6{,}09-3{,}09=3{,}00\)</span>. En regresión, la interacción <span class="math inline">\(D\times\text{después}\times\text{joven}\)</span>: <strong>3,01</strong> (EE 0,22).</li>
+<li>Triple diferencia: <span class="math inline">\(6{,}09-3{,}09=3{,}00\)</span> (3,01 sin redondear). En regresión, la interacción <span class="math inline">\(D\times\text{después}\times\text{joven}\)</span>: <strong>3,01</strong> (EE 0,22).</li>
 </ul>
 <div class="float">
 <img src="dofile/F17_did3/F17_edades.png" alt="Escenario B: empleo por edad y grupo. Los adultos de los municipios con programa también suben en 2018, por las oficinas." />
 <div class="figcaption">Escenario B: empleo por edad y grupo. Los adultos de los municipios con programa también suben en 2018, por las oficinas.</div>
 </div>
 <p>La triple diferencia le resta al DiD de los jóvenes el de los adultos: se va todo lo que golpea igual a las dos edades en los municipios con programa, sea una política en paquete o una tendencia distinta. El supuesto cambia: sin el programa, <strong>la diferencia entre jóvenes y adultos</strong> habría evolucionado igual en municipios con y sin programa. Falla si las oficinas ayudan más a los jóvenes (sesgo hacia arriba) o si el programa afecta a los adultos, por ejemplo porque los jóvenes de la ruta les quitan vacantes (el DiD de los adultos baja y la triple diferencia sube).</p>
-<p>Gruber (1994) la usó para estudiar quién paga los beneficios de maternidad obligatorios: comparó a las mujeres casadas de 20 a 40 años con otros trabajadores, en estados que adoptaron la norma y en estados que no, antes y después.</p>
+<p>Gruber (1994) la usó para estudiar quién paga los beneficios de maternidad obligatorios: comparó a las mujeres casadas de 20 a 40 años con los mayores de 40 y los hombres solteros de 20 a 40, en estados que adoptaron la norma y en estados que no, antes y después.</p>
 </div>
 <div id="en-el-salón-1" class="section level2 unnumbered hasAnchor">
 <h2>En el salón<a href="#en-el-sal%C3%B3n-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -515,7 +515,7 @@ addEventListener("message", e => {
 <tr class="odd">
 <td>3</td>
 <td>Firmar y acotar el sesgo</td>
-<td>3,02 si la tendencia sigue; cero si es 3,8 veces la de antes</td>
+<td>3,02 si la tendencia sigue en línea recta; cero si es 3,8 veces la de antes</td>
 </tr>
 <tr class="even">
 <td>4</td>
@@ -552,7 +552,7 @@ addEventListener("message", e => {
 <h2>Lo esencial<a href="did-supuestos.html#lo-esencial-13" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div class="boxsuccess">
 <ul>
-<li>Si los años previos muestran una tendencia distinta, el DiD hereda esa diferencia. Fírmela (hacia dónde) y acótela (cuánto): qué queda si la tendencia siguiera, y qué tan grande tendría que ser la falla para que el efecto desaparezca.</li>
+<li>Si los años previos muestran una tendencia distinta y esa diferencia sigue después, el DiD la hereda. Fírmela (hacia dónde) y acótela (cuánto): qué queda si la tendencia siguiera, y qué tan grande tendría que ser la falla para que el efecto desaparezca. Rambachan y Roth lo hacen con intervalos.</li>
 <li>Si la diferencia de tendencias viene de algo observable, compare dentro de grupos que sí se mueven igual: tendencias paralelas condicionales. Solo con covariables de antes del programa.</li>
 <li>La triple diferencia le resta al DiD de los elegibles el de un grupo no elegible en los mismos lugares. Quita todo lo que golpea igual a los dos grupos; supone que su diferencia habría evolucionado igual sin el programa.</li>
 <li>Ningún arreglo prueba tendencias paralelas: cambia el supuesto por otro que hay que defender.</li>
