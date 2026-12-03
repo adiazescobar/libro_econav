@@ -1,0 +1,71 @@
+# Laboratorio de la unidad: evaluar Ruta Empleo {#lab-ruta-empleo}
+
+**Sesión 13 · computador (sala de cómputo o portátil) · individual · IA permitida.**
+
+Ruta Empleo es un programa ficticio de acompañamiento para conseguir empleo formal. Se asignaron aleatoriamente 40 de 80 barrios para ofrecerlo; en cada barrio hay 50 jóvenes inscritos. Un año después se intentó encuestar a todos. Hoy usted hace la evaluación completa, con lo que vimos en las sesiones 5 y 7 a 12: errores estándar agrupados, balance, incumplimiento, atrición y los controles que no se deben usar.
+
+## Antes de llegar {-}
+
+Tenga listo el programa que usó en el [laboratorio de fundamentos](#lab-fundamentos) (Stata, R o Python en VS Code). Descargue [lab_ruta_empleo.zip](dofile/L2_laboratorio/lab_ruta_empleo.zip), descomprímalo en una carpeta propia y ábrala. En Stata, instale una vez `ssc install leebounds`; en R, corra `instalar_paquetes.R`; en Python, `pip install -r requirements.txt`.
+
+**Prueba:** corra el paso 1 del guion. Si ve 4.000 jóvenes en 80 barrios, está listo.
+
+## Primera hora: la evaluación paso a paso (sin nota) {-}
+
+La profesora corre el guion en Stata con la **base de ejemplo**. Usted lo sigue en el programa que prefiera; los tres guiones tienen los mismos siete pasos y dan los mismos números.
+
+- Datos: [ruta_empleo_ejemplo.csv](dofile/L2_laboratorio/ruta_empleo_ejemplo.csv) y [acta_asignacion_ejemplo.csv](dofile/L2_laboratorio/acta_asignacion_ejemplo.csv)
+- Guiones: [Stata](dofile/L2_laboratorio/L2_guiado.do) · [R](dofile/L2_laboratorio/L2_guiado.R) · [Python](dofile/L2_laboratorio/L2_guiado.py)
+
+| Paso | Qué hace | Sesión | En la base de ejemplo |
+|---|---|:-:|---|
+| 1 | Abrir las dos bases y pegar el acta a cada joven | — | 4.000 jóvenes, 80 barrios |
+| 2 | Comparar el acta con el registro, barrio por barrio | 7, 10 | 2 barrios asignados sin programa y 2 sin asignar con programa |
+| 3 | Balance de la línea de base, errores agrupados por barrio | 7 | ninguna diferencia significativa al 5% |
+| 4 | Efecto de la oferta (ITT) con la asignación del acta | 5, 7 | 5,2 puntos (EE agrupado 2,4; sin agrupar 1,7); con el registro, 9,1 |
+| 5 | Primera etapa y LATE | 10 | 0,60; LATE 8,5 puntos |
+| 6 | Tasas de respuesta y cotas de Lee | 11 | 3,0 puntos más de respuesta con oferta; Lee \([3{,}5;\ 6{,}8]\) |
+| 7 | Dos trampas: tratamiento recibido y un control posterior | 3, 10 | 13,4 por participación; 2,9 al controlar por la hoja de vida |
+
+Después de cada paso, anote el número y compárelo con el de alguien que use otro programa. Tres preguntas para la discusión:
+
+- ¿Por qué el ITT se calcula con la asignación del acta y no con el registro? (Los barrios que se colaron al programa tenían más empleo.)
+- ¿Por qué el error estándar agrupado es mayor que el robusto? ¿Con 2,4 alcanzaría el cálculo de poder de la sesión 12?
+- ¿Para quién vale cada número: el ITT, el LATE y las cotas de Lee?
+
+::: {.boxnote}
+**Con IA: escribir código sí, decidir no.** Pídale a la IA el código de un paso, no la conclusión. Antes de creerle: el ITT usa `asignado` del acta y se queda con todos los asignados que respondieron, participen o no; el error estándar se agrupa por barrio porque se asignaron barrios; el LATE es el ITT dividido por la primera etapa; y «controlar» por algo medido después del programa cambia la pregunta.
+:::
+
+## Segunda hora: su evaluación (con nota) {-}
+
+Cada estudiante recibe su versión: `ruta_empleo_vXX.csv` y `acta_asignacion_vXX.csv`, dentro de [versiones_ruta_empleo.zip](dofile/L2_laboratorio/versiones_ruta_empleo.zip). Con el guion de la primera hora, cambiando `ejemplo` por su versión, llene la hoja impresa:
+
+1. Barrios donde el acta y el registro no coinciden (1 punto).
+2. ITT y su error estándar (1,5).
+3. Primera etapa (0,5).
+4. LATE (1).
+5. Diferencia en la tasa de respuesta y cotas de Lee (1,5).
+6. Diferencia en empleo entre quienes participaron y quienes no (0,5).
+7. En seis líneas: qué parámetro se estima, para quién y con qué precisión; y por qué la comparación con el registro y la del punto 6 no son el efecto del programa (4).
+
+En cada número escriba la operación (comando, fórmula o pasos) de modo que otra persona pueda repetirla. «Lo dijo la IA» no es una operación.
+
+## La base {-}
+
+| Variable | Qué es |
+|---|---|
+| `id` | identificador del joven |
+| `barrio` | código del barrio (la unidad de asignación) |
+| `edad`, `mujer`, `educ`, `empleo_base` | línea de base: edad, 1 = mujer, años de educación, 1 = tenía empleo formal antes |
+| `tratamiento` | 1 = el registro del programa dice que el barrio lo recibió |
+| `participo` | 1 = el joven participó en la ruta |
+| `respondio` | 1 = se lo encontró en la encuesta de seguimiento |
+| `cv_actualizado` | 1 = tenía la hoja de vida actualizada en el seguimiento |
+| `empleo` | 1 = empleo formal en el seguimiento (vacío si no respondió) |
+
+En el acta: `barrio` y `asignado` (1 = asignado aleatoriamente a la oferta).
+
+::: {.boxnote}
+**Para la sesión 14.** Empieza diferencias en diferencias: ¿qué se puede hacer cuando nadie asignó aleatoriamente el programa, pero hay datos de antes y después?
+:::
