@@ -2,7 +2,7 @@
 
 ## Objetivos y lecturas {-}
 
-Al terminar esta clase usted escribe el setup y los supuestos de un experimento con asignación aleatoria, explica por qué la asignación aleatoria hace que la comparación con-sin sea el ATE, lee una tabla de balance sin sobreinterpretarla y analiza el experimento con una regresión, con y sin controles y estratos. Distingue la unidad de aleatorización individual de la grupal y sabe qué implica cada una para el error estándar, y reconoce los tipos de asignación aleatoria que se usan en la práctica.
+Al terminar esta clase usted escribe el setup y los supuestos de un experimento con asignación aleatoria, muestra con una simulación que la asignación aleatoria iguala entre grupos la distribución de lo que nadie midió, explica por qué eso hace que la comparación con-sin sea el ATE, lee una tabla de balance sin sobreinterpretarla y analiza el experimento con una regresión, con y sin controles y estratos. Distingue la unidad de aleatorización individual de la grupal y sabe qué implica cada una para el error estándar, y reconoce los tipos de asignación aleatoria que se usan en la práctica.
 
 ::: {.boxinfo}
 **Lecturas**
@@ -46,6 +46,37 @@ Con la ficha de la sesión 6: la decisión es qué material usar para enseñar v
 2. **Independencia:** \(\big(Y_i(D=1),Y_i(D=0)\big)\perp D_i\). La consigue la asignación aleatoria: quién recibe la lista no depende de cuánto habría aprendido con uno u otro material.
 3. **SUTVA.** Los resultados potenciales de cada persona no se ven afectados por el tratamiento de los demás (no hay externalidades ni efectos de equilibrio general), y hay una sola versión de cada tratamiento. Hoy fallaría si alguien le mostrara su lista al vecino del otro grupo, o si algunos leyeran la lista con más tiempo que otros.
 
+## Qué hace la asignación aleatoria {-}
+
+Antes de las fórmulas, una simulación. Imagine 1.000 estudiantes. Cada uno tiene un **vocabulario previo**: cuántas palabras técnicas ya conocía antes del experimento. Nadie lo mide, pero sube los aciertos con cualquiera de los dos materiales. Como es una simulación, de cada persona vemos los dos resultados potenciales, \(Y_i(D=0)\) y \(Y_i(D=1)\); el efecto promedio de recibir la lista en estas 1.000 personas es ATE \(=1{,}54\) aciertos.
+
+Las mismas personas pasan por dos escenarios. En el primero **cada una elige su material**, y quienes ya conocen más palabras tienden a escoger la lista. En el segundo la app **asigna aleatoriamente** el material, con probabilidad 1/2.
+
+![Vocabulario previo y aciertos de las mismas 1.000 personas. Izquierda: cada una elige su material. Derecha: la app lo asigna aleatoriamente.](dofile/F7_experimento/F7_azar_dispersion.png)
+
+Cuando cada una elige, los dos grupos ocupan zonas distintas del gráfico: la lista se queda con los de más vocabulario y más aciertos. Con asignación aleatoria, los dos colores se reparten por toda la nube.
+
+![Densidad del vocabulario previo en cada grupo.](dofile/F7_experimento/F7_azar_densidad.png)
+
+La densidad lo muestra mejor. Cuando cada una elige, la distribución del vocabulario de quienes tomaron la lista está corrida a la derecha (promedio 0,62 frente a −0,63). Con asignación aleatoria las dos curvas casi se superponen (0,02 frente a −0,08): la asignación aleatoria no iguala solo el promedio, sino **toda la distribución**, y lo hace también con variables que nadie midió.
+
+![Distribución de los aciertos que cada persona tendría sin la lista, \(Y(D=0)\). Solo una simulación permite verla en los dos grupos.](dofile/F7_experimento/F7_azar_y0.png)
+
+El tercer gráfico es el que importa para la identificación. Muestra \(Y(D=0)\), lo que cada persona habría acertado con el texto, también para quienes recibieron la lista. Cuando cada una elige, quienes tomaron la lista habrían acertado más aun sin ella: \(E[Y(D=0)\mid D=1]-E[Y(D=0)\mid D=0]=3{,}30-1{,}70=1{,}60\), el sesgo de selección de la sesión 6. Por eso la comparación con-sin da 3,13, el doble del ATE. Con asignación aleatoria las dos distribuciones de \(Y(D=0)\) coinciden, el sesgo de selección es \(2{,}49-2{,}45=0{,}04\) y la comparación con-sin da 1,62, cerca de 1,54. La distancia que queda es azar de esta realización, no selección: con otra asignación aleatoria iría para el otro lado.
+
+**En la regresión.** En la sesión 6 el sesgo de selección apareció como sesgo por variable omitida, \(\frac{\operatorname{Cov}(D,X_r)}{\operatorname{Var}(D)}\beta\). Aquí la omitida es el vocabulario previo. Cuando cada una elige, \(\operatorname{Cov}(D,\text{vocabulario})=0{,}31\); con asignación aleatoria es 0,02 en esta realización y cero en promedio sobre asignaciones aleatorias. La asignación aleatoria no mide la variable omitida: hace que no se mueva con \(D\).
+
+El código está en `dofile/F7_experimento/F7_azar.do` (Stata), con `F7_azar.R` y `F7_azar.py`, que leen `F7_azar.csv` y reproducen las mismas cifras.
+
+::: {.boxvideo}
+**Pruébelo usted.** Cambie entre «cada uno elige» y «asignación aleatoria», pida otra asignación aleatoria y mueva el número de personas: con pocas, las curvas bailan; con muchas, casi coinciden.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s7-azar.html" title="Qué hace la asignación aleatoria" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s7-azar.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+```
+
 ## Implicaciones {-}
 
 Con independencia, los promedios de cada resultado potencial son iguales en los dos grupos:
@@ -61,7 +92,8 @@ En la identidad de la sesión 6, el sesgo de selección se vuelve cero y el ATT 
 
 \[
 \begin{aligned}
-\text{Con-sin}&=E[Y_i(D=1)-Y_i(D=0)\mid D_i=1]+\underbrace{E[Y_i(D=0)]-E[Y_i(D=0)]}_{0}\\
+\text{Con-sin}&=E[Y_i(D=1)-Y_i(D=0)\mid D_i=1]\\
+&\quad+\underbrace{E[Y_i(D=0)]-E[Y_i(D=0)]}_{0}\\
 &=\text{ATT}=E[Y_i(D=1)-Y_i(D=0)]=\text{ATE}.
 \end{aligned}
 \]
@@ -193,6 +225,7 @@ Las respuestas de 1, 2, 3, 6 y 7 se ingresan en la app de clase.
 
 ::: {.boxsuccess}
 - Setup: unidades, tratamiento asignado al azar, resultados potenciales, resultado observado, \(N_1\) y \(N_0\). Supuestos: asignación aleatoria (Bernoulli con probabilidad \(p\)), independencia y SUTVA.
+- La asignación aleatoria iguala entre grupos toda la distribución de lo que había antes, observado o no (como el vocabulario previo), en promedio sobre asignaciones; en una realización quedan diferencias de azar.
 - Con independencia, el sesgo de selección es cero y ATT = ATU = ATE: la diferencia de promedios \(\bar y_{D=1}-\bar y_{D=0}\) es insesgada para el ATE. En la regresión, \(E[u\mid D]=0\) por diseño.
 - La asignación aleatoria iguala los grupos en promedio sobre asignaciones aleatorias, no en cada uno. La tabla de balance usa solo variables de antes de la asignación aleatoria; con \(k\) variables se esperan unos \(0{,}05k\) rechazos; mire también la prueba conjunta.
 - Los controles de antes de la asignación aleatoria dan precisión, no identificación. Si se asignó aleatoriamente dentro de estratos, se incluyen dummies de estrato. La especificación se fija antes de ver los resultados.

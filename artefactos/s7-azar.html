@@ -1,0 +1,209 @@
+<title>Qué hace la asignación aleatoria</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Las mismas personas en dos escenarios: cada una elige su material o la app lo asigna aleatoriamente. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.42 0.14 265); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.66 0.17 50); --naranja-bg:oklch(0.965 0.025 50); --verde:#27ae60; --verde-bg:#e8f8f5;
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275); --barra:oklch(0.62 0.07 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.74 0.11 265); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.76 0.15 55); --naranja-bg:oklch(0.28 0.05 50); --verde:#4ED08A; --verde-bg:#163126;
+  --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); --barra:oklch(0.60 0.08 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.74 0.11 265); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.76 0.15 55); --naranja-bg:oklch(0.28 0.05 50); --verde:#4ED08A; --verde-bg:#163126;
+  --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); --barra:oklch(0.60 0.08 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.botones button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.botones button.accion{border-color:var(--naranja);color:var(--naranja);font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 22px;align-items:start}
+@media (max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{min-width:0}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+p{margin:0 0 8px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.gridl{stroke:var(--grid)} .axl{stroke:var(--muted)}
+.box{border:1px solid;border-radius:8px;padding:.7em 1em;margin:10px 0}
+.box.ej{border-color:var(--naranja);background:var(--naranja-bg)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:.9rem;margin-bottom:6px}
+.ctrl input{grid-column:1/-1;width:100%;accent-color:var(--naranja)}
+.ctrl output{font:500 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:3px 8px;text-align:center}
+td:first-child{text-align:left}
+thead th{background:var(--head);font-weight:600}
+td.n{font-family:var(--mono)}
+td.fuerte{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--muted);margin-top:4px}
+.legend .sq{display:inline-block;width:11px;height:11px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.legend i{display:inline-block;width:18px;border-top:2px dashed;vertical-align:middle;margin-right:5px}
+.t0{fill:var(--azul)} .t1{fill:var(--naranja)}
+.l0{stroke:var(--azul);fill:none;stroke-width:2.4} .l1{stroke:var(--naranja);fill:none;stroke-width:2.4}
+.ate{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+.hb{fill:var(--barra)}
+</style>
+
+<div class="wrap">
+  <h1>Qué hace la asignación aleatoria</h1>
+  <p class="sub">Fundamentos · Sesión 7 · Las mismas personas, dos maneras de repartir el material. El <b>vocabulario previo</b> (cuántas palabras técnicas ya conocía cada persona) sube los aciertos, y nadie lo mide. Como es una simulación, también vemos lo que cada persona habría acertado sin la lista, Y(D=0).</p>
+  <div class="botones" id="modos">
+    <button type="button" data-m="elige">Cada uno elige su material</button>
+    <button type="button" data-m="azar">Asignación aleatoria</button>
+  </div>
+  <div class="box ej">
+    <div class="ctrl"><label for="n">Personas (N)</label><output id="o-n"></output><input type="range" id="n" min="20" max="2000" step="20" value="200"></div>
+    <div class="botones" style="margin-bottom:0"><button type="button" class="accion" id="otra"></button></div>
+  </div>
+  <div class="legend" style="margin-bottom:2px"><span><span class="sq" style="background:var(--azul)"></span>Texto (D = 0)</span><span><span class="sq" style="background:var(--naranja)"></span>Lista (D = 1)</span></div>
+  <div class="grid">
+    <div class="col">
+      <h3>Vocabulario previo y aciertos</h3>
+      <svg id="disp" viewBox="0 0 520 260" role="img" aria-label="Dispersión del vocabulario previo contra los aciertos, por grupo"></svg>
+    </div>
+    <div class="col">
+      <h3>Densidad del vocabulario previo</h3>
+      <svg id="dens" viewBox="0 0 520 260" role="img" aria-label="Densidad del vocabulario previo en cada grupo"></svg>
+    </div>
+    <div class="col">
+      <h3>Lo que acertarían sin la lista, Y(D=0)</h3>
+      <svg id="y0" viewBox="0 0 520 260" role="img" aria-label="Distribución de los aciertos sin la lista en cada grupo"></svg>
+    </div>
+    <div class="col">
+      <h3 id="t-rep"></h3>
+      <svg id="rep" viewBox="0 0 520 260" role="img" aria-label="Comparación con-sin en 200 realizaciones"></svg>
+      <div class="legend"><span><span class="sq hbsq" style="background:var(--barra)"></span>Comparación con-sin en cada realización</span><span><i style="border-color:var(--ink)"></i>ATE</span></div>
+    </div>
+  </div>
+  <h3>Esta realización</h3>
+  <table><thead><tr><th>Promedio</th><th>Lista</th><th>Texto</th><th>Diferencia</th></tr></thead><tbody id="tabla"></tbody></table>
+  <div class="box ok" id="frase" aria-live="polite"></div>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => { if (!isFinite(v)) return "—"; let s = (+v).toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, anchor = "middle") => { const t = el("text", { x, y, class: "tick", "text-anchor": anchor }, p); t.textContent = s; };
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const nrmDe = r => () => Math.sqrt(-2 * Math.log(r() || 1e-12)) * Math.cos(2 * Math.PI * r());
+const logit = z => 1 / (1 + Math.exp(-z));
+const binom6 = (r, p) => { let c = 0; for (let j = 0; j < 6; j++) if (r() < p) c++; return c; };
+
+// Población fija (la misma en los dos escenarios): mismo modelo que F7_azar.do.
+const NMAX = 2000, rp = rng(20270113), np = nrmDe(rp);
+const P = Array.from({ length: NMAX }, () => {
+  const v = np();
+  return { v, y0: binom6(rp, logit(-.4 + 1.1 * v)), y1: binom6(rp, logit(-.4 + 1.1 * v + 1.3)), jit: rp() - .5 };
+});
+let modo = "elige", semilla = 11;
+
+// Una realización del tratamiento para las primeras N personas.
+function asigna(r, N) {
+  const nr = nrmDe(r);
+  return P.slice(0, N).map(p => modo === "azar" ? (r() < .5 ? 1 : 0) : (p.v + .7 * nr() > 0 ? 1 : 0));
+}
+const media = a => a.reduce((s, x) => s + x, 0) / a.length;
+function resumen(N, D) {
+  const g = [[], []]; P.slice(0, N).forEach((p, i) => g[D[i]].push(p));
+  if (g[0].length < 2 || g[1].length < 2) return null;
+  const m = (k, f) => media(g[k].map(f));
+  const v1 = m(1, p => p.v), v0 = m(0, p => p.v), a1 = m(1, p => p.y0), a0 = m(0, p => p.y0), o1 = m(1, p => p.y1), o0 = a0;
+  const Dm = media(D), vm = media(P.slice(0, N).map(p => p.v));
+  const cov = P.slice(0, N).reduce((s, p, i) => s + (D[i] - Dm) * (p.v - vm), 0) / (N - 1);
+  return { g, v1, v0, a1, a0, o1, o0, cs: o1 - o0, sesgo: a1 - a0, cov };
+}
+const ATEde = N => media(P.slice(0, N).map(p => p.y1 - p.y0));
+
+function ejes(svg, M, W, H, xs, ys, xt, yt, xlab, ylab) {
+  ys.forEach(t => { el("line", { x1: M.l, x2: W - M.r, y1: t[0], y2: t[0], class: "gridl" }, svg); txt(svg, M.l - 6, t[0] + 4, t[1], "end"); });
+  xs.forEach(t => txt(svg, t[0], H - M.b + 15, t[1]));
+  el("line", { x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, class: "axl" }, svg);
+  txt(svg, W - M.r, H - 2, xlab, "end"); txt(svg, 4, 10, ylab, "start");
+}
+function kde(xs, grid) {
+  const n = xs.length, m = media(xs), sd = Math.sqrt(xs.reduce((s, x) => s + (x - m) ** 2, 0) / (n - 1)) || 1, h = 1.06 * sd * n ** -.2;
+  return grid.map(g => xs.reduce((s, x) => s + Math.exp(-.5 * ((g - x) / h) ** 2), 0) / (n * h * Math.sqrt(2 * Math.PI)));
+}
+
+function dibujar() {
+  const N = +$("n").value; $("o-n").textContent = N;
+  $("otra").textContent = modo === "azar" ? "Asignar aleatoriamente de nuevo" : "Otra elección (cambia lo que pesa en cada decisión)";
+  const D = asigna(rng(semilla), N), S = resumen(N, D), ATE = ATEde(N);
+  const W = 520, H = 260, M = { l: 40, r: 12, t: 16, b: 32 };
+  ["disp", "dens", "y0", "rep"].forEach(id => $(id).innerHTML = "");
+  if (!S) { $("tabla").innerHTML = ""; $("frase").textContent = "En esta realización un grupo quedó casi vacío: no hay con qué comparar. Pida otra."; return; }
+  const sx = v => M.l + (Math.max(-3.5, Math.min(3.5, v)) + 3.5) / 7 * (W - M.l - M.r);
+  const xsV = [-3, -2, -1, 0, 1, 2, 3].map(v => [sx(v), fmt(v, 0)]);
+
+  // 1. Dispersión
+  { const svg = $("disp"), sy = a => H - M.b - (a + .5) / 7 * (H - M.t - M.b);
+    ejes(svg, M, W, H, xsV, [0, 2, 4, 6].map(a => [sy(a), String(a)]), null, null, "vocabulario previo", "aciertos");
+    const rad = N > 1000 ? 1.6 : N > 400 ? 2.1 : 2.8, op = N > 1000 ? .45 : .65;
+    P.slice(0, N).forEach((p, i) => { const y = D[i] ? p.y1 : p.y0; el("circle", { cx: sx(p.v), cy: sy(y + .7 * p.jit), r: rad, class: "t" + D[i], "fill-opacity": op }, svg); }); }
+
+  // 2. Densidad del vocabulario previo
+  { const svg = $("dens"), grid = Array.from({ length: 141 }, (_, i) => -3.5 + i * .05);
+    const f0 = kde(S.g[0].map(p => p.v), grid), f1 = kde(S.g[1].map(p => p.v), grid), ymax = Math.max(.7, ...f0, ...f1) * 1.05;
+    const sy = d => H - M.b - d / ymax * (H - M.t - M.b);
+    ejes(svg, M, W, H, xsV, [0, .2, .4, .6].map(d => [sy(d), fmt(d, 1)]), null, null, "vocabulario previo", "densidad");
+    [f0, f1].forEach((f, k) => el("polyline", { points: f.map((d, i) => `${sx(grid[i])},${sy(d)}`).join(" "), class: "l" + k }, svg));
+    [S.v0, S.v1].forEach((m, k) => el("line", { x1: sx(m), x2: sx(m), y1: sy(0), y2: M.t, class: "l" + k, "stroke-width": 1.2, "stroke-dasharray": "3 3" }, svg)); }
+
+  // 3. Distribución de Y(D=0) en cada grupo
+  { const svg = $("y0"), fr = S.g.map(g => Array.from({ length: 7 }, (_, a) => g.filter(p => p.y0 === a).length / g.length));
+    const ymax = Math.max(.3, ...fr[0], ...fr[1]) * 1.08, bw = (W - M.l - M.r) / 7, sy = f => H - M.b - f / ymax * (H - M.t - M.b);
+    ejes(svg, M, W, H, Array.from({ length: 7 }, (_, a) => [M.l + (a + .5) * bw, String(a)]), [0, .1, .2, .3].filter(t => t <= ymax).map(t => [sy(t), fmt(t, 1)]), null, null, "aciertos sin la lista", "fracción");
+    fr.forEach((f, k) => f.forEach((v, a) => { if (v > 0) el("rect", { x: M.l + a * bw + (k ? bw / 2 : 4), y: sy(v), width: bw / 2 - 4, height: sy(0) - sy(v), class: "t" + k }, svg); })); }
+
+  // 4. Con-sin en 200 realizaciones del mismo escenario
+  { const svg = $("rep"), R = 200, r = rng(semilla * 31 + 5), cs = [];
+    for (let s = 0; s < R; s++) { const z = resumen(N, asigna(r, N)); if (z) cs.push(z.cs); }
+    $("t-rep").textContent = modo === "azar" ? "Con-sin en 200 asignaciones aleatorias" : "Con-sin en 200 elecciones";
+    const lo = Math.min(-.5, ATE - 2.5), hi = Math.max(4.5, ...cs), nb = 32, w = (hi - lo) / nb, cnt = Array(nb).fill(0);
+    cs.forEach(c => cnt[Math.min(nb - 1, Math.max(0, Math.floor((c - lo) / w)))]++);
+    const sxr = v => M.l + (v - lo) / (hi - lo) * (W - M.l - M.r), ymax = Math.max(...cnt) * 1.12, sy = c => H - M.b - c / ymax * (H - M.t - M.b);
+    const paso = ymax > 80 ? 40 : ymax > 40 ? 20 : 10;
+    ejes(svg, M, W, H, Array.from({ length: Math.floor(hi) - Math.ceil(lo) + 1 }, (_, i) => Math.ceil(lo) + i).map(v => [sxr(v), String(v)]),
+      Array.from({ length: Math.floor(ymax / paso) + 1 }, (_, i) => [sy(i * paso), String(i * paso)]), null, null, "con-sin", "realizaciones");
+    cnt.forEach((c, b) => { if (c) el("rect", { x: sxr(lo + b * w) + 1, y: sy(c), width: Math.max(1, sxr(lo + (b + 1) * w) - sxr(lo + b * w) - 2), height: sy(0) - sy(c), class: "hb" }, svg); });
+    el("line", { x1: sxr(ATE), x2: sxr(ATE), y1: sy(0), y2: M.t, class: "ate" }, svg);
+    txt(svg, sxr(ATE) + 4, M.t + 10, "ATE " + fmt(ATE), "start");
+    S.mcs = media(cs); S.sdcs = Math.sqrt(cs.reduce((t, c) => t + (c - S.mcs) ** 2, 0) / (cs.length - 1)); }
+
+  // Tabla y frase
+  $("tabla").innerHTML = [
+    ["Vocabulario previo", S.v1, S.v0, ""],
+    ["Aciertos sin la lista, Y(D=0)", S.a1, S.a0, "sesgo de selección"],
+    ["Aciertos observados", S.o1, S.o0, "con-sin"],
+  ].map(([n, a, b, nota]) => `<tr><td>${n}</td><td class="n">${fmt(a)}</td><td class="n">${fmt(b)}</td><td class="n fuerte">${fmt(a - b)}${nota ? ` <span style="font:400 .8rem var(--body);color:var(--muted)">(${nota})</span>` : ""}</td></tr>`).join("")
+    + `<tr><td colspan="4" style="text-align:left;color:var(--muted)">${S.g[1].length} con la lista y ${S.g[0].length} con el texto. ATE en estas ${N} personas: <b>${fmt(ATE)}</b>. Cov(D, vocabulario) = ${fmt(S.cov, 3)}.</td></tr>`;
+  const chico = N < 100 ? ` Con ${N} personas las curvas bailan de una asignación a otra; suba N y casi se superponen.` : "";
+  $("frase").textContent = modo === "elige"
+    ? `Quienes eligieron la lista conocían más palabras desde antes (diferencia ${fmt(S.v1 - S.v0)}), y sin la lista habrían acertado ${fmt(S.sesgo)} más: es el sesgo de selección. Por eso la comparación con-sin da ${fmt(S.cs)}, frente a un ATE de ${fmt(ATE)}. Repetir la elección no lo arregla: en 200 elecciones, la comparación con-sin promedia ${fmt(S.mcs)}.`
+    : (Math.abs(S.cs - ATE) < S.sdcs
+      ? `Las dos curvas del vocabulario previo se parecen, aunque nadie lo midió: la asignación aleatoria iguala toda la distribución, no solo el promedio. Sin la lista, los dos grupos acertarían parecido (sesgo ${fmt(S.sesgo)} en esta asignación) y la comparación con-sin da ${fmt(S.cs)}, frente a un ATE de ${fmt(ATE)}. `
+      : `Esta asignación aleatoria salió desbalanceada por azar: sin la lista, un grupo acertaría ${fmt(Math.abs(S.sesgo))} más que el otro, y la comparación con-sin da ${fmt(S.cs)}, lejos del ATE de ${fmt(ATE)}. No es selección: nadie eligió. `)
+      + `En 200 asignaciones aleatorias, la comparación con-sin promedia ${fmt(S.mcs)}, con una desviación estándar de ${fmt(S.sdcs)} de una asignación a otra: la asignación aleatoria acierta en promedio, no en cada realización.${chico}`;
+}
+document.querySelectorAll("#modos button").forEach(b => b.addEventListener("click", () => { modo = b.dataset.m; document.querySelectorAll("#modos button").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar(); }));
+document.querySelector('#modos [data-m="elige"]').setAttribute("aria-pressed", "true");
+$("n").addEventListener("input", () => { $("o-n").textContent = $("n").value; }); $("n").addEventListener("change", dibujar);
+$("otra").addEventListener("click", () => { semilla = (semilla * 1103515245 + 12345) >>> 0; dibujar(); });
+dibujar();
+})();
+</script>
