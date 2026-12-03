@@ -4,7 +4,7 @@
 * Escenario C: el efecto es 3 puntos desde el primer anio, siempre.
 * Escenario D: el efecto crece con el tiempo en el programa: 1 punto el primer anio y 1,5 mas cada anio.
 * Correr desde esta carpeta: exporta F16_twfe.csv y dos figuras.
-version 19
+version 18
 clear all
 set seed 20270318
 set obs 200

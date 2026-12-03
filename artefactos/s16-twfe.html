@@ -85,7 +85,7 @@ table.comp tr.tot td{font-weight:600;border-bottom:0}
     <div>
       <h3>Lo que promedia la regresión con efectos fijos</h3>
       <table class="comp" id="tabla"></table>
-      <p class="nota">Cada fila es un DiD de dos grupos y dos periodos. Los pesos (Goodman-Bacon, 2021) suman 1 y dependen del tamaño de los grupos y de cuántos años pasa cada uno con el programa, no del efecto.</p>
+      <p class="nota">Cada fila es un DiD de dos grupos y dos periodos. Los pesos (Goodman-Bacon, 2021), con tres decimales, suman 1 y dependen del tamaño de los grupos y de cuántos años pasa cada uno con el programa, no del efecto.</p>
     </div>
   </div>
 </div>
@@ -174,21 +174,23 @@ function dibujar() {
   });
   // Tabla
   $("tabla").innerHTML = `<tr><th>Comparación</th><th>Da</th><th>Peso</th></tr>` +
-    R.filas.map(f => `<tr><td>${f.n}<br><span class="nota">${f.que}</span></td><td class="${f.limpia ? "" : (Math.abs(f.v - media(L, L, T1)) > 0.005 ? "malo" : "")}">${fmt(f.v)}</td><td>${fmt(f.w)}</td></tr>`).join("") +
+    R.filas.map(f => `<tr><td>${f.n}<br><span class="nota">${f.que}</span></td><td class="${f.limpia ? "" : (Math.abs(f.v - media(L, L, T1)) > 0.005 ? "malo" : "")}">${fmt(f.v)}</td><td>${fmt(f.w, 3)}</td></tr>`).join("") +
     `<tr class="tot"><td>Regresión con efectos fijos (suma de da × peso)</td><td>${fmt(R.b)}</td><td></td></tr>` +
     `<tr class="tot"><td class="bueno">Efecto promedio verdadero en los tratados</td><td class="bueno">${fmt(R.att)}</td><td></td></tr>`;
   // Frase
   const mala = R.filas[R.filas.length - 1], partes = [], err = R.b - R.att;
   const caja = $("frase"); caja.className = "box " + (Math.abs(err) < 0.005 ? "ok" : "mal");
-  if (Math.abs(E.g) < 1e-9) partes.push(`Con un efecto que no cambia con el tiempo, todas las comparaciones dan ${fmt(E.e0)} y la regresión acierta, aun usando a los de 2016 como control.`);
+  if (Math.abs(E.g) < 1e-9) partes.push(`Con un efecto que no cambia con el tiempo y es igual en los dos grupos, todas las comparaciones dan ${fmt(E.e0)} y la regresión acierta, aun usando a los de 2016 como control.`);
   else {
     partes.push(`La regresión da ${fmt(R.b)} y el efecto promedio es ${fmt(R.att)}.`);
-    partes.push(`Dos cosas la alejan. La última fila compara a los de ${L} con los de 2016, que ya tienen el programa: entre 2016–${L - 1} y ${L}–2021 el efecto de los de 2016 ${E.g > 0 ? "sigue creciendo" : "se va desvaneciendo"}, y la regresión le ${E.g > 0 ? "resta" : "suma"} ese cambio al efecto de los de ${L}. Esa fila da ${fmt(mala.v)}; con un control limpio daría ${fmt(media(L, L, T1))}.`);
-    if (mala.v < 0 && E.e0 > 0) partes.push("Es negativa aunque el programa nunca hace daño.");
+    const cambio = media(K, L, T1) - media(K, K, L - 1);
+    partes.push(`Dos cosas la alejan. La última fila compara a los de ${L} con los de 2016, que ya tienen el programa: de 2016–${L - 1} a ${L}–2021 el efecto de los de 2016 cambia en ${fmt(cambio)} en promedio, y la regresión le resta ese cambio al efecto de los de ${L}. Esa fila da ${fmt(mala.v)}; con un control limpio daría ${fmt(media(L, L, T1))}.`);
+    const minTau = Math.min(...[K, L].flatMap(G => AN.filter(t => t >= G).map(t => tau(G, t))));
+    if (mala.v < 0 && minTau > 0) partes.push("Es negativa aunque el programa nunca hace daño.");
     partes.push("Además, los pesos no reparten como el promedio en los tratados: favorecen a los grupos que pasan cerca de la mitad del periodo con programa.");
     if (R.b < 0 && R.att > 0) partes.push("¡La regresión entera queda negativa!");
   }
-  if (R.nU === 0) partes.push(`Sin municipios que nunca entran, después de ${L} no queda nadie sin programa para comparar: el efecto en esos años no se puede saber con DiD, solo suponer.`);
+  if (R.nU === 0) partes.push(`Sin municipios que nunca entran, desde ${L} no queda nadie sin programa para comparar: el efecto en esos años no se puede saber con DiD, solo suponer.`);
   else if (Math.abs(E.g) > 1e-9) partes.push("La alternativa (Callaway y Sant'Anna) compara cada grupo solo con los que nunca entran o aún no han entrado; aquí recupera el efecto verdadero.");
   caja.textContent = partes.join(" ");
 }

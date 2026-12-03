@@ -368,11 +368,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li>Goodman-Bacon, A. (2021). «Difference-in-Differences with Variation in Treatment Timing». <em>Journal of Econometrics</em> 225(2), 254–277. Secciones 1–3.</li>
 <li>Callaway, B. y Sant’Anna, P. (2021). «Difference-in-Differences with Multiple Time Periods». <em>Journal of Econometrics</em> 225(2), 200–230. Secciones 1–3.</li>
 <li>Angrist, J. y Pischke, J.-S. (2009). <em>Mostly Harmless Econometrics</em>. Princeton University Press, sección 5.2 (la regresión con efectos fijos y los años previos).</li>
+<li>Si quiere ir más lejos: Sun, L. y Abraham, S. (2021). «Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects». <em>Journal of Econometrics</em> 225(2), 175–199; y de Chaisemartin, C. y D’Haultfœuille, X. (2020). «Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects». <em>American Economic Review</em> 110(9), 2964–2996.</li>
 <li>Para más detalle (pesos negativos, <code>csdid</code>, <code>did_multiplegt</code>, Sun y Abraham, <code>jwdid</code>): la <a href="https://www.adiazescobar.com/libro_cortes/datos-de-panel-did-y-twfe-en-stata.html">clase teórica</a> y la <a href="https://www.adiazescobar.com/libro_cortes/panel-twfe-stata.html">clase en Stata</a> del libro anterior.</li>
 </ul>
 </div>
 <div class="boxnote">
-<p><strong>Reproducir este capítulo.</strong> Todo sale de <a href="dofile/F16_twfe/F16_twfe.do">F16_twfe.do</a>, que simula los datos y exporta <a href="dofile/F16_twfe/F16_twfe.csv">F16_twfe.csv</a>. Las versiones en <a href="dofile/F16_twfe/F16_twfe.R">R</a> y <a href="dofile/F16_twfe/F16_twfe.py">Python</a> leen ese archivo y dan los mismos números; los pesos de la descomposición solo los da Stata.</p>
+<p><strong>Reproducir este capítulo.</strong> Todo sale de <a href="dofile/F16_twfe/F16_twfe.do">F16_twfe.do</a>, que simula los datos y exporta <a href="dofile/F16_twfe/F16_twfe.csv">F16_twfe.csv</a>. Las versiones en <a href="dofile/F16_twfe/F16_twfe.R">R</a> y <a href="dofile/F16_twfe/F16_twfe.py">Python</a> leen ese archivo y dan los mismos números; los pesos de la descomposición y los errores estándar de Callaway y Sant’Anna solo los da Stata.</p>
 </div>
 </div>
 <div id="la-pregunta-10" class="section level2 unnumbered hasAnchor">
@@ -410,7 +411,7 @@ Y_{it}=\alpha_i+\lambda_t+\sum_{k\neq -1}\theta_k\,\mathbf 1[t-g_i=k]+u_{it}.
 </div>
 <p>Se lee en dos partes:</p>
 <ul>
-<li><strong>Antes (<span class="math inline">\(k&lt;0\)</span>):</strong> 0,04; −0,16; 0,36; −0,08. Cerca de cero: los grupos se movían igual antes de entrar. Si hubiera anticipación o causalidad inversa (sesión 13), aparecería aquí. Que sean cero no prueba que las tendencias habrían seguido paralelas después, y con poca precisión «no significativo» no es «cero» (sesión 12).</li>
+<li><strong>Antes (<span class="math inline">\(k&lt;0\)</span>):</strong> 0,04; −0,16; 0,36; −0,08. Cerca de cero: los grupos se movían igual antes de entrar. Si hubiera anticipación o causalidad inversa (sesión 13), aparecería aquí como coeficientes lejos de cero, más allá del error de muestreo. Que sean cero no prueba que las tendencias habrían seguido paralelas después, y con poca precisión «no significativo» no es «cero» (sesión 12).</li>
 <li><strong>Después (<span class="math inline">\(k\geq 0\)</span>):</strong> 0,99; 2,41; 4,12; 5,15; 6,60; 8,48. El efecto crece año a año, como el verdadero.</li>
 </ul>
 <p>Aquí funciona porque el efecto depende solo de los años desde la entrada y es igual en los dos grupos. Si los grupos tuvieran efectos distintos, cada <span class="math inline">\(\theta_k\)</span> mezclaría efectos de otros años (Sun y Abraham, 2021); la alternativa de abajo también da su propio estudio de eventos.</p>
@@ -470,7 +471,7 @@ Y_{it}=\alpha_i+\lambda_t+\sum_{k\neq -1}\theta_k\,\mathbf 1[t-g_i=k]+u_{it}.
 <p>Las tres primeras son comparaciones limpias: el control no tiene el programa. La cuarta usa como control a los municipios de 2016, que ya lo tienen. Entre 2016–18 y 2019–21, su empleo sube por la tendencia común <strong>y porque su efecto sigue creciendo</strong>. La regresión le resta ese crecimiento al efecto de los de 2019: la comparación da −1,77, negativa aunque el programa nunca hace daño.</p>
 <p>Hay un segundo problema: los pesos no son los del promedio en los tratados. Dependen del tamaño de los grupos y de cuántos años pasa cada uno con el programa, y favorecen a los que lo tienen cerca de la mitad del periodo. Por eso, aun sin la cuarta fila, el promedio no daría 4,00.</p>
 <p>Los pesos de esta descomposición son todos positivos. En el libro anterior aparecen también «pesos negativos»: son otra forma de ver lo mismo (de Chaisemartin y D’Haultfœuille, 2020), los pesos con que entra cada <span class="math inline">\(\text{ATT}(g,t)\)</span> en <span class="math inline">\(\delta\)</span>.</p>
-<p>Si el efecto no cambia con el tiempo, la cuarta comparación no hace daño: el cambio de los de 2016 entre los dos periodos es solo la tendencia común. Por eso en el escenario C la regresión acierta.</p>
+<p>Si el efecto no cambia con el tiempo, la cuarta comparación no hace daño: el cambio de los de 2016 entre los dos periodos es solo la tendencia común. Si además el efecto es igual en los dos grupos, todas las comparaciones dan lo mismo y los pesos dejan de importar: por eso en el escenario C la regresión acierta. Con efectos constantes pero distintos por grupo, los pesos todavía alejan a <span class="math inline">\(\delta\)</span> del promedio en los tratados.</p>
 <div class="boxvideo">
 <p><strong>Pruébelo usted.</strong> Ponga el efecto constante: todas las comparaciones dan lo mismo. Haga que crezca y mire la última fila. Quite los municipios que nunca entran y mire qué le pasa a la regresión.</p>
 </div>
@@ -505,7 +506,7 @@ addEventListener("message", e => {
 <li><strong>El efecto es en los que recibieron el programa.</strong> El 3,77 es para los 100 municipios que entraron, no para los 100 que no. No dice cuánto daría llevarlo a todo el departamento.</li>
 <li><strong>Los años lejanos vienen de pocos.</strong> Los efectos a 3, 4 y 5 años salen solo de los de 2016: los de 2019 llegan, como mucho, a 2 años en 2021. Si los dos grupos difieren, el estudio de eventos cambia de composición a la derecha.</li>
 <li><strong>Sin un grupo que nunca entra, hay años sin comparación.</strong> Si no hubiera municipios que nunca entran, desde 2019 todos tendrían el programa: de ese año en adelante el efecto no se podría estimar con DiD, solo suponer.</li>
-<li><strong>Un nulo de corto plazo no es un nulo.</strong> El primer año el efecto es 1 punto; al quinto, 8,5. Una evaluación que parara en el primer año, y con poca precisión, podría concluir que el programa no sirve.</li>
+<li><strong>Un nulo de corto plazo no es un nulo.</strong> El año de entrada el efecto es 1 punto; cinco años después, 8,5. Una evaluación que parara en el primer año, y con poca precisión, podría concluir que el programa no sirve.</li>
 </ul>
 <p>Con esto se cierra la fila «momentos distintos» de la receta de la sesión 13.</p>
 </div>
@@ -565,7 +566,7 @@ addEventListener("message", e => {
 <p><strong>En parejas, 20 minutos, en papel.</strong> Cinco preguntas.</p>
 <ol style="list-style-type: decimal">
 <li>Dos municipios, tres años. E entra en el año 2; L, en el año 3. Empleo: E, 10 → 13 → 18; L, 20 → 21 → 24. Sin programa, los dos habrían subido 1 punto por año. (a) ¿Cuál es el efecto verdadero en E en los años 2 y 3, y en L en el año 3? (b) Calcule el DiD de E frente a L entre los años 1 y 2. (c) Calcule el DiD de L frente a E entre los años 2 y 3. (d) La regresión con efectos fijos da exactamente 0. ¿Cómo puede ser, si el programa siempre ayuda?</li>
-<li>Dos estudios de eventos, con <span class="math inline">\(k=-3,-2,-1,0,1,2\)</span>. A: 0,1; −0,2; 0; 1,1; 2,0; 2,9. B: −1,6; −0,9; 0; 1,0; 1,8; 2,7. ¿A cuál le cree? En B, si la tendencia de antes siguiera, ¿cuánto del 2,7 de <span class="math inline">\(k=2\)</span> sería tendencia y no efecto?</li>
+<li>Dos estudios de eventos, con <span class="math inline">\(k=-3,-2,-1,0,1,2\)</span>. A: 0,1; −0,2; 0; 1,1; 2,0; 2,9. B: −1,6; −0,8; 0; 1,0; 1,8; 2,7. ¿A cuál le cree? En B, si la tendencia de antes siguiera al mismo ritmo, ¿cuánto del 2,7 de <span class="math inline">\(k=2\)</span> sería tendencia y no efecto?</li>
 <li>Con los grupos de 2016 y 2019 y datos hasta 2021: ¿qué años desde la entrada se estiman con los dos grupos? ¿Se puede decir cuánto tendrán los de 2019 cinco años después de entrar?</li>
 <li>Un informe concluye: «El programa no funciona: el efecto del primer año es 0,3 (EE 0,4)». ¿Qué le respondería?</li>
 <li>Si el efecto fuera 3 puntos siempre, ¿la comparación de L frente a E del ejercicio 1 daría bien? ¿Por qué?</li>

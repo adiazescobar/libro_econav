@@ -33,7 +33,7 @@ Notes:
 . * Escenario D: el efecto crece con el tiempo en el programa: 1 punto el prime
 > r anio y 1,5 mas cada anio.
 . * Correr desde esta carpeta: exporta F16_twfe.csv y dos figuras.
-. version 19
+. version 18
 
 . clear all
 
