@@ -167,7 +167,7 @@ function dibujar() {
   const act = estado.filter(s => s.n > 0), pComun = act.every(s => cerca(s.p, act[0].p)), tComun = act.every(s => cerca(s.t, act[0].t)), mComun = act.every(s => cerca(s.m, act[0].m));
   let f;
   if (pComun) f = "Con la misma probabilidad en todas las instituciones, tratados y controles vienen de cada institución en la misma proporción: los tres números coinciden. Es la sesión 7.";
-  else if (cerca(R.fe, R.ate) && cerca(R.dif, R.ate)) f = cerca(R.sesgo, 0) ? "Las probabilidades difieren, pero con estos valores los tres números coinciden." : `Los tres números coinciden, pero por cancelación: el sesgo entre instituciones, ${fmt(R.sesgo)}, compensa justo la diferencia entre ATT y ATE, ${fmt(R.att - R.ate)}. Mueva cualquier control y se separan.`;
+  else if (cerca(R.fe, R.ate) && cerca(R.dif, R.ate)) f = cerca(R.sesgo, 0) ? "Las probabilidades difieren, pero con estos valores los tres números coinciden." : `Los tres números coinciden, pero por cancelación: el sesgo entre instituciones, ${fmt(R.sesgo)}, compensa justo la diferencia entre ATT y ATE, ${fmt(R.att - R.ate)}. Es una coincidencia de estos valores, no una propiedad del diseño.`;
   else {
     const partes = [];
     partes.push(cerca(R.sesgo, 0)
