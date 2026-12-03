@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Sesión 11 ¿La muestra es la que usted cree? Atrición | Econometría Avanzada</title>
+  <meta name="description" content="Sesión 11 ¿La muestra es la que usted cree? Atrición | Econometría Avanzada" />
+  <meta name="generator" content="bookdown 0.44 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Sesión 11 ¿La muestra es la que usted cree? Atrición | Econometría Avanzada" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sesión 11 ¿La muestra es la que usted cree? Atrición | Econometría Avanzada" />
+  
+  
+  
+
+<meta name="author" content="Ana María Díaz" />
+
+
+<meta name="date" content="2026-12-03" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="incumplimiento.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="marca-libro"><a href="./"><span class="t">Econometría Avanzada</span><span class="s">Pontificia Universidad Javeriana</span></a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-usar-este-libro"><i class="fa fa-check"></i>Cómo usar este libro</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html"><i class="fa fa-check"></i>Prueba de entrada</a>
+<ul>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#antes-de-comenzar"><i class="fa fa-check"></i>Antes de comenzar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#puntaje-autom%C3%A1tico"><i class="fa fa-check"></i>Puntaje (automático)</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#recursos-para-repasar"><i class="fa fa-check"></i>Recursos para Repasar</a></li>
+</ul></li>
+<li class="part"><span><b>I Fundamentos</b></span></li>
+<li class="chapter" data-level="1" data-path="mco-simple.html"><a href="mco-simple.html"><i class="fa fa-check"></i><b>1</b> La regresión simple y cómo se encuentra MCO</a>
+<ul>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#objetivos-y-lecturas"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#la-pregunta-y-el-modelo"><i class="fa fa-check"></i>La pregunta y el modelo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-se-encuentra-la-recta.-m%C3%ADnimos-cuadrados"><i class="fa fa-check"></i>Cómo se encuentra la recta. Mínimos cuadrados</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#a-mano-con-cinco-personas"><i class="fa fa-check"></i>A mano con cinco personas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cu%C3%A1nto-explica-la-recta.-el-r2"><i class="fa fa-check"></i>Cuánto explica la recta. El <span class="math inline">\(R^2\)</span></a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#leer-la-salida-de-stata"><i class="fa fa-check"></i>Leer la salida de Stata</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#ejercicio-en-clase"><i class="fa fa-check"></i>Ejercicio en clase</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#lo-esencial"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="formas-funcionales.html"><a href="formas-funcionales.html"><i class="fa fa-check"></i><b>2</b> Leer cada forma de regresión</a>
+<ul>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#objetivos-y-lecturas-1"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-m%C3%A9todo-de-todo-el-cap%C3%ADtulo"><i class="fa fa-check"></i>El método de todo el capítulo</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#una-variable-dummy"><i class="fa fa-check"></i>1. Una variable dummy</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#resultado-binario.-el-modelo-de-probabilidad-lineal"><i class="fa fa-check"></i>2. Resultado binario. El modelo de probabilidad lineal</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#una-variable-con-varias-categor%C3%ADas"><i class="fa fa-check"></i>3. Una variable con varias categorías</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#logaritmos"><i class="fa fa-check"></i>4. Logaritmos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-t%C3%A9rmino-cuadr%C3%A1tico"><i class="fa fa-check"></i>5. Un término cuadrático</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#interacciones"><i class="fa fa-check"></i>6. Interacciones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#resumen-qu%C3%A9-es-beta-en-cada-forma"><i class="fa fa-check"></i>Resumen: qué es <span class="math inline">\(\beta\)</span> en cada forma</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#ejercicios-en-clase"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#lo-esencial-1"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="regresion-multiple.html"><a href="regresion-multiple.html"><i class="fa fa-check"></i><b>3</b> Regresión múltiple y sesgo por variable omitida</a>
+<ul>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#objetivos-y-lecturas-2"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#la-pregunta"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-f%C3%B3rmula-escrita-con-matrices"><i class="fa fa-check"></i>La misma fórmula, escrita con matrices</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#con-dos-regresores-misma-f%C3%B3rmula-una-columna-m%C3%A1s"><i class="fa fa-check"></i>Con dos regresores: misma fórmula, una columna más</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#el-sesgo-por-variable-omitida"><i class="fa fa-check"></i>El sesgo por variable omitida</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#ejercicios-en-clase-1"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#lo-esencial-2"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="supuestos.html"><a href="supuestos.html"><i class="fa fa-check"></i><b>4</b> Los supuestos de MCO y qué pasa cuando fallan</a>
+<ul>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#objetivos-y-lecturas-3"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-pregunta-1"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#los-cinco-supuestos"><i class="fa fa-check"></i>Los cinco supuestos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#mco-es-insesgado.-qu%C3%A9-supuestos-usa-la-demostraci%C3%B3n"><i class="fa fa-check"></i>MCO es insesgado. Qué supuestos usa la demostración</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-varianza-de-hatbeta-y-el-teorema-de-gaussmarkov"><i class="fa fa-check"></i>La varianza de <span class="math inline">\(\hat\beta\)</span> y el teorema de Gauss–Markov</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-pasa-cuando-falla-cada-supuesto"><i class="fa fa-check"></i>Qué pasa cuando falla cada supuesto</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#las-cuatro-formas-en-que-falla-la-exogeneidad"><i class="fa fa-check"></i>Las cuatro formas en que falla la exogeneidad</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#ejercicios-en-clase-2"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#lo-esencial-3"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="errores-estandar.html"><a href="errores-estandar.html"><i class="fa fa-check"></i><b>5</b> Errores estándar: clásicos, robustos y agrupados</a>
+<ul>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#objetivos-y-lecturas-4"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#la-pregunta-2"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#error-est%C3%A1ndar-no-es-desviaci%C3%B3n-est%C3%A1ndar"><i class="fa fa-check"></i>Error estándar no es desviación estándar</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#estimar-sigma2"><i class="fa fa-check"></i>Estimar <span class="math inline">\(\sigma^2\)</span></a></li>
+<li class="chapter" data-level="" data-path=""><a href="#del-error-est%C3%A1ndar-al-t-al-valor-p-y-al-intervalo"><i class="fa fa-check"></i>Del error estándar al <span class="math inline">\(t\)</span>, al valor <span class="math inline">\(p\)</span> y al intervalo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cuando-falla-1.4-el-s%C3%A1ndwich"><i class="fa fa-check"></i>Cuando falla 1.4: el sándwich</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-simulaci%C3%B3n-40-barrios"><i class="fa fa-check"></i>La simulación: 40 barrios</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-error-est%C3%A1ndar-usar"><i class="fa fa-check"></i>Qué error estándar usar</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#ejercicios-en-clase-3"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#lo-esencial-4"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="parametros-causales.html"><a href="parametros-causales.html"><i class="fa fa-check"></i><b>6</b> Parámetros causales y sesgo de selección</a>
+<ul>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#objetivos-y-lecturas-5"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#la-pregunta-3"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#resultados-potenciales"><i class="fa fa-check"></i>Resultados potenciales</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#los-par%C3%A1metros"><i class="fa fa-check"></i>Los parámetros</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-comparaci%C3%B3n-con-sin"><i class="fa fa-check"></i>La comparación con-sin</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-sesgo-de-selecci%C3%B3n"><i class="fa fa-check"></i>El sesgo de selección</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#ocho-personas"><i class="fa fa-check"></i>Ocho personas</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#con-el-ate-tres-piezas"><i class="fa fa-check"></i>Con el ATE: tres piezas</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#el-supuesto-de-independencia"><i class="fa fa-check"></i>El supuesto de independencia</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-idea-en-una-regresi%C3%B3n"><i class="fa fa-check"></i>La misma idea en una regresión</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-sesgo-de-selecci%C3%B3n-es-un-sesgo-por-variable-omitida"><i class="fa fa-check"></i>El sesgo de selección es un sesgo por variable omitida</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#del-papel-a-stata-m%C3%A1s-datos-no-corrigen-la-selecci%C3%B3n-la-asignaci%C3%B3n-aleatoria-s%C3%AD"><i class="fa fa-check"></i>Del papel a Stata: más datos no corrigen la selección; la asignación aleatoria sí</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-par%C3%A1metro-pide-la-decisi%C3%B3n-la-ficha"><i class="fa fa-check"></i>Qué parámetro pide la decisión: la ficha</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#ejercicios-en-clase-4"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#lo-esencial-5"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html"><i class="fa fa-check"></i><b>7</b> La asignación aleatoria: por qué funciona y cómo se analiza</a>
+<ul>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#objetivos-y-lecturas-6"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#la-pregunta-4"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#el-experimento-de-hoy"><i class="fa fa-check"></i>El experimento de hoy</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#setup-y-supuestos"><i class="fa fa-check"></i>Setup y supuestos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-hace-la-asignaci%C3%B3n-aleatoria"><i class="fa fa-check"></i>Qué hace la asignación aleatoria</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#implicaciones"><i class="fa fa-check"></i>Implicaciones</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#la-tabla-de-balance"><i class="fa fa-check"></i>La tabla de balance</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#analizar-el-experimento-cuatro-escenarios"><i class="fa fa-check"></i>Analizar el experimento: cuatro escenarios</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-unidad-de-aleatorizaci%C3%B3n"><i class="fa fa-check"></i>La unidad de aleatorización</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#tipos-de-asignaci%C3%B3n-aleatoria"><i class="fa fa-check"></i>Tipos de asignación aleatoria</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#ejercicios-en-clase-5"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#lo-esencial-6"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html"><i class="fa fa-check"></i><b>8</b> Laboratorio de fundamentos: ¿es cierto lo que dice el informe?</a>
+<ul>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#antes-del-jueves-vs-code-listo"><i class="fa fa-check"></i>Antes del jueves: VS Code listo</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#primera-hora-del-csv-al-resultado-sin-nota"><i class="fa fa-check"></i>Primera hora: del CSV al resultado (sin nota)</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#segunda-hora-es-cierto-lo-que-dice-el-informe-con-nota"><i class="fa fa-check"></i>Segunda hora: ¿es cierto lo que dice el informe? (con nota)</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#la-base"><i class="fa fa-check"></i>La base</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#tarjeta-de-operaciones"><i class="fa fa-check"></i>Tarjeta de operaciones</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html"><i class="fa fa-check"></i><b>9</b> Un experimento real: Jóvenes en Acción</a>
+<ul>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#objetivos-y-lecturas-7"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#la-pregunta-5"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#la-ficha"><i class="fa fa-check"></i>La ficha</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#estratos-con-probabilidades-distintas"><i class="fa fa-check"></i>Estratos con probabilidades distintas</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#una-tabla-de-balance-real"><i class="fa fa-check"></i>Una tabla de balance real</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#controles"><i class="fa fa-check"></i>Controles</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#errores-est%C3%A1ndar"><i class="fa fa-check"></i>Errores estándar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#dos-alertas-para-las-pr%C3%B3ximas-sesiones"><i class="fa fa-check"></i>Dos alertas para las próximas sesiones</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#ejercicios-en-clase-6"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#lo-esencial-7"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="incumplimiento.html"><a href="incumplimiento.html"><i class="fa fa-check"></i><b>10</b> No todos usan lo que se les ofrece: ITT, LATE y cumplidores</a>
+<ul>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#objetivos-y-lecturas-8"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#la-pregunta-6"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#notaci%C3%B3n"><i class="fa fa-check"></i>Notación</a></li>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#cuatro-tipos-de-personas"><i class="fa fa-check"></i>Cuatro tipos de personas</a></li>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#tres-comparaciones"><i class="fa fa-check"></i>Tres comparaciones</a></li>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#del-itt-al-efecto-en-las-cumplidoras"><i class="fa fa-check"></i>Del ITT al efecto en las cumplidoras</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qui%C3%A9nes-son-las-cumplidoras"><i class="fa fa-check"></i>Quiénes son las cumplidoras</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-simulaci%C3%B3n-de-la-clase"><i class="fa fa-check"></i>La simulación de la clase</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#j%C3%B3venes-en-acci%C3%B3n-otra-vez"><i class="fa fa-check"></i>Jóvenes en Acción, otra vez</a></li>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#ejercicios-en-clase-7"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#lo-esencial-8"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="atricion.html"><a href="atricion.html"><i class="fa fa-check"></i><b>11</b> ¿La muestra es la que usted cree? Atrición</a>
+<ul>
+<li class="chapter" data-level="" data-path="atricion.html"><a href="atricion.html#objetivos-y-lecturas-9"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="atricion.html"><a href="atricion.html#la-pregunta-7"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#notaci%C3%B3n-1"><i class="fa fa-check"></i>Notación</a></li>
+<li class="chapter" data-level="" data-path="atricion.html"><a href="atricion.html#cuatro-tipos-de-respuesta"><i class="fa fa-check"></i>Cuatro tipos de respuesta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-compara-la-diferencia-entre-encontrados"><i class="fa fa-check"></i>Qué compara la diferencia entre encontrados</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#diagnosticar-la-atrici%C3%B3n"><i class="fa fa-check"></i>Diagnosticar la atrición</a></li>
+<li class="chapter" data-level="" data-path="atricion.html"><a href="atricion.html#cuatro-maneras-de-responder-una-escalera-de-supuestos"><i class="fa fa-check"></i>Cuatro maneras de responder: una escalera de supuestos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-l%C3%B3gica-el-salario-de-quienes-trabajan"><i class="fa fa-check"></i>La misma lógica: el salario de quienes trabajan</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-simulaci%C3%B3n-de-la-clase-1"><i class="fa fa-check"></i>La simulación de la clase</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#j%C3%B3venes-en-acci%C3%B3n-otra-vez-1"><i class="fa fa-check"></i>Jóvenes en Acción, otra vez</a></li>
+<li class="chapter" data-level="" data-path="atricion.html"><a href="atricion.html#ejercicios-en-clase-8"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="atricion.html"><a href="atricion.html#lo-esencial-9"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="divider"></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Econometría Avanzada</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="atricion" class="section level1 hasAnchor" number="11">
+<h1><span class="header-section-number">Sesión 11</span> ¿La muestra es la que usted cree? Atrición<a href="atricion.html#atricion" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="objetivos-y-lecturas-9" class="section level2 unnumbered hasAnchor">
+<h2>Objetivos y lecturas<a href="atricion.html#objetivos-y-lecturas-9" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Al terminar esta clase usted clasifica a las personas de un experimento en cuatro tipos según si se las encuentra en el seguimiento con y sin oferta; explica qué compara la diferencia entre quienes se encontraron y por qué la asignación aleatoria deja de garantizar que sea el efecto; distingue cuándo la atrición sesga y cuándo no; diagnostica la atrición con la tasa de respuesta, el balance entre quienes quedan y la relación entre respuesta y línea de base; calcula las cotas de Manski y de Lee; ordena cuatro métodos (Manski, Lee, reponderar y Heckman) según lo que suponen y lo que entregan; y reconoce el mismo problema cuando se compara el salario solo entre quienes trabajan.</p>
+<div class="boxinfo">
+<p><strong>Lecturas</strong></p>
+<ul>
+<li>Glennerster, R. y Takavarasha, K. (2013). <em>Running Randomized Evaluations</em>. Princeton University Press, capítulo 7 (amenazas al diseño), sección sobre atrición.</li>
+<li>Lee, D. (2009). «Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects». <em>Review of Economic Studies</em> 76(3), 1071–1102. Secciones 1–3.</li>
+<li>Para profundizar: Manski, C. (1990). «Nonparametric Bounds on Treatment Effects». <em>American Economic Review</em> 80(2), 319–323; Heckman, J. (1979). «Sample Selection Bias as a Specification Error». <em>Econometrica</em> 47(1), 153–161.</li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Reproducir este capítulo.</strong> La simulación de la clase está en <a href="dofile/F11_atricion/F11_simulacion.do">Stata</a>, que exporta lo que vería el investigador (<a href="dofile/F11_atricion/F11_simulacion.csv">CSV</a>); <a href="dofile/F11_atricion/F11_simulacion.R">R</a> y <a href="dofile/F11_atricion/F11_simulacion.py">Python</a> leen esa misma muestra y reproducen las cotas, la reponderación y Heckman.</p>
+</div>
+</div>
+<div id="la-pregunta-7" class="section level2 unnumbered hasAnchor">
+<h2>La pregunta<a href="atricion.html#la-pregunta-7" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>En Jóvenes en Acción, el seguimiento encontró a 84,7% de las personas con oferta y a 79,3% de las personas sin oferta. La oferta se asignó aleatoriamente, pero el efecto se estima solo con quienes se encontraron. ¿Siguen siendo comparables los dos grupos? ¿Cuándo eso sesga el efecto, y qué se puede decir si no se sabe?</p>
+</div>
+<div id="notación-1" class="section level2 unnumbered hasAnchor">
+<h2>Notación<a href="#notaci%C3%B3n-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span class="math inline">\(Z_i\)</span> es la oferta, asignada aleatoriamente. En esta clase suponemos que todos usan lo que se les ofrece, así que el efecto de la oferta es el efecto del programa; el incumplimiento de la sesión 10 se suma después. <span class="math inline">\(R_i=1\)</span> si a la persona se la encuentra en el seguimiento y <span class="math inline">\(R_i=0\)</span> si no. El resultado <span class="math inline">\(Y_i\)</span> solo se observa si <span class="math inline">\(R_i=1\)</span>.</p>
+<p>Como el uso del jardín en la sesión 10, encontrar a la persona también tiene <strong>valores potenciales</strong>: <span class="math inline">\(R_i(Z=1)\)</span> dice si se la encontraría con oferta y <span class="math inline">\(R_i(Z=0)\)</span> si se la encontraría sin oferta. Se observa uno:
+<span class="math display">\[
+R_i=Z_i\,R_i(Z=1)+(1-Z_i)\,R_i(Z=0).
+\]</span>
+La oferta puede cambiar quién aparece: quien recibió el curso puede estar más dispuesto a contestar, o quien no lo recibió puede haberse ido a buscar trabajo a otra ciudad.</p>
+</div>
+<div id="cuatro-tipos-de-respuesta" class="section level2 unnumbered hasAnchor">
+<h2>Cuatro tipos de respuesta<a href="atricion.html#cuatro-tipos-de-respuesta" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Cada persona es de uno de cuatro tipos según el par <span class="math inline">\(\big(R(Z=0),R(Z=1)\big)\)</span>:</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th align="center"><span class="math inline">\(R(Z=0)\)</span></th>
+<th align="center"><span class="math inline">\(R(Z=1)\)</span></th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Siempre responde</td>
+<td align="center">1</td>
+<td align="center">1</td>
+<td>Vive en el mismo barrio y contesta con o sin curso</td>
+</tr>
+<tr class="even">
+<td>Responde solo con oferta</td>
+<td align="center">0</td>
+<td align="center">1</td>
+<td>Contesta porque el curso la dejó en contacto con el programa</td>
+</tr>
+<tr class="odd">
+<td>Responde solo sin oferta</td>
+<td align="center">1</td>
+<td align="center">0</td>
+<td>Con el curso consiguió trabajo en otra ciudad y no se la encuentra</td>
+</tr>
+<tr class="even">
+<td>Nunca responde</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td>Se mudó sin dejar datos</td>
+</tr>
+</tbody>
+</table>
+<p>Es la misma estructura de la sesión 10 con otra variable. Y como allí, de nadie se sabe el tipo: solo se ve uno de los dos valores. A quien se encontró con oferta puede ser «siempre» o «solo con oferta».</p>
+<p><strong>Monotonía de la respuesta.</strong> La oferta nunca hace que alguien deje de responder: no hay «responde solo sin oferta». Con monotonía y asignación aleatoria se puede contar cuántos hay de cada tipo:</p>
+<ul>
+<li><span class="math inline">\(q_0=P(R=1\mid Z=0)\)</span> es la proporción de quienes siempre responden;</li>
+<li><span class="math inline">\(q_1=P(R=1\mid Z=1)\)</span> son quienes siempre responden más quienes responden solo con oferta;</li>
+<li><span class="math inline">\(q_1-q_0\)</span> es la proporción que responde solo con oferta, y <span class="math inline">\(1-q_1\)</span>, la que nunca responde.</li>
+</ul>
+<p>En la simulación de la clase, <span class="math inline">\(q_1=0{,}854\)</span> y <span class="math inline">\(q_0=0{,}792\)</span>: según estas tasas, 79% siempre responde, 6% solo con oferta y 15% nunca (los tipos verdaderos de la simulación son 79%, 7% y 14%; la diferencia es azar de la asignación). En Jóvenes en Acción, con las cifras de la pregunta, 79% siempre, 5% solo con oferta y 15% nunca, si se cumple la monotonía.</p>
+</div>
+<div id="qué-compara-la-diferencia-entre-encontrados" class="section level2 unnumbered hasAnchor">
+<h2>Qué compara la diferencia entre encontrados<a href="#qu%C3%A9-compara-la-diferencia-entre-encontrados" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Con monotonía, entre los encontrados <strong>sin oferta</strong> solo están quienes siempre responden; entre los encontrados <strong>con oferta</strong> están ellos y quienes responden solo con oferta. Sean <span class="math inline">\(\pi_s\)</span> y <span class="math inline">\(\pi_o\)</span> sus proporciones (<span class="math inline">\(\pi_s=q_0\)</span>, <span class="math inline">\(\pi_o=q_1-q_0\)</span>). Por la asignación aleatoria, los tipos tienen las mismas proporciones en los dos grupos, así que
+<span class="math display">\[
+\begin{aligned}
+E[Y\mid Z=1,R=1]&amp;=\frac{\pi_s\,E[Y(1)\mid s]+\pi_o\,E[Y(1)\mid o]}{q_1},\\
+E[Y\mid Z=0,R=1]&amp;=E[Y(0)\mid s],
+\end{aligned}
+\]</span>
+donde <span class="math inline">\(Y(1)\)</span> y <span class="math inline">\(Y(0)\)</span> son el resultado con y sin oferta. Restando,
+<span class="math display">\[
+\begin{aligned}
+E[Y\mid Z=1,R=1]-E[Y\mid Z=0,R=1]&amp;=\underbrace{E[Y(1)-Y(0)\mid s]}_{\text{efecto en quienes siempre responden}}\\
+&amp;\quad+\frac{\pi_o}{q_1}\Big(E[Y(1)\mid o]-E[Y(1)\mid s]\Big).
+\end{aligned}
+\]</span>
+El segundo término es el sesgo: es la fracción de encontrados con oferta que no se habría encontrado sin ella, <span class="math inline">\(\pi_o/q_1\)</span>, por cuánto se diferencian de quienes siempre responden. La asignación aleatoria igualó a los grupos antes del seguimiento; la atrición puede volver a desigualarlos después.</p>
+<p>Tres consecuencias:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Tasas distintas no implican sesgo.</strong> Si quienes responden solo con oferta tienen el mismo resultado promedio que quienes siempre responden, el segundo término es cero. Pero ya no hay garantía: hay que argumentarlo.</li>
+<li><strong>Tasas iguales no bastan.</strong> Si hay tipos que responden solo con oferta y otros que responden solo sin oferta en igual número, <span class="math inline">\(q_1=q_0\)</span>, pero en cada grupo se perdió gente distinta. La igualdad de tasas no prueba nada sobre la composición.</li>
+<li><strong>El efecto que se puede recuperar es el de quienes siempre responden</strong>, no el ATE de todos los asignados. Es otra subpoblación, como los cumplidores de la sesión 10.</li>
+</ol>
+</div>
+<div id="diagnosticar-la-atrición" class="section level2 unnumbered hasAnchor">
+<h2>Diagnosticar la atrición<a href="#diagnosticar-la-atrici%C3%B3n" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Tres comprobaciones, de la más simple a la más informativa:</p>
+<ol style="list-style-type: decimal">
+<li><strong>La tasa de respuesta por grupo.</strong> <code>reg r z, vce(robust)</code>. En la simulación, 0,063 (EE 0,008): la oferta cambia la probabilidad de encontrar a la persona.</li>
+<li><strong>El balance de la línea de base entre quienes quedan.</strong> <code>reg x z if r == 1</code>. Con asignación aleatoria, <span class="math inline">\(x\)</span> estaba balanceada en toda la muestra; si ya no lo está entre quienes se encontraron, la atrición cambió la composición. En la simulación la diferencia es 0,044 (EE 0,022).</li>
+<li><strong>Si la oferta cambia quién responde.</strong> <code>reg r i.z##c.x</code>: si la interacción importa, se perdió gente distinta en cada grupo.</li>
+</ol>
+<p>Ninguna comprobación ve lo que no se midió. En la simulación la respuesta depende sobre todo de <span class="math inline">\(u\)</span>, algo que nadie mide; el balance en <span class="math inline">\(x\)</span> solo da una señal débil.</p>
+</div>
+<div id="cuatro-maneras-de-responder-una-escalera-de-supuestos" class="section level2 unnumbered hasAnchor">
+<h2>Cuatro maneras de responder: una escalera de supuestos<a href="atricion.html#cuatro-maneras-de-responder-una-escalera-de-supuestos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Cuando no se sabe por qué faltan personas, hay que suponer algo. Cuanto más se supone, más preciso es el resultado y menos creíble. La pregunta ante cualquier método es: ¿qué compra con qué supuesto?</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Método</th>
+<th>Qué supone</th>
+<th>Qué entrega</th>
+<th>Simulación (efecto verdadero 60)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Manski</td>
+<td>Solo que el resultado está acotado</td>
+<td>Cotas para el ATE</td>
+<td><span class="math inline">\([-170;\ 249]\)</span></td>
+</tr>
+<tr class="even">
+<td>Lee</td>
+<td>Monotonía de la respuesta</td>
+<td>Cotas para quienes siempre responden</td>
+<td><span class="math inline">\([25{,}8;\ 74{,}4]\)</span></td>
+</tr>
+<tr class="odd">
+<td>Reponderar</td>
+<td>La respuesta depende solo de lo observado</td>
+<td>Un número</td>
+<td>51,7</td>
+</tr>
+<tr class="even">
+<td>Heckman</td>
+<td>Un modelo, normalidad y una variable que mueve la respuesta pero no el resultado</td>
+<td>Un número</td>
+<td>59,9 con la variable; 96,8 (EE 265) sin ella</td>
+</tr>
+</tbody>
+</table>
+<p>La comparación entre encontrados da 51,1.</p>
+<div id="manski-sin-supuestos" class="section level3 unnumbered hasAnchor">
+<h3>Manski: sin supuestos<a href="atricion.html#manski-sin-supuestos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Si el ingreso está entre un mínimo <span class="math inline">\(y_{\min}\)</span> y un máximo <span class="math inline">\(y_{\max}\)</span>, lo peor que puede pasar es que todos los que faltan del grupo con oferta estén en el mínimo y todos los que faltan del grupo sin oferta estén en el máximo. Con <span class="math inline">\(\bar y_1\)</span> y <span class="math inline">\(\bar y_0\)</span>, los promedios entre los encontrados,
+<span class="math display">\[
+\begin{aligned}
+\text{ATE}&amp;\ \ge\ \big[q_1\bar y_1+(1-q_1)\,y_{\min}\big]-\big[q_0\bar y_0+(1-q_0)\,y_{\max}\big],\\
+\text{ATE}&amp;\ \le\ \big[q_1\bar y_1+(1-q_1)\,y_{\max}\big]-\big[q_0\bar y_0+(1-q_0)\,y_{\min}\big].
+\end{aligned}
+\]</span>
+Las cotas son honestas y casi siempre inútiles: con 15% y 21% de atrición e ingresos entre 110 y 1.293, el efecto queda entre −170 y 249. Con un resultado binario, como el empleo, <span class="math inline">\(y_{\min}=0\)</span> y <span class="math inline">\(y_{\max}=1\)</span>, y las cotas son más angostas, pero su ancho sigue siendo la suma de las dos tasas de atrición.</p>
+</div>
+<div id="lee-monotonía" class="section level3 unnumbered hasAnchor">
+<h3>Lee: monotonía<a href="#lee-monoton%C3%ADa" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Con monotonía, los encontrados sin oferta son exactamente quienes siempre responden: <span class="math inline">\(\bar y_0\)</span> estima <span class="math inline">\(E[Y(0)\mid s]\)</span>. Entre los encontrados con oferta sobra una fracción
+<span class="math display">\[
+p=\frac{q_1-q_0}{q_1}
+\]</span>
+de quienes responden solo con oferta, y no se sabe quiénes son. Lo peor que puede pasar es que sean los de ingreso más alto o los de ingreso más bajo. Se <strong>recorta</strong> la proporción <span class="math inline">\(p\)</span> de arriba (cota inferior) o de abajo (cota superior) entre los encontrados con oferta, y se compara cada promedio recortado con <span class="math inline">\(\bar y_0\)</span>.</p>
+<p>En la simulación, <span class="math inline">\(p=(0{,}854-0{,}792)/0{,}854=0{,}073\)</span>. Recortar el 7,3% de ingresos más altos da 25,8; recortar el 7,3% más bajo da 74,4. El efecto verdadero en quienes siempre responden, 60, está adentro. En Stata, <code>leebounds y z</code> (SSC) da lo mismo, <span class="math inline">\([25{,}7;\ 74{,}4]\)</span>, con errores estándar.</p>
+<p>Lee cambia un supuesto (monotonía) por cotas mucho más angostas que las de Manski, pero para otra población: quienes siempre responden. Funciona mejor cuanto más se parecen las dos tasas de respuesta. Si la oferta pudiera hacer que algunos dejen de responder, las cotas dejan de ser válidas.</p>
+</div>
+<div id="reponderar-la-atrición-depende-solo-de-lo-observado" class="section level3 unnumbered hasAnchor">
+<h3>Reponderar: la atrición depende solo de lo observado<a href="#reponderar-la-atrici%C3%B3n-depende-solo-de-lo-observado" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Si, dados <span class="math inline">\(Z\)</span> y <span class="math inline">\(x\)</span>, quién se encuentra es como una asignación aleatoria, basta con dar más peso a los encontrados que se parecen a los que faltan: el peso es <span class="math inline">\(1/\hat P(R=1\mid Z,x)\)</span>, con la probabilidad estimada por un logit. Es la lógica de la ponderación por el inverso de la probabilidad de la sesión 9.</p>
+<p>En la simulación da 51,7: casi lo mismo que no hacer nada. La respuesta depende sobre todo de <span class="math inline">\(u\)</span>, que nadie mide, y reponderar por <span class="math inline">\(x\)</span> no lo corrige. El supuesto no se puede comprobar con los datos.</p>
+</div>
+<div id="heckman-un-modelo-para-la-respuesta" class="section level3 unnumbered hasAnchor">
+<h3>Heckman: un modelo para la respuesta<a href="atricion.html#heckman-un-modelo-para-la-respuesta" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Heckman escribe dos ecuaciones, una para el resultado y otra para la respuesta:
+<span class="math display">\[
+Y_i=\alpha+\tau Z_i+\beta x_i+\varepsilon_i,\qquad R_i=\mathbf 1\{\gamma_0+\gamma_1Z_i+\gamma_2x_i+\delta W_i+v_i&gt;0\},
+\]</span>
+y supone que <span class="math inline">\((\varepsilon_i,v_i)\)</span> tienen una distribución normal conjunta. Entonces, entre los encontrados,
+<span class="math display">\[
+E[Y\mid Z,x,R=1]=\alpha+\tau Z+\beta x+\rho\sigma_\varepsilon\,\lambda(\gamma_0+\gamma_1Z+\gamma_2x+\delta W),
+\]</span>
+donde <span class="math inline">\(\lambda\)</span> es el inverso de la razón de Mills. Si se agrega <span class="math inline">\(\lambda\)</span> estimada en un probit como regresor (dos etapas), el coeficiente de <span class="math inline">\(Z\)</span> recupera <span class="math inline">\(\tau\)</span>.</p>
+<p>Dos supuestos fuertes. La <strong>normalidad conjunta</strong>, que no se comprueba. Y una <strong>variable excluida</strong> <span class="math inline">\(W\)</span>, que cambia la probabilidad de encontrar a la persona pero no su resultado. Sin <span class="math inline">\(W\)</span>, <span class="math inline">\(\lambda\)</span> es casi una función lineal de <span class="math inline">\(Z\)</span> y <span class="math inline">\(x\)</span>, y el modelo se identifica solo por la curvatura de la normal. En la simulación <span class="math inline">\(W\)</span> es una visita extra de la encuestadora asignada aleatoriamente, y con ella Heckman da 59,9 (EE 5,1). Sin ella, 96,8 con un error estándar de 265: el modelo no tiene con qué separar la selección del efecto.</p>
+<p>En un experimento, una buena <span class="math inline">\(W\)</span> se puede diseñar: asignar aleatoriamente el esfuerzo del seguimiento (más visitas, un incentivo por contestar). Si un informe usa Heckman sin decir cuál es la variable excluida, hay que preguntarlo.</p>
+</div>
+</div>
+<div id="la-misma-lógica-el-salario-de-quienes-trabajan" class="section level2 unnumbered hasAnchor">
+<h2>La misma lógica: el salario de quienes trabajan<a href="#la-misma-l%C3%B3gica-el-salario-de-quienes-trabajan" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Suponga que el programa sube el empleo y se quiere saber si también sube el salario. Comparar el salario de los ocupados con y sin oferta es comparar entre encontrados: el salario solo existe para quien trabaja, y la oferta cambia quién trabaja. Si el programa hizo trabajar a personas que sin él no habrían conseguido empleo, y esas personas ganan menos, la comparación puede bajar aunque el salario de nadie haya bajado.</p>
+<p>Es el <strong>mal control</strong> de la sesión 4: condicionar en una variable que el tratamiento cambia (estar ocupado) cambia la pregunta. Es también el problema para el que Lee construyó sus cotas, con datos de un programa de capacitación en Estados Unidos: el empleo hace el papel de la respuesta, y con monotonía (el programa no saca a nadie del empleo) se recorta la fracción de ocupados que sobra en el grupo con oferta. Attanasio, Kugler y Meghir lo discuten en su nota 22 para Jóvenes en Acción y concluyen que, con tantas personas sin empleo, cotas como estas serían muy anchas.</p>
+</div>
+<div id="la-simulación-de-la-clase-1" class="section level2 unnumbered hasAnchor">
+<h2>La simulación de la clase<a href="#la-simulaci%C3%B3n-de-la-clase-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>La profesora corre <code>F11_simulacion.do</code> bloque por bloque; antes de cada uno, ustedes predicen.</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bloque</th>
+<th>Qué hace</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Encontrados en cada grupo</td>
+<td>0,854 con oferta, 0,792 sin oferta</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Balance de <span class="math inline">\(x\)</span> entre encontrados</td>
+<td>0,044 (EE 0,022)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Comparación entre encontrados</td>
+<td>51,1 (EE 3,5)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>La verdad: todos, y los tipos</td>
+<td>62,2 con todos (efecto 60 en cada persona); 79% siempre, 7% solo con oferta, 14% nunca</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Manski</td>
+<td><span class="math inline">\([-170;\ 249]\)</span></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Lee</td>
+<td>recorte 0,073; <span class="math inline">\([25{,}8;\ 74{,}4]\)</span>; efecto en quienes siempre responden, 60</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Reponderar por <span class="math inline">\(x\)</span></td>
+<td>51,7</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Heckman</td>
+<td>59,9 con <span class="math inline">\(W\)</span>; 96,8 (EE 265) sin <span class="math inline">\(W\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>En el bloque 4, el promedio de <span class="math inline">\(u\)</span> es 0,34 entre quienes siempre responden, −0,84 entre quienes responden solo con oferta y −1,44 entre quienes nunca responden. La oferta permite encontrar a personas a las que les fue peor: por eso el grupo con oferta encontrado tiene un promedio más bajo y la comparación da 51 y no 60. El 62,2 del bloque 4 difiere de 60 por azar de la asignación.</p>
+<p>El efecto de la oferta es el mismo, 60, para todos, así que aquí el efecto en quienes siempre responden coincide con el ATE. Si los efectos variaran, Lee acotaría el de quienes siempre responden y no necesariamente el de todos.</p>
+<div class="boxvideo">
+<p><strong>Pruébelo usted.</strong> Elija cuántas personas hay de cada tipo de respuesta y qué tan empleadas están con y sin el programa. Mire qué pasa con la comparación entre encontrados, las cotas de Manski y las de Lee. Pruebe «tasas iguales, gente distinta» y «atrición distinta pero sin sesgo».</p>
+</div>
+<iframe class="artefacto" src="artefactos/s11-atricion.html" title="A quién se encuentra" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s11-atricion.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+</div>
+<div id="jóvenes-en-acción-otra-vez-1" class="section level2 unnumbered hasAnchor">
+<h2>Jóvenes en Acción, otra vez<a href="#j%C3%B3venes-en-acci%C3%B3n-otra-vez-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Con 84,7% y 79,3%, la fracción a recortar entre los encontrados con oferta sería <span class="math inline">\(p=(0{,}847-0{,}793)/0{,}847=0{,}064\)</span>. Con un resultado binario como el empleo, y si entre los encontrados con oferta hay al menos 6,4% de empleados y 6,4% de no empleados para recortar, las cotas de Lee tienen un ancho de <span class="math inline">\(p/(1-p)=0{,}068\)</span>: unos 7 puntos, mucho frente a un efecto sobre el empleo de las mujeres de unos 5 puntos.</p>
+<p><strong>Lectura crítica.</strong> El texto dice que la atrición no está relacionada con la oferta, y su nota 12 reporta un coeficiente de la oferta sobre la probabilidad de seguir en la muestra de −0,0012 (EE 0,0034) para mujeres y −0,0009 (EE 0,0028) para hombres. Compare con las tasas de su Tabla 1: 84,7% frente a 79,3%. ¿Cómo pueden ser compatibles? Con unas 2.000 personas por sexo, un error estándar de una diferencia de proporciones cercanas a 0,8 debería estar alrededor de 0,017, no de 0,003. Puede tratarse de otra especificación o de otra muestra; el texto no lo dice. Aquí usamos el documento de trabajo; antes de concluir, conviene revisar la versión publicada (<em>American Economic Journal: Applied Economics</em>, 2011).</p>
+</div>
+<div id="ejercicios-en-clase-8" class="section level2 unnumbered hasAnchor">
+<h2>Ejercicios en clase<a href="atricion.html#ejercicios-en-clase-8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxejercicio">
+<p><strong>En parejas, 30 minutos, a mano.</strong> Un programa de empleo asignó aleatoriamente la oferta a 1.000 personas y dejó 1.000 sin oferta. Un año después:</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th align="center">Asignadas</th>
+<th align="center">Encontradas</th>
+<th align="center">Empleo entre las encontradas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Con oferta</td>
+<td align="center">1.000</td>
+<td align="center">900</td>
+<td align="center">0,60</td>
+</tr>
+<tr class="even">
+<td>Sin oferta</td>
+<td align="center">1.000</td>
+<td align="center">800</td>
+<td align="center">0,55</td>
+</tr>
+</tbody>
+</table>
+<ol style="list-style-type: decimal">
+<li>Con monotonía de la respuesta, ¿qué proporción siempre responde, cuál responde solo con oferta y cuál nunca responde?</li>
+<li>¿Cuánto da la comparación entre encontradas? ¿A quiénes compara?</li>
+<li>Calcule las cotas de Manski para el efecto sobre el empleo. ¿Qué supuesto usó?</li>
+<li>Calcule la proporción <span class="math inline">\(p\)</span> que hay que recortar entre las encontradas con oferta.</li>
+<li>Calcule las cotas de Lee. ¿Para quién valen? (Pista: para la cota inferior, recorte las empleadas; para la superior, las no empleadas.)</li>
+<li>Un informe reponderó por edad y educación y dice que «corrigió la atrición». ¿Qué supuso? ¿Cómo se podría poner en duda?</li>
+<li>Otro informe usa Heckman y no menciona ninguna variable excluida. ¿Qué le pregunta?</li>
+<li>El programa también reporta el salario de quienes trabajan: mayor con oferta. Sin oferta trabaja 55% y con oferta 60%. ¿Qué proporción de las ocupadas con oferta habría que recortar para acotar el efecto sobre el salario, y para quiénes valen esas cotas?</li>
+</ol>
+</div>
+</div>
+<div id="lo-esencial-9" class="section level2 unnumbered hasAnchor">
+<h2>Lo esencial<a href="atricion.html#lo-esencial-9" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxsuccess">
+<ul>
+<li>La asignación aleatoria iguala a los grupos al asignar. Si después se pierden personas y la oferta cambia a quién se encuentra, la comparación entre encontrados vuelve a mezclar grupos distintos.</li>
+<li>Cuatro tipos según <span class="math inline">\(\big(R(Z=0),R(Z=1)\big)\)</span>: siempre responde, solo con oferta, solo sin oferta y nunca responde. Con monotonía (no hay «solo sin oferta»), <span class="math inline">\(q_0\)</span> es la proporción que siempre responde y <span class="math inline">\(q_1-q_0\)</span> la que responde solo con oferta.</li>
+<li>Comparación entre encontrados = efecto en quienes siempre responden <span class="math inline">\(+\ \frac{\pi_o}{q_1}\big(E[Y(1)\mid o]-E[Y(1)\mid s]\big)\)</span>. Tasas distintas no implican sesgo; tasas iguales no garantizan que no lo haya.</li>
+<li>Diagnóstico: tasa de respuesta por grupo, balance entre quienes quedan, si la oferta cambia quién responde. Nada de eso ve lo no medido.</li>
+<li>Escalera de supuestos: Manski (nada, cotas anchas para el ATE), Lee (monotonía, cotas para quienes siempre responden, recortando <span class="math inline">\(p=(q_1-q_0)/q_1\)</span>), reponderar (la atrición depende solo de lo observado), Heckman (normalidad y una variable excluida). Más supuestos, más precisión y menos credibilidad.</li>
+<li>Comparar el salario solo entre quienes trabajan es el mismo problema: un mal control. Lee construyó sus cotas para ese caso.</li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Para la sesión 12.</strong> Attanasio, Kugler y Meghir eligieron el tamaño de la muestra para poder detectar efectos parecidos a los de estudios previos, y lo aumentaron porque esperaban perder a 24% de los tratados y 40% de los controles. ¿Cuántas personas hacen falta para detectar un efecto, y qué hacen con ese número el incumplimiento, la atrición y la asignación por grupos?</p>
+</div>
+
+</div>
+</div>
+
+
+
+
+
+
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="incumplimiento.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": null,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection",
+    "scroll_highlight": true,
+    "depth": 2
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

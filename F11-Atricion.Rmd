@@ -1,0 +1,227 @@
+# ¿La muestra es la que usted cree? Atrición {#atricion}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted clasifica a las personas de un experimento en cuatro tipos según si se las encuentra en el seguimiento con y sin oferta; explica qué compara la diferencia entre quienes se encontraron y por qué la asignación aleatoria deja de garantizar que sea el efecto; distingue cuándo la atrición sesga y cuándo no; diagnostica la atrición con la tasa de respuesta, el balance entre quienes quedan y la relación entre respuesta y línea de base; calcula las cotas de Manski y de Lee; ordena cuatro métodos (Manski, Lee, reponderar y Heckman) según lo que suponen y lo que entregan; y reconoce el mismo problema cuando se compara el salario solo entre quienes trabajan.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Glennerster, R. y Takavarasha, K. (2013). *Running Randomized Evaluations*. Princeton University Press, capítulo 7 (amenazas al diseño), sección sobre atrición.
+- Lee, D. (2009). «Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects». *Review of Economic Studies* 76(3), 1071–1102. Secciones 1–3.
+- Para profundizar: Manski, C. (1990). «Nonparametric Bounds on Treatment Effects». *American Economic Review* 80(2), 319–323; Heckman, J. (1979). «Sample Selection Bias as a Specification Error». *Econometrica* 47(1), 153–161.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** La simulación de la clase está en [Stata](dofile/F11_atricion/F11_simulacion.do), que exporta lo que vería el investigador ([CSV](dofile/F11_atricion/F11_simulacion.csv)); [R](dofile/F11_atricion/F11_simulacion.R) y [Python](dofile/F11_atricion/F11_simulacion.py) leen esa misma muestra y reproducen las cotas, la reponderación y Heckman.
+:::
+
+## La pregunta {-}
+
+En Jóvenes en Acción, el seguimiento encontró a 84,7% de las personas con oferta y a 79,3% de las personas sin oferta. La oferta se asignó aleatoriamente, pero el efecto se estima solo con quienes se encontraron. ¿Siguen siendo comparables los dos grupos? ¿Cuándo eso sesga el efecto, y qué se puede decir si no se sabe?
+
+## Notación {-}
+
+\(Z_i\) es la oferta, asignada aleatoriamente. En esta clase suponemos que todos usan lo que se les ofrece, así que el efecto de la oferta es el efecto del programa; el incumplimiento de la sesión 10 se suma después. \(R_i=1\) si a la persona se la encuentra en el seguimiento y \(R_i=0\) si no. El resultado \(Y_i\) solo se observa si \(R_i=1\).
+
+Como el uso del jardín en la sesión 10, encontrar a la persona también tiene **valores potenciales**: \(R_i(Z=1)\) dice si se la encontraría con oferta y \(R_i(Z=0)\) si se la encontraría sin oferta. Se observa uno:
+\[
+R_i=Z_i\,R_i(Z=1)+(1-Z_i)\,R_i(Z=0).
+\]
+La oferta puede cambiar quién aparece: quien recibió el curso puede estar más dispuesto a contestar, o quien no lo recibió puede haberse ido a buscar trabajo a otra ciudad.
+
+## Cuatro tipos de respuesta {-}
+
+Cada persona es de uno de cuatro tipos según el par \(\big(R(Z=0),R(Z=1)\big)\):
+
+| Tipo | \(R(Z=0)\) | \(R(Z=1)\) | Ejemplo |
+|---|:-:|:-:|---|
+| Siempre responde | 1 | 1 | Vive en el mismo barrio y contesta con o sin curso |
+| Responde solo con oferta | 0 | 1 | Contesta porque el curso la dejó en contacto con el programa |
+| Responde solo sin oferta | 1 | 0 | Con el curso consiguió trabajo en otra ciudad y no se la encuentra |
+| Nunca responde | 0 | 0 | Se mudó sin dejar datos |
+
+Es la misma estructura de la sesión 10 con otra variable. Y como allí, de nadie se sabe el tipo: solo se ve uno de los dos valores. A quien se encontró con oferta puede ser «siempre» o «solo con oferta».
+
+**Monotonía de la respuesta.** La oferta nunca hace que alguien deje de responder: no hay «responde solo sin oferta». Con monotonía y asignación aleatoria se puede contar cuántos hay de cada tipo:
+
+- \(q_0=P(R=1\mid Z=0)\) es la proporción de quienes siempre responden;
+- \(q_1=P(R=1\mid Z=1)\) son quienes siempre responden más quienes responden solo con oferta;
+- \(q_1-q_0\) es la proporción que responde solo con oferta, y \(1-q_1\), la que nunca responde.
+
+En la simulación de la clase, \(q_1=0{,}854\) y \(q_0=0{,}792\): según estas tasas, 79% siempre responde, 6% solo con oferta y 15% nunca (los tipos verdaderos de la simulación son 79%, 7% y 14%; la diferencia es azar de la asignación). En Jóvenes en Acción, con las cifras de la pregunta, 79% siempre, 5% solo con oferta y 15% nunca, si se cumple la monotonía.
+
+## Qué compara la diferencia entre encontrados {-}
+
+Con monotonía, entre los encontrados **sin oferta** solo están quienes siempre responden; entre los encontrados **con oferta** están ellos y quienes responden solo con oferta. Sean \(\pi_s\) y \(\pi_o\) sus proporciones (\(\pi_s=q_0\), \(\pi_o=q_1-q_0\)). Por la asignación aleatoria, los tipos tienen las mismas proporciones en los dos grupos, así que
+\[
+\begin{aligned}
+E[Y\mid Z=1,R=1]&=\frac{\pi_s\,E[Y(1)\mid s]+\pi_o\,E[Y(1)\mid o]}{q_1},\\
+E[Y\mid Z=0,R=1]&=E[Y(0)\mid s],
+\end{aligned}
+\]
+donde \(Y(1)\) y \(Y(0)\) son el resultado con y sin oferta. Restando,
+\[
+\begin{aligned}
+E[Y\mid Z=1,R=1]-E[Y\mid Z=0,R=1]&=\underbrace{E[Y(1)-Y(0)\mid s]}_{\text{efecto en quienes siempre responden}}\\
+&\quad+\frac{\pi_o}{q_1}\Big(E[Y(1)\mid o]-E[Y(1)\mid s]\Big).
+\end{aligned}
+\]
+El segundo término es el sesgo: es la fracción de encontrados con oferta que no se habría encontrado sin ella, \(\pi_o/q_1\), por cuánto se diferencian de quienes siempre responden. La asignación aleatoria igualó a los grupos antes del seguimiento; la atrición puede volver a desigualarlos después.
+
+Tres consecuencias:
+
+1. **Tasas distintas no implican sesgo.** Si quienes responden solo con oferta tienen el mismo resultado promedio que quienes siempre responden, el segundo término es cero. Pero ya no hay garantía: hay que argumentarlo.
+2. **Tasas iguales no bastan.** Si hay tipos que responden solo con oferta y otros que responden solo sin oferta en igual número, \(q_1=q_0\), pero en cada grupo se perdió gente distinta. La igualdad de tasas no prueba nada sobre la composición.
+3. **El efecto que se puede recuperar es el de quienes siempre responden**, no el ATE de todos los asignados. Es otra subpoblación, como los cumplidores de la sesión 10.
+
+## Diagnosticar la atrición {-}
+
+Tres comprobaciones, de la más simple a la más informativa:
+
+1. **La tasa de respuesta por grupo.** `reg r z, vce(robust)`. En la simulación, 0,063 (EE 0,008): la oferta cambia la probabilidad de encontrar a la persona.
+2. **El balance de la línea de base entre quienes quedan.** `reg x z if r == 1`. Con asignación aleatoria, \(x\) estaba balanceada en toda la muestra; si ya no lo está entre quienes se encontraron, la atrición cambió la composición. En la simulación la diferencia es 0,044 (EE 0,022).
+3. **Si la oferta cambia quién responde.** `reg r i.z##c.x`: si la interacción importa, se perdió gente distinta en cada grupo.
+
+Ninguna comprobación ve lo que no se midió. En la simulación la respuesta depende sobre todo de \(u\), algo que nadie mide; el balance en \(x\) solo da una señal débil.
+
+## Cuatro maneras de responder: una escalera de supuestos {-}
+
+Cuando no se sabe por qué faltan personas, hay que suponer algo. Cuanto más se supone, más preciso es el resultado y menos creíble. La pregunta ante cualquier método es: ¿qué compra con qué supuesto?
+
+| Método | Qué supone | Qué entrega | Simulación (efecto verdadero 60) |
+|---|---|---|---|
+| Manski | Solo que el resultado está acotado | Cotas para el ATE | \([-170;\ 249]\) |
+| Lee | Monotonía de la respuesta | Cotas para quienes siempre responden | \([25{,}8;\ 74{,}4]\) |
+| Reponderar | La respuesta depende solo de lo observado | Un número | 51,7 |
+| Heckman | Un modelo, normalidad y una variable que mueve la respuesta pero no el resultado | Un número | 59,9 con la variable; 96,8 (EE 265) sin ella |
+
+La comparación entre encontrados da 51,1.
+
+### Manski: sin supuestos {-}
+
+Si el ingreso está entre un mínimo \(y_{\min}\) y un máximo \(y_{\max}\), lo peor que puede pasar es que todos los que faltan del grupo con oferta estén en el mínimo y todos los que faltan del grupo sin oferta estén en el máximo. Con \(\bar y_1\) y \(\bar y_0\), los promedios entre los encontrados,
+\[
+\begin{aligned}
+\text{ATE}&\ \ge\ \big[q_1\bar y_1+(1-q_1)\,y_{\min}\big]-\big[q_0\bar y_0+(1-q_0)\,y_{\max}\big],\\
+\text{ATE}&\ \le\ \big[q_1\bar y_1+(1-q_1)\,y_{\max}\big]-\big[q_0\bar y_0+(1-q_0)\,y_{\min}\big].
+\end{aligned}
+\]
+Las cotas son honestas y casi siempre inútiles: con 15% y 21% de atrición e ingresos entre 110 y 1.293, el efecto queda entre −170 y 249. Con un resultado binario, como el empleo, \(y_{\min}=0\) y \(y_{\max}=1\), y las cotas son más angostas, pero su ancho sigue siendo la suma de las dos tasas de atrición.
+
+### Lee: monotonía {-}
+
+Con monotonía, los encontrados sin oferta son exactamente quienes siempre responden: \(\bar y_0\) estima \(E[Y(0)\mid s]\). Entre los encontrados con oferta sobra una fracción
+\[
+p=\frac{q_1-q_0}{q_1}
+\]
+de quienes responden solo con oferta, y no se sabe quiénes son. Lo peor que puede pasar es que sean los de ingreso más alto o los de ingreso más bajo. Se **recorta** la proporción \(p\) de arriba (cota inferior) o de abajo (cota superior) entre los encontrados con oferta, y se compara cada promedio recortado con \(\bar y_0\).
+
+En la simulación, \(p=(0{,}854-0{,}792)/0{,}854=0{,}073\). Recortar el 7,3% de ingresos más altos da 25,8; recortar el 7,3% más bajo da 74,4. El efecto verdadero en quienes siempre responden, 60, está adentro. En Stata, `leebounds y z` (SSC) da lo mismo, \([25{,}7;\ 74{,}4]\), con errores estándar.
+
+Lee cambia un supuesto (monotonía) por cotas mucho más angostas que las de Manski, pero para otra población: quienes siempre responden. Funciona mejor cuanto más se parecen las dos tasas de respuesta. Si la oferta pudiera hacer que algunos dejen de responder, las cotas dejan de ser válidas.
+
+### Reponderar: la atrición depende solo de lo observado {-}
+
+Si, dados \(Z\) y \(x\), quién se encuentra es como una asignación aleatoria, basta con dar más peso a los encontrados que se parecen a los que faltan: el peso es \(1/\hat P(R=1\mid Z,x)\), con la probabilidad estimada por un logit. Es la lógica de la ponderación por el inverso de la probabilidad de la sesión 9.
+
+En la simulación da 51,7: casi lo mismo que no hacer nada. La respuesta depende sobre todo de \(u\), que nadie mide, y reponderar por \(x\) no lo corrige. El supuesto no se puede comprobar con los datos.
+
+### Heckman: un modelo para la respuesta {-}
+
+Heckman escribe dos ecuaciones, una para el resultado y otra para la respuesta:
+\[
+Y_i=\alpha+\tau Z_i+\beta x_i+\varepsilon_i,\qquad R_i=\mathbf 1\{\gamma_0+\gamma_1Z_i+\gamma_2x_i+\delta W_i+v_i>0\},
+\]
+y supone que \((\varepsilon_i,v_i)\) tienen una distribución normal conjunta. Entonces, entre los encontrados,
+\[
+E[Y\mid Z,x,R=1]=\alpha+\tau Z+\beta x+\rho\sigma_\varepsilon\,\lambda(\gamma_0+\gamma_1Z+\gamma_2x+\delta W),
+\]
+donde \(\lambda\) es el inverso de la razón de Mills. Si se agrega \(\lambda\) estimada en un probit como regresor (dos etapas), el coeficiente de \(Z\) recupera \(\tau\).
+
+Dos supuestos fuertes. La **normalidad conjunta**, que no se comprueba. Y una **variable excluida** \(W\), que cambia la probabilidad de encontrar a la persona pero no su resultado. Sin \(W\), \(\lambda\) es casi una función lineal de \(Z\) y \(x\), y el modelo se identifica solo por la curvatura de la normal. En la simulación \(W\) es una visita extra de la encuestadora asignada aleatoriamente, y con ella Heckman da 59,9 (EE 5,1). Sin ella, 96,8 con un error estándar de 265: el modelo no tiene con qué separar la selección del efecto.
+
+En un experimento, una buena \(W\) se puede diseñar: asignar aleatoriamente el esfuerzo del seguimiento (más visitas, un incentivo por contestar). Si un informe usa Heckman sin decir cuál es la variable excluida, hay que preguntarlo.
+
+## La misma lógica: el salario de quienes trabajan {-}
+
+Suponga que el programa sube el empleo y se quiere saber si también sube el salario. Comparar el salario de los ocupados con y sin oferta es comparar entre encontrados: el salario solo existe para quien trabaja, y la oferta cambia quién trabaja. Si el programa hizo trabajar a personas que sin él no habrían conseguido empleo, y esas personas ganan menos, la comparación puede bajar aunque el salario de nadie haya bajado.
+
+Es el **mal control** de la sesión 4: condicionar en una variable que el tratamiento cambia (estar ocupado) cambia la pregunta. Es también el problema para el que Lee construyó sus cotas, con datos de un programa de capacitación en Estados Unidos: el empleo hace el papel de la respuesta, y con monotonía (el programa no saca a nadie del empleo) se recorta la fracción de ocupados que sobra en el grupo con oferta. Attanasio, Kugler y Meghir lo discuten en su nota 22 para Jóvenes en Acción y concluyen que, con tantas personas sin empleo, cotas como estas serían muy anchas.
+
+## La simulación de la clase {-}
+
+La profesora corre `F11_simulacion.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | Encontrados en cada grupo | 0,854 con oferta, 0,792 sin oferta |
+| 2 | Balance de \(x\) entre encontrados | 0,044 (EE 0,022) |
+| 3 | Comparación entre encontrados | 51,1 (EE 3,5) |
+| 4 | La verdad: todos, y los tipos | 62,2 con todos (efecto 60 en cada persona); 79% siempre, 7% solo con oferta, 14% nunca |
+| 5 | Manski | \([-170;\ 249]\) |
+| 6 | Lee | recorte 0,073; \([25{,}8;\ 74{,}4]\); efecto en quienes siempre responden, 60 |
+| 7 | Reponderar por \(x\) | 51,7 |
+| 8 | Heckman | 59,9 con \(W\); 96,8 (EE 265) sin \(W\) |
+
+En el bloque 4, el promedio de \(u\) es 0,34 entre quienes siempre responden, −0,84 entre quienes responden solo con oferta y −1,44 entre quienes nunca responden. La oferta permite encontrar a personas a las que les fue peor: por eso el grupo con oferta encontrado tiene un promedio más bajo y la comparación da 51 y no 60. El 62,2 del bloque 4 difiere de 60 por azar de la asignación.
+
+El efecto de la oferta es el mismo, 60, para todos, así que aquí el efecto en quienes siempre responden coincide con el ATE. Si los efectos variaran, Lee acotaría el de quienes siempre responden y no necesariamente el de todos.
+
+::: {.boxvideo}
+**Pruébelo usted.** Elija cuántas personas hay de cada tipo de respuesta y qué tan empleadas están con y sin el programa. Mire qué pasa con la comparación entre encontrados, las cotas de Manski y las de Lee. Pruebe «tasas iguales, gente distinta» y «atrición distinta pero sin sesgo».
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s11-atricion.html" title="A quién se encuentra" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s11-atricion.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## Jóvenes en Acción, otra vez {-}
+
+Con 84,7% y 79,3%, la fracción a recortar entre los encontrados con oferta sería \(p=(0{,}847-0{,}793)/0{,}847=0{,}064\). Con un resultado binario como el empleo, y si entre los encontrados con oferta hay al menos 6,4% de empleados y 6,4% de no empleados para recortar, las cotas de Lee tienen un ancho de \(p/(1-p)=0{,}068\): unos 7 puntos, mucho frente a un efecto sobre el empleo de las mujeres de unos 5 puntos.
+
+**Lectura crítica.** El texto dice que la atrición no está relacionada con la oferta, y su nota 12 reporta un coeficiente de la oferta sobre la probabilidad de seguir en la muestra de −0,0012 (EE 0,0034) para mujeres y −0,0009 (EE 0,0028) para hombres. Compare con las tasas de su Tabla 1: 84,7% frente a 79,3%. ¿Cómo pueden ser compatibles? Con unas 2.000 personas por sexo, un error estándar de una diferencia de proporciones cercanas a 0,8 debería estar alrededor de 0,017, no de 0,003. Puede tratarse de otra especificación o de otra muestra; el texto no lo dice. Aquí usamos el documento de trabajo; antes de concluir, conviene revisar la versión publicada (*American Economic Journal: Applied Economics*, 2011).
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 30 minutos, a mano.** Un programa de empleo asignó aleatoriamente la oferta a 1.000 personas y dejó 1.000 sin oferta. Un año después:
+
+| | Asignadas | Encontradas | Empleo entre las encontradas |
+|---|:-:|:-:|:-:|
+| Con oferta | 1.000 | 900 | 0,60 |
+| Sin oferta | 1.000 | 800 | 0,55 |
+
+1. Con monotonía de la respuesta, ¿qué proporción siempre responde, cuál responde solo con oferta y cuál nunca responde?
+2. ¿Cuánto da la comparación entre encontradas? ¿A quiénes compara?
+3. Calcule las cotas de Manski para el efecto sobre el empleo. ¿Qué supuesto usó?
+4. Calcule la proporción \(p\) que hay que recortar entre las encontradas con oferta.
+5. Calcule las cotas de Lee. ¿Para quién valen? (Pista: para la cota inferior, recorte las empleadas; para la superior, las no empleadas.)
+6. Un informe reponderó por edad y educación y dice que «corrigió la atrición». ¿Qué supuso? ¿Cómo se podría poner en duda?
+7. Otro informe usa Heckman y no menciona ninguna variable excluida. ¿Qué le pregunta?
+8. El programa también reporta el salario de quienes trabajan: mayor con oferta. Sin oferta trabaja 55% y con oferta 60%. ¿Qué proporción de las ocupadas con oferta habría que recortar para acotar el efecto sobre el salario, y para quiénes valen esas cotas?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- La asignación aleatoria iguala a los grupos al asignar. Si después se pierden personas y la oferta cambia a quién se encuentra, la comparación entre encontrados vuelve a mezclar grupos distintos.
+- Cuatro tipos según \(\big(R(Z=0),R(Z=1)\big)\): siempre responde, solo con oferta, solo sin oferta y nunca responde. Con monotonía (no hay «solo sin oferta»), \(q_0\) es la proporción que siempre responde y \(q_1-q_0\) la que responde solo con oferta.
+- Comparación entre encontrados = efecto en quienes siempre responden \(+\ \frac{\pi_o}{q_1}\big(E[Y(1)\mid o]-E[Y(1)\mid s]\big)\). Tasas distintas no implican sesgo; tasas iguales no garantizan que no lo haya.
+- Diagnóstico: tasa de respuesta por grupo, balance entre quienes quedan, si la oferta cambia quién responde. Nada de eso ve lo no medido.
+- Escalera de supuestos: Manski (nada, cotas anchas para el ATE), Lee (monotonía, cotas para quienes siempre responden, recortando \(p=(q_1-q_0)/q_1\)), reponderar (la atrición depende solo de lo observado), Heckman (normalidad y una variable excluida). Más supuestos, más precisión y menos credibilidad.
+- Comparar el salario solo entre quienes trabajan es el mismo problema: un mal control. Lee construyó sus cotas para ese caso.
+:::
+
+::: {.boxnote}
+**Para la sesión 12.** Attanasio, Kugler y Meghir eligieron el tamaño de la muestra para poder detectar efectos parecidos a los de estudios previos, y lo aumentaron porque esperaban perder a 24% de los tratados y 40% de los controles. ¿Cuántas personas hacen falta para detectar un efecto, y qué hacen con ese número el incumplimiento, la atrición y la asignación por grupos?
+:::

@@ -19,3 +19,4 @@ rmd_files:
   - L1-LabFundamentos.Rmd   # Laboratorio de fundamentos (jueves 18-feb-2027, sala de cómputo): verificar un informe con los datos del experimento de S7
   - F9-JovenesEnAccion.Rmd  # Jóvenes en Acción s9: estratos con probabilidades distintas, pesos de EF, balance real, controles, errores estándar
   - F10-Incumplimiento.Rmd  # Incumplimiento s10: cuatro tipos, as-treated/per-protocol/ITT, Wald y LATE, supuestos, caracterizar cumplidores; simulación en vivo y jardín
+  - F11-Atricion.Rmd  # Atrición s11: tipos de respuesta, sesgo entre encontrados, diagnóstico, Manski, Lee, reponderar, Heckman; salario de ocupados como mal control

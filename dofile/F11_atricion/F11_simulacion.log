@@ -1,0 +1,403 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F11_simulacion.do 
+
+. * Sesion 11. Atricion: cuando se pierden personas en el seguimiento.
+. * Simulacion en vivo: la corre la profesora; antes de cada bloque, los estudi
+> antes predicen.
+. * Oferta z asignada aleatoriamente. Resultado: ingreso mensual (miles de peso
+> s) un anio despues.
+. * x: variable de linea de base (observada). u: lo que nadie mide (empuje, red
+> es).
+. * w: visita extra de la encuestadora, asignada aleatoriamente; solo cambia la
+>  probabilidad de encontrar a la persona.
+. * Respuesta: la oferta hace mas facil encontrar a la gente y es mas dificil e
+> ncontrar a quienes les fue peor (u bajo).
+. * Correr desde esta carpeta: exporta F11_simulacion.csv.
+. version 19
+
+. clear all
+
+. set seed 20270302
+
+. set obs 10000
+Number of observations (_N) was 0, now 10,000.
+
+. gen id = _n
+
+. gen x = rnormal()
+
+. gen u = rnormal()
+
+. gen z = runiform() < .5
+
+. gen w = runiform() < .5
+
+. gen y0 = 600 + 80*x + 120*u + 100*rnormal()
+
+. gen y1 = y0 + 60
+
+. gen y_todos = cond(z, y1, y0)
+
+. * Respuesta potencial con y sin oferta, con el mismo error para cada persona
+. gen er = rnormal()
+
+. gen r0 = (1.9 + .15*x + 2.5*u + .6*w + er) > 0
+
+. gen r1 = (1.9 + .7 + .15*x + 2.5*u + .6*w + er) > 0
+
+. gen r = cond(z, r1, r0)
+
+. * Lo que ve el investigador: y solo si se encontro a la persona
+. gen y = y_todos if r == 1
+(1,771 missing values generated)
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 1. Cuantos se encontraron en cada grupo
+. * ---------------------------------------------------------------
+. tabstat r, by(z) statistics(mean n) format(%6.3f)
+
+Summary for variables: r
+Group variable: z 
+
+       z |      Mean         N
+---------+--------------------
+       0 |     0.792  5011.000
+       1 |     0.854  4989.000
+---------+--------------------
+   Total |     0.823   1.0e+04
+------------------------------
+
+. reg r z, vce(robust)
+
+Linear regression                               Number of obs     =     10,000
+                                                F(1, 9998)        =      67.75
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0067
+                                                Root MSE          =     .38051
+
+------------------------------------------------------------------------------
+             |               Robust
+           r | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           z |   .0626211   .0076078     8.23   0.000     .0477083    .0775338
+       _cons |   .7916584   .0057377   137.97   0.000     .7804113    .8029054
+------------------------------------------------------------------------------
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 2. Balance de la linea de base entre los que se encontraron
+. * ---------------------------------------------------------------
+. reg x z if r == 1, vce(robust)
+
+Linear regression                               Number of obs     =      8,229
+                                                F(1, 8227)        =       4.15
+                                                Prob > F          =     0.0417
+                                                R-squared         =     0.0005
+                                                Root MSE          =     .97999
+
+------------------------------------------------------------------------------
+             |               Robust
+           x | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           z |   .0440128   .0216131     2.04   0.042     .0016456      .08638
+       _cons |   .0070224   .0154861     0.45   0.650    -.0233343    .0373791
+------------------------------------------------------------------------------
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 3. La comparacion entre los encontrados
+. * ---------------------------------------------------------------
+. reg y z, vce(robust)
+
+Linear regression                               Number of obs     =      8,229
+                                                F(1, 8227)        =     208.74
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0247
+                                                Root MSE          =     160.44
+
+------------------------------------------------------------------------------
+             |               Robust
+           y | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           z |   51.08699   3.535959    14.45   0.000     44.15562    58.01836
+       _cons |   641.9872   2.510632   255.71   0.000     637.0657    646.9087
+------------------------------------------------------------------------------
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 4. La verdad (solo en una simulacion)
+. * ---------------------------------------------------------------
+. reg y_todos z, vce(robust)
+
+Linear regression                               Number of obs     =     10,000
+                                                F(1, 9998)        =     316.62
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0307
+                                                Root MSE          =     174.85
+
+------------------------------------------------------------------------------
+             |               Robust
+     y_todos | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           z |   62.22625   3.497059    17.79   0.000     55.37131    69.08119
+       _cons |   601.0054   2.462956   244.02   0.000     596.1775    605.8333
+------------------------------------------------------------------------------
+
+. gen tipo = cond(r0 & r1, "siempre", cond(r1 & !r0, "solo con oferta", cond(!r
+> 1 & !r0, "nunca", "solo sin oferta")))
+
+. tab tipo
+
+           tipo |      Freq.     Percent        Cum.
+----------------+-----------------------------------
+          nunca |      1,413       14.13       14.13
+        siempre |      7,896       78.96       93.09
+solo con oferta |        691        6.91      100.00
+----------------+-----------------------------------
+          Total |     10,000      100.00
+
+. tabstat u, by(tipo) statistics(mean n) format(%6.2f)
+
+Summary for variables: u
+Group variable: tipo 
+
+           tipo |      Mean         N
+----------------+--------------------
+          nunca |     -1.44   1413.00
+        siempre |      0.34   7896.00
+solo con oferta |     -0.84    691.00
+----------------+--------------------
+          Total |      0.01  10000.00
+-------------------------------------
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 5. Cotas de Manski: sin supuestos sobre los que faltan; el ingreso e
+> ntre el minimo y el maximo observados
+. * ---------------------------------------------------------------
+. quietly summarize y
+
+. scalar ymin = r(min)
+
+. scalar ymax = r(max)
+
+. foreach g in 0 1 {
+  2.     quietly summarize r if z == `g'
+  3.     scalar q`g' = r(mean)
+  4.     quietly summarize y if z == `g'
+  5.     scalar m`g' = r(mean)
+  6. }
+
+. scalar man_inf = (q1*m1 + (1-q1)*ymin) - (q0*m0 + (1-q0)*ymax)
+
+. scalar man_sup = (q1*m1 + (1-q1)*ymax) - (q0*m0 + (1-q0)*ymin)
+
+. display "Manski: [" %7.1f man_inf ", " %7.1f man_sup "]   soporte [" %6.0f ym
+> in ", " %6.0f ymax "]"
+Manski: [ -169.5,   249.3]   soporte [   110,   1293]
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 6. Cotas de Lee: suponer que la oferta nunca hace que alguien deje d
+> e responder
+. * ---------------------------------------------------------------
+. scalar p = (q1 - q0)/q1
+
+. display "Proporcion a recortar entre los tratados encontrados: " %6.4f p
+Proporcion a recortar entre los tratados encontrados: 0.0733
+
+. quietly summarize y if z == 1, detail
+
+. * Recortar la proporcion p de arriba (cota inferior) o de abajo (cota superio
+> r)
+. _pctile y if z == 1, percentiles(`=100*p' `=100*(1-p)')
+
+. scalar c_baja = r(r1)
+
+. scalar c_alta = r(r2)
+
+. quietly summarize y if z == 1 & y <= c_alta
+
+. scalar t_inf = r(mean)
+
+. quietly summarize y if z == 1 & y >= c_baja
+
+. scalar t_sup = r(mean)
+
+. display "Lee: [" %6.1f t_inf - m0 ", " %6.1f t_sup - m0 "]"
+Lee: [  25.8,   74.4]
+
+. * Verdad para quienes siempre responden
+. gen tau = y1 - y0
+
+. quietly summarize tau if r0 & r1
+
+. display "Efecto en quienes siempre responden: " %6.1f r(mean)
+Efecto en quienes siempre responden:   60.0
+
+. * Lo mismo con el comando del SSC (ssc install leebounds), que agrega errores
+>  estandar
+. capture noisily leebounds y z
+
+Lee (2009) treatment effect bounds
+
+Number of obs.                     =   10000
+Number of selected obs.            =   8229
+Trimming porportion                =   0.0733
+
+------------------------------------------------------------------------------
+           y | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+z            |
+       lower |   25.74228   4.333255     5.94   0.000     17.24926    34.23531
+       upper |   74.39875   4.283467    17.37   0.000     66.00331    82.79419
+------------------------------------------------------------------------------
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 7. Reponderar: suponer que la atricion depende solo de lo observado 
+> (x)
+. * ---------------------------------------------------------------
+. logit r i.z##c.x
+
+Iteration 0:  Log likelihood = -4669.6747  
+Iteration 1:  Log likelihood = -4631.6259  
+Iteration 2:  Log likelihood = -4631.3322  
+Iteration 3:  Log likelihood = -4631.3322  
+
+Logistic regression                                     Number of obs = 10,000
+                                                        LR chi2(3)    =  76.68
+                                                        Prob > chi2   = 0.0000
+Log likelihood = -4631.3322                             Pseudo R2     = 0.0082
+
+------------------------------------------------------------------------------
+           r | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         1.z |   .4291037   .0531724     8.07   0.000     .3248877    .5333196
+           x |   .0901884   .0355746     2.54   0.011     .0204634    .1599135
+             |
+       z#c.x |
+          1  |  -.0237193   .0540809    -0.44   0.661    -.1297159    .0822773
+             |
+       _cons |   1.338219    .034875    38.37   0.000     1.269865    1.406572
+------------------------------------------------------------------------------
+
+. predict phat, pr
+
+. gen ipw = 1/phat if r == 1
+(1,771 missing values generated)
+
+. reg y z [pw = ipw], vce(robust)
+(sum of wgt is 9,999.95353245735)
+
+Linear regression                               Number of obs     =      8,229
+                                                F(1, 8227)        =     213.98
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0254
+                                                Root MSE          =     160.34
+
+------------------------------------------------------------------------------
+             |               Robust
+           y | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           z |   51.72449   3.535983    14.63   0.000     44.79307    58.65591
+       _cons |   640.6248   2.510972   255.13   0.000     635.7026    645.5469
+------------------------------------------------------------------------------
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 8. Heckman: un modelo para la respuesta, con normalidad y una variab
+> le excluida (w)
+. * ---------------------------------------------------------------
+. gen encontrado = r
+
+. heckman y z x, select(encontrado = z x w) twostep
+
+Heckman selection model -- two-step estimates   Number of obs     =     10,000
+(regression model with sample selection)              Selected    =      8,229
+                                                      Nonselected =      1,771
+
+                                                Wald chi2(2)      =    1730.10
+                                                Prob > chi2       =     0.0000
+
+------------------------------------------------------------------------------
+             | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+y            |
+           z |   59.92929   5.120615    11.70   0.000     49.89306    69.96551
+           x |   79.25195   1.905775    41.59   0.000      75.5167    82.98721
+       _cons |   593.8471   14.85104    39.99   0.000     564.7396    622.9546
+-------------+----------------------------------------------------------------
+encontrado   |
+           z |   .2436552   .0297288     8.20   0.000     .1853878    .3019225
+           x |   .0442195   .0150471     2.94   0.003     .0147278    .0737112
+           w |   .2195732   .0297706     7.38   0.000      .161224    .2779224
+       _cons |   .7108971   .0242358    29.33   0.000     .6633958    .7583984
+-------------+----------------------------------------------------------------
+/mills       |
+      lambda |   132.3999   40.64968     3.26   0.001     52.72795    212.0718
+-------------+----------------------------------------------------------------
+         rho |    0.80914
+       sigma |  163.63095
+------------------------------------------------------------------------------
+
+. * Sin la variable excluida: identificado solo por la forma funcional
+. heckman y z x, select(encontrado = z x) twostep
+note: two-step estimate of rho = 1.4726524 is being truncated to 1
+
+Heckman selection model -- two-step estimates   Number of obs     =     10,000
+(regression model with sample selection)              Selected    =      8,229
+                                                      Nonselected =      1,771
+
+                                                Wald chi2(2)      =     132.49
+                                                Prob > chi2       =     0.0000
+
+------------------------------------------------------------------------------
+             | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+y            |
+           z |   96.79624   265.0071     0.37   0.715    -422.6081    616.2006
+           x |   85.94981   49.10766     1.75   0.080    -10.29943     182.199
+       _cons |    451.695   1023.256     0.44   0.659    -1553.851    2457.241
+-------------+----------------------------------------------------------------
+encontrado   |
+           z |   .2405306   .0296382     8.12   0.000     .1824408    .2986203
+           x |   .0444683   .0150002     2.96   0.003     .0150684    .0738682
+       _cons |   .8135067   .0200178    40.64   0.000     .7742726    .8527408
+-------------+----------------------------------------------------------------
+/mills       |
+      lambda |   524.0983   2826.075     0.19   0.853    -5014.907    6063.104
+-------------+----------------------------------------------------------------
+         rho |    1.00000
+       sigma |  524.09835
+------------------------------------------------------------------------------
+
+. 
+. export delimited id x z w r y using "F11_simulacion.csv", replace
+file F11_simulacion.csv saved
+
+. 
+end of do-file
