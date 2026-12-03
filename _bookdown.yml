@@ -24,3 +24,4 @@ rmd_files:
   - F13-DiD.Rmd  # DiD 1 s13 (martes 9-mar-2027, salón): con-sin, antes-después y DiD; tendencias paralelas; regresión 2x2; años previos y caída de Ashenfelter; Card-Krueger
   - L2-LabRutaEmpleo.Rmd  # Laboratorio de la unidad s14 (jueves 11-mar, sala): evaluar Ruta Empleo (acta vs registro, balance, ITT agrupado, LATE, Lee, trampas); versiones por estudiante, clave en rediseno/unidad_sorteo/laboratorio2/PRIVADO
   - F16-TWFE.Rmd  # DiD 2 s16 (jueves 18-mar-2027, sala): TWFE, estudio de eventos, entradas en momentos distintos (Goodman-Bacon), Callaway-Sant'Anna, qué se puede saber
+  - F17-DiD-Supuestos.Rmd  # DiD 3 s17 (martes 30-mar-2027, salón): firmar y acotar el sesgo con los años previos (Rambachan-Roth simple), tendencias paralelas condicionales, triple diferencias

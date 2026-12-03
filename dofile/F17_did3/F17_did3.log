@@ -1,0 +1,573 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F17_did3.do 
+
+. * Sesion 17. Cuando tendencias paralelas no es creible: firmar el sesgo, cova
+> riables y triple diferencias.
+. * Caso ficticio: en 2018 Ruta Empleo llega a 60 de 200 municipios; la goberna
+> cion prefirio los urbanos.
+. * En los municipios urbanos el empleo crece mas rapido (1 punto mas por anio)
+> , con o sin programa.
+. * Resultado: tasa de empleo formal (%) de jovenes (18-28, elegibles) y de adu
+> ltos (29-45, no elegibles), 2014-2020.
+. * Escenario A (yA): efecto 3 en jovenes de municipios con programa desde 2018
+> .
+. * Escenario B (yB): ademas, en 2018 la gobernacion abre oficinas de empleo en
+>  los mismos municipios: +2 para todas las edades.
+. * Correr desde esta carpeta: exporta F17_did3.csv y dos figuras.
+. version 18
+
+. clear all
+
+. set seed 20270338
+
+. set obs 200
+Number of observations (_N) was 0, now 200.
+
+. gen muni = _n
+
+. gen urbano = _n <= 80                         // 80 municipios urbanos, 120 r
+> urales
+
+. gen d = (urbano & _n <= 45) | (!urbano & _n <= 95)   // 45 urbanos y 15 rural
+> es reciben el programa
+
+. gen a = rnormal(0, 3)
+
+. expand 7
+(1,200 observations created)
+
+. bysort muni: gen anio = 2013 + _n
+
+. expand 2
+(1,400 observations created)
+
+. bysort muni anio: gen joven = _n == 1
+
+. gen post = anio >= 2018
+
+. gen choque = rnormal(0, 0.7)
+
+. gen y0 = 30 + a + 5*(1 - joven) + 0.8*(anio - 2014) + 1.0*urbano*(anio - 2014
+> ) + choque
+
+. gen yA = y0 + 3*d*post*joven
+
+. gen yB = yA + 2*d*post
+
+. gen k = anio - 2018
+
+. xtset, clear
+
+. egen celda = group(muni joven)
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 1. DiD de jovenes, 2017 y 2019, y quien recibio el programa
+. * ---------------------------------------------------------------
+. tab urbano d if anio == 2014 & joven
+
+           |           d
+    urbano |         0          1 |     Total
+-----------+----------------------+----------
+         0 |       105         15 |       120 
+         1 |        35         45 |        80 
+-----------+----------------------+----------
+     Total |       140         60 |       200 
+
+. reg yA i.d##i.post if joven & inlist(anio, 2017, 2019), vce(cluster muni)
+
+Linear regression                               Number of obs     =        400
+                                                F(3, 199)         =     587.89
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.3291
+                                                Root MSE          =     3.3479
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yA | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         1.d |   .8961926   .5010132     1.79   0.075    -.0917836    1.884169
+      1.post |   2.085073   .1163767    17.92   0.000     1.855584    2.314563
+             |
+      d#post |
+        1 1  |    4.09295   .2001127    20.45   0.000     3.698337    4.487564
+             |
+       _cons |    33.4197   .2638935   126.64   0.000     32.89932    33.94009
+------------------------------------------------------------------------------
+
+. scalar did = _b[1.d#1.post]
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 2. Estudio de eventos de jovenes: los anios previos delatan una tend
+> encia distinta
+. * ---------------------------------------------------------------
+. gen e = cond(d, k + 10, 9)                    // 9 es k = -1; los sin program
+> a van en la referencia
+
+. xtreg yA ib9.e i.anio if joven, fe i(muni) vce(cluster muni)
+
+Fixed-effects (within) regression               Number of obs     =      1,400
+Group variable: muni                            Number of groups  =        200
+
+R-squared:                                      Obs per group:
+     Within  = 0.8894                                         min =          7
+     Between = 0.0954                                         avg =        7.0
+     Overall = 0.4843                                         max =          7
+
+                                                F(12, 199)        =     209.53
+corr(u_i, Xb) = 0.0251                          Prob > F          =     0.0000
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yA | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           e |
+          6  |  -1.587046   .2448704    -6.48   0.000    -2.069919   -1.104172
+          7  |  -1.108833   .2133834    -5.20   0.000    -1.529616   -.6880498
+          8  |  -.4881275   .1679623    -2.91   0.004    -.8193418   -.1569131
+         10  |   3.486809   .1859755    18.75   0.000     3.120074    3.853545
+         11  |    4.09295   .2002195    20.44   0.000     3.698126    4.487775
+         12  |   4.422503    .253365    17.46   0.000     3.922879    4.922128
+             |
+        anio |
+       2015  |     1.0044   .0891154    11.27   0.000      .828668    1.180131
+       2016  |   2.090182   .1057528    19.76   0.000     1.881642    2.298722
+       2017  |   3.109033   .1322696    23.51   0.000     2.848203    3.369862
+       2018  |   4.109066   .1642275    25.02   0.000     3.785217    4.432916
+       2019  |   5.194106    .200019    25.97   0.000     4.799677    5.588535
+       2020  |   6.338626   .2278759    27.82   0.000     5.889265    6.787988
+             |
+       _cons |   30.57953   .1236677   247.27   0.000     30.33566     30.8234
+-------------+----------------------------------------------------------------
+     sigma_u |  3.0783814
+     sigma_e |  1.1544792
+         rho |   .8766962   (fraction of variance due to u_i)
+------------------------------------------------------------------------------
+
+. matrix B = r(table)
+
+. preserve
+
+. clear
+
+. set obs 7
+Number of observations (_N) was 0, now 7.
+
+. gen k = _n - 5
+
+. gen b = .
+(7 missing values generated)
+
+. gen li = .
+(7 missing values generated)
+
+. gen ls = .
+(7 missing values generated)
+
+. forvalues j = 1/7 {
+  2.     local cat = `j' + 5
+  3.     if `cat' != 9 {
+  4.         quietly replace b  = B[1, colnumb(B, "`cat'.e")] in `j'
+  5.         quietly replace li = B[5, colnumb(B, "`cat'.e")] in `j'
+  6.         quietly replace ls = B[6, colnumb(B, "`cat'.e")] in `j'
+  7.     }
+  8.     else quietly replace b = 0 in `j'
+  9. }
+
+. list, noobs sep(0)
+
+  +----------------------------------------+
+  |  k           b          li          ls |
+  |----------------------------------------|
+  | -4   -1.587046   -2.069919   -1.104172 |
+  | -3   -1.108833   -1.529616   -.6880498 |
+  | -2   -.4881275   -.8193418   -.1569131 |
+  | -1           0           .           . |
+  |  0    3.486809    3.120074    3.853545 |
+  |  1     4.09295    3.698126    4.487775 |
+  |  2    4.422503    3.922879    4.922128 |
+  +----------------------------------------+
+
+. * Pendiente de los coeficientes previos (k = -4 a -1): la diferencia de tende
+> ncias por anio
+. reg b k if k < 0
+
+      Source |       SS           df       MS      Number of obs   =         4
+-------------+----------------------------------   F(1, 2)         =    760.67
+       Model |  1.44821122         1  1.44821122   Prob > F        =    0.0013
+    Residual |  .003807739         2  .001903869   R-squared       =    0.9974
+-------------+----------------------------------   Adj R-squared   =    0.9961
+       Total |  1.45201896         3  .484006321   Root MSE        =    .04363
+
+------------------------------------------------------------------------------
+           b | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           k |   .5381842   .0195134    27.58   0.001     .4542247    .6221437
+       _cons |   .5494591   .0534397    10.28   0.009     .3195265    .7793917
+------------------------------------------------------------------------------
+
+. scalar pend = _b[k]
+
+. twoway (rcap li ls k) (scatter b k) (lfit b k if k < 0, range(-4 2) lpattern(
+> dash)), ///
+>     xline(-0.5, lpattern(dot)) yline(0) xlabel(-4(1)2) ///
+>     legend(order(2 "Estimado" 1 "IC 95%" 3 "Si la tendencia de antes siguiera
+> ") rows(1) position(6)) ///
+>     xtitle("Años desde la llegada del programa (2018 = 0)") ytitle("Puntos de
+>  empleo") ///
+>     graphregion(margin(medium)) name(g1, replace)
+
+. graph export F17_eventos.png, replace width(1400)
+file F17_eventos.png written in PNG format
+
+. restore
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 3. Firmar y acotar el sesgo: si la diferencia de tendencias de antes
+>  siguiera
+. * ---------------------------------------------------------------
+. * Entre 2017 y 2019 hay dos anios: si la diferencia de tendencias de antes si
+> guiera, el sesgo seria 2 x pendiente.
+. display "DiD 2017-2019: " %5.2f did "; pendiente previa: " %5.2f pend " por a
+> nio"
+DiD 2017-2019:  4.09; pendiente previa:  0.54 por anio
+
+. display "Sesgo si la tendencia sigue igual: " %5.2f 2*pend "; DiD menos ese s
+> esgo: " %5.2f did - 2*pend
+Sesgo si la tendencia sigue igual:  1.08; DiD menos ese sesgo:  3.02
+
+. display "Para que el efecto fuera cero, la diferencia de tendencias tendria q
+> ue ser " %5.2f did/2 " por anio: " %4.1f did/2/pend " veces la de antes"
+Para que el efecto fuera cero, la diferencia de tendencias tendria que ser  2.0
+> 5 por anio:  3.8 veces la de antes
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 4. Tendencias paralelas dentro de urbanos y dentro de rurales
+. * ---------------------------------------------------------------
+. preserve
+
+. keep if joven
+(1,400 observations deleted)
+
+. collapse (mean) yA, by(urbano d anio)
+
+. reshape wide yA, i(urbano anio) j(d)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               28   ->   14          
+Number of variables                   4   ->   4           
+j variable (2 values)                 d   ->   (dropped)
+xij variables:
+                                     yA   ->   yA0 yA1
+-----------------------------------------------------------------------------
+
+. gen brecha = yA1 - yA0
+
+. list, noobs sepby(urbano)
+
+  +-------------------------------------------------+
+  | urbano   anio        yA0        yA1      brecha |
+  |-------------------------------------------------|
+  |      0   2014   30.35337    30.0669   -.2864742 |
+  |      0   2015   31.14972   31.13804   -.0116787 |
+  |      0   2016   31.97489   31.96432   -.0105686 |
+  |      0   2017   32.76857   32.73063   -.0379448 |
+  |      0   2018   33.47574   36.24811    2.772366 |
+  |      0   2019   34.31381   37.32005    3.006241 |
+  |      0   2020   35.23828   38.24535    3.007065 |
+  |-------------------------------------------------|
+  |      1   2014   30.18256   29.47079   -.7117691 |
+  |      1   2015   31.81113   31.09056   -.7205696 |
+  |      1   2016   33.67874   33.09045   -.5882912 |
+  |      1   2017    35.3731   34.84432   -.5287857 |
+  |      1   2018   37.25172   39.65428    2.402561 |
+  |      1   2019   39.07767   41.55188    2.474201 |
+  |      1   2020   40.88234   43.20887    2.326534 |
+  +-------------------------------------------------+
+
+. restore
+
+. reg yA i.d##i.post if joven & urbano & inlist(anio, 2017, 2019), vce(cluster 
+> muni)
+
+Linear regression                               Number of obs     =        160
+                                                F(3, 79)          =    1008.37
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.4767
+                                                Root MSE          =     3.0126
+
+                                  (Std. err. adjusted for 80 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yA | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         1.d |  -.5287852   .6679324    -0.79   0.431    -1.858272     .800701
+      1.post |    3.70457   .1750526    21.16   0.000     3.356137    4.053004
+             |
+      d#post |
+        1 1  |   3.002987   .2203353    13.63   0.000      2.56442    3.441553
+             |
+       _cons |    35.3731   .4384992    80.67   0.000     34.50029    36.24591
+------------------------------------------------------------------------------
+
+. reg yA i.d##i.post if joven & !urbano & inlist(anio, 2017, 2019), vce(cluster
+>  muni)
+
+Linear regression                               Number of obs     =        240
+                                                F(3, 119)         =     264.03
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.1459
+                                                Root MSE          =     2.9089
+
+                                 (Std. err. adjusted for 120 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yA | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         1.d |  -.0379437   .7246819    -0.05   0.958    -1.472886    1.396999
+      1.post |   1.545241   .0978538    15.79   0.000     1.351481    1.739001
+             |
+      d#post |
+        1 1  |   3.044182   .2206225    13.80   0.000     2.607327    3.481036
+             |
+       _cons |   32.76857   .2953311   110.96   0.000     32.18378    33.35335
+------------------------------------------------------------------------------
+
+. * En una sola regresion: un efecto de anio distinto para urbanos y rurales
+. reg yA i.d##i.post i.urbano##i.post if joven & inlist(anio, 2017, 2019), vce(
+> cluster muni)
+
+Linear regression                               Number of obs     =        400
+                                                F(5, 199)         =     798.50
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.4835
+                                                Root MSE          =     2.9449
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yA | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         1.d |  -.3324486   .4929791    -0.67   0.501    -1.304582    .6396848
+      1.post |   1.548331   .0930272    16.64   0.000     1.364885    1.731776
+             |
+      d#post |
+        1 1  |   3.019465   .1581207    19.10   0.000     2.707658    3.331272
+             |
+    1.urbano |   2.457282   .4448747     5.52   0.000     1.580009    3.334556
+             |
+ urbano#post |
+        1 1  |   2.146971   .1567891    13.69   0.000      1.83779    2.456152
+             |
+       _cons |   32.80538   .2816836   116.46   0.000     32.24991    33.36085
+------------------------------------------------------------------------------
+
+. * El estudio de eventos con un efecto de anio distinto para urbanos y rurales
+> : los anios previos se aplanan
+. xtreg yA ib9.e i.anio##i.urbano if joven, fe i(muni) vce(cluster muni)
+note: 1.urbano omitted because of collinearity.
+
+Fixed-effects (within) regression               Number of obs     =      1,400
+Group variable: muni                            Number of groups  =        200
+
+R-squared:                                      Obs per group:
+     Within  = 0.9612                                         min =          7
+     Between = 0.2140                                         avg =        7.0
+     Overall = 0.5852                                         max =          7
+
+                                                F(18, 199)        =    1509.15
+corr(u_i, Xb) = -0.0418                         Prob > F          =     0.0000
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yA | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           e |
+          6  |  -.2092024   .1936025    -1.08   0.281    -.5909781    .1725733
+          7  |  -.1045653   .1803134    -0.58   0.563    -.4601354    .2510048
+          8  |  -.0247534    .196096    -0.13   0.900    -.4114462    .3619394
+         10  |   2.882932   .1822104    15.82   0.000     2.523621    3.242243
+         11  |   3.019465   .1581475    19.09   0.000     2.707605    3.331325
+         12  |   2.931195   .1724129    17.00   0.000     2.591204    3.271186
+             |
+        anio |
+       2015  |   .8176117   .0947614     8.63   0.000     .6307464    1.004477
+       2016  |   1.632947   .0872224    18.72   0.000     1.460949    1.804946
+       2017  |   2.420111   .0923413    26.21   0.000     2.238018    2.602204
+       2018  |   3.118206    .083959    37.14   0.000     2.952642    3.283769
+       2019  |   3.968441   .0923044    42.99   0.000     3.786421    4.150462
+       2020  |    4.90405   .0870333    56.35   0.000     4.732425    5.075676
+             |
+    1.urbano |          0  (omitted)
+             |
+ anio#urbano |
+     2015 1  |   .7471517   .1699559     4.40   0.000     .4120062    1.082297
+     2016 1  |   1.828938   .1856856     9.85   0.000     1.462774    2.195102
+     2017 1  |   2.755686   .1772682    15.55   0.000     2.406121    3.105252
+     2018 1  |   3.963442   .1511565    26.22   0.000     3.665368    4.261516
+     2019 1  |   4.902658   .1797892    27.27   0.000     4.548121    5.257194
+     2020 1  |   5.738303   .1627802    35.25   0.000     5.417308    6.059299
+             |
+       _cons |   30.16617   .0724144   416.58   0.000     30.02338    30.30897
+-------------+----------------------------------------------------------------
+     sigma_u |  2.8544142
+     sigma_e |  .68598292
+         rho |  .94539815   (fraction of variance due to u_i)
+------------------------------------------------------------------------------
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 5. Escenario B: las oficinas de empleo llegan a la vez
+. * ---------------------------------------------------------------
+. reg yB i.d##i.post if joven & inlist(anio, 2017, 2019), vce(cluster muni)
+
+Linear regression                               Number of obs     =        400
+                                                F(3, 199)         =     948.76
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.4490
+                                                Root MSE          =     3.3479
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yB | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         1.d |   .8961926   .5010132     1.79   0.075    -.0917836    1.884169
+      1.post |   2.085073   .1163767    17.92   0.000     1.855584    2.314563
+             |
+      d#post |
+        1 1  |    6.09295   .2001127    30.45   0.000     5.698337    6.487564
+             |
+       _cons |    33.4197   .2638935   126.64   0.000     32.89932    33.94009
+------------------------------------------------------------------------------
+
+. reg yB i.d##i.post if !joven & inlist(anio, 2017, 2019), vce(cluster muni)
+
+Linear regression                               Number of obs     =        400
+                                                F(3, 199)         =     415.15
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.2592
+                                                Root MSE          =     3.3552
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yB | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         1.d |   .7559471    .482491     1.57   0.119    -.1955041    1.707398
+      1.post |   2.100356   .1170089    17.95   0.000     1.869619    2.331092
+             |
+      d#post |
+        1 1  |   3.085461   .2071436    14.90   0.000     2.676983    3.493939
+             |
+       _cons |   38.41047   .2598507   147.82   0.000     37.89805    38.92288
+------------------------------------------------------------------------------
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 6. Triple diferencias: jovenes menos adultos
+. * ---------------------------------------------------------------
+. reg yB i.d##i.post##i.joven if inlist(anio, 2017, 2019), vce(cluster muni)
+
+Linear regression                               Number of obs     =        800
+                                                F(7, 199)         =    1523.46
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.5093
+                                                Root MSE          =     3.3515
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yB | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         1.d |   .7559471   .4827932     1.57   0.119       -.1961    1.707994
+      1.post |   2.100356   .1170822    17.94   0.000     1.869475    2.331237
+             |
+      d#post |
+        1 1  |   3.085461   .2072733    14.89   0.000     2.676727    3.494195
+             |
+     1.joven |  -4.990764   .0836582   -59.66   0.000    -5.155735   -4.825794
+             |
+     d#joven |
+        1 1  |   .1402455   .1789017     0.78   0.434    -.2125409    .4930318
+             |
+  post#joven |
+        1 1  |  -.0152825   .1133236    -0.13   0.893    -.2387517    .2081868
+             |
+d#post#joven |
+      1 1 1  |    3.00749   .2234317    13.46   0.000     2.566892    3.448087
+             |
+       _cons |   38.41047   .2600134   147.72   0.000     37.89773     38.9232
+------------------------------------------------------------------------------
+
+. 
+. preserve
+
+. collapse (mean) yA yB, by(d joven anio)
+
+. reshape wide yA yB, i(joven anio) j(d)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               28   ->   14          
+Number of variables                   5   ->   6           
+j variable (2 values)                 d   ->   (dropped)
+xij variables:
+                                     yA   ->   yA0 yA1
+                                     yB   ->   yB0 yB1
+-----------------------------------------------------------------------------
+
+. twoway (connected yB1 anio if joven, lcolor(navy) mcolor(navy)) (connected yB
+> 0 anio if joven, lcolor(cranberry) mcolor(cranberry)) ///
+>     (connected yB1 anio if !joven, lcolor(navy) mcolor(navy) lpattern(dash) m
+> symbol(Oh)) (connected yB0 anio if !joven, lcolor(cranberry) mcolor(cranberry
+> ) lpattern(dash) msymbol(Oh)), ///
+>     xline(2017.5, lpattern(dash)) xlabel(2014(1)2020) ///
+>     legend(order(1 "Jóvenes, con programa" 2 "Jóvenes, sin programa" 3 "Adult
+> os, con programa" 4 "Adultos, sin programa") rows(2) position(6)) ///
+>     ytitle("Empleo formal (%)") xtitle("") graphregion(margin(medium)) name(g
+> 2, replace)
+
+. graph export F17_edades.png, replace width(1400)
+file F17_edades.png written in PNG format
+
+. restore
+
+. 
+. export delimited muni anio urbano d joven post k yA yB using "F17_did3.csv", 
+> replace
+file F17_did3.csv saved
+
+. 
+end of do-file
