@@ -111,8 +111,12 @@ let estado = PRESETS.todo.map(o => ({ ...o }));
 $("inst").innerHTML = NOM.map((nm, i) => `<div class="box ej"><h2>Institución ${nm}</h2>` +
   CAMPOS.map(c => `<div class="ctrl"><label for="${c.k}${i}">${c.lab}</label><output id="o-${c.k}${i}"></output><input type="range" id="${c.k}${i}" min="${c.min}" max="${c.max}" step="${c.step}"></div>`).join("") + `</div>`).join("");
 
-function leer() { NOM.forEach((_, i) => CAMPOS.forEach(c => { estado[i][c.k] = +$(c.k + i).value; })); }
-function poner() { NOM.forEach((_, i) => CAMPOS.forEach(c => { $(c.k + i).value = estado[i][c.k]; })); }
+// El efecto se limita para que el empleo con oferta, μ0 + τ, quede entre 0 y 1.
+const r2 = x => Math.round(x * 100) / 100;
+function limitar() { NOM.forEach((_, i) => { const t = $("t" + i), lo = r2(Math.max(-.1, -estado[i].m)), hi = r2(Math.min(.3, 1 - estado[i].m));
+  t.min = lo; t.max = hi; estado[i].t = r2(Math.min(hi, Math.max(lo, estado[i].t))); t.value = estado[i].t; }); }
+function leer() { NOM.forEach((_, i) => CAMPOS.forEach(c => { estado[i][c.k] = +$(c.k + i).value; })); limitar(); }
+function poner() { NOM.forEach((_, i) => CAMPOS.forEach(c => { if (c.k !== "t") $(c.k + i).value = estado[i][c.k]; })); limitar(); }
 
 function calcula() {
   const N = estado.reduce((a, s) => a + s.n, 0);
@@ -157,11 +161,12 @@ function dibujar() {
   const act = estado.filter(s => s.n > 0), pComun = act.every(s => cerca(s.p, act[0].p)), tComun = act.every(s => cerca(s.t, act[0].t)), mComun = act.every(s => cerca(s.m, act[0].m));
   let f;
   if (pComun) f = "Con la misma probabilidad en todas las instituciones, tratados y controles vienen de cada institución en la misma proporción: los tres números coinciden. Es la sesión 7.";
-  else if (cerca(R.sesgo, 0) && cerca(R.fe, R.ate) && cerca(R.dif, R.ate)) f = "Las probabilidades difieren, pero por estos valores los tres números coinciden.";
+  else if (cerca(R.fe, R.ate) && cerca(R.dif, R.ate)) f = cerca(R.sesgo, 0) ? "Las probabilidades difieren, pero con estos valores los tres números coinciden." : `Los tres números coinciden, pero por cancelación: el sesgo entre instituciones, ${fmt(R.sesgo)}, compensa justo la diferencia entre ATT y ATE, ${fmt(R.att - R.ate)}. Mueva cualquier control y se separan.`;
   else {
     const partes = [];
     partes.push(cerca(R.sesgo, 0)
-      ? (mComun ? "El empleo sin oferta es igual en las tres, así que la diferencia sin estratos no tiene sesgo entre instituciones; pero estima el ATT, que pesa más a las instituciones con probabilidad alta." : "El sesgo entre instituciones es casi cero con estos valores.")
+      ? (mComun ? "El empleo sin oferta es igual en todas las instituciones activas, así que la diferencia sin estratos no tiene sesgo entre instituciones; pero estima el ATT, que pesa más a las instituciones con probabilidad alta." : "El sesgo entre instituciones es casi cero con estos valores.")
+      : cerca(R.dif, R.ate) ? `La diferencia sin estratos coincide con el ATE por cancelación: su sesgo entre instituciones, ${fmt(R.sesgo)}, compensa la diferencia entre ATT y ATE.`
       : `La diferencia sin estratos se aleja del ATE en ${fmt(R.dif - R.ate)}: tiene un sesgo entre instituciones de ${fmt(R.sesgo)}${tComun ? ", aunque el efecto sea igual en todas" : ""}.`);
     partes.push(tComun || cerca(R.fe, R.ate)
       ? (tComun ? "Los efectos fijos dan el ATE porque el efecto es el mismo en todas: no importa cómo se ponderen." : "Los efectos fijos coinciden con el ATE con estos valores.")

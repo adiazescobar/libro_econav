@@ -94,5 +94,5 @@ En Excel: `=PROMEDIO.SI(D;1;aciertos)`, `=COVARIANZA.M(D;aciertos)`, `=VAR.S(D)`
 :::
 
 ::: {.boxnote}
-**Para la sesión 9.** Una asignación aleatoria real, con miles de personas: ¿qué se compara, qué parámetro se estima y qué pasa cuando no todos los que ganan el cupo lo usan?
+**Para la sesión 9.** Una asignación aleatoria real, con miles de personas: ¿qué se compara, qué parámetro se estima y qué pasa cuando cada institución asigna los cupos con una probabilidad distinta?
 :::

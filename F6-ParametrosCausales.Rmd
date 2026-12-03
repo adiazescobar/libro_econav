@@ -264,7 +264,7 @@ addEventListener("message", e => {
 
 ## Qué parámetro pide la decisión: la ficha {-}
 
-ATE, ATT, ATU y CATE responden preguntas distintas, y en el curso aparecen otros: el ITT (efecto de **ofrecer** o asignar el programa; con cumplimiento total coincide con el de recibirlo; sesiones 7 a 9), el LATE (el efecto en los **cumplidores**, que toman el programa si se les ofrece y no si no; sesión 9 y variables instrumentales) y el efecto local de la regresión discontinua (en el corte). Antes de mirar una estimación hay que saber cuál de ellos pide la decisión.
+ATE, ATT, ATU y CATE responden preguntas distintas, y en el curso aparecen otros: el ITT (efecto de **ofrecer** o asignar el programa; con cumplimiento total coincide con el de recibirlo; sesiones 7, 9 y 10), el LATE (el efecto en los **cumplidores**, que toman el programa si se les ofrece y no si no; sesión 10 y variables instrumentales) y el efecto local de la regresión discontinua (en el corte). Antes de mirar una estimación hay que saber cuál de ellos pide la decisión.
 
 ::: {.boxkey}
 **Ficha de la pregunta**
