@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Poder y Tamaño de Muestra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+:root{
+  --ink:#16202b;
+  --paper:#eef1f0;
+  --surface:#f8faf9;
+  --surface-2:#e4e9e8;
+  --line:#c9d2d1;
+  --muted:#5c6b70;
+  --h0:#3e6d8e;
+  --h1:#b0472f;
+  --power:#2b7a6b;
+  --alpha:#b98a1c;
+  --beta:#8d979b;
+  --shadow:0 1px 2px rgba(22,32,43,.06),0 8px 24px -12px rgba(22,32,43,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ecec;
+    --paper:#101619;
+    --surface:#161e22;
+    --surface-2:#1e282d;
+    --line:#2c383e;
+    --muted:#93a2a7;
+    --h0:#6ea6cc;
+    --h1:#e0765a;
+    --power:#4fc0a8;
+    --alpha:#e0b14a;
+    --beta:#7d8b91;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7ecec;
+  --paper:#101619;
+  --surface:#161e22;
+  --surface-2:#1e282d;
+  --line:#2c383e;
+  --muted:#93a2a7;
+  --h0:#6ea6cc;
+  --h1:#e0765a;
+  --power:#4fc0a8;
+  --alpha:#e0b14a;
+  --beta:#7d8b91;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(18px,3.4vw,44px) clamp(16px,4vw,40px) 72px}
+
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.1}
+h3{font-size:1.25rem;line-height:1.25}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;color:var(--muted);font-family:"Source Sans 3",sans-serif;
+}
+.lede{max-width:62ch;color:var(--muted);font-size:1.06rem}
+
+header.hero{
+  display:flex;flex-direction:column;gap:14px;
+  padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:36px;
+}
+header.hero .meta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+
+section{margin-top:44px;display:flex;flex-direction:column;gap:18px}
+.section-head{display:flex;flex-direction:column;gap:6px;max-width:66ch}
+
+.panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.plot-area{padding:18px 18px 6px}
+canvas{width:100%;display:block;touch-action:pan-y}
+
+.readout{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));
+  gap:1px;background:var(--line);border-top:1px solid var(--line);
+}
+.stat{background:var(--surface);padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.stat .k{font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat .v{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:1.3rem;font-variant-numeric:tabular-nums;font-weight:600}
+.stat.power .v{color:var(--power)}
+.stat.beta .v{color:var(--beta)}
+.stat.alpha .v{color:var(--alpha)}
+
+.controls{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px 28px;padding:20px 18px;border-top:1px solid var(--line);background:var(--surface-2);
+}
+.ctl{display:flex;flex-direction:column;gap:7px}
+.ctl-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ctl label{font-size:.85rem;font-weight:600}
+.ctl .hint{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
+.ctl output{font-family:"JetBrains Mono",monospace;font-size:.95rem;font-variant-numeric:tabular-nums;color:var(--h1);font-weight:600}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;cursor:pointer;
+}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:17px;height:17px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--surface);margin-top:-7px;box-shadow:0 0 0 1px var(--line);
+}
+input[type=range]::-moz-range-thumb{
+  width:17px;height:17px;border-radius:50%;background:var(--ink);
+  border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line);
+}
+input[type=range]:focus-visible{outline:2px solid var(--h1);outline-offset:4px;border-radius:4px}
+
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface)}
+.seg button{
+  flex:1;border:0;background:transparent;color:var(--muted);cursor:pointer;
+  font-family:"JetBrains Mono",monospace;font-size:.82rem;padding:7px 4px;
+}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.seg button:focus-visible{outline:2px solid var(--h1);outline-offset:-2px}
+
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presets .plabel{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:2px}
+.presets button{
+  font-family:"Source Sans 3",sans-serif;font-size:.87rem;padding:6px 13px;cursor:pointer;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:100px;
+}
+.presets button:hover{border-color:var(--h1);color:var(--h1)}
+.presets button:focus-visible{outline:2px solid var(--h1);outline-offset:2px}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:0 18px 16px;font-size:.83rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:13px;height:13px;border-radius:2px;flex:none}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:9px}
+.card p{margin:0;font-size:.95rem;color:var(--muted)}
+.card .tag{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--h1)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+.up{color:var(--h1);font-weight:600}
+.down{color:var(--power);font-weight:600}
+
+.formula{
+  font-family:"JetBrains Mono",monospace;font-size:.95rem;background:var(--surface-2);
+  border-left:3px solid var(--h1);padding:14px 16px;border-radius:0 4px 4px 0;overflow-x:auto;
+  white-space:nowrap;
+}
+.note{font-size:.86rem;color:var(--muted);max-width:66ch}
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.matrix > div{background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-height:74px;justify-content:center}
+.matrix .mh{background:var(--surface-2);font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.matrix .rh{background:var(--surface-2);font-weight:600;font-size:.9rem;max-width:180px}
+.matrix strong{font-size:.95rem}
+.matrix .sub{font-size:.83rem;color:var(--muted);line-height:1.4}
+.matrix .err strong{color:var(--h1)}
+.matrix .ok strong{color:var(--power)}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.def{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--h0);border-radius:0 6px 6px 0;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.def .term{font-family:"Instrument Serif",Georgia,serif;font-size:1.3rem}
+.def .sym{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--muted)}
+.def p{margin:0;font-size:.93rem;color:var(--muted)}
+.steps{display:flex;flex-direction:column;gap:0;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.step{background:var(--surface);padding:16px 20px;display:grid;grid-template-columns:30px 1fr;gap:16px;align-items:start;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .num{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--h1);font-weight:600;padding-top:3px}
+.step .body{display:flex;flex-direction:column;gap:7px}
+.step .say{font-size:.95rem}
+.step .math{font-family:"JetBrains Mono",monospace;font-size:.92rem;color:var(--ink);background:var(--surface-2);padding:8px 12px;border-radius:4px;overflow-x:auto;white-space:nowrap}
+.step .why{font-size:.86rem;color:var(--muted)}
+.step.final{background:var(--surface-2)}
+.step.final .math{background:var(--surface);border:1px solid var(--h1)}
+
+/* --- paso a paso --- */
+.stepper{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--surface-2);border-top:1px solid var(--line)}
+.stepper .nav{display:flex;gap:8px}
+.stepper button{
+  font-family:"Source Sans 3",sans-serif;font-size:.9rem;font-weight:600;padding:9px 18px;cursor:pointer;
+  border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+}
+.stepper button.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.stepper button:disabled{opacity:.4;cursor:default}
+.stepper button:focus-visible{outline:2px solid var(--h1);outline-offset:2px}
+.dots{display:flex;gap:7px;align-items:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);display:block;transition:background .25s,transform .25s}
+.dots i.on{background:var(--h1);transform:scale(1.35)}
+.narr{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);min-height:118px}
+.narr .n-step{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.narr h3{font-size:1.35rem}
+.narr p{margin:0;font-size:.97rem;color:var(--muted);max-width:74ch}
+
+/* --- ilustraciones de error --- */
+.errpair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.errpair{grid-template-columns:1fr}}
+.errcard{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.errcard .scene{background:var(--surface-2);padding:6px 0 0;display:block}
+.errcard svg{display:block;width:100%;height:auto}
+.errcard .body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:7px}
+.errcard .kind{font-family:"JetBrains Mono",monospace;font-size:.76rem;letter-spacing:.06em}
+.errcard.t1 .kind{color:var(--alpha)}
+.errcard.t2 .kind{color:var(--beta)}
+.errcard h3{font-size:1.3rem}
+.errcard p{margin:0;font-size:.93rem;color:var(--muted)}
+.errcard .punch{font-size:.95rem;color:var(--ink);border-left:2px solid var(--line);padding-left:12px}
+.ring{transform-origin:center;animation:ring 1.6s ease-in-out infinite}
+.ring2{animation-delay:.18s}
+.ring3{animation-delay:.36s}
+@keyframes ring{0%,100%{opacity:.15}45%{opacity:1}}
+.flick{animation:flick 2.2s ease-in-out infinite}
+.flick2{animation-delay:.5s}
+.flick3{animation-delay:1s}
+@keyframes flick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.13)}}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang{background:var(--surface);padding:15px 18px;display:flex;flex-direction:column;gap:5px}
+.lang .ctx{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lang .a{font-size:.92rem;color:var(--alpha)}
+.lang .b{font-size:.92rem;color:var(--beta)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Econometría Avanzada · Javeriana</span>
+  <h1>Poder estadístico:<br>qué mueve la <em>n</em></h1>
+  <p class="lede">El poder es la probabilidad de detectar una diferencia entre tratados y controles <strong>cuando de verdad existe</strong>. Mueva los controles y observe qué pasa con las dos distribuciones, con el área de poder y con el tamaño de muestra requerido.</p>
+  <div class="meta"><span class="eyebrow">Ana María Díaz</span><span class="note" style="margin:0">Sesión 12 · Para más detalle: <a href="https://www.adiazescobar.com/libro_cortes/poder-estadistico-teoria.html" target="_blank">clase teórica</a> y <a href="https://www.adiazescobar.com/libro_cortes/poder-estadistico-stata.html" target="_blank">clase en Stata</a> del libro anterior</span></div>
+</header>
+
+<section id="definiciones">
+  <div class="section-head">
+    <span class="eyebrow">1 · Definiciones</span>
+    <h2>Qué es el poder</h2>
+    <p class="note">Todo experimento toma una decisión con información incompleta. Hay dos maneras de equivocarse, y el poder es la probabilidad de <em>acertar</em> justo en el caso que nos importa.</p>
+  </div>
+
+  <div class="matrix">
+    <div class="mh"></div>
+    <div class="mh">La verdad: el programa <em>no</em> tiene efecto</div>
+    <div class="mh">La verdad: el programa <em>sí</em> tiene efecto</div>
+
+    <div class="rh">No rechazo H₀<br><span class="sub">"no encontré efecto"</span></div>
+    <div class="ok"><strong>Decisión correcta</strong><span class="sub">probabilidad 1 − α</span></div>
+    <div class="err"><strong>Error tipo II — β</strong><span class="sub">El programa funciona y no lo detecté</span></div>
+
+    <div class="rh">Rechazo H₀<br><span class="sub">"encontré efecto"</span></div>
+    <div class="err"><strong>Error tipo I — α</strong><span class="sub">Digo que funciona cuando no funciona</span></div>
+    <div class="ok"><strong>PODER = 1 − β</strong><span class="sub">Detecto el efecto que sí existe</span></div>
+  </div>
+
+  <div class="defs">
+    <div class="def">
+      <span class="term">Poder</span>
+      <span class="sym">1 − β = P(rechazar H₀ | H₁ es cierta)</span>
+      <p>La probabilidad de detectar una diferencia entre tratados y controles <strong>cuando de verdad existe</strong>. Convención: 80%. Es decir, aceptamos fallar 1 de cada 5 veces.</p>
+    </div>
+    <div class="def">
+      <span class="term">Error tipo I</span>
+      <span class="sym">α = P(rechazar H₀ | H₀ es cierta)</span>
+      <p>Falso positivo. Lo fijamos nosotros al elegir el nivel de significancia (0.05, 0.01). Es el precio que estamos dispuestos a pagar por gritar "¡funciona!" sin razón.</p>
+    </div>
+    <div class="def">
+      <span class="term">Error tipo II</span>
+      <span class="sym">β = P(no rechazar H₀ | H₁ es cierta)</span>
+      <p>Falso negativo. No lo elegimos directamente: sale del diseño (n, σ, efecto real). Un estudio sin poder condena un buen programa por falta de datos, no por falta de impacto.</p>
+    </div>
+    <div class="def">
+      <span class="term">MDE</span>
+      <span class="sym">Efecto mínimo detectable</span>
+      <p>El efecto más pequeño que este diseño puede detectar con el poder deseado. No es el efecto que esperamos: es el umbral de sensibilidad de la balanza que compramos.</p>
+    </div>
+  </div>
+
+
+  <div class="errpair">
+    <div class="errcard t1">
+      <div class="scene">
+        <svg viewBox="0 0 320 176" role="img" aria-label="Una alarma de humo sonando en una cocina donde no hay ningún incendio">
+          <rect x="14" y="10" width="292" height="152" rx="8" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+          <line x1="14" y1="38" x2="306" y2="38" stroke="var(--line)" stroke-width="1.5"/>
+          <line x1="14" y1="132" x2="306" y2="132" stroke="var(--line)" stroke-width="1.5"/>
+          <g>
+            <path class="ring" d="M138 62 a30 30 0 0 1 0 34" fill="none" stroke="var(--alpha)" stroke-width="3" stroke-linecap="round"/>
+            <path class="ring ring2" d="M128 54 a42 42 0 0 1 0 50" fill="none" stroke="var(--alpha)" stroke-width="3" stroke-linecap="round"/>
+            <path class="ring ring3" d="M118 46 a54 54 0 0 1 0 66" fill="none" stroke="var(--alpha)" stroke-width="3" stroke-linecap="round"/>
+            <path class="ring" d="M182 62 a30 30 0 0 0 0 34" fill="none" stroke="var(--alpha)" stroke-width="3" stroke-linecap="round"/>
+            <path class="ring ring2" d="M192 54 a42 42 0 0 0 0 50" fill="none" stroke="var(--alpha)" stroke-width="3" stroke-linecap="round"/>
+            <path class="ring ring3" d="M202 46 a54 54 0 0 0 0 66" fill="none" stroke="var(--alpha)" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <circle cx="160" cy="79" r="26" fill="var(--alpha)" opacity=".18"/>
+          <circle cx="160" cy="79" r="26" fill="none" stroke="var(--alpha)" stroke-width="2.5"/>
+          <circle cx="160" cy="79" r="7" fill="var(--alpha)"/>
+          <line x1="160" y1="38" x2="160" y2="53" stroke="var(--line)" stroke-width="3"/>
+          <g fill="none" stroke="var(--power)" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M160 132 v-14" />
+            <path d="M160 122 c -13 -2 -17 -11 -16 -19 c 9 -1 17 6 16 19 z" fill="var(--power)" fill-opacity=".2"/>
+            <path d="M160 116 c 13 -2 17 -11 16 -19 c -9 -1 -17 6 -16 19 z" fill="var(--power)" fill-opacity=".2"/>
+          </g>
+          <path d="M146 132 h28 l-4 18 h-20 z" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round"/>
+          <text x="160" y="26" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="var(--muted)">NO HAY INCENDIO · LA ALARMA SUENA</text>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="kind">ERROR TIPO I · α · falso positivo</span>
+        <h3>La falsa alarma</h3>
+        <p>El detector chilla, todo el edificio evacúa, y en la cocina solo había una planta. El ruido era real; el fuego, no.</p>
+        <p class="punch">En evaluación: publicamos que el programa funciona, el gobierno lo escala a todo el país, y el efecto nunca existió.</p>
+      </div>
+    </div>
+
+    <div class="errcard t2">
+      <div class="scene">
+        <svg viewBox="0 0 320 176" role="img" aria-label="Un incendio real mientras la alarma de humo permanece apagada y en silencio">
+          <rect x="14" y="10" width="292" height="152" rx="8" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+          <line x1="14" y1="38" x2="306" y2="38" stroke="var(--line)" stroke-width="1.5"/>
+          <line x1="14" y1="132" x2="306" y2="132" stroke="var(--line)" stroke-width="1.5"/>
+          <circle cx="160" cy="79" r="26" fill="none" stroke="var(--beta)" stroke-width="2.5" stroke-dasharray="5 5"/>
+          <circle cx="160" cy="79" r="7" fill="var(--beta)" opacity=".45"/>
+          <line x1="160" y1="38" x2="160" y2="53" stroke="var(--line)" stroke-width="3"/>
+          <line x1="141" y1="60" x2="179" y2="98" stroke="var(--beta)" stroke-width="2.5" stroke-linecap="round"/>
+          <g>
+            <path class="flick" d="M160 132 c -22 -6 -28 -22 -24 -38 c 4 12 12 12 14 18 c 3 -12 -2 -22 -6 -30 c 20 8 32 26 26 42 c -2 6 -6 8 -10 8 z" fill="var(--h1)" fill-opacity=".85"/>
+            <path class="flick flick2" d="M136 132 c -14 -4 -18 -14 -15 -24 c 3 8 8 8 9 11 c 2 -8 -1 -14 -4 -19 c 13 5 20 17 16 26 c -1 4 -3 6 -6 6 z" fill="var(--alpha)" fill-opacity=".8"/>
+            <path class="flick flick3" d="M190 132 c -14 -4 -18 -14 -15 -24 c 3 8 8 8 9 11 c 2 -8 -1 -14 -4 -19 c 13 5 20 17 16 26 c -1 4 -3 6 -6 6 z" fill="var(--alpha)" fill-opacity=".8"/>
+          </g>
+          <text x="160" y="26" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="var(--muted)">HAY INCENDIO · LA ALARMA CALLA</text>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="kind">ERROR TIPO II · β · falso negativo</span>
+        <h3>El incendio silencioso</h3>
+        <p>El fuego está ahí, pero el detector no tenía la sensibilidad para verlo. Nadie se entera. El error no se oye: por eso es el más peligroso.</p>
+        <p class="punch">En evaluación: el programa sí servía, el estudio no lo detectó, y se cierra el presupuesto. Un estudio con poco poder produce este error una y otra vez.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="langs">
+    <div class="lang">
+      <span class="ctx">En el juzgado</span>
+      <span class="a">α · Condenar a un inocente</span>
+      <span class="b">β · Absolver a un culpable</span>
+    </div>
+    <div class="lang">
+      <span class="ctx">En el consultorio</span>
+      <span class="a">α · Diagnosticar una enfermedad que no está</span>
+      <span class="b">β · No ver la enfermedad que sí está</span>
+    </div>
+    <div class="lang">
+      <span class="ctx">En la política pública</span>
+      <span class="a">α · Escalar un programa que no sirve</span>
+      <span class="b">β · Enterrar un programa que sí sirve</span>
+    </div>
+  </div>
+
+  <p class="note"><strong>La intuición:</strong> α y β son las dos colas del mismo problema. Bajar α (ser más exigente para declarar un hallazgo) sube β automáticamente, salvo que compremos más información — es decir, más n. Un cálculo de poder es exactamente eso: cuánta información hay que comprar.</p>
+</section>
+
+<section id="paso">
+  <div class="section-head">
+    <span class="eyebrow">2 · Paso a paso</span>
+    <h2>Cómo se arma el gráfico del poder</h2>
+    <p class="note">Siete pasos, uno a la vez. Avance con el botón o con las flechas del teclado; cada paso agrega una sola pieza al dibujo.</p>
+  </div>
+
+  <div class="panel">
+    <div class="plot-area"><canvas id="cAnim" data-h="290" data-frac="0.40"></canvas></div>
+    <div class="narr">
+      <span class="n-step" id="aStep">Paso 1 de 7</span>
+      <h3 id="aTitle">—</h3>
+      <p id="aText">—</p>
+    </div>
+    <div class="stepper">
+      <div class="dots" id="aDots" aria-hidden="true"></div>
+      <div class="nav">
+        <button id="aPrev">← Anterior</button>
+        <button id="aNext" class="primary">Siguiente →</button>
+        <button id="aReset">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dist">
+  <div class="section-head">
+    <span class="eyebrow">3 · Las dos distribuciones</span>
+    <h2>¿Qué tan distantes deben estar?</h2>
+    <p class="note">Ambas curvas son la distribución del <em>estimador de la diferencia</em> de medias. La azul asume H₀ (el programa no tiene efecto); la roja asume que el efecto verdadero es el MDE. La línea punteada es el valor crítico: a la derecha rechazamos H₀.</p>
+  </div>
+
+  <div class="presets">
+    <span class="plabel">Escenarios</span>
+    <button data-preset="pequeno">MDE pequeño</button>
+    <button data-preset="grande">MDE grande</button>
+    <button data-preset="ruido">Más ruido (σ)</button>
+    <button data-preset="estricto">α más estricto</button>
+    <button data-preset="ideal">Poder = 80%</button>
+  </div>
+
+  <div class="panel">
+    <div class="plot-area"><canvas id="cDist" data-h="300" data-frac="0.42"></canvas></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--h0)"></i>Distribución bajo H₀ (sin efecto)</span>
+      <span><i class="sw" style="background:var(--h1)"></i>Distribución bajo H₁ (efecto = MDE)</span>
+      <span><i class="sw" style="background:var(--alpha)"></i>Error tipo I (α)</span>
+      <span><i class="sw" style="background:var(--beta)"></i>Error tipo II (β)</span>
+      <span><i class="sw" style="background:var(--power)"></i>Poder = 1 − β</span>
+    </div>
+    <div class="readout">
+      <div class="stat power"><span class="k">Poder</span><span class="v" id="oPower">—</span></div>
+      <div class="stat beta"><span class="k">Error tipo II</span><span class="v" id="oBeta">—</span></div>
+      <div class="stat alpha"><span class="k">Error tipo I</span><span class="v" id="oAlpha">—</span></div>
+      <div class="stat"><span class="k">Error est. (SE)</span><span class="v" id="oSE">—</span></div>
+      <div class="stat"><span class="k">MDE / SE</span><span class="v" id="oT">—</span></div>
+      <div class="stat"><span class="k">n para 80%</span><span class="v" id="oN80">—</span></div>
+      <div class="stat"><span class="k">Si sale significativo, exagera</span><span class="v" id="oExag">—</span></div>
+    </div>
+    <div class="controls">
+      <div class="ctl">
+        <div class="ctl-top"><label for="sMDE">MDE <span class="hint">efecto mínimo detectable, en unidades del resultado</span></label><output id="vMDE"></output></div>
+        <input type="range" id="sMDE" min="0.02" max="1.2" step="0.01" value="0.30">
+      </div>
+      <div class="ctl">
+        <div class="ctl-top"><label for="sN">n por grupo <span class="hint">tratados = controles</span></label><output id="vN"></output></div>
+        <input type="range" id="sN" min="10" max="2000" step="5" value="200">
+      </div>
+      <div class="ctl">
+        <div class="ctl-top"><label for="sSD">σ <span class="hint">desviación estándar del resultado</span></label><output id="vSD"></output></div>
+        <input type="range" id="sSD" min="0.2" max="3" step="0.05" value="1.00">
+      </div>
+      <div class="ctl">
+        <div class="ctl-top"><label>Nivel de significancia α</label></div>
+        <div class="seg" id="segA" role="group" aria-label="Nivel de significancia">
+          <button data-a="0.01">0.01</button><button data-a="0.05" aria-pressed="true">0.05</button><button data-a="0.10">0.10</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-top"><label>Prueba de hipótesis</label></div>
+        <div class="seg" id="segT" role="group" aria-label="Tipo de prueba">
+          <button data-t="2" aria-pressed="true">Dos colas</button><button data-t="1">Una cola</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span class="tag">MDE ↓</span>
+      <h3>Efectos pequeños</h3>
+      <p>Las dos curvas se superponen casi por completo. Casi todas las muestras bajo H₁ caen a la izquierda del valor crítico: el área gris (β) se come la distribución y el poder se desploma. Detectar poquito exige muchísima gente.</p>
+    </div>
+    <div class="card">
+      <span class="tag">MDE ↑</span>
+      <h3>Efectos grandes</h3>
+      <p>Las curvas se separan. Casi cualquier muestra bajo H₁ produce un estimador más allá del valor crítico: el área verde domina y el poder se acerca a 1. Con efectos grandes basta una muestra modesta.</p>
+    </div>
+    <div class="card">
+      <span class="tag">n ↑ ⇒ SE ↓</span>
+      <h3>Por qué la n ayuda</h3>
+      <p>Aumentar n no mueve los centros de las curvas: las <em>angosta</em>. El SE cae con √n, así que el mismo MDE pasa a medirse en más errores estándar. La separación se vuelve estadísticamente visible sin que el efecto haya cambiado.</p>
+    </div>
+    <div class="card">
+      <span class="tag">poder ↓ ⇒ exageración ↑</span>
+      <h3>Poco poder, efectos inflados</h3>
+      <p>Mire solo el área verde: las muestras que sí rechazan. Su promedio queda a la derecha del efecto verdadero. Con poco poder, el efecto que se publica porque «salió significativo» exagera el verdadero. Y «no significativo» no quiere decir «sin efecto».</p>
+    </div>
+  </div>
+</section>
+
+<section id="derivacion">
+  <div class="section-head">
+    <span class="eyebrow">4 · De dónde sale la fórmula</span>
+    <h2>Construir la fórmula de n en cinco pasos</h2>
+    <p class="note">Todo sale de una sola idea geométrica: la distancia entre los centros de las dos curvas se reparte en dos pedazos, uno que compra α y otro que compra poder.</p>
+  </div>
+
+  <div class="panel">
+    <div class="plot-area"><canvas id="cDeriv" data-h="230" data-frac="0.32"></canvas></div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <span class="num">01</span>
+      <div class="body">
+        <span class="say">Rechazamos H₀ cuando la diferencia estimada supera el valor crítico.</span>
+        <span class="math">rechazo si  D̂ &gt; z<sub>1−α/2</sub> · SE</span>
+        <span class="why">Ese punto de corte se elige para que, si H₀ es cierta, nos equivoquemos solo α del tiempo. Con α = 0.05 a dos colas, z = 1.96.</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="num">02</span>
+      <div class="body">
+        <span class="say">Si el efecto verdadero es el MDE, queremos superar ese corte el 80% de las veces.</span>
+        <span class="math">el corte debe quedar  z<sub>poder</sub> · SE  por debajo del centro de H₁</span>
+        <span class="why">La curva roja está centrada en el MDE. Para dejar 80% de su área a la derecha del corte, el corte tiene que estar 0.84 errores estándar más abajo. Con 90% de poder, 1.28.</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="num">03</span>
+      <div class="body">
+        <span class="say">Las dos condiciones se encuentran en el mismo punto: iguale y despeje.</span>
+        <span class="math">z<sub>1−α/2</sub> · SE  =  MDE − z<sub>poder</sub> · SE   ⟹   MDE = (z<sub>1−α/2</sub> + z<sub>poder</sub>) · SE</span>
+        <span class="why">Aquí está toda la lógica: <strong>las curvas deben estar separadas 2.80 errores estándar</strong> (1.96 + 0.84). Ni más ni menos. Todo lo demás es álgebra.</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="num">04</span>
+      <div class="body">
+        <span class="say">El único ingrediente que podemos comprar es el error estándar.</span>
+        <span class="math">SE = σ · √(2/n)   con n por grupo   ( = σ · √( 1 / (P(1−P)·N) ) en general )</span>
+        <span class="why">Ni el MDE ni σ están bajo nuestro control: el primero lo fija la política, el segundo la naturaleza del dato. El SE sí — y cae con la raíz de n. Por eso el split 50/50 es óptimo: P(1−P) se maximiza en P = 0.5.</span>
+      </div>
+    </div>
+    <div class="step final">
+      <span class="num">05</span>
+      <div class="body">
+        <span class="say">Reemplace el SE y despeje n. Esa es la fórmula del tamaño de muestra.</span>
+        <span class="math">MDE = (z₁+z₂) · σ√(2/n)   ⟹   n = 2σ² (z₁ + z₂)² / MDE²</span>
+        <span class="why">Con α = 0.05 y poder 80%: (1.96+0.84)² = 7.84, entonces <strong>n = 15.68 · σ² / MDE²</strong> por grupo. El MDE entra <em>al cuadrado</em> y en el denominador: ahí nace todo el drama de la sección siguiente.</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">La versión con resultado binario solo cambia σ² por p(1−p); la versión con controles la multiplica por (1−R²); la versión por clusters la multiplica por el efecto de diseño 1 + (m−1)ρ. El esqueleto —"2.80 errores estándar de separación"— nunca cambia.</p>
+</section>
+
+<section id="curvas">
+  <div class="section-head">
+    <span class="eyebrow">5 · La relación no es lineal</span>
+    <h2>El costo de perseguir efectos pequeños</h2>
+    <p class="note">La n requerida cae con el <em>cuadrado</em> del MDE. Partir el efecto detectable a la mitad no duplica la muestra: la cuadruplica. Los marcadores muestran su configuración actual del panel 1.</p>
+  </div>
+
+  <div class="two">
+    <div class="panel">
+      <div class="plot-area"><canvas id="cPow" data-h="210" data-frac="0.30"></canvas></div>
+      <div class="readout">
+        <div class="stat"><span class="k">Poder con n actual</span><span class="v" id="oPow2">—</span></div>
+        <div class="stat"><span class="k">n para 80%</span><span class="v" id="oN80b">—</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="plot-area"><canvas id="cN" data-h="210" data-frac="0.30"></canvas></div>
+      <div class="readout">
+        <div class="stat"><span class="k">MDE actual</span><span class="v" id="oMde2">—</span></div>
+        <div class="stat"><span class="k">Si el MDE se parte a la mitad</span><span class="v" id="oN4x">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="formula">n por grupo = 2 · σ² · (z<sub>1−α/2</sub> + z<sub>poder</sub>)² / MDE²   →   con α=0.05 y poder=80%:   n = 15.68 · σ² / MDE²</div>
+
+  <div class="tablewrap panel" style="padding:4px 6px">
+    <table>
+      <thead><tr><th>Si esto sube…</th><th>El poder…</th><th>La n requerida…</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>MDE (efecto buscado)</td><td class="down">sube</td><td class="down">baja (al cuadrado)</td><td>Los centros se separan</td></tr>
+        <tr><td>σ (ruido del resultado)</td><td class="up">baja</td><td class="up">sube (al cuadrado)</td><td>Las curvas se ensanchan</td></tr>
+        <tr><td>n por grupo</td><td class="down">sube</td><td>—</td><td>SE = σ·√(2/n) se encoge</td></tr>
+        <tr><td>Exigencia de α (de 0.10 a 0.01)</td><td class="up">baja</td><td class="up">sube</td><td>El valor crítico se corre a la derecha</td></tr>
+        <tr><td>Poder objetivo (de 80% a 90%)</td><td>—</td><td class="up">sube ≈ 34%</td><td>z pasa de 0.84 a 1.28</td></tr>
+        <tr><td>R² de los controles</td><td class="down">sube</td><td class="down">baja por factor (1−R²)</td><td>Los controles absorben varianza</td></tr>
+        <tr><td>ICC ρ (diseño por clusters)</td><td class="up">baja</td><td class="up">sube por 1+(m−1)ρ</td><td>Observaciones correlacionadas aportan menos</td></tr>
+        <tr><td>Desbalance del split (de 50/50 a 90/10)</td><td class="up">baja</td><td class="up">sube</td><td>La varianza depende de P(1−P)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="taller">
+  <div class="section-head">
+    <span class="eyebrow">6 · Taller en clase</span>
+    <h2>Desempleo juvenil</h2>
+    <p class="note">Tasa de desempleo juvenil del 42%. Un programa de capacitación busca bajarla al 20% en dos años. Hay 4.000 jóvenes elegibles y la ministra decide capacitar a 420 personas. <strong>¿Es suficiente esa muestra?</strong> Mueva la tasa objetivo y vea cómo cambia la respuesta.</p>
+  </div>
+
+  <div class="panel">
+    <div class="controls" style="border-top:0">
+      <div class="ctl">
+        <div class="ctl-top"><label for="sP0">Tasa en el grupo de control <span class="hint">línea de base</span></label><output id="vP0"></output></div>
+        <input type="range" id="sP0" min="0.05" max="0.90" step="0.01" value="0.42">
+      </div>
+      <div class="ctl">
+        <div class="ctl-top"><label for="sP1">Tasa esperada con el programa <span class="hint">meta de política</span></label><output id="vP1"></output></div>
+        <input type="range" id="sP1" min="0.01" max="0.89" step="0.01" value="0.20">
+      </div>
+      <div class="ctl">
+        <div class="ctl-top"><label for="sAtr">Atrición esperada</label><output id="vAtr"></output></div>
+        <input type="range" id="sAtr" min="0" max="0.40" step="0.01" value="0.05">
+      </div>
+    </div>
+    <div class="readout">
+      <div class="stat"><span class="k">MDE</span><span class="v" id="tMde">—</span></div>
+      <div class="stat"><span class="k">n por grupo</span><span class="v" id="tN">—</span></div>
+      <div class="stat"><span class="k">Total</span><span class="v" id="tTot">—</span></div>
+      <div class="stat"><span class="k">Con atrición</span><span class="v" id="tAtr">—</span></div>
+      <div class="stat power"><span class="k">Poder con 420</span><span class="v" id="tPow">—</span></div>
+    </div>
+  </div>
+
+  <div class="formula">n = (1.96 + 0.84)² · 2 · p(1−p) / MDE²  =  (2.80/0.22)² · 2 · 0.42 · 0.58  ≈  79 por grupo  →  158 en total</div>
+  <p class="note">Con 5% de atrición: 83 por grupo, 166 en total. Los 420 de la ministra alcanzan de sobra para este MDE — el problema aparece cuando la meta es más modesta. Baje la tasa objetivo a 35% y observe qué le pasa a la n requerida.</p>
+</section>
+
+<section id="formulas">
+  <div class="section-head">
+    <span class="eyebrow">7 · Los cuatro casos de la sesión</span>
+    <h2>Las fórmulas que usamos</h2>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="tag">7.1 · Individuos</span><h3>MDE básico</h3><p>MDE = (t₁ + t₂) · √( 1 / (P(1−P)·n) ) · σ</p><p>P = proporción tratada, n = muestra total.</p></div>
+    <div class="card"><span class="tag">7.2 · Con controles</span><h3>MDE con R²</h3><p>MDE = (t₁ + t₂) · √( (1−R²) / (P(1−P)·n) ) · σ</p><p>Con R² = 0.5 el MDE cae en un factor √0.5 ≈ 0.71.</p></div>
+    <div class="card"><span class="tag">7.3 · Binaria</span><h3>Resultado 0/1</h3><p>MDE = (t₁ + t₂) · √( P̄(1−P̄) / (P(1−P)·n) )</p><p>Con P̄ = 0.03, n = 1.000, una cola: MDE = 0.027.</p></div>
+    <div class="card"><span class="tag">7.4 · Clusters</span><h3>Diseño por conglomerados</h3><p>MDE = (t₁+t₂) · √( ρ/(P(1−P)·J) + (1−ρ)/(P(1−P)·J·m) ) · σ</p><p>J = clusters, m = individuos por cluster, ρ = ICC.</p></div>
+  </div>
+  <p class="note">Nota: con muestras chicas se usa la t; con las n de estos ejemplos la aproximación normal es adecuada. Las tres primeras tarjetas suponen asignación individual.</p>
+</section>
+
+<section id="implementacion">
+  <div class="section-head">
+    <span class="eyebrow">8 · Lo que pide la implementación</span>
+    <h2>Incumplimiento, atrición y grupos</h2>
+    <p class="note">Parta de la n del panel 3 (cumplimiento total, sin atrición, asignación individual). Cada problema de las sesiones 10 y 11 la multiplica. Mueva los controles y mire el factor.</p>
+  </div>
+  <div class="panel">
+    <div class="controls" style="border-top:0">
+      <div class="ctl">
+        <div class="ctl-top"><label for="sPc">Cumplidores π<sub>c</sub> <span class="hint">usan con oferta − usan sin oferta</span></label><output id="vPc"></output></div>
+        <input type="range" id="sPc" min="0.1" max="1" step="0.05" value="1">
+      </div>
+      <div class="ctl">
+        <div class="ctl-top"><label for="sAt2">Atrición <span class="hint">fracción que no se encuentra</span></label><output id="vAt2"></output></div>
+        <input type="range" id="sAt2" min="0" max="0.5" step="0.01" value="0">
+      </div>
+      <div class="ctl">
+        <div class="ctl-top"><label for="sR2">R² de los controles <span class="hint">línea de base que predice el resultado</span></label><output id="vR2"></output></div>
+        <input type="range" id="sR2" min="0" max="0.8" step="0.05" value="0">
+      </div>
+      <div class="ctl">
+        <div class="ctl-top"><label for="sM">Personas por grupo asignado m <span class="hint">1 = asignación individual</span></label><output id="vM"></output></div>
+        <input type="range" id="sM" min="1" max="100" step="1" value="1">
+      </div>
+      <div class="ctl">
+        <div class="ctl-top"><label for="sRho">Correlación intra-grupo ρ</label><output id="vRho"></output></div>
+        <input type="range" id="sRho" min="0" max="0.3" step="0.01" value="0.05">
+      </div>
+    </div>
+    <div class="readout">
+      <div class="stat"><span class="k">Incumplimiento × 1/π<sub>c</sub>²</span><span class="v" id="fPc">—</span></div>
+      <div class="stat"><span class="k">Controles × (1 − R²)</span><span class="v" id="fR2">—</span></div>
+      <div class="stat"><span class="k">Grupos × 1 + (m − 1)ρ</span><span class="v" id="fDe">—</span></div>
+      <div class="stat"><span class="k">Atrición × 1/(1 − a)</span><span class="v" id="fAt">—</span></div>
+      <div class="stat power"><span class="k">n por grupo a reclutar</span><span class="v" id="fN">—</span></div>
+    </div>
+  </div>
+  <div class="formula">n a reclutar = n del panel 3 × (1 − R²) × [1 + (m − 1)ρ] / [π<sub>c</sub>² (1 − a)]</div>
+  <p class="note">El incumplimiento es el más caro: con la mitad de cumplidores el efecto de la oferta se parte a la mitad y la muestra se cuadruplica. Inflar por la atrición recupera cantidad, pero no corrige el sesgo si la atrición cambia quién queda en cada grupo (sesión 11). Attanasio, Kugler y Meghir inflaron su muestra porque esperaban perder a 24% de los tratados y 40% de los controles.</p>
+</section>
+
+<footer>Simulador para la sesión de Tamaño de Muestra · Econometría Avanzada · Pontificia Universidad Javeriana</footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- utilidades estadísticas ---------- */
+function erf(x){
+  const s=Math.sign(x); x=Math.abs(x);
+  const a1=.254829592,a2=-.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=.3275911;
+  const t=1/(1+p*x);
+  const y=1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);
+  return s*y;
+}
+const PHI=z=>0.5*(1+erf(z/Math.SQRT2));
+const dnorm=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI));
+function qnorm(p){ // Acklam
+  const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00];
+  const b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01];
+  const c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00];
+  const d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+  const pl=0.02425;let q,r;
+  if(p<pl){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  q=p-.5;r=q*q;
+  return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+const pct=x=>(100*x).toFixed(1)+"%";
+
+/* ---------- estado ---------- */
+const S={mde:.30,n:200,sd:1,alpha:.05,tails:2};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function zcrit(){return qnorm(1-S.alpha/S.tails);}
+function se(n){return S.sd*Math.sqrt(2/n);}
+function power(n,mde){const s=se(n);return 1-PHI(zcrit()-mde/s)+ (S.tails===2?PHI(-zcrit()-mde/s):0);}
+function nFor(pow,mde){const z=zcrit()+qnorm(pow);return 2*S.sd*S.sd*z*z/(mde*mde);}
+
+/* ---------- canvas helper ---------- */
+function setup(cv){
+  const dpr=window.devicePixelRatio||1;
+  const base=parseInt(cv.dataset.h,10), frac=parseFloat(cv.dataset.frac||"0.4");
+  const w=cv.clientWidth, h=Math.round(Math.max(150,Math.min(base,window.innerHeight*frac)));
+  cv.width=w*dpr; cv.height=h*dpr;
+  cv.style.height=h+"px";
+  const ctx=cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  return {ctx,w,h};
+}
+function label(ctx,txt,x,y,color,size,align,weight){
+  ctx.fillStyle=color; ctx.textAlign=align||"left"; ctx.textBaseline="middle";
+  ctx.font=(weight||"600")+" "+(size||11)+"px 'Source Sans 3', sans-serif";
+  ctx.fillText(txt,x,y);
+}
+
+function chip(ctx,txt,x,y,color,size,align){
+  const f="600 "+(size||12)+"px 'Source Sans 3', sans-serif";
+  ctx.font=f; const wd=ctx.measureText(txt).width, ht=(size||12)*1.5;
+  let lx = align==="center" ? x-wd/2 : (align==="right" ? x-wd : x);
+  ctx.fillStyle=css("--surface"); ctx.globalAlpha=Math.min(1,ctx.globalAlpha)*0.92;
+  ctx.fillRect(lx-5,y-ht/2,wd+10,ht); ctx.globalAlpha=1;
+  label(ctx,txt,x,y,color,size,align);
+}
+
+function vlabel(ctx,txt,x,y,color,size){
+  ctx.save();ctx.translate(x,y);ctx.rotate(-Math.PI/2);
+  ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.font="600 "+(size||10.5)+"px 'Source Sans 3', sans-serif";
+  ctx.fillText(txt,0,0);ctx.restore();
+}
+
+/* ---------- gráfico 1: distribuciones ---------- */
+function drawDist(){
+  const cv=document.getElementById("cDist"); const {ctx,w,h}=setup(cv);
+  const L=16,R=16,T=34,B=44, pw=w-L-R, ph=h-T-B;
+  const s=se(S.n), zc=zcrit(), crit=zc*s;
+  const span=Math.max(4*s, S.mde+4*s);
+  const x0=-span*0.75, x1=S.mde+span*0.75;
+  const px=v=>L+(v-x0)/(x1-x0)*pw;
+  const peak=dnorm(0,0,s);
+  const py=d=>T+ph-(d/peak)*ph*0.9;
+  const C={h0:css("--h0"),h1:css("--h1"),pw:css("--power"),al:css("--alpha"),be:css("--beta"),ln:css("--line"),mu:css("--muted"),ink:css("--ink"),sf:css("--surface")};
+
+  const path=(m,from,to)=>{const p=new Path2D();let first=true;
+    for(let i=0;i<=280;i++){const v=from+(to-from)*i/280;const X=px(v),Y=py(dnorm(v,m,s));
+      if(first){p.moveTo(X,Y);first=false;}else p.lineTo(X,Y);} return p;};
+  const fillRegion=(m,from,to,color,alpha)=>{
+    const p=path(m,from,to); p.lineTo(px(to),T+ph); p.lineTo(px(from),T+ph); p.closePath();
+    ctx.globalAlpha=alpha; ctx.fillStyle=color; ctx.fill(p); ctx.globalAlpha=1;
+  };
+
+  // eje base
+  ctx.strokeStyle=C.ln; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(L,T+ph+.5); ctx.lineTo(w-R,T+ph+.5); ctx.stroke();
+
+  // beta (bajo H1, a la izquierda del crítico) y poder (derecha)
+  fillRegion(S.mde,x0,crit,C.be,.34);
+  fillRegion(S.mde,crit,x1,C.pw,.34);
+  // alpha (bajo H0, a la derecha del crítico)
+  fillRegion(0,crit,x1,C.al,.55);
+  if(S.tails===2) fillRegion(0,x0,-crit,C.al,.55);
+
+  // curvas
+  ctx.lineWidth=2;
+  ctx.strokeStyle=C.h0; ctx.stroke(path(0,x0,x1));
+  ctx.strokeStyle=C.h1; ctx.stroke(path(S.mde,x0,x1));
+
+  // líneas verticales de centro
+  [[0,C.h0,"H₀: sin efecto"],[S.mde,C.h1,"H₁: efecto = MDE"]].forEach(([m,c,txt])=>{
+    ctx.save(); ctx.setLineDash([2,3]); ctx.strokeStyle=c; ctx.globalAlpha=.7; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(px(m),py(dnorm(m,m,s))); ctx.lineTo(px(m),T+ph); ctx.stroke(); ctx.restore();
+    chip(ctx,txt,px(m),py(dnorm(m,m,s))-12,c,12,"center");
+  });
+
+  // valor crítico
+  ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle=C.ink; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(px(crit),T-6); ctx.lineTo(px(crit),T+ph); ctx.stroke(); ctx.restore();
+  vlabel(ctx,"valor crítico",px(crit)-7,T+ph*0.42,C.ink);
+
+  // flecha del MDE
+  const ya=T+ph+20;
+  ctx.strokeStyle=C.mu; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(px(0),ya); ctx.lineTo(px(S.mde),ya); ctx.stroke();
+  [[px(0),1],[px(S.mde),-1]].forEach(([X,d])=>{ctx.beginPath();ctx.moveTo(X,ya);ctx.lineTo(X+5*d,ya-3);ctx.lineTo(X+5*d,ya+3);ctx.closePath();ctx.fillStyle=C.mu;ctx.fill();});
+  label(ctx,"MDE = "+S.mde.toFixed(2)+"  ( "+(S.mde/s).toFixed(2)+" errores estándar )",(px(0)+px(S.mde))/2,ya+16,C.mu,11.5,"center","400");
+
+  // etiquetas de área
+  const p=power(S.n,S.mde);
+  if(p>.10) label(ctx,"poder "+pct(p),px(Math.max(crit,S.mde-.2*s)+.8*s),T+ph-16,C.pw,12,"left");
+  if(1-p>.10) label(ctx,"β "+pct(1-p),px(Math.min(crit,S.mde)-1.1*s),T+ph-16,C.be,12,"right");
+}
+
+/* ---------- gráfico 2: curva de poder vs n ---------- */
+function drawPow(){
+  const cv=document.getElementById("cPow"); const {ctx,w,h}=setup(cv);
+  const L=44,R=18,T=30,B=42, pw=w-L-R, ph=h-T-B;
+  const C={ln:css("--line"),mu:css("--muted"),pw:css("--power"),h1:css("--h1"),ink:css("--ink"),sf:css("--surface")};
+  const nMax=Math.max(400,Math.min(6000,Math.ceil(nFor(.95,S.mde)*1.15)));
+  const px=n=>L+(n/nMax)*pw, py=p=>T+ph-p*ph;
+
+  // grilla
+  ctx.strokeStyle=C.ln; ctx.lineWidth=1;
+  [0,.25,.5,.75,1].forEach(p=>{
+    ctx.globalAlpha=p===0?1:.5;
+    ctx.beginPath(); ctx.moveTo(L,py(p)+.5); ctx.lineTo(L+pw,py(p)+.5); ctx.stroke(); ctx.globalAlpha=1;
+    label(ctx,Math.round(p*100)+"%",L-8,py(p),C.mu,11,"right","400");
+  });
+  // umbral 80%
+  ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle=C.mu;
+  ctx.beginPath(); ctx.moveTo(L,py(.8)); ctx.lineTo(L+pw,py(.8)); ctx.stroke(); ctx.restore();
+  label(ctx,"objetivo 80%",L+pw,py(.8)-10,C.mu,11,"right","400");
+
+  // curva
+  ctx.beginPath();
+  for(let i=0;i<=240;i++){const n=Math.max(4,nMax*i/240); const X=px(n),Y=py(Math.min(1,power(n,S.mde)));
+    i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}
+  ctx.strokeStyle=C.pw; ctx.lineWidth=2.5; ctx.stroke();
+
+  // marcador n actual
+  const p=Math.min(1,power(S.n,S.mde));
+  if(S.n<=nMax){
+    ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle=C.h1; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(px(S.n),py(p)); ctx.lineTo(px(S.n),T+ph); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.arc(px(S.n),py(p),5,0,7); ctx.fillStyle=C.h1; ctx.fill();
+    ctx.lineWidth=2; ctx.strokeStyle=C.sf; ctx.stroke();
+    label(ctx,"n = "+S.n,px(S.n),T+ph+16,C.h1,11.5,px(S.n)>L+pw-50?"right":"center");
+  }
+  label(ctx,"Poder según n por grupo",L,T-14,C.ink,12.5,"left");
+  label(ctx,"n por grupo →",L+pw,T+ph+32,C.mu,11,"right","400");
+}
+
+/* ---------- gráfico 3: n requerida vs MDE ---------- */
+function drawN(){
+  const cv=document.getElementById("cN"); const {ctx,w,h}=setup(cv);
+  const L=52,R=18,T=30,B=42, pw=w-L-R, ph=h-T-B;
+  const C={ln:css("--line"),mu:css("--muted"),h1:css("--h1"),ink:css("--ink"),sf:css("--surface"),h0:css("--h0")};
+  const dMin=0.05,dMax=1.2;
+  const nAt=d=>nFor(.8,d);
+  const nMax=nAt(dMin);
+  const px=d=>L+(d-dMin)/(dMax-dMin)*pw;
+  const py=n=>T+ph-Math.min(1,n/nMax)*ph;
+
+  ctx.strokeStyle=C.ln;ctx.lineWidth=1;
+  [0,.25,.5,.75,1].forEach(f=>{
+    ctx.globalAlpha=f===0?1:.5;
+    ctx.beginPath();ctx.moveTo(L,T+ph-f*ph+.5);ctx.lineTo(L+pw,T+ph-f*ph+.5);ctx.stroke();ctx.globalAlpha=1;
+    label(ctx,Math.round(nMax*f).toLocaleString("es-CO"),L-8,T+ph-f*ph,C.mu,11,"right","400");
+  });
+
+  ctx.beginPath();
+  for(let i=0;i<=240;i++){const d=dMin+(dMax-dMin)*i/240;const X=px(d),Y=py(nAt(d));i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}
+  ctx.strokeStyle=C.h0;ctx.lineWidth=2.5;ctx.stroke();
+
+  const d=Math.min(dMax,Math.max(dMin,S.mde));
+  ctx.save();ctx.setLineDash([3,3]);ctx.strokeStyle=C.h1;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(px(d),py(nAt(d)));ctx.lineTo(px(d),T+ph);ctx.stroke();ctx.restore();
+  ctx.beginPath();ctx.arc(px(d),py(nAt(d)),5,0,7);ctx.fillStyle=C.h1;ctx.fill();
+  ctx.lineWidth=2;ctx.strokeStyle=C.sf;ctx.stroke();
+  label(ctx,"MDE "+d.toFixed(2)+" → n "+Math.ceil(nAt(d)).toLocaleString("es-CO"),px(d),Math.max(T+10,py(nAt(d))-14),C.h1,11.5,px(d)>L+pw*.6?"right":"left");
+
+  label(ctx,"n por grupo para 80% de poder",L,T-14,C.ink,12.5,"left");
+  label(ctx,"MDE →",L+pw,T+ph+32,C.mu,11,"right","400");
+  label(ctx,dMin.toFixed(2),L,T+ph+16,C.mu,11,"left","400");
+  label(ctx,dMax.toFixed(2),L+pw,T+ph+16,C.mu,11,"right","400");
+}
+
+/* ---------- diagrama: la descomposición del MDE ---------- */
+function drawDeriv(){
+  const cv=document.getElementById("cDeriv"); const {ctx,w,h}=setup(cv);
+  const L=16,R=16,T=30,B=62, pw=w-L-R, ph=h-T-B;
+  const z1=zcrit(), z2=0.841621, D=z1+z2;           // todo en unidades de SE
+  const x0=-3.4, x1=D+3.4;
+  const px=v=>L+(v-x0)/(x1-x0)*pw;
+  const peak=dnorm(0,0,1), py=d=>T+ph-(d/peak)*ph*0.88;
+  const C={h0:css("--h0"),h1:css("--h1"),pw:css("--power"),al:css("--alpha"),ln:css("--line"),mu:css("--muted"),ink:css("--ink")};
+  const path=(m)=>{const p=new Path2D();for(let i=0;i<=260;i++){const v=x0+(x1-x0)*i/260;const X=px(v),Y=py(dnorm(v,m,1));i?p.lineTo(X,Y):p.moveTo(X,Y);}return p;};
+
+  ctx.strokeStyle=C.ln;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(L,T+ph+.5);ctx.lineTo(w-R,T+ph+.5);ctx.stroke();
+
+  // áreas de referencia
+  const fill=(m,a,b,col,al)=>{const p=new Path2D();for(let i=0;i<=200;i++){const v=a+(b-a)*i/200;const X=px(v),Y=py(dnorm(v,m,1));i?p.lineTo(X,Y):p.moveTo(X,Y);}
+    p.lineTo(px(b),T+ph);p.lineTo(px(a),T+ph);p.closePath();ctx.globalAlpha=al;ctx.fillStyle=col;ctx.fill(p);ctx.globalAlpha=1;};
+  fill(D,z1,x1,C.pw,.3); fill(0,z1,x1,C.al,.5);
+
+  ctx.lineWidth=2;
+  ctx.strokeStyle=C.h0;ctx.stroke(path(0));
+  ctx.strokeStyle=C.h1;ctx.stroke(path(D));
+
+  // corte
+  ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(px(z1),T-4);ctx.lineTo(px(z1),T+ph+30);ctx.stroke();ctx.restore();
+  vlabel(ctx,"valor crítico",px(z1)-7,T+ph*0.45,C.ink);
+
+  // centros
+  [[0,C.h0,"centro H₀"],[D,C.h1,"centro H₁ = MDE"]].forEach(([m,c,t])=>{
+    ctx.save();ctx.setLineDash([2,3]);ctx.strokeStyle=c;ctx.globalAlpha=.75;ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(px(m),py(peak));ctx.lineTo(px(m),T+ph+30);ctx.stroke();ctx.restore();
+    chip(ctx,t,px(m),py(peak)-11,c,11.5,"center");
+  });
+
+  // los dos pedazos
+  const y1=T+ph+18;
+  const seg=(a,b,col,txt)=>{
+    ctx.strokeStyle=col;ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(px(a),y1);ctx.lineTo(px(b),y1);ctx.stroke();
+    [[px(a),1],[px(b),-1]].forEach(([X,d])=>{ctx.beginPath();ctx.moveTo(X,y1);ctx.lineTo(X+5*d,y1-3.5);ctx.lineTo(X+5*d,y1+3.5);ctx.closePath();ctx.fillStyle=col;ctx.fill();});
+    label(ctx,txt,(px(a)+px(b))/2,y1+14,col,11.5,"center");
+  };
+  seg(0,z1,C.al,"z"+"\u2081"+" · SE = "+z1.toFixed(2)+" SE");
+  seg(z1,D,C.pw,"z"+"\u2082"+" · SE = "+z2.toFixed(2)+" SE");
+
+  // total
+  const y2=T+ph+44;
+  ctx.strokeStyle=C.h1;ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(px(0),y2-5);ctx.lineTo(px(0),y2);ctx.lineTo(px(D),y2);ctx.lineTo(px(D),y2-5);ctx.stroke();
+  label(ctx,"MDE = "+D.toFixed(2)+" errores estándar",(px(0)+px(D))/2,y2+13,C.h1,12.5,"center");
+
+  label(ctx,"α = "+S.alpha.toFixed(2)+(S.tails===2?" (dos colas)":" (una cola)")+" · poder = 80%",w-R,T-14,C.mu,11.5,"right","400");
+}
+
+/* ---------- animación narrada paso a paso ---------- */
+const A={aH0:0,aCrit:0,aAlpha:0,aZones:0,aH1:0,mu:0,se:1,aBeta:0,aPower:0};
+const STEPS=[
+ {t:"Tenemos una hipótesis nula",
+  d:"El eje horizontal es la diferencia entre el promedio de los tratados y el promedio de los controles. H₀ dice que el programa no tiene efecto, es decir, que esa diferencia es cero. Aun así, no da exactamente cero en cada muestra: por puro azar muestral varía alrededor de cero. Esa variación es la curva azul, y su ancho es el error estándar.",
+  s:{aH0:1}},
+ {t:"Fijamos los valores críticos",
+  d:"Marcamos dos cortes que dejan 2.5% de probabilidad en cada cola: ±1.96 errores estándar. Si H₀ fuera cierta, solo 5 de cada 100 muestras caerían más allá de esos cortes.",
+  s:{aH0:1,aCrit:1,aAlpha:1}},
+ {t:"Esa es la regla de decisión",
+  d:"Adentro no rechazamos H₀; afuera sí. El área ámbar es el error tipo I: declarar un efecto que no existe. Es el único error que elegimos nosotros, y lo elegimos al fijar α.",
+  s:{aH0:1,aCrit:1,aAlpha:1,aZones:1}},
+ {t:"Ahora la contrastamos: ¿y si el programa sí funciona?",
+  d:"El MDE es simplemente eso: la diferencia entre el promedio del grupo tratado y el promedio del grupo de control que queremos poder detectar. Si el efecto verdadero es ese, el mismo estimador ya no varía alrededor de cero sino alrededor del MDE: la misma curva, corrida hacia la derecha. Esa es H₁.",
+  s:{aH0:1,aCrit:1,aAlpha:1,aZones:1,aH1:1,mu:2.2}},
+ {t:"Una parte de H₁ cae en la zona de no rechazo",
+  d:"Son las muestras en las que el programa sí funciona y de todas formas no lo detectamos, porque el estimador quedó corto. Esa área gris es β, el error tipo II.",
+  s:{aH0:1,aCrit:1,aAlpha:1,aZones:1,aH1:1,mu:2.2,aBeta:1}},
+ {t:"El resto es el poder",
+  d:"El área verde es la probabilidad de detectar el efecto cuando sí existe. Aquí llega apenas al 59%: con este diseño fallaríamos 4 de cada 10 veces frente a un programa que funciona.",
+  s:{aH0:1,aCrit:1,aAlpha:1,aZones:1,aH1:1,mu:2.2,aBeta:1,aPower:1}},
+ {t:"Compramos poder con muestra",
+  d:"Nada cambió en la política: el efecto verdadero sigue en el mismo lugar. Al cuadruplicar la muestra el error estándar se parte a la mitad, las dos curvas se angostan, se separan en errores estándar y el área verde salta al 99%.",
+  s:{aH0:1,aCrit:1,aAlpha:1,aZones:1,aH1:1,mu:2.2,aBeta:1,aPower:1,se:0.5}}
+];
+const BASE={aH0:0,aCrit:0,aAlpha:0,aZones:0,aH1:0,mu:0,se:1,aBeta:0,aPower:0};
+let stepIx=0, animId=null;
+const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function drawAnim(){
+  const cv=document.getElementById("cAnim"); if(!cv) return;
+  const {ctx,w,h}=setup(cv);
+  const L=16,R=16,T=30,B=76, pw=w-L-R, ph=h-T-B;
+  const x0=-4.2,x1=6.4, px=v=>L+(v-x0)/(x1-x0)*pw;
+  const vscale=dnorm(0,0,A.se), py=d=>T+ph-(d/vscale)*ph*0.9;
+  const C={h0:css("--h0"),h1:css("--h1"),pw:css("--power"),al:css("--alpha"),be:css("--beta"),ln:css("--line"),mu:css("--muted"),ink:css("--ink")};
+  const crit=1.959964*A.se;
+
+  const curve=(m,sd,a,b)=>{const p=new Path2D();for(let i=0;i<=280;i++){const v=a+(b-a)*i/280;const X=px(v),Y=py(dnorm(v,m,sd));i?p.lineTo(X,Y):p.moveTo(X,Y);}return p;};
+  const area=(m,sd,a,b,col,al)=>{if(al<=0.01)return;const p=curve(m,sd,a,b);p.lineTo(px(b),T+ph);p.lineTo(px(a),T+ph);p.closePath();
+    ctx.globalAlpha=al;ctx.fillStyle=col;ctx.fill(p);ctx.globalAlpha=1;};
+  const line=(v,col,al,dash)=>{if(al<=0.01)return;ctx.save();ctx.globalAlpha=al;ctx.setLineDash(dash||[5,4]);ctx.strokeStyle=col;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(px(v),T-2);ctx.lineTo(px(v),T+ph);ctx.stroke();ctx.restore();};
+
+  ctx.strokeStyle=C.ln;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(L,T+ph+.5);ctx.lineTo(w-R,T+ph+.5);ctx.stroke();
+  label(ctx,"eje horizontal: diferencia de promedios (tratados − controles)",L,T-14,C.mu,11.5,"left","400");
+
+  // áreas
+  area(A.mu,A.se,x0,crit,C.be,.34*A.aBeta);
+  area(A.mu,A.se,crit,x1,C.pw,.34*A.aPower);
+  area(0,A.se,crit,x1,C.al,.55*A.aAlpha);
+  area(0,A.se,x0,-crit,C.al,.55*A.aAlpha);
+
+  // curvas
+  ctx.lineWidth=2.2;
+  if(A.aH0>.01){ctx.globalAlpha=A.aH0;ctx.strokeStyle=C.h0;ctx.stroke(curve(0,A.se,x0,x1));ctx.globalAlpha=1;}
+  if(A.aH1>.01){ctx.globalAlpha=A.aH1;ctx.strokeStyle=C.h1;ctx.stroke(curve(A.mu,A.se,x0,x1));ctx.globalAlpha=1;}
+
+  // cortes
+  line(crit,C.ink,A.aCrit); line(-crit,C.ink,A.aCrit);
+  if(A.aCrit>.3){
+    ctx.globalAlpha=A.aCrit;
+    vlabel(ctx,"+1.96 SE",px(crit)-7,T+ph*0.42,C.ink);
+    vlabel(ctx,"−1.96 SE",px(-crit)-7,T+ph*0.42,C.ink);
+    ctx.globalAlpha=1;
+  }
+
+  // etiquetas de las curvas
+  if(A.aH0>.3){ctx.globalAlpha=A.aH0;chip(ctx,"H₀: sin efecto",px(0),py(dnorm(0,0,A.se))-12,C.h0,12.5,"center");ctx.globalAlpha=1;}
+  if(A.aH1>.3){ctx.globalAlpha=A.aH1;chip(ctx,"H₁: efecto = MDE",px(A.mu),py(dnorm(A.mu,A.mu,A.se))-12,C.h1,12.5,"center");ctx.globalAlpha=1;}
+
+  // zonas de decisión
+  if(A.aZones>.02){
+    ctx.globalAlpha=A.aZones;
+    const y=T+ph+18;
+    label(ctx,"no rechazo H₀",px(0),y,C.mu,11.5,"center","400");
+    label(ctx,"rechazo",px((crit+x1)/2),y,C.ink,11.5,"center","400");
+    label(ctx,"rechazo",px((-crit+x0)/2),y,C.ink,11.5,"center","400");
+    ctx.globalAlpha=1;
+  }
+
+  // el MDE es la diferencia entre los dos promedios
+  if(A.aH1>.05 && A.mu>0.05){
+    const ya=T+ph+44;
+    ctx.save();ctx.globalAlpha=Math.min(1,A.aH1);
+    ctx.strokeStyle=C.h1;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(px(0),ya);ctx.lineTo(px(A.mu),ya);ctx.stroke();
+    [[px(0),1],[px(A.mu),-1]].forEach(([X,d])=>{ctx.beginPath();ctx.moveTo(X,ya);ctx.lineTo(X+6*d,ya-4);ctx.lineTo(X+6*d,ya+4);ctx.closePath();ctx.fillStyle=C.h1;ctx.fill();});
+    label(ctx,"MDE = promedio de tratados − promedio de controles",(px(0)+px(A.mu))/2,ya+16,C.h1,12,"center");
+    ctx.restore();
+  }
+
+  // números en vivo
+  const pw_=1-PHI(1.959964-A.mu/A.se)+PHI(-1.959964-A.mu/A.se);
+  if(A.aAlpha>.3){ctx.globalAlpha=A.aAlpha;label(ctx,"α = 5%",px(crit)+ (pw-L)*0.02,T+ph-14,C.al,12,"left");ctx.globalAlpha=1;}
+  if(A.aBeta>.3&&A.aH1>.3){ctx.globalAlpha=A.aBeta;label(ctx,"β = "+pct(1-pw_),px(Math.min(crit,A.mu)-1.2*A.se),T+ph-14,C.be,12.5,"right");ctx.globalAlpha=1;}
+  if(A.aPower>.3){ctx.globalAlpha=A.aPower;label(ctx,"poder = "+pct(pw_),px(A.mu+1.5*A.se),T+ph-14,C.pw,13,"left");ctx.globalAlpha=1;}
+  if(A.aH1>.3){
+    ctx.globalAlpha=A.aH1;
+    label(ctx,"separación: "+(A.mu/A.se).toFixed(2)+" errores estándar",w-R,T-14,C.mu,11.5,"right","400");
+    ctx.globalAlpha=1;
+  }
+}
+
+function tick(){
+  let moving=false;
+  const tgt=Object.assign({},BASE,STEPS[stepIx].s);
+  for(const k in A){
+    const d=tgt[k]-A[k];
+    if(Math.abs(d)>0.0015){A[k]+=d*0.14;moving=true;} else A[k]=tgt[k];
+  }
+  drawAnim();
+  animId = moving ? requestAnimationFrame(tick) : null;
+}
+function goStep(i){
+  stepIx=Math.max(0,Math.min(STEPS.length-1,i));
+  const st=STEPS[stepIx];
+  document.getElementById("aStep").textContent="Paso "+(stepIx+1)+" de "+STEPS.length;
+  document.getElementById("aTitle").textContent=st.t;
+  document.getElementById("aText").textContent=st.d;
+  document.getElementById("aPrev").disabled=stepIx===0;
+  document.getElementById("aNext").disabled=stepIx===STEPS.length-1;
+  [...document.getElementById("aDots").children].forEach((d,i2)=>d.className=i2<=stepIx?"on":"");
+  if(reduced){Object.assign(A,BASE,st.s);drawAnim();return;}
+  if(!animId) animId=requestAnimationFrame(tick);
+}
+(function initAnim(){
+  const dots=document.getElementById("aDots");
+  STEPS.forEach(()=>dots.appendChild(document.createElement("i")));
+  document.getElementById("aNext").addEventListener("click",()=>goStep(stepIx+1));
+  document.getElementById("aPrev").addEventListener("click",()=>goStep(stepIx-1));
+  document.getElementById("aReset").addEventListener("click",()=>{Object.assign(A,BASE);goStep(0);});
+  document.addEventListener("keydown",e=>{
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
+    if(e.key==="ArrowRight"){goStep(stepIx+1);} else if(e.key==="ArrowLeft"){goStep(stepIx-1);}
+  });
+  goStep(0);
+})();
+
+/* ---------- render ---------- */
+function render(){
+  document.getElementById("vMDE").textContent=S.mde.toFixed(2);
+  document.getElementById("vN").textContent=S.n.toLocaleString("es-CO");
+  document.getElementById("vSD").textContent=S.sd.toFixed(2);
+  const p=Math.min(1,power(S.n,S.mde));
+  const n80=Math.ceil(nFor(.8,S.mde));
+  document.getElementById("oPower").textContent=pct(p);
+  document.getElementById("oBeta").textContent=pct(1-p);
+  document.getElementById("oAlpha").textContent=S.alpha.toFixed(2);
+  document.getElementById("oSE").textContent=se(S.n).toFixed(3);
+  document.getElementById("oT").textContent=(S.mde/se(S.n)).toFixed(2);
+  document.getElementById("oN80").textContent=n80.toLocaleString("es-CO");
+  document.getElementById("oPow2").textContent=pct(p);
+  document.getElementById("oN80b").textContent=n80.toLocaleString("es-CO");
+  document.getElementById("oMde2").textContent=S.mde.toFixed(2);
+  document.getElementById("oN4x").textContent=Math.ceil(nFor(.8,S.mde/2)).toLocaleString("es-CO");
+  // promedio del estimador entre las muestras que rechazan, relativo al efecto verdadero
+  {const s=se(S.n), c=zcrit()*s, a=(c-S.mde)/s, d=(-c-S.mde)/s;
+   const pr=(1-PHI(a))+(S.tails===2?PHI(d):0);
+   const m=S.mde*(1-PHI(a))+s*dnorm(a,0,1)+(S.tails===2?S.mde*PHI(d)-s*dnorm(d,0,1):0);
+   document.getElementById("oExag").textContent=pr>1e-9?"+"+Math.max(0,Math.round(100*(m/pr/S.mde-1)))+"%":"—";}
+  impl();
+  drawDist(); drawDeriv(); drawPow(); drawN(); drawAnim();
+}
+
+/* ---------- eventos ---------- */
+const bind=(id,key,fn)=>document.getElementById(id).addEventListener("input",e=>{S[key]=fn(e.target.value);render();});
+bind("sMDE","mde",parseFloat); bind("sN","n",v=>parseInt(v,10)); bind("sSD","sd",parseFloat);
+
+document.getElementById("segA").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  S.alpha=parseFloat(b.dataset.a);
+  [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+});
+document.getElementById("segT").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  S.tails=parseInt(b.dataset.t,10);
+  [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+});
+
+const PRESETS={
+  pequeno:{mde:.08,n:200,sd:1,alpha:.05,tails:2},
+  grande:{mde:.85,n:200,sd:1,alpha:.05,tails:2},
+  ruido:{mde:.30,n:200,sd:2.2,alpha:.05,tails:2},
+  estricto:{mde:.30,n:200,sd:1,alpha:.01,tails:2},
+  ideal:{mde:.30,n:Math.ceil(2*(1.959964+0.841621)**2/0.09),sd:1,alpha:.05,tails:2}
+};
+document.querySelectorAll(".presets button").forEach(b=>b.addEventListener("click",()=>{
+  Object.assign(S,PRESETS[b.dataset.preset]);
+  document.getElementById("sMDE").value=S.mde;
+  document.getElementById("sN").value=S.n;
+  document.getElementById("sSD").value=S.sd;
+  [...document.getElementById("segA").children].forEach(x=>x.setAttribute("aria-pressed",parseFloat(x.dataset.a)===S.alpha));
+  [...document.getElementById("segT").children].forEach(x=>x.setAttribute("aria-pressed",parseInt(x.dataset.t,10)===S.tails));
+  render();
+}));
+
+/* ---------- taller ---------- */
+function taller(){
+  const p0=parseFloat(document.getElementById("sP0").value);
+  const p1=parseFloat(document.getElementById("sP1").value);
+  const atr=parseFloat(document.getElementById("sAtr").value);
+  document.getElementById("vP0").textContent=(p0*100).toFixed(0)+"%";
+  document.getElementById("vP1").textContent=(p1*100).toFixed(0)+"%";
+  document.getElementById("vAtr").textContent=(atr*100).toFixed(0)+"%";
+  const mde=Math.abs(p0-p1), z=1.959964+0.841621;
+  const varTerm=2*p0*(1-p0);
+  const n=mde>0.001? z*z*varTerm/(mde*mde) : Infinity;
+  const nc=Math.ceil(n), tot=2*nc, conAtr=Math.ceil(nc/(1-atr))*2;
+  const seT=Math.sqrt(varTerm/210); // 420 en total → 210 por grupo
+  const powT=mde>0? 1-PHI(1.959964-mde/seT)+PHI(-1.959964-mde/seT):0.05;
+  document.getElementById("tMde").textContent=(mde*100).toFixed(1)+" pp";
+  document.getElementById("tN").textContent=isFinite(nc)?nc.toLocaleString("es-CO"):"∞";
+  document.getElementById("tTot").textContent=isFinite(nc)?tot.toLocaleString("es-CO"):"∞";
+  document.getElementById("tAtr").textContent=isFinite(nc)?conAtr.toLocaleString("es-CO"):"∞";
+  document.getElementById("tPow").textContent=pct(Math.min(1,powT));
+}
+["sP0","sP1","sAtr"].forEach(id=>document.getElementById(id).addEventListener("input",taller));
+
+function impl(){
+  const g=id=>parseFloat(document.getElementById(id).value);
+  const pc=g("sPc"), at=g("sAt2"), r2=g("sR2"), m=g("sM"), rho=g("sRho");
+  document.getElementById("vPc").textContent=pc.toFixed(2);
+  document.getElementById("vAt2").textContent=Math.round(at*100)+"%";
+  document.getElementById("vR2").textContent=r2.toFixed(2);
+  document.getElementById("vM").textContent=m;
+  document.getElementById("vRho").textContent=rho.toFixed(2);
+  const fpc=1/(pc*pc), fr2=1-r2, fde=1+(m-1)*rho, fat=1/(1-at);
+  const f=x=>"× "+x.toFixed(2).replace(".",",");
+  document.getElementById("fPc").textContent=f(fpc);
+  document.getElementById("fR2").textContent=f(fr2);
+  document.getElementById("fDe").textContent=f(fde);
+  document.getElementById("fAt").textContent=f(fat);
+  document.getElementById("fN").textContent=Math.ceil(nFor(.8,S.mde)*fpc*fr2*fde*fat).toLocaleString("es-CO");
+}
+["sPc","sAt2","sR2","sM","sRho"].forEach(id=>document.getElementById(id).addEventListener("input",impl));
+
+let rt; window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,120);});
+if(window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(render);
+render(); taller();
+</script>
+
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>

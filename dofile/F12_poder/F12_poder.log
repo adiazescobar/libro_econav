@@ -1,0 +1,214 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F12_poder.do 
+
+. * Sesion 12. Poder estadistico: cuantas personas hacen falta.
+. * Sala de computo. Primero se simula el experimento muchas veces; despues se 
+> usa el comando power.
+. * Ejemplo: oferta asignada aleatoriamente; resultado: empleo (1 = trabaja). S
+> in oferta trabaja 55%.
+. * Correr desde esta carpeta.
+. version 19
+
+. clear all
+
+. set seed 20270304
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 1. El poder es una frecuencia: repetir el experimento 2.000 veces
+. * 1.000 personas por grupo, empleo 55% sin oferta y 60% con oferta (efecto ve
+> rdadero: 5 puntos)
+. * ---------------------------------------------------------------
+. program define un_experimento, rclass
+  1.     syntax , n(integer) p0(real) p1(real)
+  2.     clear
+  3.     set obs `=2*`n''
+  4.     gen z = _n > `n'
+  5.     gen y = runiform() < cond(z, `p1', `p0')
+  6.     quietly reg y z, vce(robust)
+  7.     return scalar b = _b[z]
+  8.     return scalar rechaza = abs(_b[z]/_se[z]) > invnormal(.975)
+  9. end
+
+. simulate b = r(b) rechaza = r(rechaza), reps(2000) nodots: un_experimento, n(
+> 1000) p0(.55) p1(.60)
+
+      Command: un_experimento, n(1000) p0(.55) p1(.60)
+            b: r(b)
+      rechaza: r(rechaza)
+
+
+. summarize b rechaza
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+           b |      2,000     .049897    .0223175      -.035       .128
+     rechaza |      2,000        .626    .4839846          0          1
+
+. * Poder simulado: proporcion de experimentos que rechazan. Comparar con la fo
+> rmula:
+. power twoproportions .55 .60, n1(1000) n2(1000)
+
+Estimated power for a two-sample proportions test
+Pearson's chi-squared test 
+H0: p2 = p1  versus  Ha: p2 != p1
+
+Study parameters:
+
+        alpha =    0.0500
+            N =     2,000
+           N1 =     1,000
+           N2 =     1,000
+        delta =    0.0500  (difference)
+           p1 =    0.5500
+           p2 =    0.6000
+
+Estimated power:
+
+        power =    0.6187
+
+. * Entre los experimentos que rechazan, el efecto estimado promedio es mayor q
+> ue 0,05
+. summarize b if rechaza == 1
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+           b |      1,252    .0634034    .0145481       .043       .128
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 2. Cuantas personas para 80% de poder
+. * ---------------------------------------------------------------
+. power twoproportions .55 .60, power(.8)
+
+Performing iteration ...
+
+Estimated sample sizes for a two-sample proportions test
+Pearson's chi-squared test 
+H0: p2 = p1  versus  Ha: p2 != p1
+
+Study parameters:
+
+        alpha =    0.0500
+        power =    0.8000
+        delta =    0.0500  (difference)
+           p1 =    0.5500
+           p2 =    0.6000
+
+Estimated sample sizes:
+
+            N =     3,068
+  N per group =     1,534
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 3. El efecto minimo detectable con la muestra disponible (2.000 pers
+> onas)
+. * ---------------------------------------------------------------
+. power twoproportions .55, n(2000) power(.8)
+
+Performing iteration ...
+
+Estimated experimental-group proportion for a two-sample proportions test
+Pearson's chi-squared test 
+H0: p2 = p1  versus  Ha: p2 != p1; p2 > p1
+
+Study parameters:
+
+        alpha =    0.0500
+        power =    0.8000
+            N =     2,000
+  N per group =     1,000
+           p1 =    0.5500
+
+Estimated effect size and experimental-group proportion:
+
+        delta =    0.0618  (difference)
+           p2 =    0.6118
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 4. Lo que pide la implementacion
+. * (a) Incumplimiento: solo la mitad usa la oferta, y nadie sin oferta. El efe
+> cto de la oferta cae a 2,5 puntos
+. power twoproportions .55 .575, power(.8)
+
+Performing iteration ...
+
+Estimated sample sizes for a two-sample proportions test
+Pearson's chi-squared test 
+H0: p2 = p1  versus  Ha: p2 != p1
+
+Study parameters:
+
+        alpha =    0.0500
+        power =    0.8000
+        delta =    0.0250  (difference)
+           p1 =    0.5500
+           p2 =    0.5750
+
+Estimated sample sizes:
+
+            N =    12,360
+  N per group =     6,180
+
+. * (b) Atricion: si se pierde a 20%, hay que reclutar N/0,8
+. quietly power twoproportions .55 .60, power(.8)
+
+. display "Reclutar: " ceil(r(N)/.8) "  para quedar con " r(N)
+Reclutar: 3835  para quedar con 3068
+
+. * (c) Grupos: se asignan barrios de 20 personas, correlacion intra-grupo 0,05
+. power twoproportions .55 .60, power(.8) cluster m1(20) m2(20) rho(.05)
+
+Performing iteration ...
+
+Estimated numbers of clusters for a two-sample proportions test
+Cluster randomized design, Pearson's chi-squared test 
+H0: p2 = p1  versus  Ha: p2 != p1
+
+Study parameters:
+
+        alpha =    0.0500
+        power =    0.8000
+        delta =    0.0500  (difference)
+           p1 =    0.5500
+           p2 =    0.6000
+
+Cluster design:
+
+           M1 =        20
+           M2 =        20
+          rho =    0.0500
+
+Estimated numbers of clusters and sample sizes:
+
+           K1 =       150
+           K2 =       150
+           N1 =     3,000
+           N2 =     3,000
+
+. 
+end of do-file

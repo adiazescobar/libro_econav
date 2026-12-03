@@ -1,0 +1,109 @@
+# ¿Cuántas personas hacen falta? Poder estadístico {#poder}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted explica qué es el poder de un experimento y lo calcula repitiendo un experimento simulado; calcula el tamaño de muestra y el efecto mínimo detectable con el comando `power` de Stata; y dice cuánto aumentan la muestra el incumplimiento, la atrición y la asignación por grupos.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Glennerster, R. y Takavarasha, K. (2013). *Running Randomized Evaluations*. Princeton University Press, capítulo 6 (poder estadístico).
+- Para más detalle (derivaciones, resultados binarios, controles y conglomerados, con ejercicios en Stata): la [clase teórica](https://www.adiazescobar.com/libro_cortes/poder-estadistico-teoria.html) y la [clase en Stata](https://www.adiazescobar.com/libro_cortes/poder-estadistico-stata.html) del libro anterior.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F12_poder.do](dofile/F12_poder/F12_poder.do). Las versiones en [R](dofile/F12_poder/F12_poder.R) y [Python](dofile/F12_poder/F12_poder.py) dan las mismas fórmulas; sus simulaciones usan otro generador de números aleatorios y se parecen, sin ser idénticas.
+:::
+
+## La pregunta {-}
+
+Attanasio, Kugler y Meghir eligieron el tamaño de la muestra de Jóvenes en Acción para poder detectar efectos parecidos a los de estudios previos, y lo aumentaron porque esperaban perder a 24% de los tratados y 40% de los controles. Antes de asignar aleatoriamente a nadie hay que responder: ¿con cuántas personas un efecto que importa se distingue del azar?
+
+## Poder: una frecuencia {-}
+
+Suponga un programa de empleo con 1.000 personas con oferta y 1.000 sin oferta. Sin oferta trabaja 55%; con oferta, 60%: el efecto verdadero es 5 puntos. Si el experimento se repitiera muchas veces con otras personas, la diferencia estimada cambiaría de una vez a otra.
+
+El **poder** es la proporción de esas repeticiones en las que la prueba rechaza «no hay efecto» al 5%. Es la probabilidad de detectar el efecto cuando existe. Su complemento es el error tipo II: el programa funciona y el estudio no lo ve. El error tipo I (\(\alpha\), 5%) es lo contrario: declarar un efecto que no existe.
+
+En la simulación de la clase, el experimento se repite 2.000 veces. La diferencia estimada promedia 0,050, y la prueba rechaza en 62,6% de las repeticiones. La fórmula que usa Stata da 61,9%. Con 2.000 personas, este experimento fallaría casi 4 de cada 10 veces frente a un programa que sí funciona.
+
+## La fórmula {-}
+
+El estimador es la diferencia de promedios y su error estándar, con una proporción \(P\) de tratados en una muestra de \(N\), es \(\sigma/\sqrt{P(1-P)N}\). Para rechazar con probabilidad 80% cuando el efecto es \(\delta\), \(\delta\) tiene que estar a 1,96 + 0,84 = 2,8 errores estándar de cero:
+
+\[
+\text{MDE}=(z_{1-\alpha/2}+z_{1-\kappa})\,\frac{\sigma}{\sqrt{P(1-P)\,N}}\approx 2{,}8\,\frac{\sigma}{\sqrt{P(1-P)\,N}},
+\]
+
+donde \(1-\kappa\) es el poder. El **efecto mínimo detectable** (MDE) es el menor efecto verdadero que el diseño detecta con ese poder. No es el efecto que se espera: es la sensibilidad que se compra.
+
+Despejando \(N\): la muestra crece con \(\sigma^2\) y cae con \(\delta^2\). Detectar la mitad del efecto exige cuatro veces la muestra. Con un resultado binario, \(\sigma^2\) es \(p(1-p)\).
+
+En la simulación, para 80% de poder hacen falta 3.068 personas (1.534 por grupo). Con las 2.000 disponibles, el MDE es 6,2 puntos.
+
+::: {.boxvideo}
+**Pruébelo usted.** Mueva el efecto, la muestra y \(\sigma\), y mire cómo se separan las dos campanas. En la sección 8, sume incumplimiento, atrición y grupos.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s12-poder.html" title="Poder y tamaño de muestra" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s12-poder.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## Lo que pide la implementación {-}
+
+| Problema | Qué le hace a la muestra | En el ejemplo |
+|---|---|---|
+| Incumplimiento (sesión 10): solo una fracción \(\pi_c\) usa la oferta | El efecto de la oferta es \(\pi_c\) veces el efecto del programa: \(N\) se multiplica por \(1/\pi_c^2\) | Con \(\pi_c=0{,}5\), 12.360 personas en vez de 3.068 |
+| Atrición (sesión 11): se pierde una fracción \(a\) | Reclutar \(N/(1-a)\). No corrige el sesgo si la atrición cambia quién queda | Con 20%, reclutar 3.835 |
+| Controles de línea de base con \(R^2\) | \(N\) se multiplica por \(1-R^2\) | Con \(R^2=0{,}3\), 30% menos |
+| Asignar grupos de \(m\) personas con correlación \(\rho\) | \(N\) se multiplica por \(1+(m-1)\rho\) | Barrios de 20 con \(\rho=0{,}05\): ×1,95; 150 barrios por grupo |
+
+## Poco poder: dos lecturas equivocadas {-}
+
+- **«No fue significativo, entonces no hay efecto.»** Con poder de 62%, casi 4 de cada 10 experimentos no rechazan aunque el efecto exista.
+- **«Fue significativo, entonces el efecto es ese.»** En la simulación, entre las repeticiones que rechazan, la diferencia estimada promedia 0,063, no 0,050: 27% más. Con poco poder, solo salen significativas las estimaciones que el azar empujó hacia arriba.
+
+## En la sala {-}
+
+| Bloque de `F12_poder.do` | Qué hace | Resultado |
+|---|---|---|
+| 1 | Repetir el experimento 2.000 veces | poder simulado 0,626; fórmula 0,619; entre significativos, 0,063 |
+| 2 | `power twoproportions .55 .60, power(.8)` | 3.068 personas |
+| 3 | `power twoproportions .55, n(2000) power(.8)` | MDE 0,062 |
+| 4 | Incumplimiento, atrición y grupos | 12.360; reclutar 3.835; 150 barrios por grupo |
+
+La regla de `power`: lo que se omite es lo que Stata calcula. Sin `n()`, calcula la muestra; sin el segundo grupo, el efecto mínimo detectable.
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 15 minutos, en el computador.** En la sesión 13 se evalúa un programa de rutas de empleo. Sin el programa consigue empleo 40% en seis meses, y el programa vale la pena si sube esa tasa en 6 puntos.
+
+1. ¿Cuántas personas hacen falta para 80% de poder, con la mitad asignada a la oferta?
+2. Con 1.500 personas, ¿cuál es el efecto mínimo detectable?
+3. Solo 70% de quienes reciben la oferta toman la ruta, y nadie sin oferta. ¿Cuántas personas hacen falta ahora?
+4. Además se espera no encontrar a 15% en el seguimiento. ¿Cuántas hay que reclutar?
+5. Si se asignaran oficinas de 30 personas con \(\rho=0{,}02\), ¿por cuánto se multiplica la muestra?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- El poder es la probabilidad de rechazar «no hay efecto» cuando el efecto existe; se ve repitiendo el experimento.
+- MDE \(\approx 2{,}8\,\sigma/\sqrt{P(1-P)N}\) con \(\alpha=5\%\) y poder de 80%. La muestra crece con el cuadrado de la precisión que se pide.
+- El incumplimiento multiplica la muestra por \(1/\pi_c^2\); la atrición, por \(1/(1-a)\); los grupos, por \(1+(m-1)\rho\); los controles la reducen por \(1-R^2\).
+- Con poco poder, «no significativo» no es «sin efecto», y lo significativo exagera.
+:::
+
+::: {.boxnote}
+**Para la sesión 13.** Laboratorio: diseñar y analizar la evaluación de las rutas de empleo, con la muestra que calcularon hoy.
+:::
