@@ -154,7 +154,9 @@ function calcula() {
   }
   const q1 = cel["11"].m, q0 = cel["01"].m, m1 = cel["11"].y, m0 = cel["01"].y;
   const comp = q1 > 0 && q0 > 0 ? m1 - m0 : NaN;
-  const man = q1 > 0 && q0 > 0 ? [q1 * m1 - (q0 * m0 + 1 - q0), q1 * m1 + 1 - q1 - q0 * m0] : [NaN, NaN];
+  // Manski siempre está definido: si nadie responde en un grupo, su promedio queda entre 0 y 1
+  const a1 = q1 > 0 ? q1 * m1 : 0, a0 = q0 > 0 ? q0 * m0 : 0;
+  const man = [a1 - (a0 + 1 - q0), a1 + 1 - q1 - a0];
   // Lee: recortar en el grupo con más respuesta; con resultado binario el promedio recortado es analítico
   let lee = [NaN, NaN], p = NaN, recorta = "";
   if (q1 > 0 && q0 > 0) {
@@ -212,16 +214,20 @@ function dibujar() {
 
   // Frase
   const cerca = (x, y) => Math.abs(x - y) < .0005, partes = [];
-  if (!(R.q1 > 0 && R.q0 > 0)) { $("frase").textContent = "En algún grupo no se encuentra a nadie: no hay con qué comparar."; return; }
+  if (!(R.q1 > 0 && R.q0 > 0)) { $("frase").textContent = `En algún grupo no se encuentra a nadie: no hay comparación entre encontrados ni cotas de Lee. Manski sigue definido: [${fmt(R.man[0])}; ${fmt(R.man[1])}].`; return; }
   const dentro = (iv, v) => v >= iv[0] - 1e-9 && v <= iv[1] + 1e-9;
-  if (E.x.pi > 0) partes.push(`Hay personas que responden solo sin oferta: falla la monotonía. Lee supone que no existen, y sus cotas ${isFinite(R.tauS) && !dentro(R.lee, R.tauS) ? "aquí no contienen" : "ya no garantizan contener"} el efecto en quienes siempre responden.`);
+  const ambos = E.x.pi > 0 && E.o.pi > 0;
+  if (E.x.pi > 0 && E.o.pi === 0) partes.push(`Solo hay personas que responden sin oferta, ninguna solo con oferta: la monotonía se cumple al revés y Lee recorta entre los encontrados sin oferta.`);
+  if (ambos) partes.push(`Hay personas que responden solo con oferta y otras solo sin oferta: falla la monotonía. Lee supone que uno de los dos tipos no existe, y sus cotas ${isFinite(R.tauS) && !dentro(R.lee, R.tauS) ? "aquí no contienen" : "ya no garantizan contener"} el efecto en quienes siempre responden.`);
   if (isFinite(R.tauS)) {
     const sesgo = R.comp - R.tauS;
     if (cerca(R.q1, R.q0) && !cerca(sesgo, 0)) partes.push(`Las tasas de respuesta son iguales y aun así la comparación entre encontrados, ${fmt(R.comp)}, se aleja del efecto en quienes siempre responden, ${fmt(R.tauS)}: en cada grupo se perdió gente distinta. Tasas iguales no bastan.`);
-    else if (!cerca(R.q1, R.q0) && cerca(sesgo, 0)) partes.push(`Las tasas de respuesta son distintas y la comparación entre encontrados, ${fmt(R.comp)}, coincide con el efecto en quienes siempre responden: quienes sobran en un grupo se parecen, en empleo con oferta, a quienes siempre responden. Tasas distintas no implican sesgo, pero eso no se puede comprobar con los datos.`);
+    else if (!cerca(R.q1, R.q0) && cerca(sesgo, 0)) partes.push(`Las tasas de respuesta son distintas y la comparación entre encontrados, ${fmt(R.comp)}, coincide con el efecto en quienes siempre responden: ${ambos ? "con los dos tipos presentes, los sesgos pueden compensarse aunque los tipos sean distintos" : "quienes sobran en un grupo se parecen, en empleo, a quienes siempre responden"}. Tasas distintas no implican sesgo, pero eso no se puede comprobar con los datos.`);
     else if (!cerca(sesgo, 0)) partes.push(`La comparación entre encontrados, ${fmt(R.comp)}, se aleja del efecto en quienes siempre responden, ${fmt(R.tauS)}, en ${fmt(sesgo)}: los grupos encontrados tienen composiciones distintas (mire las celdas).`);
-    else partes.push(`La comparación entre encontrados coincide con el efecto en quienes siempre responden, ${fmt(R.tauS)}.`);
-    if (E.x.pi === 0) partes.push(dentro(R.lee, R.tauS) ? `Las cotas de Lee, [${fmt(R.lee[0])}; ${fmt(R.lee[1])}], contienen ese efecto; las de Manski, [${fmt(R.man[0])}; ${fmt(R.man[1])}], contienen el ATE pero son mucho más anchas.`
+    else partes.push(`La comparación entre encontrados coincide con el efecto en quienes siempre responden, ${fmt(R.tauS)}${ambos ? "; con los dos tipos presentes, puede ser una compensación" : ""}.`);
+    const anchoL = R.lee[1] - R.lee[0], anchoM = R.man[1] - R.man[0];
+    const compara = anchoM > anchoL + 1e-9 ? `contienen el ATE y son más anchas (${fmt(anchoM)} frente a ${fmt(anchoL)})` : "contienen el ATE y aquí tienen el mismo ancho";
+    if (!ambos) partes.push(dentro(R.lee, R.tauS) ? `Las cotas de Lee, [${fmt(R.lee[0])}; ${fmt(R.lee[1])}], contienen ese efecto; las de Manski, [${fmt(R.man[0])}; ${fmt(R.man[1])}], ${compara}.`
       : `Ojo: las cotas de Lee no contienen el efecto en quienes siempre responden; revise los valores extremos.`);
     if (!cerca(R.ate, R.tauS)) partes.push(`El ATE de todos, ${fmt(R.ate)}, es distinto del efecto en quienes siempre responden: Lee acota a estos últimos, no a todos.`);
   } else partes.push("Nadie siempre responde: Lee no tiene a quién acotar.");

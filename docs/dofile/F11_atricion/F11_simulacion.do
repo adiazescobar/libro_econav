@@ -14,7 +14,8 @@ gen x = rnormal()
 gen u = rnormal()
 gen z = runiform() < .5
 gen w = runiform() < .5
-gen y0 = 600 + 80*x + 120*u + 100*rnormal()
+* El ingreso no es negativo (afecta a 3 de 10.000 personas)
+gen y0 = max(0, 600 + 80*x + 120*u + 100*rnormal())
 gen y1 = y0 + 60
 gen y_todos = cond(z, y1, y0)
 * Respuesta potencial con y sin oferta, con el mismo error para cada persona
@@ -32,8 +33,9 @@ tabstat r, by(z) statistics(mean n) format(%6.3f)
 reg r z, vce(robust)
 
 * ---------------------------------------------------------------
-* Bloque 2. Balance de la linea de base entre los que se encontraron
+* Bloque 2. Balance de la linea de base: antes del seguimiento (todos) y entre los que se encontraron
 * ---------------------------------------------------------------
+reg x z, vce(robust)
 reg x z if r == 1, vce(robust)
 
 * ---------------------------------------------------------------
@@ -50,11 +52,12 @@ tab tipo
 tabstat u, by(tipo) statistics(mean n) format(%6.2f)
 
 * ---------------------------------------------------------------
-* Bloque 5. Cotas de Manski: sin supuestos sobre los que faltan; el ingreso entre el minimo y el maximo observados
+* Bloque 5. Cotas de Manski: nada sobre los que faltan, salvo un soporte declarado para el ingreso
+* Supuesto: el ingreso esta entre 0 y 1.500 (los extremos observados no sirven: lo que falta puede estar fuera)
 * ---------------------------------------------------------------
-quietly summarize y
-scalar ymin = r(min)
-scalar ymax = r(max)
+scalar ymin = 0
+scalar ymax = 1500
+assert inrange(y0, ymin, ymax) & inrange(y1, ymin, ymax)
 foreach g in 0 1 {
     quietly summarize r if z == `g'
     scalar q`g' = r(mean)
@@ -100,7 +103,15 @@ reg y z [pw = ipw], vce(robust)
 * ---------------------------------------------------------------
 gen encontrado = r
 heckman y z x, select(encontrado = z x w) twostep
-* Sin la variable excluida: identificado solo por la forma funcional
-heckman y z x, select(encontrado = z x) twostep
+* Bloque 9. Heckman sin variable excluida. Otra respuesta, sin w en el proceso que genera los datos
+* (mismo error), para que el modelo este bien especificado: lo unico que identifica es la forma de la normal
+gen rb0 = (1.9 + .3 + .15*x + 2.5*u + er) > 0
+gen rb1 = (1.9 + .3 + .7 + .15*x + 2.5*u + er) > 0
+gen rb = cond(z, rb1, rb0)
+gen yb = y_todos if rb
+tabstat rb, by(z) statistics(mean) format(%6.3f)
+reg yb z, vce(robust)
+heckman yb z x, select(rb = z x) twostep
+heckman yb z x, select(rb = z x)
 
-export delimited id x z w r y using "F11_simulacion.csv", replace
+export delimited id x z w r y rb yb using "F11_simulacion.csv", replace

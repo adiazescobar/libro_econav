@@ -80,21 +80,21 @@ Tres consecuencias:
 Tres comprobaciones, de la más simple a la más informativa:
 
 1. **La tasa de respuesta por grupo.** `reg r z, vce(robust)`. En la simulación, 0,063 (EE 0,008): la oferta cambia la probabilidad de encontrar a la persona.
-2. **El balance de la línea de base entre quienes quedan.** `reg x z if r == 1`. Con asignación aleatoria, \(x\) estaba balanceada en toda la muestra; si ya no lo está entre quienes se encontraron, la atrición cambió la composición. En la simulación la diferencia es 0,044 (EE 0,022).
+2. **El balance de la línea de base antes y después.** `reg x z` con todos los asignados y `reg x z if r == 1` con quienes se encontraron. La asignación aleatoria iguala a los grupos en promedio sobre asignaciones, no exactamente en cada una: por eso se compara la diferencia entre encontrados con la que ya había entre todos. Si cambia mucho, la atrición cambió la composición. En la simulación la diferencia en \(x\) era 0,053 (EE 0,020) entre todos y es 0,044 (EE 0,022) entre los encontrados: la atrición no la creó, ya estaba por azar.
 3. **Si la oferta cambia quién responde.** `reg r i.z##c.x`: si la interacción importa, se perdió gente distinta en cada grupo.
 
 Ninguna comprobación ve lo que no se midió. En la simulación la respuesta depende sobre todo de \(u\), algo que nadie mide; el balance en \(x\) solo da una señal débil.
 
 ## Cuatro maneras de responder: una escalera de supuestos {-}
 
-Cuando no se sabe por qué faltan personas, hay que suponer algo. Cuanto más se supone, más preciso es el resultado y menos creíble. La pregunta ante cualquier método es: ¿qué compra con qué supuesto?
+Cuando no se sabe por qué faltan personas, hay que suponer algo. Cada supuesto adicional permite una conclusión más estrecha (una cota más angosta, o un número), y la hace depender de algo más que hay que defender. No garantiza menos incertidumbre muestral: Heckman sin variable excluida, por ejemplo, puede ser muy impreciso. La pregunta ante cualquier método es: ¿qué compra con qué supuesto?
 
 | Método | Qué supone | Qué entrega | Simulación (efecto verdadero 60) |
 |---|---|---|---|
-| Manski | Solo que el resultado está acotado | Cotas para el ATE | \([-170;\ 249]\) |
+| Manski | Solo un soporte para el resultado (aquí, ingreso entre 0 y 1.500) | Cotas para el ATE | \([-229;\ 302]\) |
 | Lee | Monotonía de la respuesta | Cotas para quienes siempre responden | \([25{,}8;\ 74{,}4]\) |
 | Reponderar | La respuesta depende solo de lo observado | Un número | 51,7 |
-| Heckman | Un modelo, normalidad y una variable que mueve la respuesta pero no el resultado | Un número | 59,9 con la variable; 96,8 (EE 265) sin ella |
+| Heckman | Un modelo, normalidad y, de preferencia, una variable que mueve la respuesta pero no el resultado | Un número | 59,9 con la variable; sin ella, todo descansa en la normalidad |
 
 La comparación entre encontrados da 51,1.
 
@@ -107,7 +107,7 @@ Si el ingreso está entre un mínimo \(y_{\min}\) y un máximo \(y_{\max}\), lo 
 \text{ATE}&\ \le\ \big[q_1\bar y_1+(1-q_1)\,y_{\max}\big]-\big[q_0\bar y_0+(1-q_0)\,y_{\min}\big].
 \end{aligned}
 \]
-Las cotas son honestas y casi siempre inútiles: con 15% y 21% de atrición e ingresos entre 110 y 1.293, el efecto queda entre −170 y 249. Con un resultado binario, como el empleo, \(y_{\min}=0\) y \(y_{\max}=1\), y las cotas son más angostas, pero su ancho sigue siendo la suma de las dos tasas de atrición.
+El soporte es un supuesto que hay que declarar: los valores mínimo y máximo observados no sirven, porque lo que falta puede estar por fuera de ellos. Las cotas son honestas y casi siempre inútiles: con 15% y 21% de atrición y un ingreso que se supone entre 0 y 1.500, el efecto queda entre −229 y 302. Con un resultado binario, como el empleo, \(y_{\min}=0\) y \(y_{\max}=1\), y las cotas son más angostas, pero su ancho sigue siendo la suma de las dos tasas de atrición.
 
 ### Lee: monotonía {-}
 
@@ -123,7 +123,7 @@ Lee cambia un supuesto (monotonía) por cotas mucho más angostas que las de Man
 
 ### Reponderar: la atrición depende solo de lo observado {-}
 
-Si, dados \(Z\) y \(x\), quién se encuentra es como una asignación aleatoria, basta con dar más peso a los encontrados que se parecen a los que faltan: el peso es \(1/\hat P(R=1\mid Z,x)\), con la probabilidad estimada por un logit. Es la lógica de la ponderación por el inverso de la probabilidad de la sesión 9.
+Si, dados \(Z\) y \(x\), quién se encuentra es como una asignación aleatoria, basta con dar más peso a los encontrados que se parecen a los que faltan: el peso es \(1/\hat P(R=1\mid Z,x)\), con la probabilidad estimada por un logit. Hacen falta tres cosas: que la respuesta dependa solo de lo observado, que toda combinación de \(Z\) y \(x\) tenga probabilidad positiva de ser encontrada (si a un tipo de persona nunca se la encuentra, no hay a quién darle más peso) y que el modelo de la probabilidad esté bien especificado; estimar un logit no garantiza ninguna de las tres. Es la lógica de la ponderación por el inverso de la probabilidad de la sesión 9.
 
 En la simulación da 51,7: casi lo mismo que no hacer nada. La respuesta depende sobre todo de \(u\), que nadie mide, y reponderar por \(x\) no lo corrige. El supuesto no se puede comprobar con los datos.
 
@@ -135,11 +135,13 @@ Y_i=\alpha+\tau Z_i+\beta x_i+\varepsilon_i,\qquad R_i=\mathbf 1\{\gamma_0+\gamm
 \]
 y supone que \((\varepsilon_i,v_i)\) tienen una distribución normal conjunta. Entonces, entre los encontrados,
 \[
-E[Y\mid Z,x,R=1]=\alpha+\tau Z+\beta x+\rho\sigma_\varepsilon\,\lambda(\gamma_0+\gamma_1Z+\gamma_2x+\delta W),
+E[Y\mid Z,x,W,R=1]=\alpha+\tau Z+\beta x+\rho\sigma_\varepsilon\,\lambda(\gamma_0+\gamma_1Z+\gamma_2x+\delta W),
 \]
 donde \(\lambda\) es el inverso de la razón de Mills. Si se agrega \(\lambda\) estimada en un probit como regresor (dos etapas), el coeficiente de \(Z\) recupera \(\tau\).
 
-Dos supuestos fuertes. La **normalidad conjunta**, que no se comprueba. Y una **variable excluida** \(W\), que cambia la probabilidad de encontrar a la persona pero no su resultado. Sin \(W\), \(\lambda\) es casi una función lineal de \(Z\) y \(x\), y el modelo se identifica solo por la curvatura de la normal. En la simulación \(W\) es una visita extra de la encuestadora asignada aleatoriamente, y con ella Heckman da 59,9 (EE 5,1). Sin ella, 96,8 con un error estándar de 265: el modelo no tiene con qué separar la selección del efecto.
+Dos supuestos fuertes. La **normalidad conjunta**, que no se comprueba. Y una **variable excluida** \(W\), que cambia la probabilidad de encontrar a la persona pero no su resultado. En la simulación \(W\) es una visita extra de la encuestadora asignada aleatoriamente, y con ella Heckman da 59,9 (EE 5,1).
+
+Sin \(W\) el modelo todavía se puede estimar, pero lo único que separa la selección del efecto es la forma de la normal: \(\lambda\) es casi una función lineal de \(Z\) y \(x\). El bloque 9 de la simulación lo muestra con otra respuesta, generada sin \(W\), para que el modelo esté bien especificado. En dos etapas da 79,6 con un error estándar de 196: casi no informa. Por máxima verosimilitud da 59,6 (EE 3,5), porque usa toda la normalidad, que aquí se cumple por construcción. Con datos reales nadie sabe si se cumple, y el resultado depende por completo de ella.
 
 En un experimento, una buena \(W\) se puede diseñar: asignar aleatoriamente el esfuerzo del seguimiento (más visitas, un incentivo por contestar). Si un informe usa Heckman sin decir cuál es la variable excluida, hay que preguntarlo.
 
@@ -147,7 +149,7 @@ En un experimento, una buena \(W\) se puede diseñar: asignar aleatoriamente el 
 
 Suponga que el programa sube el empleo y se quiere saber si también sube el salario. Comparar el salario de los ocupados con y sin oferta es comparar entre encontrados: el salario solo existe para quien trabaja, y la oferta cambia quién trabaja. Si el programa hizo trabajar a personas que sin él no habrían conseguido empleo, y esas personas ganan menos, la comparación puede bajar aunque el salario de nadie haya bajado.
 
-Es el **mal control** de la sesión 4: condicionar en una variable que el tratamiento cambia (estar ocupado) cambia la pregunta. Es también el problema para el que Lee construyó sus cotas, con datos de un programa de capacitación en Estados Unidos: el empleo hace el papel de la respuesta, y con monotonía (el programa no saca a nadie del empleo) se recorta la fracción de ocupados que sobra en el grupo con oferta. Attanasio, Kugler y Meghir lo discuten en su nota 22 para Jóvenes en Acción y concluyen que, con tantas personas sin empleo, cotas como estas serían muy anchas.
+Es el **mal control** de la sesión 4: condicionar en una variable que el tratamiento cambia (estar ocupado) cambia la pregunta. Es también el problema para el que Lee construyó sus cotas, con datos de un programa de capacitación en Estados Unidos: el empleo hace el papel de la respuesta, y con monotonía (el programa no saca a nadie del empleo) se recorta la fracción de ocupados que sobra en el grupo con oferta. Attanasio, Kugler y Meghir tocan el problema en su nota 22: proponen acotar cuantiles del ingreso de los ocupados (con los métodos de Manski y de Blundell y coautores), advierten que, con tantas personas sin empleo, esas cotas serían muy anchas, y que los promedios no se pueden acotar sin un supuesto sobre el soporte del salario.
 
 ## La simulación de la clase {-}
 
@@ -156,13 +158,14 @@ La profesora corre `F11_simulacion.do` bloque por bloque; antes de cada uno, ust
 | Bloque | Qué hace | Resultado |
 |---|---|---|
 | 1 | Encontrados en cada grupo | 0,854 con oferta, 0,792 sin oferta |
-| 2 | Balance de \(x\) entre encontrados | 0,044 (EE 0,022) |
+| 2 | Balance de \(x\): todos y encontrados | 0,053 (EE 0,020) y 0,044 (EE 0,022) |
 | 3 | Comparación entre encontrados | 51,1 (EE 3,5) |
 | 4 | La verdad: todos, y los tipos | 62,2 con todos (efecto 60 en cada persona); 79% siempre, 7% solo con oferta, 14% nunca |
-| 5 | Manski | \([-170;\ 249]\) |
+| 5 | Manski, con ingreso entre 0 y 1.500 | \([-229;\ 302]\) |
 | 6 | Lee | recorte 0,073; \([25{,}8;\ 74{,}4]\); efecto en quienes siempre responden, 60 |
 | 7 | Reponderar por \(x\) | 51,7 |
-| 8 | Heckman | 59,9 con \(W\); 96,8 (EE 265) sin \(W\) |
+| 8 | Heckman con \(W\) | 59,9 (EE 5,1) |
+| 9 | Heckman sin \(W\) (otra respuesta, generada sin \(W\)) | dos etapas 79,6 (EE 196); máxima verosimilitud 59,6 (EE 3,5) |
 
 En el bloque 4, el promedio de \(u\) es 0,34 entre quienes siempre responden, −0,84 entre quienes responden solo con oferta y −1,44 entre quienes nunca responden. La oferta permite encontrar a personas a las que les fue peor: por eso el grupo con oferta encontrado tiene un promedio más bajo y la comparación da 51 y no 60. El 62,2 del bloque 4 difiere de 60 por azar de la asignación.
 
@@ -187,7 +190,7 @@ addEventListener("message", e => {
 
 ## Jóvenes en Acción, otra vez {-}
 
-Con 84,7% y 79,3%, la fracción a recortar entre los encontrados con oferta sería \(p=(0{,}847-0{,}793)/0{,}847=0{,}064\). Con un resultado binario como el empleo, y si entre los encontrados con oferta hay al menos 6,4% de empleados y 6,4% de no empleados para recortar, las cotas de Lee tienen un ancho de \(p/(1-p)=0{,}068\): unos 7 puntos, mucho frente a un efecto sobre el empleo de las mujeres de unos 5 puntos.
+Con 84,7% y 79,3%, la fracción a recortar entre los encontrados con oferta sería \(p=(0{,}847-0{,}793)/0{,}847=0{,}064\). Como ilustración, con un resultado binario como el empleo y si entre los encontrados con oferta hay al menos 6,4% de empleados y 6,4% de no empleados para recortar (\(p\le\bar y_1\le1-p\)), las cotas de Lee tendrían un ancho de \(p/(1-p)=0{,}068\): unos 7 puntos, mucho frente a un efecto sobre el empleo de las mujeres de unos 5 puntos. Son tasas de toda la muestra; para las mujeres habría que usar las suyas.
 
 **Lectura crítica.** El texto dice que la atrición no está relacionada con la oferta, y su nota 12 reporta un coeficiente de la oferta sobre la probabilidad de seguir en la muestra de −0,0012 (EE 0,0034) para mujeres y −0,0009 (EE 0,0028) para hombres. Compare con las tasas de su Tabla 1: 84,7% frente a 79,3%. ¿Cómo pueden ser compatibles? Con unas 2.000 personas por sexo, un error estándar de una diferencia de proporciones cercanas a 0,8 debería estar alrededor de 0,017, no de 0,003. Puede tratarse de otra especificación o de otra muestra; el texto no lo dice. Aquí usamos el documento de trabajo; antes de concluir, conviene revisar la versión publicada (*American Economic Journal: Applied Economics*, 2011).
 
@@ -208,7 +211,7 @@ Con 84,7% y 79,3%, la fracción a recortar entre los encontrados con oferta ser�
 5. Calcule las cotas de Lee. ¿Para quién valen? (Pista: para la cota inferior, recorte las empleadas; para la superior, las no empleadas.)
 6. Un informe reponderó por edad y educación y dice que «corrigió la atrición». ¿Qué supuso? ¿Cómo se podría poner en duda?
 7. Otro informe usa Heckman y no menciona ninguna variable excluida. ¿Qué le pregunta?
-8. El programa también reporta el salario de quienes trabajan: mayor con oferta. Sin oferta trabaja 55% y con oferta 60%. ¿Qué proporción de las ocupadas con oferta habría que recortar para acotar el efecto sobre el salario, y para quiénes valen esas cotas?
+8. Otro programa, en el que se encontró a todas, reporta el salario de quienes trabajan: mayor con oferta. Sin oferta trabaja 55% y con oferta 60%, y el programa no saca a nadie del empleo. ¿Qué proporción de las ocupadas con oferta habría que recortar para acotar el efecto sobre el salario, y para quiénes valen esas cotas?
 :::
 
 ## Lo esencial {-}
@@ -218,7 +221,7 @@ Con 84,7% y 79,3%, la fracción a recortar entre los encontrados con oferta ser�
 - Cuatro tipos según \(\big(R(Z=0),R(Z=1)\big)\): siempre responde, solo con oferta, solo sin oferta y nunca responde. Con monotonía (no hay «solo sin oferta»), \(q_0\) es la proporción que siempre responde y \(q_1-q_0\) la que responde solo con oferta.
 - Comparación entre encontrados = efecto en quienes siempre responden \(+\ \frac{\pi_o}{q_1}\big(E[Y(1)\mid o]-E[Y(1)\mid s]\big)\). Tasas distintas no implican sesgo; tasas iguales no garantizan que no lo haya.
 - Diagnóstico: tasa de respuesta por grupo, balance entre quienes quedan, si la oferta cambia quién responde. Nada de eso ve lo no medido.
-- Escalera de supuestos: Manski (nada, cotas anchas para el ATE), Lee (monotonía, cotas para quienes siempre responden, recortando \(p=(q_1-q_0)/q_1\)), reponderar (la atrición depende solo de lo observado), Heckman (normalidad y una variable excluida). Más supuestos, más precisión y menos credibilidad.
+- Escalera de supuestos: Manski (nada, cotas anchas para el ATE), Lee (monotonía, cotas para quienes siempre responden, recortando \(p=(q_1-q_0)/q_1\)), reponderar (la atrición depende solo de lo observado), Heckman (normalidad y, de preferencia, una variable excluida). Cada supuesto permite una conclusión más estrecha y hay que defenderlo; no garantiza menos incertidumbre.
 - Comparar el salario solo entre quienes trabajan es el mismo problema: un mal control. Lee construyó sus cotas para ese caso.
 :::
 

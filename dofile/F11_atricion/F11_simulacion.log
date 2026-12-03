@@ -54,7 +54,8 @@ Number of observations (_N) was 0, now 10,000.
 
 . gen w = runiform() < .5
 
-. gen y0 = 600 + 80*x + 120*u + 100*rnormal()
+. * El ingreso no es negativo (afecta a 3 de 10.000 personas)
+. gen y0 = max(0, 600 + 80*x + 120*u + 100*rnormal())
 
 . gen y1 = y0 + 60
 
@@ -108,8 +109,25 @@ Linear regression                               Number of obs     =     10,000
 
 . 
 . * ---------------------------------------------------------------
-. * Bloque 2. Balance de la linea de base entre los que se encontraron
+. * Bloque 2. Balance de la linea de base: antes del seguimiento (todos) y entr
+> e los que se encontraron
 . * ---------------------------------------------------------------
+. reg x z, vce(robust)
+
+Linear regression                               Number of obs     =     10,000
+                                                F(1, 9998)        =       7.16
+                                                Prob > F          =     0.0075
+                                                R-squared         =     0.0007
+                                                Root MSE          =      .9833
+
+------------------------------------------------------------------------------
+             |               Robust
+           x | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           z |   .0526193   .0196663     2.68   0.007     .0140693    .0911692
+       _cons |  -.0109971   .0138477    -0.79   0.427    -.0381414    .0161471
+------------------------------------------------------------------------------
+
 . reg x z if r == 1, vce(robust)
 
 Linear regression                               Number of obs     =      8,229
@@ -153,17 +171,17 @@ Linear regression                               Number of obs     =      8,229
 . reg y_todos z, vce(robust)
 
 Linear regression                               Number of obs     =     10,000
-                                                F(1, 9998)        =     316.62
+                                                F(1, 9998)        =     316.72
                                                 Prob > F          =     0.0000
                                                 R-squared         =     0.0307
-                                                Root MSE          =     174.85
+                                                Root MSE          =     174.84
 
 ------------------------------------------------------------------------------
              |               Robust
      y_todos | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
 -------------+----------------------------------------------------------------
-           z |   62.22625   3.497059    17.79   0.000     55.37131    69.08119
-       _cons |   601.0054   2.462956   244.02   0.000     596.1775    605.8333
+           z |   62.23155   3.496802    17.80   0.000     55.37711    69.08598
+       _cons |   601.0064   2.462908   244.02   0.000     596.1786    605.8342
 ------------------------------------------------------------------------------
 
 . gen tipo = cond(r0 & r1, "siempre", cond(r1 & !r0, "solo con oferta", cond(!r
@@ -195,14 +213,16 @@ solo con oferta |     -0.84    691.00
 
 . 
 . * ---------------------------------------------------------------
-. * Bloque 5. Cotas de Manski: sin supuestos sobre los que faltan; el ingreso e
-> ntre el minimo y el maximo observados
+. * Bloque 5. Cotas de Manski: nada sobre los que faltan, salvo un soporte decl
+> arado para el ingreso
+. * Supuesto: el ingreso esta entre 0 y 1.500 (los extremos observados no sirve
+> n: lo que falta puede estar fuera)
 . * ---------------------------------------------------------------
-. quietly summarize y
+. scalar ymin = 0
 
-. scalar ymin = r(min)
+. scalar ymax = 1500
 
-. scalar ymax = r(max)
+. assert inrange(y0, ymin, ymax) & inrange(y1, ymin, ymax)
 
 . foreach g in 0 1 {
   2.     quietly summarize r if z == `g'
@@ -217,7 +237,7 @@ solo con oferta |     -0.84    691.00
 
 . display "Manski: [" %7.1f man_inf ", " %7.1f man_sup "]   soporte [" %6.0f ym
 > in ", " %6.0f ymax "]"
-Manski: [ -169.5,   249.3]   soporte [   110,   1293]
+Manski: [ -228.7,   302.4]   soporte [     0,   1500]
 
 . 
 . * ---------------------------------------------------------------
@@ -364,39 +384,118 @@ encontrado   |
        sigma |  163.63095
 ------------------------------------------------------------------------------
 
-. * Sin la variable excluida: identificado solo por la forma funcional
-. heckman y z x, select(encontrado = z x) twostep
-note: two-step estimate of rho = 1.4726524 is being truncated to 1
+. * Bloque 9. Heckman sin variable excluida. Otra respuesta, sin w en el proces
+> o que genera los datos
+. * (mismo error), para que el modelo este bien especificado: lo unico que iden
+> tifica es la forma de la normal
+. gen rb0 = (1.9 + .3 + .15*x + 2.5*u + er) > 0
+
+. gen rb1 = (1.9 + .3 + .7 + .15*x + 2.5*u + er) > 0
+
+. gen rb = cond(z, rb1, rb0)
+
+. gen yb = y_todos if rb
+(1,754 missing values generated)
+
+. tabstat rb, by(z) statistics(mean) format(%6.3f)
+
+Summary for variables: rb
+Group variable: z 
+
+       z |      Mean
+---------+----------
+       0 |     0.796
+       1 |     0.854
+---------+----------
+   Total |     0.825
+--------------------
+
+. reg yb z, vce(robust)
+
+Linear regression                               Number of obs     =      8,246
+                                                F(1, 8244)        =     219.27
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0259
+                                                Root MSE          =     160.24
+
+------------------------------------------------------------------------------
+             |               Robust
+          yb | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           z |   52.25033   3.528611    14.81   0.000     45.33336     59.1673
+       _cons |    641.464   2.509698   255.59   0.000     636.5444    646.3837
+------------------------------------------------------------------------------
+
+. heckman yb z x, select(rb = z x) twostep
+note: two-step estimate of rho = 1.3535526 is being truncated to 1
 
 Heckman selection model -- two-step estimates   Number of obs     =     10,000
-(regression model with sample selection)              Selected    =      8,229
-                                                      Nonselected =      1,771
+(regression model with sample selection)              Selected    =      8,246
+                                                      Nonselected =      1,754
 
-                                                Wald chi2(2)      =     132.49
+                                                Wald chi2(2)      =     291.81
                                                 Prob > chi2       =     0.0000
 
 ------------------------------------------------------------------------------
              | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
 -------------+----------------------------------------------------------------
-y            |
-           z |   96.79624   265.0071     0.37   0.715    -422.6081    616.2006
-           x |   85.94981   49.10766     1.75   0.080    -10.29943     182.199
-       _cons |    451.695   1023.256     0.44   0.659    -1553.851    2457.241
+yb           |
+           z |   79.59606   196.1391     0.41   0.685    -304.8296    464.0217
+           x |   82.45083   35.46145     2.33   0.020     12.94766     151.954
+       _cons |   514.8482   803.0896     0.64   0.521    -1059.179    2088.875
 -------------+----------------------------------------------------------------
-encontrado   |
-           z |   .2405306   .0296382     8.12   0.000     .1824408    .2986203
-           x |   .0444683   .0150002     2.96   0.003     .0150684    .0738682
-       _cons |   .8135067   .0200178    40.64   0.000     .7742726    .8527408
+rb           |
+           z |   .2240827   .0296777     7.55   0.000     .1659154    .2822501
+           x |   .0404036   .0150239     2.69   0.007     .0109573      .06985
+       _cons |   .8273289   .0201018    41.16   0.000     .7879302    .8667277
 -------------+----------------------------------------------------------------
 /mills       |
-      lambda |   524.0983   2826.075     0.19   0.853    -5014.907    6063.104
+      lambda |   354.3722   2254.728     0.16   0.875    -4064.813    4773.557
 -------------+----------------------------------------------------------------
          rho |    1.00000
-       sigma |  524.09835
+       sigma |   354.3722
 ------------------------------------------------------------------------------
 
+. heckman yb z x, select(rb = z x)
+
+Iteration 0:  Log likelihood = -60306.674  
+Iteration 1:  Log likelihood = -57859.281  (not concave)
+Iteration 2:  Log likelihood = -57204.776  
+Iteration 3:  Log likelihood = -57114.785  
+Iteration 4:  Log likelihood = -57111.689  
+Iteration 5:  Log likelihood = -57111.686  
+
+Heckman selection model                         Number of obs     =     10,000
+(regression model with sample selection)              Selected    =      8,246
+                                                      Nonselected =      1,754
+
+                                                Wald chi2(2)      =    2370.35
+Log likelihood = -57111.69                      Prob > chi2       =     0.0000
+
+------------------------------------------------------------------------------
+             | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+yb           |
+           z |   59.58079    3.45258    17.26   0.000     52.81386    66.34772
+           x |   78.78988   1.742513    45.22   0.000     75.37462    82.20514
+       _cons |   597.0041   3.092412   193.05   0.000     590.9431    603.0651
+-------------+----------------------------------------------------------------
+rb           |
+           z |   .2222363   .0289702     7.67   0.000     .1654556    .2790169
+           x |   .0431523   .0146387     2.95   0.003     .0144609    .0718437
+       _cons |   .8287878   .0198973    41.65   0.000     .7897898    .8677857
+-------------+----------------------------------------------------------------
+     /athrho |   1.015849   .0593619    17.11   0.000     .8995014    1.132196
+    /lnsigma |   5.080916   .0131216   387.22   0.000     5.055198    5.106633
+-------------+----------------------------------------------------------------
+         rho |   .7681703   .0243333                       .716055    .8117695
+       sigma |   160.9213   2.111542                      156.8355    165.1135
+      lambda |    123.615     5.3013                      113.2246    134.0053
+------------------------------------------------------------------------------
+LR test of indep. eqns. (rho = 0): chi2(1) = 55.54        Prob > chi2 = 0.0000
+
 . 
-. export delimited id x z w r y using "F11_simulacion.csv", replace
+. export delimited id x z w r y rb yb using "F11_simulacion.csv", replace
 file F11_simulacion.csv saved
 
 . 
