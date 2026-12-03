@@ -2,12 +2,13 @@
 
 ## Objetivos y lecturas {-}
 
-Al terminar esta clase usted descompone las comparaciones con-sin y antes-después en el efecto y lo que se le mezcla, calcula diferencias en diferencias (DiD) con una tabla de cuatro promedios y con una regresión, dice qué supuesto la sostiene y qué la rompe, y mira los años anteriores al programa antes de creerle.
+Al terminar esta clase usted descompone las comparaciones con-sin y antes-después en el efecto y lo que se le mezcla, calcula diferencias en diferencias (DiD) con una tabla de cuatro promedios y con una regresión, dice qué supuesto la sostiene y qué la rompe, mira los años anteriores al programa y revisa un DiD con la receta de Goodman-Bacon y Marcus: qué amenaza hay y hacia dónde empuja.
 
 ::: {.boxinfo}
 **Lecturas**
 
 - Angrist, J. y Pischke, J.-S. (2009). *Mostly Harmless Econometrics*. Princeton University Press, sección 5.2 (diferencias en diferencias).
+- Goodman-Bacon, A. y Marcus, J. (2020). «Using Difference-in-Differences to Identify Causal Effects of COVID-19 Policies». *Survey Research Methods* 14(2), 153–158. La receta de esta clase.
 - Card, D. y Krueger, A. (1994). «Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania». *American Economic Review* 84(4), 772–793. Secciones I–III.
 - Para más detalle (resultados potenciales, Snow, Mariel, pruebas de tendencias en Stata): la [clase teórica](https://www.adiazescobar.com/libro_cortes/did-teoria.html) y la [clase en Stata](https://www.adiazescobar.com/libro_cortes/did-stata.html) del libro anterior.
 :::
@@ -107,7 +108,29 @@ En abril de 1992, Nueva Jersey subió el salario mínimo de 4,25 a 5,05 dólares
 | Pensilvania | 23,33 | 21,17 | −2,16 |
 | Diferencia | −2,89 | −0,14 | **2,76** |
 
-El empleo no cayó en Nueva Jersey frente a Pensilvania; el DiD es positivo (EE 1,36). Pensilvania es el contrafactual: lo que se supone que habría pasado en Nueva Jersey sin el aumento. Por eso el debate posterior fue sobre si Pensilvania se movía como Nueva Jersey.
+El empleo no cayó en Nueva Jersey frente a Pensilvania; el DiD es positivo (EE 1,36). Pensilvania es el contrafactual: lo que se supone que habría pasado en Nueva Jersey sin el aumento. Por eso el debate posterior fue sobre si Pensilvania se movía como Nueva Jersey. La receta que sigue también vale aquí: ¿hubo derrames entre estados vecinos?, ¿anticipación entre el anuncio y la subida?
+
+## Una receta para revisar un DiD {-}
+
+Goodman-Bacon y Marcus (2020) evalúan con DiD el confinamiento de Madrid frente a Liverpool en marzo de 2020 y repasan, una por una, las razones por las que la cuenta puede fallar. Sirven para cualquier DiD. Aplicadas a Ruta Empleo:
+
+| Amenaza | La pregunta | En Ruta Empleo | Sesgo del DiD |
+|---|---|---|---|
+| Políticas en paquete | ¿Llegó algo más, al mismo tiempo, solo a los tratados? | En 2018 la gobernación también abre oficinas de empleo en esos municipios | Hacia arriba: suma el efecto de las oficinas |
+| Causalidad inversa | ¿Se eligió a los tratados por cómo iba el resultado? | Se eligió a los que cayeron en 2017 (escenario B) | Hacia arriba: suma la recuperación |
+| Precauciones voluntarias | ¿La gente reaccionó por su cuenta a lo mismo que motivó el programa? | Alarmados por la crisis local, los jóvenes de esos municipios ya buscaban empleo con más empeño | Hacia arriba, si ese esfuerzo empieza después del año base |
+| Anticipación | ¿Se cambió el comportamiento al anunciarse el programa? | Anunciada en 2017, algunos jóvenes dejan pasar empleos para esperar la ruta | Hacia arriba: el año base queda más bajo |
+| Derrames | ¿El programa afecta a los municipios de comparación? | Las empresas de municipios vecinos pierden vacantes frente a los tratados; o los vecinos aprenden de la ruta | Hacia arriba en el primer caso; hacia cero en el segundo |
+| Momentos distintos | ¿Los tratados entran en años distintos? | Unos municipios en 2018, otros en 2020 | Sesión 16: la regresión con efectos fijos puede equivocarse |
+| Medición y escala | ¿Se mide igual en los dos grupos? ¿En niveles o en logaritmos? (paralelas en una escala no lo son en la otra) | La ruta ayuda a registrar empleos que ya existían | Hacia arriba |
+
+Tres recomendaciones del artículo, para esta clase:
+
+1. **Mirar la dinámica.** Graficar el resultado año por año antes y después; la causalidad inversa y la anticipación suelen dejar huella antes del programa. La sesión 16 lo hace con un estudio de eventos.
+2. **Elegir bien el grupo de comparación.** Que se distinga de los tratados, idealmente, solo por el programa: mismas otras políticas, misma forma de medir, lejos para no recibir derrames.
+3. **Firmar el sesgo.** Si una amenaza no se puede eliminar, decir hacia dónde empuja y cuánto. Un efecto positivo que sobrevive a sesgos que empujan hacia cero es más creíble; uno que podría venir entero de un sesgo hacia arriba, no.
+
+Una advertencia del artículo: un efecto nulo en el corto plazo no prueba que el programa no funcione, si el resultado tarda en responder.
 
 ## En el salón {-}
 
@@ -124,13 +147,14 @@ La profesora corre `F13_did.do` bloque por bloque; antes de cada uno, ustedes pr
 ## Ejercicios en clase {-}
 
 ::: {.boxejercicio}
-**En parejas, 20 minutos, en papel.**
+**En parejas, 20 minutos, en papel.** Seis preguntas.
 
 1. Empleo (%) antes y después de un programa: sin programa, 30 → 33; con programa, 36 → 42. Calcule la comparación con-sin después, la antes-después en los tratados y el DiD.
 2. Escriba \(\alpha\), \(\beta\), \(\gamma\) y \(\delta\) de la regresión con esos cuatro números.
 3. Suponga que, sin el programa, los municipios con programa habrían subido 4 puntos. ¿Cuál es el efecto verdadero? ¿Cuánto se equivoca el DiD y qué supuesto falla?
 4. Con la tabla de Card y Krueger, recalcule el DiD con los números redondeados. ¿Qué supone sobre Pensilvania?
 5. Antes de un programa, la brecha entre tratados y no tratados fue 6, 6 y 4 en los tres últimos años; después, 9. Calcule el DiD con el último año antes y con el anterior. ¿Cuál le cree más y por qué?
+6. Al ver la ruta en el municipio vecino, la alcaldía de un municipio sin programa crea su propio plan de aprendices para sus jóvenes. ¿Qué amenaza es y hacia dónde empuja el DiD?
 :::
 
 ## Lo esencial {-}
@@ -141,6 +165,7 @@ La profesora corre `F13_did.do` bloque por bloque; antes de cada uno, ustedes pr
 - No necesita grupos parecidos en nivel. Si las tendencias difieren, se equivoca justo en esa diferencia.
 - La regresión con la interacción da el mismo número; los errores se agrupan por unidad.
 - Mire los años previos: una caída justo antes del programa (Ashenfelter) infla el DiD. Que las líneas vayan paralelas antes no prueba que lo habrían hecho después.
+- Antes de creerle a un DiD, pase la receta: paquete de políticas, causalidad inversa, precauciones, anticipación, derrames, momentos distintos y medición. Lo que no se pueda descartar, fírmelo: diga hacia dónde empuja.
 :::
 
 ::: {.boxnote}

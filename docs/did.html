@@ -312,6 +312,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="" data-path=""><a href="#la-misma-cuenta-en-una-regresi%C3%B3n"><i class="fa fa-check"></i>La misma cuenta en una regresión</a></li>
 <li class="chapter" data-level="" data-path=""><a href="#antes-de-creerle-mirar-los-a%C3%B1os-previos"><i class="fa fa-check"></i>Antes de creerle: mirar los años previos</a></li>
 <li class="chapter" data-level="" data-path=""><a href="#un-caso-salario-m%C3%ADnimo-en-nueva-jersey"><i class="fa fa-check"></i>Un caso: salario mínimo en Nueva Jersey</a></li>
+<li class="chapter" data-level="" data-path="did.html"><a href="did.html#una-receta-para-revisar-un-did"><i class="fa fa-check"></i>Una receta para revisar un DiD</a></li>
 <li class="chapter" data-level="" data-path=""><a href="#en-el-sal%C3%B3n"><i class="fa fa-check"></i>En el salón</a></li>
 <li class="chapter" data-level="" data-path="did.html"><a href="did.html#ejercicios-en-clase-10"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
 <li class="chapter" data-level="" data-path="did.html"><a href="did.html#lo-esencial-11"><i class="fa fa-check"></i>Lo esencial</a></li>
@@ -346,11 +347,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h1><span class="header-section-number">Sesión 13</span> Cuando nadie asignó aleatoriamente: diferencias en diferencias<a href="did.html#did" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <div id="objetivos-y-lecturas-11" class="section level2 unnumbered hasAnchor">
 <h2>Objetivos y lecturas<a href="did.html#objetivos-y-lecturas-11" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Al terminar esta clase usted descompone las comparaciones con-sin y antes-después en el efecto y lo que se le mezcla, calcula diferencias en diferencias (DiD) con una tabla de cuatro promedios y con una regresión, dice qué supuesto la sostiene y qué la rompe, y mira los años anteriores al programa antes de creerle.</p>
+<p>Al terminar esta clase usted descompone las comparaciones con-sin y antes-después en el efecto y lo que se le mezcla, calcula diferencias en diferencias (DiD) con una tabla de cuatro promedios y con una regresión, dice qué supuesto la sostiene y qué la rompe, mira los años anteriores al programa y revisa un DiD con la receta de Goodman-Bacon y Marcus: qué amenaza hay y hacia dónde empuja.</p>
 <div class="boxinfo">
 <p><strong>Lecturas</strong></p>
 <ul>
 <li>Angrist, J. y Pischke, J.-S. (2009). <em>Mostly Harmless Econometrics</em>. Princeton University Press, sección 5.2 (diferencias en diferencias).</li>
+<li>Goodman-Bacon, A. y Marcus, J. (2020). «Using Difference-in-Differences to Identify Causal Effects of COVID-19 Policies». <em>Survey Research Methods</em> 14(2), 153–158. La receta de esta clase.</li>
 <li>Card, D. y Krueger, A. (1994). «Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania». <em>American Economic Review</em> 84(4), 772–793. Secciones I–III.</li>
 <li>Para más detalle (resultados potenciales, Snow, Mariel, pruebas de tendencias en Stata): la <a href="https://www.adiazescobar.com/libro_cortes/did-teoria.html">clase teórica</a> y la <a href="https://www.adiazescobar.com/libro_cortes/did-stata.html">clase en Stata</a> del libro anterior.</li>
 </ul>
@@ -484,7 +486,78 @@ Y_{it}=\alpha+\beta D_i+\gamma\,\text{después}_t+\delta\,(D_i\times\text{despu�
 </tr>
 </tbody>
 </table>
-<p>El empleo no cayó en Nueva Jersey frente a Pensilvania; el DiD es positivo (EE 1,36). Pensilvania es el contrafactual: lo que se supone que habría pasado en Nueva Jersey sin el aumento. Por eso el debate posterior fue sobre si Pensilvania se movía como Nueva Jersey.</p>
+<p>El empleo no cayó en Nueva Jersey frente a Pensilvania; el DiD es positivo (EE 1,36). Pensilvania es el contrafactual: lo que se supone que habría pasado en Nueva Jersey sin el aumento. Por eso el debate posterior fue sobre si Pensilvania se movía como Nueva Jersey. La receta que sigue también vale aquí: ¿hubo derrames entre estados vecinos?, ¿anticipación entre el anuncio y la subida?</p>
+</div>
+<div id="una-receta-para-revisar-un-did" class="section level2 unnumbered hasAnchor">
+<h2>Una receta para revisar un DiD<a href="did.html#una-receta-para-revisar-un-did" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Goodman-Bacon y Marcus (2020) evalúan con DiD el confinamiento de Madrid frente a Liverpool en marzo de 2020 y repasan, una por una, las razones por las que la cuenta puede fallar. Sirven para cualquier DiD. Aplicadas a Ruta Empleo:</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Amenaza</th>
+<th>La pregunta</th>
+<th>En Ruta Empleo</th>
+<th>Sesgo del DiD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Políticas en paquete</td>
+<td>¿Llegó algo más, al mismo tiempo, solo a los tratados?</td>
+<td>En 2018 la gobernación también abre oficinas de empleo en esos municipios</td>
+<td>Hacia arriba: suma el efecto de las oficinas</td>
+</tr>
+<tr class="even">
+<td>Causalidad inversa</td>
+<td>¿Se eligió a los tratados por cómo iba el resultado?</td>
+<td>Se eligió a los que cayeron en 2017 (escenario B)</td>
+<td>Hacia arriba: suma la recuperación</td>
+</tr>
+<tr class="odd">
+<td>Precauciones voluntarias</td>
+<td>¿La gente reaccionó por su cuenta a lo mismo que motivó el programa?</td>
+<td>Alarmados por la crisis local, los jóvenes de esos municipios ya buscaban empleo con más empeño</td>
+<td>Hacia arriba, si ese esfuerzo empieza después del año base</td>
+</tr>
+<tr class="even">
+<td>Anticipación</td>
+<td>¿Se cambió el comportamiento al anunciarse el programa?</td>
+<td>Anunciada en 2017, algunos jóvenes dejan pasar empleos para esperar la ruta</td>
+<td>Hacia arriba: el año base queda más bajo</td>
+</tr>
+<tr class="odd">
+<td>Derrames</td>
+<td>¿El programa afecta a los municipios de comparación?</td>
+<td>Las empresas de municipios vecinos pierden vacantes frente a los tratados; o los vecinos aprenden de la ruta</td>
+<td>Hacia arriba en el primer caso; hacia cero en el segundo</td>
+</tr>
+<tr class="even">
+<td>Momentos distintos</td>
+<td>¿Los tratados entran en años distintos?</td>
+<td>Unos municipios en 2018, otros en 2020</td>
+<td>Sesión 16: la regresión con efectos fijos puede equivocarse</td>
+</tr>
+<tr class="odd">
+<td>Medición y escala</td>
+<td>¿Se mide igual en los dos grupos? ¿En niveles o en logaritmos? (paralelas en una escala no lo son en la otra)</td>
+<td>La ruta ayuda a registrar empleos que ya existían</td>
+<td>Hacia arriba</td>
+</tr>
+</tbody>
+</table>
+<p>Tres recomendaciones del artículo, para esta clase:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Mirar la dinámica.</strong> Graficar el resultado año por año antes y después; la causalidad inversa y la anticipación suelen dejar huella antes del programa. La sesión 16 lo hace con un estudio de eventos.</li>
+<li><strong>Elegir bien el grupo de comparación.</strong> Que se distinga de los tratados, idealmente, solo por el programa: mismas otras políticas, misma forma de medir, lejos para no recibir derrames.</li>
+<li><strong>Firmar el sesgo.</strong> Si una amenaza no se puede eliminar, decir hacia dónde empuja y cuánto. Un efecto positivo que sobrevive a sesgos que empujan hacia cero es más creíble; uno que podría venir entero de un sesgo hacia arriba, no.</li>
+</ol>
+<p>Una advertencia del artículo: un efecto nulo en el corto plazo no prueba que el programa no funcione, si el resultado tarda en responder.</p>
 </div>
 <div id="en-el-salón" class="section level2 unnumbered hasAnchor">
 <h2>En el salón<a href="#en-el-sal%C3%B3n" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -534,13 +607,14 @@ Y_{it}=\alpha+\beta D_i+\gamma\,\text{después}_t+\delta\,(D_i\times\text{despu�
 <div id="ejercicios-en-clase-10" class="section level2 unnumbered hasAnchor">
 <h2>Ejercicios en clase<a href="did.html#ejercicios-en-clase-10" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div class="boxejercicio">
-<p><strong>En parejas, 20 minutos, en papel.</strong></p>
+<p><strong>En parejas, 20 minutos, en papel.</strong> Seis preguntas.</p>
 <ol style="list-style-type: decimal">
 <li>Empleo (%) antes y después de un programa: sin programa, 30 → 33; con programa, 36 → 42. Calcule la comparación con-sin después, la antes-después en los tratados y el DiD.</li>
 <li>Escriba <span class="math inline">\(\alpha\)</span>, <span class="math inline">\(\beta\)</span>, <span class="math inline">\(\gamma\)</span> y <span class="math inline">\(\delta\)</span> de la regresión con esos cuatro números.</li>
 <li>Suponga que, sin el programa, los municipios con programa habrían subido 4 puntos. ¿Cuál es el efecto verdadero? ¿Cuánto se equivoca el DiD y qué supuesto falla?</li>
 <li>Con la tabla de Card y Krueger, recalcule el DiD con los números redondeados. ¿Qué supone sobre Pensilvania?</li>
 <li>Antes de un programa, la brecha entre tratados y no tratados fue 6, 6 y 4 en los tres últimos años; después, 9. Calcule el DiD con el último año antes y con el anterior. ¿Cuál le cree más y por qué?</li>
+<li>Al ver la ruta en el municipio vecino, la alcaldía de un municipio sin programa crea su propio plan de aprendices para sus jóvenes. ¿Qué amenaza es y hacia dónde empuja el DiD?</li>
 </ol>
 </div>
 </div>
@@ -553,6 +627,7 @@ Y_{it}=\alpha+\beta D_i+\gamma\,\text{después}_t+\delta\,(D_i\times\text{despu�
 <li>No necesita grupos parecidos en nivel. Si las tendencias difieren, se equivoca justo en esa diferencia.</li>
 <li>La regresión con la interacción da el mismo número; los errores se agrupan por unidad.</li>
 <li>Mire los años previos: una caída justo antes del programa (Ashenfelter) infla el DiD. Que las líneas vayan paralelas antes no prueba que lo habrían hecho después.</li>
+<li>Antes de creerle a un DiD, pase la receta: paquete de políticas, causalidad inversa, precauciones, anticipación, derrames, momentos distintos y medición. Lo que no se pueda descartar, fírmelo: diga hacia dónde empuja.</li>
 </ul>
 </div>
 <div class="boxnote">
