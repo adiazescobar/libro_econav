@@ -9,7 +9,8 @@ z = norm.ppf(.975)
 
 def poder(p0, p1, n):  # n por grupo; formula de Stata (Pearson, dos colas)
     pb, d = (p0 + p1) / 2, abs(p1 - p0)
-    return norm.cdf((d * np.sqrt(n) - z * np.sqrt(2 * pb * (1 - pb))) / np.sqrt(p0 * (1 - p0) + p1 * (1 - p1)))
+    s1, s0 = np.sqrt(p0 * (1 - p0) + p1 * (1 - p1)), z * np.sqrt(2 * pb * (1 - pb))
+    return norm.cdf((d * np.sqrt(n) - s0) / s1) + norm.cdf((-d * np.sqrt(n) - s0) / s1)  # las dos colas
 
 def n_grupo(p0, p1, pw=.8):
     pb, d = (p0 + p1) / 2, abs(p1 - p0)

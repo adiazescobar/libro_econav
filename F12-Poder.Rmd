@@ -62,7 +62,7 @@ addEventListener("message", e => {
 
 | Problema | Qué le hace a la muestra | En el ejemplo |
 |---|---|---|
-| Incumplimiento (sesión 10): solo una fracción \(\pi_c\) usa la oferta | El efecto de la oferta es \(\pi_c\) veces el efecto del programa: \(N\) se multiplica por \(1/\pi_c^2\) | Con \(\pi_c=0{,}5\), 12.360 personas en vez de 3.068 |
+| Incumplimiento (sesión 10): \(\pi_c\) es la participación con oferta menos la participación sin oferta | El efecto de la oferta es \(\pi_c\) veces el efecto en los cumplidores: \(N\) se multiplica aproximadamente por \(1/\pi_c^2\) | Con \(\pi_c=0{,}5\), 12.360 personas en vez de 3.068 (\(4\times3.068=12.272\); con un resultado binario la varianza también cambia un poco) |
 | Atrición (sesión 11): se pierde una fracción \(a\) | Reclutar \(N/(1-a)\). No corrige el sesgo si la atrición cambia quién queda | Con 20%, reclutar 3.835 |
 | Controles de línea de base con \(R^2\) | \(N\) se multiplica por \(1-R^2\) | Con \(R^2=0{,}3\), 30% menos |
 | Asignar grupos de \(m\) personas con correlación \(\rho\) | \(N\) se multiplica por \(1+(m-1)\rho\) | Barrios de 20 con \(\rho=0{,}05\): ×1,95; 150 barrios por grupo |
@@ -70,7 +70,7 @@ addEventListener("message", e => {
 ## Poco poder: dos lecturas equivocadas {-}
 
 - **«No fue significativo, entonces no hay efecto.»** Con poder de 62%, casi 4 de cada 10 experimentos no rechazan aunque el efecto exista.
-- **«Fue significativo, entonces el efecto es ese.»** En la simulación, entre las repeticiones que rechazan, la diferencia estimada promedia 0,063, no 0,050: 27% más. Con poco poder, solo salen significativas las estimaciones que el azar empujó hacia arriba.
+- **«Fue significativo, entonces el efecto es ese.»** En la simulación, entre las repeticiones que rechazan, la diferencia estimada promedia 0,063, no 0,050: 27% más. Con poco poder, para salir significativa una estimación tiene que caer lejos de cero; en promedio eso la deja por encima del efecto verdadero, aunque no en cada caso (hay repeticiones significativas de 0,043).
 
 ## En la sala {-}
 
@@ -100,8 +100,8 @@ La regla de `power`: lo que se omite es lo que Stata calcula. Sin `n()`, calcula
 ::: {.boxsuccess}
 - El poder es la probabilidad de rechazar «no hay efecto» cuando el efecto existe; se ve repitiendo el experimento.
 - MDE \(\approx 2{,}8\,\sigma/\sqrt{P(1-P)N}\) con \(\alpha=5\%\) y poder de 80%. La muestra crece con el cuadrado de la precisión que se pide.
-- El incumplimiento multiplica la muestra por \(1/\pi_c^2\); la atrición, por \(1/(1-a)\); los grupos, por \(1+(m-1)\rho\); los controles la reducen por \(1-R^2\).
-- Con poco poder, «no significativo» no es «sin efecto», y lo significativo exagera.
+- El incumplimiento multiplica la muestra por cerca de \(1/\pi_c^2\); la atrición, por \(1/(1-a)\); los grupos, por \(1+(m-1)\rho\); los controles la reducen por \(1-R^2\).
+- Con poco poder, «no significativo» no es «sin efecto», y lo significativo exagera en promedio.
 :::
 
 ::: {.boxnote}

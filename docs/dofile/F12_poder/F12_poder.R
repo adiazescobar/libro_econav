@@ -6,7 +6,8 @@ z <- qnorm(.975)
 # Formula de Stata (prueba de proporciones de Pearson, dos colas)
 poder <- function(p0, p1, n) {        # n por grupo
   pb <- (p0 + p1) / 2; d <- abs(p1 - p0)
-  pnorm((d * sqrt(n) - z * sqrt(2 * pb * (1 - pb))) / sqrt(p0 * (1 - p0) + p1 * (1 - p1)))
+  s1 <- sqrt(p0 * (1 - p0) + p1 * (1 - p1)); s0 <- z * sqrt(2 * pb * (1 - pb))
+  pnorm((d * sqrt(n) - s0) / s1) + pnorm((-d * sqrt(n) - s0) / s1)   # las dos colas
 }
 n_grupo <- function(p0, p1, pw = .8) {
   pb <- (p0 + p1) / 2; d <- abs(p1 - p0)
