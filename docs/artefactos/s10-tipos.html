@@ -164,7 +164,7 @@ function calcula() {
   const m1 = cel["01"].m + cel["11"].m, m0 = cel["00"].m + cel["10"].m;
   const asT = m1 > 0 && m0 > 0 ? (cel["01"].sy + cel["11"].sy) / m1 - (cel["00"].sy + cel["10"].sy) / m0 : NaN;
   const pp = cel["11"].m > 0 && cel["00"].m > 0 ? cel["11"].y - cel["00"].y : NaN;
-  const wald = Math.abs(fe) > .02 ? itt / fe : NaN;
+  const wald = Math.abs(fe) > 1e-9 ? itt / fe : NaN;
   const late = E.c.pi > 0 ? E.c.tau : NaN, ate = T.reduce((a, t) => a + E[t.k].pi * E[t.k].tau, 0);
   return { cel, itt, fe, asT, pp, wald, late, ate };
 }
@@ -216,18 +216,24 @@ function dibujar() {
     `. Cociente de Wald = ${isFinite(R.wald) ? fmt(R.itt) + " / " + fmt(R.fe) + " = " + fmt(R.wald) : "no definido"}.`;
 
   // Frase
-  const cerca = (x, y) => Math.abs(x - y) < .0005, partes = [];
+  const cerca = (x, y) => Math.abs(x - y) < .0005, partes = [], total = cerca(E.c.pi, 1);
   if (E.c.pi <= 0) partes.push("No hay cumplidores: la asignación no mueve a nadie hacia el programa, y no hay efecto en cumplidores que recuperar.");
-  else if (!isFinite(R.wald)) partes.push("La primera etapa es casi cero: se dividiría por casi nada, y el cociente no informa.");
-  else {
-    if (isFinite(R.asT)) partes.push(cerca(R.asT, R.late) ? "Con estos valores, la comparación por uso coincide con el LATE por casualidad: los grupos siguen mezclando tipos distintos."
-      : `La comparación por uso, ${fmt(R.asT)}, se aleja del LATE en ${fmt(R.asT - R.late)}: compara grupos con tipos distintos (mire las celdas).`);
-    if (E.dl === 0 && E.d.pi === 0) partes.push(cerca(E.c.pi, 1) ? "Todos son cumplidores: el ITT no está diluido." : `El ITT, ${fmt(R.itt)}, es el efecto en los cumplidores diluido: responde a la oferta el ${pct(E.c.pi)}, y los demás aportan cero.`);
-    if (E.dl !== 0) partes.push(`Falla la exclusión: la asignación mueve el empleo ${fmt(E.dl, 2)} por sí sola, el ITT lo incluye y el cociente se desvía en ${fmt(E.dl, 2)} / ${fmt(R.fe)} = ${fmt(E.dl / R.fe)}.`);
-    if (E.d.pi > 0) partes.push(`Hay desafiantes: falla la monotonía. El cociente es (${fmt(E.c.pi, 2)}·${fmt(E.c.tau, 2)} − ${fmt(E.d.pi, 2)}·${fmt(E.d.tau, 2)}) / ${fmt(R.fe)} = ${fmt(R.wald)}, no el efecto en los cumplidores.`);
+  if (!isFinite(R.wald)) partes.push("La primera etapa es cero: el cociente no está definido.");
+  else if (E.c.pi > 0) {
+    if (total) partes.push("Todos son cumplidores: usar y estar asignado coinciden, y las comparaciones por uso, por cumplimiento y por asignación son la misma." +
+      (E.dl !== 0 ? " Solo se separan del LATE por el efecto directo de la asignación." : " El ITT no está diluido."));
+    else if (isFinite(R.asT)) partes.push(cerca(R.asT, R.late) ? "Con estos valores, la comparación por uso coincide con el LATE, pero por casualidad: sus grupos tienen composiciones distintas."
+      : `La comparación por uso, ${fmt(R.asT)}, se aleja del LATE en ${fmt(R.asT - R.late)}: sus grupos tienen composiciones distintas (mire las celdas), con distinto empleo sin programa o distintos efectos.`);
+    if (!total && E.dl === 0 && E.d.pi === 0) partes.push(`El ITT, ${fmt(R.itt)}, es el efecto en los cumplidores diluido: responde a la oferta el ${pct(E.c.pi)}, y los demás aportan cero.`);
+    if (E.d.pi > 0) partes.push(`Hay desafiantes: falla la monotonía. El cociente es (${fmt(E.c.pi, 2)}·${fmt(E.c.tau, 2)} − ${fmt(E.d.pi, 2)}·${fmt(E.d.tau, 2)}` +
+      (E.dl !== 0 ? ` + ${fmt(E.dl, 2)}` : "") + `) / ${fmt(R.fe)} = ${fmt(R.wald)}: ya no garantiza identificar el efecto en los cumplidores` +
+      (cerca(R.wald, R.late) ? " (aquí coincide por casualidad)." : "."));
+    if (E.dl !== 0 && E.d.pi === 0) partes.push(`Falla la exclusión: la asignación mueve el empleo ${fmt(E.dl, 2)} por sí sola, el ITT lo incluye y el cociente se desvía en ${fmt(E.dl, 2)} / ${fmt(R.fe)} = ${fmt(E.dl / R.fe)}.`);
+    if (E.dl !== 0 && E.d.pi > 0) partes.push(`Además falla la exclusión: el efecto directo, ${fmt(E.dl, 2)}, entra al numerador.`);
     if (E.dl === 0 && E.d.pi === 0) partes.push(`Sin desafiantes y con exclusión, el cociente es exactamente el efecto en los cumplidores, ${fmt(R.late)}.` +
       (cerca(R.ate, R.late) ? "" : ` El ATE, ${fmt(R.ate)}, también usa los efectos de quienes siempre y nunca participan, que los datos no identifican.`));
-    if (E.s.pi === 0 && E.d.pi === 0) partes.push("Sin oferta nadie participa: quienes usan son todos cumplidores, y el LATE es también el ATT.");
+    if (!total && E.s.pi === 0 && E.d.pi === 0) partes.push("Sin oferta nadie participa: quienes usan son todos cumplidores, y el LATE es también el ATT.");
+    if (Math.abs(R.fe) < .05) partes.push("La primera etapa es muy pequeña: aquí, en la población, el cociente es exacto, pero en una muestra sería muy impreciso.");
   }
   $("frase").textContent = partes.join(" ");
 }

@@ -43,32 +43,32 @@ Con dos valores potenciales de \(D\), cada persona es de uno de cuatro tipos:
 | **Cumplidora** | 0 | 1 | Lo usa si y solo si le asignan cupo |
 | **Desafiante** | 1 | 0 | Hace lo contrario de lo que le toca |
 
-El tipo es una característica de la persona, como \(Y_i(D=1)\): está definido por lo que haría en las dos situaciones, y solo se observa una. Por eso **nadie sabe quién es cumplidora**. Mire qué tipos caben en cada celda de lo observado:
+El tipo es una característica de la persona, como \(Y_i(D=1)\): está definido por lo que haría en las dos situaciones, y solo se observa una. Por eso, en general, **no se sabe quién es cumplidora**. Mire qué tipos caben en cada celda de lo observado:
 
 | | No usa (\(D=0\)) | Usa (\(D=1\)) |
 |---|---|---|
 | **Sin cupo (\(Z=0\))** | nunca + cumplidoras | siempre (+ desafiantes) |
 | **Con cupo (\(Z=1\))** | nunca (+ desafiantes) | siempre + cumplidoras |
 
-Una madre con cupo que usa el jardín puede ser cumplidora o de las que siempre participan. Una sin cupo que no lo usa puede ser cumplidora o de las que nunca participan. Ninguna celda tiene un solo tipo, salvo que se descarten los desafiantes.
+Una madre con cupo que usa el jardín puede ser cumplidora o de las que siempre participan. Una sin cupo que no lo usa puede ser cumplidora o de las que nunca participan. Si hay desafiantes, todas las celdas mezclan tipos. Si no los hay, dos celdas quedan con un solo tipo (las que usan sin cupo son todas de las que siempre participan; las que no usan con cupo, todas de las que nunca participan), pero las cumplidoras siguen mezcladas en las otras dos.
 
 ### Cuántas hay de cada tipo {-}
 
-Supongamos que no hay desafiantes (es el supuesto de **monotonía**, abajo). Como la asignación es aleatoria, cada tipo está en la misma proporción con cupo y sin cupo. Entonces:
+Supongamos que no hay desafiantes (es el supuesto de **monotonía**, abajo). Como la asignación es aleatoria, cada tipo está en la misma proporción con cupo y sin cupo en la población, o en promedio sobre asignaciones aleatorias (sesión 7); en una muestra, solo aproximadamente. Entonces, en la población:
 
 - Las que usan sin cupo son todas de las que siempre participan: \(\pi_s=P(D=1\mid Z=0)\).
 - Las que no usan con cupo son todas de las que nunca participan: \(\pi_n=P(D=0\mid Z=1)\).
 - Las cumplidoras son el resto: \(\pi_c=1-\pi_s-\pi_n=P(D=1\mid Z=1)-P(D=1\mid Z=0)\).
 
-La última es la **primera etapa**: cuánto aumenta el uso al asignar el cupo. En el jardín, \(\pi_s=0{,}10\), \(\pi_n=1-0{,}60=0{,}40\) y \(\pi_c=0{,}60-0{,}10=0{,}50\). La mitad de las madres son cumplidoras, aunque no se pueda señalar a ninguna.
+La última es la **primera etapa**: cuánto aumenta el uso al asignar el cupo. En una muestra, las mismas fórmulas con promedios muestrales dan estimaciones. En el jardín, donde la base se construyó con los tipos en igual número en los dos grupos, \(\pi_s=0{,}10\), \(\pi_n=1-0{,}60=0{,}40\) y \(\pi_c=0{,}60-0{,}10=0{,}50\). La mitad de las madres son cumplidoras, aunque no se pueda señalar a ninguna.
 
 ## Tres comparaciones {-}
 
-**Por uso (*as-treated*).** Comparar a las que usan con las que no usan, sin mirar la asignación. Las que usan son las que siempre participan más las cumplidoras con cupo; las que no usan son las que nunca participan más las cumplidoras sin cupo. Los grupos tienen composiciones distintas, y si las que siempre participan tienen más empleo de por sí que las que nunca participan, la comparación tiene sesgo de selección, como en la sesión 6. La asignación aleatoria de \(Z\) no protege una comparación por \(D\): \(D\) depende también de decisiones de cada madre.
+**Por uso (*as-treated*).** Comparar a las que usan con las que no usan, sin mirar la asignación. Las que usan son las que siempre participan más las cumplidoras con cupo; las que no usan son las que nunca participan más las cumplidoras sin cupo. Los grupos tienen composiciones distintas, y la comparación pierde la garantía de la asignación aleatoria. Puede estar sesgada por dos razones: si los tipos difieren en su empleo sin jardín (sesgo de selección, como en la sesión 6), y porque mezcla los efectos de tipos distintos. La asignación aleatoria de \(Z\) no protege una comparación por \(D\): \(D\) depende también de decisiones de cada madre.
 
 **Solo quienes cumplieron (*per-protocol*).** Comparar a las que usan con cupo con las que no usan sin cupo. Es la comparación de las celdas de la diagonal: siempre + cumplidoras contra nunca + cumplidoras. Otra vez, grupos con composiciones distintas.
 
-**Por asignación: el ITT.** Comparar a todas las madres con cupo con todas las madres sin cupo, usen o no el jardín. Es la única de las tres que conserva lo que garantiza la asignación aleatoria: los dos grupos tienen la misma composición de tipos. Su problema es otro: responde la pregunta de **ofrecer** el cupo, no la de usarlo.
+**Por asignación: el ITT.** Comparar a todas las madres con cupo con todas las madres sin cupo, usen o no el jardín. Es la única de las tres que conserva lo que garantiza la asignación aleatoria: los dos grupos tienen, en promedio, la misma composición de tipos. Su problema es otro: responde la pregunta de **ofrecer** el cupo, no la de usarlo.
 
 ## Del ITT al efecto en las cumplidoras {-}
 
@@ -85,7 +85,10 @@ Sumando con las proporciones de cada tipo:
 \]
 Del mismo modo, la primera etapa es \(E[D\mid Z=1]-E[D\mid Z=0]=\pi_c-\pi_d\). Sin desafiantes, \(\pi_d=0\), y el cociente de las dos es
 \[
-\frac{\text{ITT}}{\text{primera etapa}}=\frac{\pi_c\,E[Y(D=1)-Y(D=0)\mid c]}{\pi_c}=E[Y(D=1)-Y(D=0)\mid c]\equiv\text{LATE}.
+\begin{aligned}
+\frac{\text{ITT}}{\text{primera etapa}}&=\frac{\pi_c\,E[Y(D=1)-Y(D=0)\mid c]}{\pi_c}\\
+&=E[Y(D=1)-Y(D=0)\mid c]\equiv\text{LATE}.
+\end{aligned}
 \]
 Es el **cociente de Wald**, y estima el efecto promedio **en las cumplidoras** (*local average treatment effect*). La intuición: el ITT es el efecto de las cumplidoras diluido entre todas, porque las demás aportan cero; dividir por \(\pi_c\) deshace la dilución.
 
@@ -128,11 +131,13 @@ La diferencia de los dos es otra vez el LATE.
 | Nunca participa | 0,40 | 0,35 sin jardín | 0,70 |
 | Cumplidoras | 0,50 | 0,56 usando, 0,44 sin usar | 0,28 |
 
-Las que nunca participan viven casi todas con una abuela: tienen quién cuide al niño. Las cumplidoras, mucho menos: para ellas el cupo es la diferencia. El 0,12 es el efecto para madres como estas, y no dice cuánto ganarían en empleo las madres con abuela si se las obligara a usar el jardín. Si la alcaldía pregunta por ampliar cupos para el mismo tipo de inscritas, el LATE es el parámetro pertinente; si pregunta por hacer obligatorio el jardín para todas, no.
+Las que nunca participan viven casi todas con una abuela (0,70); las cumplidoras, mucho menos (0,28). Es un perfil promedio, no una regla: hay cumplidoras con abuela, y no vivir con abuela no significa no tener quién cuide al niño. El 0,12 es el efecto en las madres que cambian su uso por el cupo, y no dice cuánto ganarían en empleo las que nunca participan si usaran el jardín.
+
+**Qué parámetro pide la decisión** (sesión 6). Si la alcaldía decide ofrecer más cupos a inscritas como estas, sabiendo que no todas los usarán, la pregunta es la del ITT: 0,06 de empleo por cupo ofrecido. El LATE, 0,12, es el efecto en cada madre que usa el jardín porque le ofrecieron el cupo: sirve para entender el mecanismo o para calcular el costo por usuaria, y para extrapolarlo hay que suponer que la población, el programa y la respuesta al cupo son los mismos. Ninguno de los dos dice qué pasaría si se obligara a todas a usar el jardín.
 
 **Un caso especial: cuando el control no puede acceder.** Si sin cupo nadie puede usar un jardín (\(\pi_s=0\)), las que usan son todas cumplidoras con cupo. Entonces el LATE es también el efecto en quienes usan, el ATT. El cociente queda \(\text{ITT}/P(D=1\mid Z=1)\): el ITT dividido por la tasa de uso entre los asignados.
 
-**Otro instrumento, otras cumplidoras.** Si en lugar de un cupo se ofreciera transporte gratis al jardín, las cumplidoras serían otras madres, y el LATE otro número. El LATE es una propiedad de la pareja programa–asignación, no solo del programa.
+**Otro instrumento, quizá otras cumplidoras.** Si en lugar de un cupo se ofreciera transporte gratis al jardín, podrían responder otras madres, y el LATE podría ser otro número: que coincidan no está garantizado. El LATE es una propiedad de la pareja programa–asignación, no solo del programa.
 
 ## La simulación de la clase {-}
 
@@ -148,7 +153,7 @@ El do-file simula 10.000 personas de tres tipos que nadie observa: 8% siempre pa
 | 6 | Lo que solo la simulación deja ver | efectos 12, 0 y 9; ATE 6,0 |
 | 7 | Lo que los datos sí dicen de cada tipo | 0,073 / 0,366 / 0,561; cumplidores 45,8 con programa y 36,4 sin él |
 
-Las dos primeras comparaciones mezclan tipos y se pasan del 9 porque las personas que siempre participan tienen más empleo de por sí. El ITT es el 9 diluido: solo el 56% responde a la oferta. (El 0 de quienes nunca participan es un supuesto de la simulación: en datos reales su efecto no se puede conocer, porque nunca usan el programa.) El cociente recupera el 9 de los cumplidores, no el 6 de toda la población ni el 12 de quienes siempre participan. El bloque 5 da el mismo número con variables instrumentales: \(Z\) es un instrumento de \(D\), y la unidad de variables instrumentales parte de aquí. El bloque 7 hace con los datos lo de la sección anterior: las proporciones de tipos salen cerca de las verdaderas (8%, 36%, 56%) y el empleo de los cumplidores, cerca de su verdadero 35 sin programa y 44 con él.
+Las dos primeras comparaciones mezclan tipos y se pasan del 9 por dos razones: sin programa, quienes siempre participan tienen más empleo (45%) y quienes nunca participan menos (20%) que los cumplidores (35%), y entre quienes participan están los que siempre participan, con un efecto de 12. El ITT es el 9 diluido: solo el 56% responde a la oferta. (El 0 de quienes nunca participan es un supuesto de la simulación: en datos reales su efecto no se puede conocer, porque nunca usan el programa.) El cociente recupera el 9 de los cumplidores, no el 6 de toda la población ni el 12 de quienes siempre participan. El bloque 5 da el mismo número con variables instrumentales: \(Z\) es un instrumento de \(D\), y la unidad de variables instrumentales parte de aquí. El bloque 7 hace con los datos lo de la sección anterior: las proporciones de tipos salen cerca de las verdaderas (8%, 36%, 56%) y el empleo de los cumplidores, cerca de su verdadero 35 sin programa y 44 con él.
 
 ::: {.boxnote}
 **Pruébelo usted.** Mueva cuántas personas hay de cada tipo, su empleo y su efecto, y mire quién queda en cada celda y qué estima cada comparación. Agregue desafiantes o un efecto directo de la asignación y vea qué se rompe.
@@ -166,7 +171,7 @@ window.addEventListener("message", e => {
 
 ## Jóvenes en Acción, otra vez {-}
 
-En la Tabla 6, la oferta aumenta el empleo de las mujeres en 0,057; en la Tabla 5, la primera etapa es 0,961. El efecto de capacitarse en las cumplidoras es aproximadamente \(0{,}057/0{,}961\approx0{,}059\). Es aproximado porque la primera etapa del artículo incluye controles y el 0,057 no. Casi no cambia: con 96% de cumplidoras, el ITT casi no está diluido, y el LATE vale para casi todas las mujeres de la muestra. En el jardín, con 50% de cumplidoras, el ITT se duplica al pasar al LATE, y el LATE vale para la mitad.
+En la Tabla 6, la oferta aumenta el empleo de las mujeres en 0,057; en la Tabla 5, la primera etapa es 0,961. El efecto de capacitarse en las cumplidoras es aproximadamente \(0{,}057/0{,}961\approx0{,}059\). Es una aproximación ilustrativa: la primera etapa del artículo incluye controles y el 0,057 no, y los dos son coeficientes con efectos fijos de institución, no diferencias brutas de tasas (sesión 9). Por eso 0,961 no se lee literalmente como «96% de cumplidoras». Lo que sí dice es que la oferta casi determina la capacitación: el ITT casi no está diluido. En el jardín, con 50% de cumplidoras, el ITT se duplica al pasar al LATE, y el LATE vale para la mitad.
 
 ## Ejercicios en clase {-}
 
@@ -192,12 +197,12 @@ En la Tabla 6, la oferta aumenta el empleo de las mujeres en 0,057; en la Tabla 
 ## Lo esencial {-}
 
 ::: {.boxsuccess}
-- Con incumplimiento hay cuatro tipos según \(D(Z=0)\) y \(D(Z=1)\): siempre, nunca, cumplidores y desafiantes. El tipo no se observa: cada celda de asignación por uso mezcla tipos.
+- Con incumplimiento hay cuatro tipos según \(D(Z=0)\) y \(D(Z=1)\): siempre, nunca, cumplidores y desafiantes. El tipo no se identifica persona por persona: las cumplidoras están mezcladas con otros tipos en dos celdas de asignación por uso.
 - Comparar por uso o solo a quienes cumplieron reintroduce el sesgo de selección. Comparar por asignación (ITT) conserva la asignación aleatoria, pero mide el efecto de ofrecer.
 - Primera etapa = proporción de cumplidores (sin desafiantes). LATE = ITT / primera etapa = efecto promedio en los cumplidores.
 - Supuestos: independencia (la da el diseño), exclusión, primera etapa distinta de cero y monotonía (hay que argumentarlas).
 - Aunque no se sepa quién es cumplidor, se conoce cuántos son y cómo son en promedio: \(E[X\mid c]=\big(E[XD\mid Z=1]-E[XD\mid Z=0]\big)/\pi_c\).
-- Si el control no puede acceder, LATE = ATT. Otro instrumento define otros cumplidores y otro LATE.
+- Si el control no puede acceder, quienes usan son todos cumplidores y LATE = ATT. Otro instrumento puede tener otros cumplidores y otro LATE. Para ofrecer más cupos, la decisión pide el ITT.
 :::
 
 ::: {.boxnote}
