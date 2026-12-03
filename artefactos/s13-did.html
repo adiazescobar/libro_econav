@@ -104,19 +104,20 @@ const PRESETS = {
   A: { nivel: 8, g: 0.8, dt: 0, dip: 0, ef: 3 },
   B: { nivel: -3.5, g: 0.8, dt: 0, dip: -3, ef: 3 },
   T: { nivel: 8, g: 0.8, dt: 0.5, dip: 0, ef: 3 },
-  hoja: { nivel: 6, g: 1.5, dt: 0, dip: 0, ef: 3 }
+  hoja: { nivel: 6, g: 1.5, dt: 0, dip: 0, ef: 3, b0: 25.5 }
 };
-let E = { ...PRESETS.A }, base = 2017;
-// Sin programa: 32 + g(t-2014). Con programa, si no lo hubieran recibido: + nivel + dt(t-2014) + caída en 2017
-const c = t => 32 + E.g * (t - 2014);
+let E = { ...PRESETS.A }, base = 2017, b0 = 32;
+// Sin programa: b0 + g(t-2014) (b0 = 32, salvo el ejercicio de la hoja). Con programa, si no lo hubieran recibido: + nivel + dt(t-2014) + caída en 2017
+const c = t => b0 + E.g * (t - 2014);
 const y0 = t => c(t) + E.nivel + E.dt * (t - 2014) + (t === 2017 ? E.dip : 0);
 const y1 = t => y0(t) + (t >= 2018 ? E.ef : 0);
 
-function poner() { for (const k in E) { $(k).value = E[k]; } }
-function leer() { for (const k in E) E[k] = +$(k).value; }
+const SL = ["nivel", "g", "dt", "dip", "ef"];
+function poner() { for (const k of SL) $(k).value = E[k]; }
+function leer() { for (const k of SL) E[k] = +$(k).value; }
 
 function dibujar() {
-  for (const k in E) $("o-" + k).textContent = fmt(E[k], 1);
+  for (const k of SL) $("o-" + k).textContent = fmt(E[k], 1);
   document.querySelectorAll("#bases button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.b === base));
   const svg = $("graf"); svg.textContent = "";
   const W = 600, H = 330, M = { l: 44, r: 150, t: 16, b: 30 };
@@ -148,8 +149,8 @@ function dibujar() {
   // Tabla de comparaciones
   const ate = E.ef;
   const filas = [
-    ["Con − sin en 2019", y1(2019) - c(2019), "diferencia de nivel"],
-    [`Antes − después (${base}→2019)`, y1(2019) - y1(base), "lo que habría cambiado de todos modos"],
+    ["Con programa − sin programa, 2019", y1(2019) - c(2019), "diferencia de nivel"],
+    [`Con programa: 2019 − ${base}`, y1(2019) - y1(base), "lo que habría cambiado de todos modos"],
     [`Diferencias en diferencias (${base}→2019)`, (y1(2019) - y1(base)) - (c(2019) - c(base)), "diferencia de tendencias"]
   ];
   $("tabla").innerHTML = `<tr><th>Comparación</th><th>Da</th><th>ATT</th><th>Diferencia</th></tr>` +
@@ -158,14 +159,15 @@ function dibujar() {
   const sesgoDid = filas[2][1] - ate, partes = [];
   if (Math.abs(sesgoDid) < 1e-9) partes.push(`DiD da ${fmt(filas[2][1])}, igual al efecto: entre ${base} y 2019, los municipios con programa se habrían movido como los sin programa. Eso es tendencias paralelas, y aquí se cumple por construcción.`);
   else partes.push(`DiD da ${fmt(filas[2][1])} y el efecto es ${fmt(ate)}: la diferencia, ${fmt(sesgoDid)}, es cuánto más (o menos) habrían cambiado sin programa los municipios que lo recibieron. Tendencias paralelas no se cumple entre ${base} y 2019.`);
-  if (E.dip < 0 && base === 2017) partes.push("La caída de 2017 era transitoria: sin programa se habrían recuperado solos, y DiD con 2017 como año base le atribuye esa recuperación al programa. Pruebe «Antes = 2016».");
+  if (E.dip < 0 && base === 2017) partes.push("La caída de 2017 es transitoria: sin programa esa parte se habría deshecho sola, y DiD con 2017 como año base le atribuye ese rebote al programa. Pruebe «Antes = 2016».");
   if (E.dip < 0 && base === 2016 && Math.abs(E.dt) < 1e-9) partes.push("Con 2016 como año base, la caída queda por fuera. Pero elegir el año base después de mirar los datos también es una decisión que hay que defender.");
-  if (Math.abs(E.nivel) > 0 && Math.abs(sesgoDid) < 1e-9) partes.push(`Los grupos no se parecen en nivel (${fmt(E.nivel, 1)} puntos): DiD no lo necesita.`);
+  const brechaBase = y0(base) - c(base);
+  if (Math.abs(brechaBase) > 1e-9 && Math.abs(sesgoDid) < 1e-9) partes.push(`En ${base} los grupos no se parecen en nivel (${fmt(brechaBase, 1)} puntos): DiD no lo necesita.`);
   if (Math.abs(E.dt) > 0) partes.push("Con tendencias distintas, los años anteriores al programa ya lo delatan: las líneas no van paralelas antes de 2018.");
   $("frase").textContent = partes.join(" ");
 }
 document.querySelectorAll("#presets button").forEach(b => b.addEventListener("click", () => {
-  E = { ...PRESETS[b.dataset.p] }; base = 2017; poner();
+  E = { ...PRESETS[b.dataset.p] }; b0 = E.b0 ?? 32; base = 2017; poner();
   document.querySelectorAll("#presets button").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar();
 }));
 document.querySelectorAll("#bases button").forEach(b => b.addEventListener("click", () => { base = +b.dataset.b; dibujar(); }));

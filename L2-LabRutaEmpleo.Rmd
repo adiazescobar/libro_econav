@@ -20,18 +20,18 @@ La profesora corre el guion en Stata con la **base de ejemplo**. Usted lo sigue 
 | Paso | Qué hace | Sesión | En la base de ejemplo |
 |---|---|:-:|---|
 | 1 | Abrir las dos bases y pegar el acta a cada joven | — | 4.000 jóvenes, 80 barrios |
-| 2 | Comparar el acta con el registro, barrio por barrio | 7, 10 | 2 barrios asignados sin programa y 2 sin asignar con programa |
+| 2 | Comparar el acta con el registro, barrio por barrio | 7, 10 | 1 barrio asignado sin programa y 2 sin asignar con programa |
 | 3 | Balance de la línea de base, errores agrupados por barrio | 7 | ninguna diferencia significativa al 5% |
-| 4 | Efecto de la oferta (ITT) con la asignación del acta, entre quienes respondieron | 5, 7 | 5,0 puntos (EE agrupado 2,4; IC 95% \([0{,}2;\ 9{,}9]\); sin agrupar, EE 1,7); con el registro, 9,2 |
-| 5 | Primera etapa y LATE, en la misma muestra | 10 | 60,6 puntos; LATE 8,3 puntos (EE 3,8) |
-| 6 | Tasas de respuesta y cotas de Lee | 11 | 3,5 puntos más de respuesta con oferta; Lee \([3{,}0;\ 7{,}0]\) |
-| 7 | Dos trampas: tratamiento recibido y un control posterior | 3, 10 | 13,5 por participación; 2,8 al controlar por la hoja de vida |
+| 4 | Efecto de la oferta (ITT) con la asignación del acta, entre quienes respondieron | 5, 7 | 6,1 puntos (EE agrupado 2,4; IC 95% \([1{,}3;\ 10{,}9]\); sin agrupar, EE 1,7); con el registro, 8,6 |
+| 5 | Primera etapa y LATE, en la misma muestra | 10 | 65,2 puntos; LATE 9,3 puntos (EE 3,6) |
+| 6 | Tasas de respuesta y cotas de Lee | 11 | 4,2 puntos más de respuesta con oferta; Lee \([3{,}7;\ 8{,}4]\) |
+| 7 | Dos trampas: tratamiento recibido y un control posterior | 3, 10 | 13,2 por participación; 3,8 al controlar por la hoja de vida |
 
 Después de cada paso, anote el número y compárelo con el de alguien que use otro programa. Tres preguntas para la discusión:
 
 - ¿Por qué el ITT se calcula con la asignación del acta y no con el registro? (Los barrios que se colaron al programa tenían más empleo.)
 - ¿Por qué el error estándar agrupado es mayor que el robusto? ¿Con 2,4 alcanzaría el cálculo de poder de la sesión 12?
-- ¿Para quién vale cada número? El ITT y el LATE se calculan solo con quienes respondieron, y la oferta cambió quién responde (paso 6): valen para todos los inscritos solo si los encontrados con y sin oferta siguen siendo comparables. Las cotas de Lee acotan el efecto en quienes responderían con y sin oferta, si la oferta no hace que nadie deje de responder. Y no son un intervalo de confianza.
+- ¿Para quién vale cada número? El ITT y el LATE se calculan solo con quienes respondieron, y la oferta cambió quién responde (paso 6): valen para todos los inscritos solo si los encontrados con y sin oferta siguen siendo comparables. El LATE además supone que la oferta no le quita el programa a nadie que lo habría tenido sin ella. Las cotas de Lee acotan el efecto en quienes responderían con y sin oferta, si la oferta no hace que nadie deje de responder. Y no son un intervalo de confianza.
 
 ::: {.boxnote}
 **Con IA: escribir código sí, decidir no.** Pídale a la IA el código de un paso, no la conclusión. Antes de creerle: el ITT usa `asignado` del acta y se queda con todos los que respondieron, participen o no; el error estándar se agrupa por barrio porque se asignaron barrios; el LATE es el ITT dividido por la primera etapa; y «controlar» por algo medido después del programa cambia la pregunta.

@@ -10,7 +10,8 @@ cat(sprintf("Con-sin 2019 %.2f; antes-despues %.2f; DiD %.2f\n", t1 - c1, t1 - t
 # Bloque 3: regresion con interaccion, errores agrupados por municipio
 s <- subset(d, anio %in% c(2017, 2019))
 r <- lm(yA ~ dA * post, s)
-print(coeftest(r, vcov = vcovCL(r, cluster = ~muni, type = "HC1")))
+# CR1 con G - 1 = 199 grados de libertad, como Stata y Python
+print(coeftest(r, vcov = vcovCL(r, cluster = ~muni, type = "HC1"), df = length(unique(s$muni)) - 1))
 # Bloque 4 y 5: medias por anio y brecha
 for (g in c("A", "B")) {
   a <- aggregate(d[[paste0("y", g)]], list(anio = d$anio, trat = d[[paste0("d", g)]]), mean)
