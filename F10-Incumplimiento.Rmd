@@ -2,7 +2,7 @@
 
 ## Objetivos y lecturas {-}
 
-Al terminar esta clase usted clasifica a las personas de un experimento en cuatro tipos según cómo responden a la asignación; explica por qué comparar por uso, o solo a quienes cumplieron lo asignado, reintroduce el sesgo de selección; calcula el ITT, la primera etapa y el cociente de Wald; enuncia los cuatro supuestos con los que ese cociente es el efecto en los cumplidores (LATE); y calcula qué proporción de la muestra es de cada tipo y cómo son en promedio los cumplidores, aunque no se sepa quién es cumplidor.
+Al terminar esta clase usted clasifica a las personas de un experimento en cuatro tipos según cómo responden a la asignación; explica por qué comparar por uso, o solo a quienes cumplieron lo asignado, puede reintroducir sesgo de selección; calcula el ITT, la primera etapa y el cociente de Wald; enuncia los cuatro supuestos con los que ese cociente es el efecto en los cumplidores (LATE); y calcula qué proporción de la muestra es de cada tipo y cómo son en promedio los cumplidores, aunque no se sepa quién es cumplidor.
 
 ::: {.boxinfo}
 **Lecturas**
@@ -133,7 +133,7 @@ La diferencia de los dos es otra vez el LATE.
 
 Las que nunca participan viven casi todas con una abuela (0,70); las cumplidoras, mucho menos (0,28). Es un perfil promedio, no una regla: hay cumplidoras con abuela, y no vivir con abuela no significa no tener quién cuide al niño. El 0,12 es el efecto en las madres que cambian su uso por el cupo, y no dice cuánto ganarían en empleo las que nunca participan si usaran el jardín.
 
-**Qué parámetro pide la decisión** (sesión 6). Si la alcaldía decide ofrecer más cupos a inscritas como estas, sabiendo que no todas los usarán, la pregunta es la del ITT: 0,06 de empleo por cupo ofrecido. El LATE, 0,12, es el efecto en cada madre que usa el jardín porque le ofrecieron el cupo: sirve para entender el mecanismo o para calcular el costo por usuaria, y para extrapolarlo hay que suponer que la población, el programa y la respuesta al cupo son los mismos. Ninguno de los dos dice qué pasaría si se obligara a todas a usar el jardín.
+**Qué parámetro pide la decisión** (sesión 6). Si la alcaldía decide ofrecer más cupos a inscritas como estas, sabiendo que no todas los usarán, la pregunta es la del ITT: 0,06 de empleo por cupo ofrecido. El LATE, 0,12, es el efecto promedio en las madres que usan el jardín porque les ofrecieron el cupo: describe cuánto cambia el empleo por usuaria inducida, pero por sí solo no identifica un mecanismo ni da el costo por usuaria (eso exige datos de costos), y para extrapolarlo hay que suponer que la población, el programa y la respuesta al cupo son los mismos. Ninguno de los dos dice qué pasaría si se obligara a todas a usar el jardín.
 
 **Un caso especial: cuando el control no puede acceder.** Si sin cupo nadie puede usar un jardín (\(\pi_s=0\)), las que usan son todas cumplidoras con cupo. Entonces el LATE es también el efecto en quienes usan, el ATT. El cociente queda \(\text{ITT}/P(D=1\mid Z=1)\): el ITT dividido por la tasa de uso entre los asignados.
 
@@ -197,8 +197,8 @@ En la Tabla 6, la oferta aumenta el empleo de las mujeres en 0,057; en la Tabla 
 ## Lo esencial {-}
 
 ::: {.boxsuccess}
-- Con incumplimiento hay cuatro tipos según \(D(Z=0)\) y \(D(Z=1)\): siempre, nunca, cumplidores y desafiantes. El tipo no se identifica persona por persona: las cumplidoras están mezcladas con otros tipos en dos celdas de asignación por uso.
-- Comparar por uso o solo a quienes cumplieron reintroduce el sesgo de selección. Comparar por asignación (ITT) conserva la asignación aleatoria, pero mide el efecto de ofrecer.
+- Con incumplimiento hay cuatro tipos según \(D(Z=0)\) y \(D(Z=1)\): siempre, nunca, cumplidores y desafiantes. En general, el tipo no se identifica persona por persona: las cumplidoras están mezcladas con otros tipos en dos celdas de asignación por uso.
+- Comparar por uso o solo a quienes cumplieron puede reintroducir sesgo de selección. Comparar por asignación (ITT) conserva la asignación aleatoria, pero mide el efecto de ofrecer.
 - Primera etapa = proporción de cumplidores (sin desafiantes). LATE = ITT / primera etapa = efecto promedio en los cumplidores.
 - Supuestos: independencia (la da el diseño), exclusión, primera etapa distinta de cero y monotonía (hay que argumentarlas).
 - Aunque no se sepa quién es cumplidor, se conoce cuántos son y cómo son en promedio: \(E[X\mid c]=\big(E[XD\mid Z=1]-E[XD\mid Z=0]\big)/\pi_c\).
