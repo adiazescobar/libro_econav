@@ -1,0 +1,313 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F13_did.do 
+
+. * Sesion 13. Diferencias en diferencias: dos grupos, dos periodos.
+. * Caso ficticio: en 2018 Ruta Empleo llega a 60 de 200 municipios. No hubo as
+> ignacion aleatoria: la gobernacion eligio.
+. * Resultado: tasa de empleo formal juvenil del municipio (%), 2014-2019. Efec
+> to verdadero: 3 puntos en los municipios con programa.
+. * Escenario A: la gobernacion eligio municipios con mas empleo (nivel distint
+> o, misma tendencia).
+. * Escenario B: la gobernacion eligio los municipios cuyo empleo cayo en 2017 
+> (caida transitoria).
+. * Correr desde esta carpeta: exporta F13_did.csv.
+. version 19
+
+. clear all
+
+. set seed 20270321
+
+. set obs 200
+Number of observations (_N) was 0, now 200.
+
+. gen muni = _n
+
+. gen a = rnormal(0, 3)                       // lo propio de cada municipio, f
+> ijo en el tiempo
+
+. gen dA = _n <= 60                           // escenario A: los 60 primeros..
+> .
+
+. replace a = a + 8 if dA                     // ...tienen 8 puntos mas de empl
+> eo
+(60 real changes made)
+
+. expand 6
+(1,000 observations created)
+
+. bysort muni: gen anio = 2013 + _n
+
+. gen post = anio >= 2018
+
+. gen choque = rnormal(0, 1.5)
+
+. * Choque transitorio de 2017 (escenario B): algunos municipios caen ese anio 
+> y se recuperan solos
+. gen caida = 0
+
+. bysort muni (anio): replace caida = -4 * (runiform() < .35) if anio == 2017
+(79 real changes made)
+
+. bysort muni: egen caida17 = min(caida)
+
+. * Escenario B: la gobernacion elige los 60 municipios (de los 200) con el emp
+> leo mas bajo en 2017; aqui nadie tiene los 8 puntos de A
+. gen y0B = 30 + a - 8*dA + 0.8*(anio - 2014) + choque + caida
+
+. gen tmp = y0B if anio == 2017
+(1,000 missing values generated)
+
+. bysort muni: egen y17 = max(tmp)
+
+. egen rango = rank(y17) if anio == 2014, unique
+(1,000 missing values generated)
+
+. bysort muni: egen r17 = max(rango)
+
+. gen dB = r17 <= 60
+
+. drop tmp rango r17
+
+. * Resultados observados (efecto de 3 puntos despues de 2018 en los municipios
+>  con programa)
+. gen yA = 30 + a + 0.8*(anio - 2014) + choque + 3*dA*post
+
+. gen yB = y0B + 3*dB*post
+
+. keep muni anio post dA dB yA yB
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 1. Las cuatro medias (escenario A, 2017 y 2019)
+. * ---------------------------------------------------------------
+. table dA anio if inlist(anio, 2017, 2019), statistic(mean yA) nformat(%5.2f)
+
+--------------------------------
+        |           anio        
+        |   2017    2019   Total
+--------+-----------------------
+dA      |                       
+  0     |  32.29   34.08   33.19
+  1     |  40.56   45.32   42.94
+  Total |  34.77   37.45   36.11
+--------------------------------
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 2. Tres comparaciones
+. * ---------------------------------------------------------------
+. quietly summarize yA if dA & anio == 2019
+
+. scalar t1 = r(mean)
+
+. quietly summarize yA if dA & anio == 2017
+
+. scalar t0 = r(mean)
+
+. quietly summarize yA if !dA & anio == 2019
+
+. scalar c1 = r(mean)
+
+. quietly summarize yA if !dA & anio == 2017
+
+. scalar c0 = r(mean)
+
+. display "Con-sin en 2019:        " %6.2f t1 - c1
+Con-sin en 2019:         11.23
+
+. display "Antes-despues tratados: " %6.2f t1 - t0
+Antes-despues tratados:   4.75
+
+. display "Diferencias en diferencias: " %6.2f (t1 - t0) - (c1 - c0)
+Diferencias en diferencias:   2.96
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 3. La regresion da lo mismo (errores agrupados por municipio)
+. * ---------------------------------------------------------------
+. reg yA i.dA##i.post if inlist(anio, 2017, 2019), vce(cluster muni)
+
+Linear regression                               Number of obs     =        400
+                                                F(3, 199)         =     280.95
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6510
+                                                Root MSE          =      3.469
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yA | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        1.dA |   8.269764   .5562802    14.87   0.000     7.172804    9.366725
+      1.post |   1.790478   .1652311    10.84   0.000     1.464649    2.116306
+             |
+     dA#post |
+        1 1  |   2.962966    .318623     9.30   0.000     2.334656    3.591277
+             |
+       _cons |   32.29305   .2827661   114.20   0.000     31.73544    32.85065
+------------------------------------------------------------------------------
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 4. Antes del programa, ¿se movian igual? (medias por anio)
+. * ---------------------------------------------------------------
+. preserve
+
+. collapse (mean) yA, by(dA anio)
+
+. reshape wide yA, i(anio) j(dA)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               12   ->   6           
+Number of variables                   3   ->   3           
+j variable (2 values)                dA   ->   (dropped)
+xij variables:
+                                     yA   ->   yA0 yA1
+-----------------------------------------------------------------------------
+
+. gen brecha = yA1 - yA0
+
+. list, noobs sep(0)
+
+  +---------------------------------------+
+  | anio        yA0        yA1     brecha |
+  |---------------------------------------|
+  | 2014   29.96662   38.36604   8.399418 |
+  | 2015   30.67556   39.26534   8.589783 |
+  | 2016   31.37573   39.81572   8.439985 |
+  | 2017   32.29305   40.56281   8.269768 |
+  | 2018   33.12585   44.77384   11.64798 |
+  | 2019   34.08353   45.31625   11.23273 |
+  +---------------------------------------+
+
+. twoway (connected yA1 anio) (connected yA0 anio), xline(2017.5, lpattern(dash
+> )) ///
+>     legend(order(1 "Con programa" 2 "Sin programa")) ytitle("Empleo formal ju
+> venil (%)") xtitle("") ///
+>     title("Escenario A") graphregion(margin(medium)) name(gA, replace)
+
+. graph export F13_escenarioA.png, replace width(1400)
+file F13_escenarioA.png written in PNG format
+
+. restore
+
+. 
+. * ---------------------------------------------------------------
+. * Bloque 5. Escenario B: la gobernacion eligio a los que cayeron en 2017
+. * ---------------------------------------------------------------
+. preserve
+
+. collapse (mean) yB, by(dB anio)
+
+. reshape wide yB, i(anio) j(dB)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               12   ->   6           
+Number of variables                   3   ->   3           
+j variable (2 values)                dB   ->   (dropped)
+xij variables:
+                                     yB   ->   yB0 yB1
+-----------------------------------------------------------------------------
+
+. gen brecha = yB1 - yB0
+
+. list, noobs sep(0)
+
+  +----------------------------------------+
+  | anio        yB0        yB1      brecha |
+  |----------------------------------------|
+  | 2014   31.20943   27.46615   -3.743282 |
+  | 2015   31.99274    28.1919    -3.80084 |
+  | 2016   32.56602   29.03839   -3.527634 |
+  | 2017   32.77017   26.18285    -6.58732 |
+  | 2018    34.4644   33.65056    -.813839 |
+  | 2019   35.19703   34.71807   -.4789658 |
+  +----------------------------------------+
+
+. twoway (connected yB1 anio) (connected yB0 anio), xline(2017.5, lpattern(dash
+> )) ///
+>     legend(order(1 "Con programa" 2 "Sin programa")) ytitle("Empleo formal ju
+> venil (%)") xtitle("") ///
+>     title("Escenario B") graphregion(margin(medium)) name(gB, replace)
+
+. graph export F13_escenarioB.png, replace width(1400)
+file F13_escenarioB.png written in PNG format
+
+. restore
+
+. reg yB i.dB##i.post if inlist(anio, 2017, 2019), vce(cluster muni)
+
+Linear regression                               Number of obs     =        400
+                                                F(3, 199)         =     372.74
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.5167
+                                                Root MSE          =     2.9347
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yB | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        1.dB |  -6.587322   .3858695   -17.07   0.000     -7.34824   -5.826404
+      1.post |   2.426861   .2087034    11.63   0.000     2.015307    2.838415
+             |
+     dB#post |
+        1 1  |   6.108355   .3963431    15.41   0.000     5.326784    6.889927
+             |
+       _cons |   32.77017   .2497201   131.23   0.000     32.27774    33.26261
+------------------------------------------------------------------------------
+
+. reg yB i.dB##i.post if inlist(anio, 2016, 2019), vce(cluster muni)
+
+Linear regression                               Number of obs     =        400
+                                                F(3, 199)         =     239.14
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.3335
+                                                Root MSE          =     3.0051
+
+                                 (Std. err. adjusted for 200 clusters in muni)
+------------------------------------------------------------------------------
+             |               Robust
+          yB | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        1.dB |  -3.527634   .4324549    -8.16   0.000    -4.380416   -2.674851
+      1.post |   2.631013   .1832087    14.36   0.000     2.269733    2.992293
+             |
+     dB#post |
+        1 1  |   3.048667    .331837     9.19   0.000     2.394299    3.703035
+             |
+       _cons |   32.56602   .2534934   128.47   0.000     32.06614     33.0659
+------------------------------------------------------------------------------
+
+. 
+. export delimited muni anio post dA dB yA yB using "F13_did.csv", replace
+file F13_did.csv saved
+
+. 
+end of do-file

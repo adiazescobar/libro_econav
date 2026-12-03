@@ -1,4 +1,4 @@
-* Laboratorio de la unidad (sesion 13): evaluar Ruta Empleo.
+* Laboratorio de la unidad (sesion 14): evaluar Ruta Empleo.
 * Caso ficticio. Primera hora: base de ejemplo. Segunda hora: cambie "ejemplo" por su version (v01, v02...).
 * Necesita: ssc install leebounds
 version 19
@@ -27,14 +27,18 @@ foreach x in edad mujer educ empleo_base {
 }
 
 * Paso 4. Efecto de la oferta (ITT): asignacion del acta, errores agrupados por barrio
+* empleo esta vacio para quienes no respondieron: todo se calcula entre los encontrados
 reg empleo asignado, vce(cluster barrio)
 * Lo mismo con el registro y con errores robustos sin agrupar: comparar
 reg empleo tratamiento, vce(cluster barrio)
 reg empleo asignado, vce(robust)
 
-* Paso 5. Primera etapa y LATE
+* Paso 5. Primera etapa y LATE, en la misma muestra del ITT (quienes respondieron)
+reg participo asignado if respondio == 1, vce(cluster barrio)
+* small: misma correccion de muestra finita (CR1, G-1 grados de libertad) que reg
+ivregress 2sls empleo (participo = asignado), vce(cluster barrio) small
+* Referencia: primera etapa en toda la muestra
 reg participo asignado, vce(cluster barrio)
-ivregress 2sls empleo (participo = asignado), vce(cluster barrio)
 
 * Paso 6. Atricion: tasas por grupo y cotas de Lee
 reg respondio asignado, vce(cluster barrio)

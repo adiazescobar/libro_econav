@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Dos líneas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Arriba, las dos líneas con el contrafactual; abajo, qué da cada comparación y por qué. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.42 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#1e8a4c; --verde-bg:#e8f8f5;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.52 0.16 320);
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px;max-width:75ch}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.botones button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px 18px;margin:6px 0 4px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;font-size:.85rem}
+.ctrl input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--ink)}
+.ctrl output{font:500 13px var(--mono)}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+p{margin:0 0 8px}
+.box{border:1px solid var(--line);border-radius:8px;padding:.6em .85em;margin:8px 0;background:var(--paper)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.box.in{background:var(--azul-bg)}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.ley i{display:inline-block;width:16px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.lab{fill:var(--ink);font:500 12.5px var(--body)}
+.val{fill:var(--ink);font:500 12px var(--mono)}
+.gridl{stroke:var(--grid)} .axl{stroke:var(--muted)}
+table.comp{width:100%;border-collapse:collapse;font-size:.86rem}
+table.comp th{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.comp th:first-child,table.comp td:first-child{text-align:left}
+table.comp td{padding:6px;border-bottom:1px solid var(--grid);text-align:right;font-family:var(--mono)}
+table.comp td:first-child{font-family:var(--body)}
+table.comp tr.did td{font-weight:600}
+.sesgo-pos{color:var(--naranja)} .sesgo-cero{color:var(--verde)}
+</style>
+
+<div class="wrap">
+  <h1>Dos líneas</h1>
+  <p class="sub">Sesión 13 · Diferencias en diferencias. Empleo formal juvenil promedio (%) de los municipios con y sin Ruta Empleo, que llega en 2018. Los números son promedios de grupo, sin error de muestreo. La línea punteada gris es lo que habría pasado en los municipios con programa sin él: nadie la ve.</p>
+  <div class="botones" id="presets">
+    <button type="button" data-p="A">Escenario A: nivel distinto, misma tendencia</button>
+    <button type="button" data-p="B">Escenario B: caída en 2017</button>
+    <button type="button" data-p="T">Tendencias distintas</button>
+    <button type="button" data-p="hoja">El ejercicio de la hoja</button>
+  </div>
+  <div class="ctrls">
+    <label class="ctrl">Diferencia de nivel entre grupos <output id="o-nivel"></output><input type="range" id="nivel" min="-10" max="10" step="0.5"></label>
+    <label class="ctrl">Tendencia común (puntos por año) <output id="o-g"></output><input type="range" id="g" min="-1" max="2" step="0.1"></label>
+    <label class="ctrl">Tendencia extra de los municipios con programa <output id="o-dt"></output><input type="range" id="dt" min="-1" max="1" step="0.1"></label>
+    <label class="ctrl">Caída transitoria en 2017 (con programa) <output id="o-dip"></output><input type="range" id="dip" min="-6" max="0" step="0.5"></label>
+    <label class="ctrl">Efecto del programa (ATT) <output id="o-ef"></output><input type="range" id="ef" min="-2" max="6" step="0.5"></label>
+  </div>
+  <div class="botones" id="bases" aria-label="Año antes del programa usado en las comparaciones">
+    <button type="button" data-b="2017">Antes = 2017</button>
+    <button type="button" data-b="2016">Antes = 2016</button>
+  </div>
+  <div class="grid2">
+    <div>
+      <svg id="graf" viewBox="0 0 600 330" role="img" aria-label="Empleo promedio por año en municipios con y sin programa, con el contrafactual y la línea que supone DiD"></svg>
+      <div class="ley">
+        <span><i style="border-color:var(--azul)"></i>Con programa</span>
+        <span><i style="border-color:var(--naranja)"></i>Sin programa</span>
+        <span><i style="border-color:var(--gris);border-top-style:dashed"></i>Con programa, si no lo hubieran recibido</span>
+        <span><i style="border-color:var(--verde);border-top-style:dotted"></i>Lo que supone DiD</span>
+      </div>
+    </div>
+    <div>
+      <h3>Tres comparaciones con 2019</h3>
+      <table class="comp" id="tabla"></table>
+      <div class="box ok" id="frase" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => { let s = (+v).toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, cls = "tick", anchor = "middle") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, p); t.textContent = s; return t; };
+const AN = [2014, 2015, 2016, 2017, 2018, 2019];
+const PRESETS = {
+  A: { nivel: 8, g: 0.8, dt: 0, dip: 0, ef: 3 },
+  B: { nivel: -3.5, g: 0.8, dt: 0, dip: -3, ef: 3 },
+  T: { nivel: 8, g: 0.8, dt: 0.5, dip: 0, ef: 3 },
+  hoja: { nivel: 6, g: 1.5, dt: 0, dip: 0, ef: 3 }
+};
+let E = { ...PRESETS.A }, base = 2017;
+// Sin programa: 32 + g(t-2014). Con programa, si no lo hubieran recibido: + nivel + dt(t-2014) + caída en 2017
+const c = t => 32 + E.g * (t - 2014);
+const y0 = t => c(t) + E.nivel + E.dt * (t - 2014) + (t === 2017 ? E.dip : 0);
+const y1 = t => y0(t) + (t >= 2018 ? E.ef : 0);
+
+function poner() { for (const k in E) { $(k).value = E[k]; } }
+function leer() { for (const k in E) E[k] = +$(k).value; }
+
+function dibujar() {
+  for (const k in E) $("o-" + k).textContent = fmt(E[k], 1);
+  document.querySelectorAll("#bases button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.b === base));
+  const svg = $("graf"); svg.textContent = "";
+  const W = 600, H = 330, M = { l: 44, r: 150, t: 16, b: 30 };
+  const serie = [...AN.map(c), ...AN.map(y0), ...AN.map(y1), y1(base) + c(2019) - c(base)];
+  let lo = Math.floor(Math.min(...serie) - 1), hi = Math.ceil(Math.max(...serie) + 1);
+  const sx = t => M.l + (t - 2014) / 5 * (W - M.l - M.r), sy = v => M.t + (hi - v) / (hi - lo) * (H - M.t - M.b);
+  const paso = (hi - lo) > 16 ? 4 : 2;
+  for (let v = Math.ceil(lo / paso) * paso; v <= hi; v += paso) { el("line", { x1: M.l, x2: W - M.r, y1: sy(v), y2: sy(v), class: "gridl" }, svg); txt(svg, M.l - 6, sy(v) + 4, fmt(v, 0), "tick", "end"); }
+  AN.forEach(t => txt(svg, sx(t), H - 10, String(t)));
+  el("line", { x1: (sx(2017) + sx(2018)) / 2, x2: (sx(2017) + sx(2018)) / 2, y1: M.t, y2: H - M.b, stroke: "var(--muted)", "stroke-dasharray": "4 4" }, svg);
+  txt(svg, (sx(2017) + sx(2018)) / 2 + 4, M.t + 10, "llega el programa", "tick", "start");
+  const linea = (f, anios, attrs) => el("polyline", { points: anios.map(t => `${sx(t)},${sy(f(t))}`).join(" "), fill: "none", "stroke-width": 2.5, ...attrs }, svg);
+  linea(c, AN, { stroke: "var(--naranja)" });
+  linea(y0, [2017, 2018, 2019], { stroke: "var(--gris)", "stroke-dasharray": "6 5" });
+  // Lo que supone DiD: desde el año base, los de programa se habrían movido como los sin programa
+  const sup = t => y0(base) + c(t) - c(base);
+  linea(sup, [base, 2018, 2019], { stroke: "var(--verde)", "stroke-dasharray": "2 4", "stroke-width": 2.5 });
+  linea(y1, AN, { stroke: "var(--azul)" });
+  AN.forEach(t => { el("circle", { cx: sx(t), cy: sy(c(t)), r: 3.5, fill: "var(--naranja)" }, svg); el("circle", { cx: sx(t), cy: sy(y1(t)), r: 3.5, fill: "var(--azul)" }, svg); });
+  el("circle", { cx: sx(base), cy: sy(y1(base)), r: 7, fill: "none", stroke: "var(--ink)", "stroke-width": 1.5 }, svg);
+  // Etiquetas al final
+  const igual = Math.abs(y0(2019) - sup(2019)) < 0.05;
+  const fin = [[y1(2019), "con programa", "var(--azul)"], [c(2019), "sin programa", "var(--naranja)"],
+    ...(igual ? [[sup(2019), "sin él = supuesto DiD", "var(--verde)"]]
+      : [[y0(2019), "sin él (no se ve)", "var(--gris)"], [sup(2019), "supuesto DiD", "var(--verde)"]])]
+    .sort((a, b) => b[0] - a[0]);
+  let ult = -Infinity;
+  fin.forEach(([v, s, col]) => { let y = sy(v) + 4; if (y < ult + 13) y = ult + 13; ult = y; const t = txt(svg, W - M.r + 6, y, s, "tick", "start"); t.setAttribute("fill", col); });
+  // Tabla de comparaciones
+  const ate = E.ef;
+  const filas = [
+    ["Con − sin en 2019", y1(2019) - c(2019), "diferencia de nivel"],
+    [`Antes − después (${base}→2019)`, y1(2019) - y1(base), "lo que habría cambiado de todos modos"],
+    [`Diferencias en diferencias (${base}→2019)`, (y1(2019) - y1(base)) - (c(2019) - c(base)), "diferencia de tendencias"]
+  ];
+  $("tabla").innerHTML = `<tr><th>Comparación</th><th>Da</th><th>ATT</th><th>Diferencia</th></tr>` +
+    filas.map(([n, v, por], i) => { const s = v - ate, cero = Math.abs(s) < 1e-9; return `<tr${i === 2 ? ' class="did"' : ""}><td>${n}<br><span style="color:var(--muted);font-size:.78rem">si no es cero, viene de: ${por}</span></td><td>${fmt(v)}</td><td>${fmt(ate)}</td><td class="${cero ? "sesgo-cero" : "sesgo-pos"}">${fmt(s)}</td></tr>`; }).join("");
+  // Frase
+  const sesgoDid = filas[2][1] - ate, partes = [];
+  if (Math.abs(sesgoDid) < 1e-9) partes.push(`DiD da ${fmt(filas[2][1])}, igual al efecto: entre ${base} y 2019, los municipios con programa se habrían movido como los sin programa. Eso es tendencias paralelas, y aquí se cumple por construcción.`);
+  else partes.push(`DiD da ${fmt(filas[2][1])} y el efecto es ${fmt(ate)}: la diferencia, ${fmt(sesgoDid)}, es cuánto más (o menos) habrían cambiado sin programa los municipios que lo recibieron. Tendencias paralelas no se cumple entre ${base} y 2019.`);
+  if (E.dip < 0 && base === 2017) partes.push("La caída de 2017 era transitoria: sin programa se habrían recuperado solos, y DiD con 2017 como año base le atribuye esa recuperación al programa. Pruebe «Antes = 2016».");
+  if (E.dip < 0 && base === 2016 && Math.abs(E.dt) < 1e-9) partes.push("Con 2016 como año base, la caída queda por fuera. Pero elegir el año base después de mirar los datos también es una decisión que hay que defender.");
+  if (Math.abs(E.nivel) > 0 && Math.abs(sesgoDid) < 1e-9) partes.push(`Los grupos no se parecen en nivel (${fmt(E.nivel, 1)} puntos): DiD no lo necesita.`);
+  if (Math.abs(E.dt) > 0) partes.push("Con tendencias distintas, los años anteriores al programa ya lo delatan: las líneas no van paralelas antes de 2018.");
+  $("frase").textContent = partes.join(" ");
+}
+document.querySelectorAll("#presets button").forEach(b => b.addEventListener("click", () => {
+  E = { ...PRESETS[b.dataset.p] }; base = 2017; poner();
+  document.querySelectorAll("#presets button").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar();
+}));
+document.querySelectorAll("#bases button").forEach(b => b.addEventListener("click", () => { base = +b.dataset.b; dibujar(); }));
+document.querySelectorAll(".ctrls input").forEach(i => i.addEventListener("input", () => { leer(); document.querySelectorAll("#presets button").forEach(x => x.setAttribute("aria-pressed", false)); dibujar(); }));
+poner(); document.querySelector('#presets button[data-p="A"]').setAttribute("aria-pressed", true); dibujar();
+})();
+</script>
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>

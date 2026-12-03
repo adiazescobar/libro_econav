@@ -86,7 +86,7 @@ La regla de `power`: lo que se omite es lo que Stata calcula. Sin `n()`, calcula
 ## Ejercicios en clase {-}
 
 ::: {.boxejercicio}
-**En parejas, 15 minutos, en el computador.** En la sesión 13 se evalúa un programa de rutas de empleo. Sin el programa consigue empleo 40% en seis meses, y el programa vale la pena si sube esa tasa en 6 puntos.
+**En parejas, 15 minutos, en el computador.** En el laboratorio de la sesión 14 se evalúa un programa de rutas de empleo. Sin el programa consigue empleo 40% en seis meses, y el programa vale la pena si sube esa tasa en 6 puntos.
 
 1. ¿Cuántas personas hacen falta para 80% de poder, con la mitad asignada a la oferta?
 2. Con 1.500 personas, ¿cuál es el efecto mínimo detectable?
@@ -105,5 +105,5 @@ La regla de `power`: lo que se omite es lo que Stata calcula. Sin `n()`, calcula
 :::
 
 ::: {.boxnote}
-**Para la sesión 13.** Laboratorio: diseñar y analizar la evaluación de las rutas de empleo, con la muestra que calcularon hoy.
+**Para la sesión 13.** Diferencias en diferencias: ¿qué se puede hacer cuando nadie asignó aleatoriamente el programa, pero hay datos de antes y después? En la sesión 14, laboratorio: evaluar las rutas de empleo.
 :::

@@ -21,4 +21,5 @@ rmd_files:
   - F10-Incumplimiento.Rmd  # Incumplimiento s10: cuatro tipos, as-treated/per-protocol/ITT, Wald y LATE, supuestos, caracterizar cumplidores; simulación en vivo y jardín
   - F11-Atricion.Rmd  # Atrición s11: tipos de respuesta, sesgo entre encontrados, diagnóstico, Manski, Lee, reponderar, Heckman; salario de ocupados como mal control
   - F12-Poder.Rmd  # Poder s12 (jueves, sala): poder como frecuencia, MDE, power de Stata, incumplimiento/atrición/grupos; enlaza a los capítulos POWER del libro anterior
-  - L2-LabRutaEmpleo.Rmd  # Laboratorio de la unidad s13: evaluar Ruta Empleo (acta vs registro, balance, ITT agrupado, LATE, Lee, trampas); versiones por estudiante, clave en rediseno/unidad_sorteo/laboratorio2/PRIVADO
+  - F13-DiD.Rmd  # DiD 1 s13 (martes 9-mar-2027, salón): con-sin, antes-después y DiD; tendencias paralelas; regresión 2x2; años previos y caída de Ashenfelter; Card-Krueger
+  - L2-LabRutaEmpleo.Rmd  # Laboratorio de la unidad s14 (jueves 11-mar, sala): evaluar Ruta Empleo (acta vs registro, balance, ITT agrupado, LATE, Lee, trampas); versiones por estudiante, clave en rediseno/unidad_sorteo/laboratorio2/PRIVADO

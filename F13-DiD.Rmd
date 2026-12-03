@@ -1,0 +1,148 @@
+# Cuando nadie asignó aleatoriamente: diferencias en diferencias {#did}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted descompone las comparaciones con-sin y antes-después en el efecto y lo que se le mezcla, calcula diferencias en diferencias (DiD) con una tabla de cuatro promedios y con una regresión, dice qué supuesto la sostiene y qué la rompe, y mira los años anteriores al programa antes de creerle.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Angrist, J. y Pischke, J.-S. (2009). *Mostly Harmless Econometrics*. Princeton University Press, sección 5.2 (diferencias en diferencias).
+- Card, D. y Krueger, A. (1994). «Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania». *American Economic Review* 84(4), 772–793. Secciones I–III.
+- Para más detalle (resultados potenciales, Snow, Mariel, pruebas de tendencias en Stata): la [clase teórica](https://www.adiazescobar.com/libro_cortes/did-teoria.html) y la [clase en Stata](https://www.adiazescobar.com/libro_cortes/did-stata.html) del libro anterior.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F13_did.do](dofile/F13_did/F13_did.do), que simula los datos y exporta [F13_did.csv](dofile/F13_did/F13_did.csv). Las versiones en [R](dofile/F13_did/F13_did.R) y [Python](dofile/F13_did/F13_did.py) leen ese archivo y dan los mismos números.
+:::
+
+## La pregunta {-}
+
+Caso ficticio: en 2018, Ruta Empleo llega a 60 de los 200 municipios de un departamento. Esta vez nadie asignó aleatoriamente: la gobernación eligió. Hay datos de empleo formal juvenil de todos los municipios de 2014 a 2019. ¿Cuánto empleo produjo el programa en los municipios que lo recibieron?
+
+El parámetro es el efecto en los tratados después del programa, el **ATT**:
+
+\[
+\text{ATT}=E\big[Y(1)-Y(0)\mid D=1,\ \text{después}\big],
+\]
+
+con \(D=1\) para los municipios con programa. \(Y(0)\) después, en esos municipios, nadie lo ve. Todo el problema es con qué reemplazarlo. En la simulación el efecto es 3 puntos.
+
+## Tres comparaciones {-}
+
+Escenario A: la gobernación eligió municipios con más empleo. Promedios de empleo (%) en 2017, antes, y 2019, después:
+
+| | 2017 | 2019 | Cambio |
+|---|:-:|:-:|:-:|
+| Con programa | 40,56 | 45,32 | 4,75 |
+| Sin programa | 32,29 | 34,08 | 1,79 |
+| Diferencia | 8,27 | 11,23 | **2,96** |
+
+Los cambios y diferencias se calculan antes de redondear; con los números de la tabla, el DiD da 2,97.
+
+Cada comparación es el efecto más algo:
+
+- **Con-sin en 2019:** 11,23 = efecto + diferencia de nivel entre los grupos. Los elegidos ya tenían 8 puntos más.
+- **Antes-después en los tratados:** 4,75 = efecto + lo que habrían cambiado de todos modos. El empleo subía en todo el departamento.
+- **Diferencias en diferencias:** \((45{,}32-40{,}56)-(34{,}08-32{,}29)\approx 2{,}96\). Le resta al cambio de los tratados el cambio de los no tratados. La diferencia de nivel se cancela, porque está en los dos años.
+
+DiD acierta si, sin el programa, los dos grupos se habrían movido igual. Ese es el supuesto de **tendencias paralelas**:
+
+\[
+E\big[Y_{2019}(0)-Y_{2017}(0)\mid D=1\big]=E\big[Y_{2019}(0)-Y_{2017}(0)\mid D=0\big].
+\]
+
+No pide que los grupos se parezcan en nivel; pide que se muevan igual. Y supone **no anticipación**: en 2017 nadie había cambiado su empleo por el programa que venía. Si tendencias paralelas falla, DiD da el efecto más la diferencia de tendencias.
+
+::: {.boxvideo}
+**Pruébelo usted.** Mueva la diferencia de nivel: DiD no cambia. Mueva la tendencia extra: DiD se equivoca justo en esa diferencia. Luego pruebe el escenario B y cambie el año antes del programa.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s13-did.html" title="Dos líneas: diferencias en diferencias" loading="lazy" style="width:100%;height:760px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s13-did.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## La misma cuenta en una regresión {-}
+
+Con los datos de 2017 y 2019, municipio por año:
+
+\[
+Y_{it}=\alpha+\beta D_i+\gamma\,\text{después}_t+\delta\,(D_i\times\text{después}_t)+u_{it}.
+\]
+
+Cada coeficiente es una celda de la tabla: \(\alpha=32{,}29\) (sin programa, antes), \(\beta=8{,}27\) (diferencia de nivel antes), \(\gamma=1{,}79\) (cambio sin programa) y \(\delta=2{,}96\), el DiD. El error estándar se agrupa por municipio, porque el mismo municipio aparece dos veces: 0,32.
+
+La regresión no agrega supuestos; agrega errores estándar y, más adelante, la posibilidad de usar más años y más grupos.
+
+## Antes de creerle: mirar los años previos {-}
+
+Tendencias paralelas habla de lo que no se ve, pero los años anteriores al programa dan una pista. En el escenario A, la brecha entre los grupos es 8,40, 8,59, 8,44 y 8,27 de 2014 a 2017: se mueven juntos antes del programa. Después sube a 11,65 y 11,23.
+
+![Escenario A: empleo promedio por año. Las líneas van paralelas hasta 2017.](dofile/F13_did/F13_escenarioA.png)
+
+**Escenario B.** Ahora la gobernación eligió los 60 municipios con el empleo más bajo en 2017. Muchos estaban ahí por una caída de ese año que se habría deshecho sola. La brecha es \(-3{,}74\), \(-3{,}80\), \(-3{,}53\) y, en 2017, \(-6{,}59\).
+
+![Escenario B: los elegidos caen en 2017, justo antes del programa.](dofile/F13_did/F13_escenarioB.png)
+
+Con 2017 como año antes, DiD da 6,11 (EE 0,40): el doble del efecto. Le atribuye al programa la recuperación que habría pasado igual. Con 2016 da 3,05. Esta caída antes de entrar a un programa se conoce como la **caída de Ashenfelter**, por los programas de capacitación de Estados Unidos, a los que la gente entraba después de un mal año.
+
+Dos lecciones. Cómo se eligió a los tratados importa tanto como en un experimento. Y cambiar el año de comparación después de mirar los datos también es una decisión que hay que defender. Los años previos ayudan, pero no prueban nada sobre después de 2018: tendencias paralelas es un supuesto.
+
+## Un caso: salario mínimo en Nueva Jersey {-}
+
+En abril de 1992, Nueva Jersey subió el salario mínimo de 4,25 a 5,05 dólares; Pensilvania, al lado, no. Card y Krueger encuestaron restaurantes de comida rápida en los dos estados antes y después. Empleo promedio por restaurante, en trabajadores equivalentes de tiempo completo:
+
+| | Antes | Después | Cambio |
+|---|:-:|:-:|:-:|
+| Nueva Jersey | 20,44 | 21,03 | 0,59 |
+| Pensilvania | 23,33 | 21,17 | −2,16 |
+| Diferencia | −2,89 | −0,14 | **2,76** |
+
+El empleo no cayó en Nueva Jersey frente a Pensilvania; el DiD es positivo (EE 1,36). Pensilvania es el contrafactual: lo que se supone que habría pasado en Nueva Jersey sin el aumento. Por eso el debate posterior fue sobre si Pensilvania se movía como Nueva Jersey.
+
+## En el salón {-}
+
+La profesora corre `F13_did.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | Las cuatro medias, escenario A | 40,56 → 45,32 con programa; 32,29 → 34,08 sin programa |
+| 2 | Tres comparaciones | 11,23; 4,75; 2,96 |
+| 3 | `reg yA i.dA##i.post, vce(cluster muni)` | interacción 2,96 (EE 0,32) |
+| 4 | Brecha por año y figura, escenario A | 8,40 a 8,27 antes; 11,65 y 11,23 después |
+| 5 | Escenario B | brecha de 2017 \(-6{,}59\); DiD 6,11 con 2017 y 3,05 con 2016 |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.**
+
+1. Empleo (%) antes y después de un programa: sin programa, 30 → 33; con programa, 36 → 42. Calcule la comparación con-sin después, la antes-después en los tratados y el DiD.
+2. Escriba \(\alpha\), \(\beta\), \(\gamma\) y \(\delta\) de la regresión con esos cuatro números.
+3. Suponga que, sin el programa, los municipios con programa habrían subido 4 puntos. ¿Cuál es el efecto verdadero? ¿Cuánto se equivoca el DiD y qué supuesto falla?
+4. Con la tabla de Card y Krueger, recalcule el DiD con los números redondeados. ¿Qué supone sobre Pensilvania?
+5. Antes de un programa, la brecha entre tratados y no tratados fue 6, 6 y 4 en los tres últimos años; después, 9. Calcule el DiD con el último año antes y con el anterior. ¿Cuál le cree más y por qué?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- Con-sin mezcla el efecto con la diferencia de nivel; antes-después, con lo que habría cambiado de todos modos.
+- DiD resta el cambio de los no tratados al de los tratados. Acierta si, sin el programa, los grupos se habrían movido igual (tendencias paralelas) y nadie se anticipó.
+- No necesita grupos parecidos en nivel. Si las tendencias difieren, se equivoca justo en esa diferencia.
+- La regresión con la interacción da el mismo número; los errores se agrupan por unidad.
+- Mire los años previos: una caída justo antes del programa (Ashenfelter) infla el DiD. Que las líneas vayan paralelas antes no prueba que lo habrían hecho después.
+:::
+
+::: {.boxnote}
+**Para la sesión 14.** Laboratorio de la unidad en la sala: evaluar Ruta Empleo, el jueves 11 de marzo. El parcial 1 es el martes 16 de marzo (sesiones 1 a 12 y el laboratorio; DiD no entra). Diferencias en diferencias sigue el jueves 18: varios años antes y después, y qué dicen los años previos.
+:::

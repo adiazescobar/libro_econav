@@ -1,4 +1,4 @@
-# Laboratorio de la unidad (sesion 13): evaluar Ruta Empleo. Caso ficticio.
+# Laboratorio de la unidad (sesion 14): evaluar Ruta Empleo. Caso ficticio.
 # Primera hora: base de ejemplo. Segunda hora: cambie "ejemplo" por su version (v01, v02...).
 # En VS Code, cada bloque "# %%" tiene encima "Run Cell". Paquetes: requirements.txt
 # %%
@@ -23,16 +23,19 @@ for x in ["edad", "mujer", "educ", "empleo_base"]:
     print(x, round(r.params["asignado"], 4), round(r.bse["asignado"], 4), round(r.pvalues["asignado"], 3))
 
 # %% Paso 4. Efecto de la oferta (ITT) con errores agrupados; con el registro; sin agrupar
+# empleo está vacío para quienes no respondieron: todo se calcula entre los encontrados
 e = d[d.respondio == 1].copy()
 print(agrupado("empleo ~ asignado", e).summary().tables[1])
 print(agrupado("empleo ~ tratamiento", e).summary().tables[1])
 print(smf.ols("empleo ~ asignado", e).fit(cov_type="HC1", use_t=True).summary().tables[1])
 
-# %% Paso 5. Primera etapa y LATE (Wald: ITT / primera etapa)
-print(agrupado("participo ~ asignado", d).summary().tables[1])
+# %% Paso 5. Primera etapa y LATE (Wald: ITT / primera etapa), en la misma muestra del ITT
+print(agrupado("participo ~ asignado", e).summary().tables[1])
 itt = smf.ols("empleo ~ asignado", e).fit().params["asignado"]
-fs_e = smf.ols("participo ~ asignado", e).fit().params["asignado"]  # misma muestra del ITT, como ivregress
+fs_e = smf.ols("participo ~ asignado", e).fit().params["asignado"]
 print("LATE =", round(itt / fs_e, 4))
+# Referencia: primera etapa en toda la muestra
+print(agrupado("participo ~ asignado", d).summary().tables[1])
 
 # %% Paso 6. Atricion: tasas por grupo y cotas de Lee (resultado 0/1)
 print(agrupado("respondio ~ asignado", d).summary().tables[1])

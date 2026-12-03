@@ -4,18 +4,18 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Sesión 13 Laboratorio de la unidad: evaluar Ruta Empleo | Econometría Avanzada</title>
-  <meta name="description" content="Sesión 13 Laboratorio de la unidad: evaluar Ruta Empleo | Econometría Avanzada" />
+  <title>Sesión 14 Laboratorio de la unidad: evaluar Ruta Empleo | Econometría Avanzada</title>
+  <meta name="description" content="Sesión 14 Laboratorio de la unidad: evaluar Ruta Empleo | Econometría Avanzada" />
   <meta name="generator" content="bookdown 0.44 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Sesión 13 Laboratorio de la unidad: evaluar Ruta Empleo | Econometría Avanzada" />
+  <meta property="og:title" content="Sesión 14 Laboratorio de la unidad: evaluar Ruta Empleo | Econometría Avanzada" />
   <meta property="og:type" content="book" />
   
   
   
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Sesión 13 Laboratorio de la unidad: evaluar Ruta Empleo | Econometría Avanzada" />
+  <meta name="twitter:title" content="Sesión 14 Laboratorio de la unidad: evaluar Ruta Empleo | Econometría Avanzada" />
   
   
   
@@ -30,7 +30,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   
   
-<link rel="prev" href="poder.html"/>
+<link rel="prev" href="did.html"/>
 
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
@@ -304,7 +304,19 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="" data-path="poder.html"><a href="poder.html#ejercicios-en-clase-9"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
 <li class="chapter" data-level="" data-path="poder.html"><a href="poder.html#lo-esencial-10"><i class="fa fa-check"></i>Lo esencial</a></li>
 </ul></li>
-<li class="chapter" data-level="13" data-path="lab-ruta-empleo.html"><a href="lab-ruta-empleo.html"><i class="fa fa-check"></i><b>13</b> Laboratorio de la unidad: evaluar Ruta Empleo</a>
+<li class="chapter" data-level="13" data-path="did.html"><a href="did.html"><i class="fa fa-check"></i><b>13</b> Cuando nadie asignó aleatoriamente: diferencias en diferencias</a>
+<ul>
+<li class="chapter" data-level="" data-path="did.html"><a href="did.html#objetivos-y-lecturas-11"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="did.html"><a href="did.html#la-pregunta-9"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="did.html"><a href="did.html#tres-comparaciones-1"><i class="fa fa-check"></i>Tres comparaciones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-cuenta-en-una-regresi%C3%B3n"><i class="fa fa-check"></i>La misma cuenta en una regresión</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#antes-de-creerle-mirar-los-a%C3%B1os-previos"><i class="fa fa-check"></i>Antes de creerle: mirar los años previos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-caso-salario-m%C3%ADnimo-en-nueva-jersey"><i class="fa fa-check"></i>Un caso: salario mínimo en Nueva Jersey</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#en-el-sal%C3%B3n"><i class="fa fa-check"></i>En el salón</a></li>
+<li class="chapter" data-level="" data-path="did.html"><a href="did.html#ejercicios-en-clase-10"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="did.html"><a href="did.html#lo-esencial-11"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="lab-ruta-empleo.html"><a href="lab-ruta-empleo.html"><i class="fa fa-check"></i><b>14</b> Laboratorio de la unidad: evaluar Ruta Empleo</a>
 <ul>
 <li class="chapter" data-level="" data-path="lab-ruta-empleo.html"><a href="lab-ruta-empleo.html#antes-de-llegar"><i class="fa fa-check"></i>Antes de llegar</a></li>
 <li class="chapter" data-level="" data-path=""><a href="#primera-hora-la-evaluaci%C3%B3n-paso-a-paso-sin-nota"><i class="fa fa-check"></i>Primera hora: la evaluación paso a paso (sin nota)</a></li>
@@ -330,10 +342,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
           <div class="page-inner">
 
             <section class="normal" id="section-">
-<div id="lab-ruta-empleo" class="section level1 hasAnchor" number="13">
-<h1><span class="header-section-number">Sesión 13</span> Laboratorio de la unidad: evaluar Ruta Empleo<a href="lab-ruta-empleo.html#lab-ruta-empleo" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p><strong>Sesión 13 · computador (sala de cómputo o portátil) · individual · IA permitida.</strong></p>
-<p>Ruta Empleo es un programa ficticio de acompañamiento para conseguir empleo formal. Se asignaron aleatoriamente 40 de 80 barrios para ofrecerlo; en cada barrio hay 50 jóvenes inscritos. Un año después se intentó encuestar a todos. Hoy usted hace la evaluación completa, con lo que vimos en las sesiones 5 y 7 a 12: errores estándar agrupados, balance, incumplimiento, atrición y los controles que no se deben usar.</p>
+<div id="lab-ruta-empleo" class="section level1 hasAnchor" number="14">
+<h1><span class="header-section-number">Sesión 14</span> Laboratorio de la unidad: evaluar Ruta Empleo<a href="lab-ruta-empleo.html#lab-ruta-empleo" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><strong>Sesión 14 · jueves 11 de marzo de 2027 · sala de cómputo · individual · IA permitida.</strong></p>
+<p>Ruta Empleo es un programa ficticio de acompañamiento para conseguir empleo formal. Se asignaron aleatoriamente 40 de 80 barrios para ofrecerlo; en cada barrio hay 50 jóvenes inscritos. Un año después se intentó encuestar a todos. Hoy usted hace la evaluación completa, con lo que vimos en las sesiones 3, 5 y 7 a 12: errores estándar agrupados, balance, incumplimiento, atrición y los controles que no se deben usar.</p>
 <div id="antes-de-llegar" class="section level2 unnumbered hasAnchor">
 <h2>Antes de llegar<a href="lab-ruta-empleo.html#antes-de-llegar" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Tenga listo el programa que usó en el <a href="lab-fundamentos.html#lab-fundamentos">laboratorio de fundamentos</a> (Stata, R o Python en VS Code). Descargue <a href="dofile/L2_laboratorio/lab_ruta_empleo.zip">lab_ruta_empleo.zip</a>, descomprímalo en una carpeta propia y ábrala. En Stata, instale una vez <code>ssc install leebounds</code>; en R, corra <code>instalar_paquetes.R</code>; en Python, <code>pip install -r requirements.txt</code>.</p>
@@ -382,27 +394,27 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tr>
 <tr class="even">
 <td>4</td>
-<td>Efecto de la oferta (ITT) con la asignación del acta</td>
+<td>Efecto de la oferta (ITT) con la asignación del acta, entre quienes respondieron</td>
 <td align="center">5, 7</td>
-<td>5,2 puntos (EE agrupado 2,4; sin agrupar 1,7); con el registro, 9,1</td>
+<td>5,0 puntos (EE agrupado 2,4; IC 95% <span class="math inline">\([0{,}2;\ 9{,}9]\)</span>; sin agrupar, EE 1,7); con el registro, 9,2</td>
 </tr>
 <tr class="odd">
 <td>5</td>
-<td>Primera etapa y LATE</td>
+<td>Primera etapa y LATE, en la misma muestra</td>
 <td align="center">10</td>
-<td>0,60; LATE 8,5 puntos</td>
+<td>60,6 puntos; LATE 8,3 puntos (EE 3,8)</td>
 </tr>
 <tr class="even">
 <td>6</td>
 <td>Tasas de respuesta y cotas de Lee</td>
 <td align="center">11</td>
-<td>3,0 puntos más de respuesta con oferta; Lee <span class="math inline">\([3{,}5;\ 6{,}8]\)</span></td>
+<td>3,5 puntos más de respuesta con oferta; Lee <span class="math inline">\([3{,}0;\ 7{,}0]\)</span></td>
 </tr>
 <tr class="odd">
 <td>7</td>
 <td>Dos trampas: tratamiento recibido y un control posterior</td>
 <td align="center">3, 10</td>
-<td>13,4 por participación; 2,9 al controlar por la hoja de vida</td>
+<td>13,5 por participación; 2,8 al controlar por la hoja de vida</td>
 </tr>
 </tbody>
 </table>
@@ -410,10 +422,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li>¿Por qué el ITT se calcula con la asignación del acta y no con el registro? (Los barrios que se colaron al programa tenían más empleo.)</li>
 <li>¿Por qué el error estándar agrupado es mayor que el robusto? ¿Con 2,4 alcanzaría el cálculo de poder de la sesión 12?</li>
-<li>¿Para quién vale cada número: el ITT, el LATE y las cotas de Lee?</li>
+<li>¿Para quién vale cada número? El ITT y el LATE se calculan solo con quienes respondieron, y la oferta cambió quién responde (paso 6): valen para todos los inscritos solo si los encontrados con y sin oferta siguen siendo comparables. Las cotas de Lee acotan el efecto en quienes responderían con y sin oferta, si la oferta no hace que nadie deje de responder. Y no son un intervalo de confianza.</li>
 </ul>
 <div class="boxnote">
-<p><strong>Con IA: escribir código sí, decidir no.</strong> Pídale a la IA el código de un paso, no la conclusión. Antes de creerle: el ITT usa <code>asignado</code> del acta y se queda con todos los asignados que respondieron, participen o no; el error estándar se agrupa por barrio porque se asignaron barrios; el LATE es el ITT dividido por la primera etapa; y «controlar» por algo medido después del programa cambia la pregunta.</p>
+<p><strong>Con IA: escribir código sí, decidir no.</strong> Pídale a la IA el código de un paso, no la conclusión. Antes de creerle: el ITT usa <code>asignado</code> del acta y se queda con todos los que respondieron, participen o no; el error estándar se agrupa por barrio porque se asignaron barrios; el LATE es el ITT dividido por la primera etapa; y «controlar» por algo medido después del programa cambia la pregunta.</p>
 </div>
 </div>
 <div id="segunda-hora-su-evaluación-con-nota" class="section level2 unnumbered hasAnchor">
@@ -421,14 +433,14 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>Cada estudiante recibe su versión: <code>ruta_empleo_vXX.csv</code> y <code>acta_asignacion_vXX.csv</code>, dentro de <a href="dofile/L2_laboratorio/versiones_ruta_empleo.zip">versiones_ruta_empleo.zip</a>. Con el guion de la primera hora, cambiando <code>ejemplo</code> por su versión, llene la hoja impresa:</p>
 <ol style="list-style-type: decimal">
 <li>Barrios donde el acta y el registro no coinciden (1 punto).</li>
-<li>ITT y su error estándar (1,5).</li>
-<li>Primera etapa (0,5).</li>
+<li>ITT, su error estándar e intervalo de confianza del 95% (1,5).</li>
+<li>Primera etapa entre quienes respondieron (0,5).</li>
 <li>LATE (1).</li>
 <li>Diferencia en la tasa de respuesta y cotas de Lee (1,5).</li>
 <li>Diferencia en empleo entre quienes participaron y quienes no (0,5).</li>
 <li>En seis líneas: qué parámetro se estima, para quién y con qué precisión; y por qué la comparación con el registro y la del punto 6 no son el efecto del programa (4).</li>
 </ol>
-<p>En cada número escriba la operación (comando, fórmula o pasos) de modo que otra persona pueda repetirla. «Lo dijo la IA» no es una operación.</p>
+<p>Todo en puntos porcentuales con un decimal, también la primera etapa. En cada número escriba la operación (comando, fórmula o pasos) de modo que otra persona pueda repetirla. «Lo dijo la IA» no es una operación.</p>
 </div>
 <div id="la-base-1" class="section level2 unnumbered hasAnchor">
 <h2>La base<a href="lab-ruta-empleo.html#la-base-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -480,7 +492,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </table>
 <p>En el acta: <code>barrio</code> y <code>asignado</code> (1 = asignado aleatoriamente a la oferta).</p>
 <div class="boxnote">
-<p><strong>Para la sesión 14.</strong> Empieza diferencias en diferencias: ¿qué se puede hacer cuando nadie asignó aleatoriamente el programa, pero hay datos de antes y después?</p>
+<p><strong>Para la sesión 15.</strong> Parcial 1, el martes 16 de marzo, en papel: fundamentos y asignación aleatoria (sesiones 1 a 12 y este laboratorio). Diferencias en diferencias sigue el jueves 18.</p>
 </div>
 
 </div>
@@ -496,7 +508,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
           </div>
         </div>
       </div>
-<a href="poder.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="did.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
 
     </div>
   </div>

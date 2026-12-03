@@ -1,8 +1,8 @@
 # Laboratorio de la unidad: evaluar Ruta Empleo {#lab-ruta-empleo}
 
-**Sesión 13 · computador (sala de cómputo o portátil) · individual · IA permitida.**
+**Sesión 14 · jueves 11 de marzo de 2027 · sala de cómputo · individual · IA permitida.**
 
-Ruta Empleo es un programa ficticio de acompañamiento para conseguir empleo formal. Se asignaron aleatoriamente 40 de 80 barrios para ofrecerlo; en cada barrio hay 50 jóvenes inscritos. Un año después se intentó encuestar a todos. Hoy usted hace la evaluación completa, con lo que vimos en las sesiones 5 y 7 a 12: errores estándar agrupados, balance, incumplimiento, atrición y los controles que no se deben usar.
+Ruta Empleo es un programa ficticio de acompañamiento para conseguir empleo formal. Se asignaron aleatoriamente 40 de 80 barrios para ofrecerlo; en cada barrio hay 50 jóvenes inscritos. Un año después se intentó encuestar a todos. Hoy usted hace la evaluación completa, con lo que vimos en las sesiones 3, 5 y 7 a 12: errores estándar agrupados, balance, incumplimiento, atrición y los controles que no se deben usar.
 
 ## Antes de llegar {-}
 
@@ -22,19 +22,19 @@ La profesora corre el guion en Stata con la **base de ejemplo**. Usted lo sigue 
 | 1 | Abrir las dos bases y pegar el acta a cada joven | — | 4.000 jóvenes, 80 barrios |
 | 2 | Comparar el acta con el registro, barrio por barrio | 7, 10 | 2 barrios asignados sin programa y 2 sin asignar con programa |
 | 3 | Balance de la línea de base, errores agrupados por barrio | 7 | ninguna diferencia significativa al 5% |
-| 4 | Efecto de la oferta (ITT) con la asignación del acta | 5, 7 | 5,2 puntos (EE agrupado 2,4; sin agrupar 1,7); con el registro, 9,1 |
-| 5 | Primera etapa y LATE | 10 | 0,60; LATE 8,5 puntos |
-| 6 | Tasas de respuesta y cotas de Lee | 11 | 3,0 puntos más de respuesta con oferta; Lee \([3{,}5;\ 6{,}8]\) |
-| 7 | Dos trampas: tratamiento recibido y un control posterior | 3, 10 | 13,4 por participación; 2,9 al controlar por la hoja de vida |
+| 4 | Efecto de la oferta (ITT) con la asignación del acta, entre quienes respondieron | 5, 7 | 5,0 puntos (EE agrupado 2,4; IC 95% \([0{,}2;\ 9{,}9]\); sin agrupar, EE 1,7); con el registro, 9,2 |
+| 5 | Primera etapa y LATE, en la misma muestra | 10 | 60,6 puntos; LATE 8,3 puntos (EE 3,8) |
+| 6 | Tasas de respuesta y cotas de Lee | 11 | 3,5 puntos más de respuesta con oferta; Lee \([3{,}0;\ 7{,}0]\) |
+| 7 | Dos trampas: tratamiento recibido y un control posterior | 3, 10 | 13,5 por participación; 2,8 al controlar por la hoja de vida |
 
 Después de cada paso, anote el número y compárelo con el de alguien que use otro programa. Tres preguntas para la discusión:
 
 - ¿Por qué el ITT se calcula con la asignación del acta y no con el registro? (Los barrios que se colaron al programa tenían más empleo.)
 - ¿Por qué el error estándar agrupado es mayor que el robusto? ¿Con 2,4 alcanzaría el cálculo de poder de la sesión 12?
-- ¿Para quién vale cada número: el ITT, el LATE y las cotas de Lee?
+- ¿Para quién vale cada número? El ITT y el LATE se calculan solo con quienes respondieron, y la oferta cambió quién responde (paso 6): valen para todos los inscritos solo si los encontrados con y sin oferta siguen siendo comparables. Las cotas de Lee acotan el efecto en quienes responderían con y sin oferta, si la oferta no hace que nadie deje de responder. Y no son un intervalo de confianza.
 
 ::: {.boxnote}
-**Con IA: escribir código sí, decidir no.** Pídale a la IA el código de un paso, no la conclusión. Antes de creerle: el ITT usa `asignado` del acta y se queda con todos los asignados que respondieron, participen o no; el error estándar se agrupa por barrio porque se asignaron barrios; el LATE es el ITT dividido por la primera etapa; y «controlar» por algo medido después del programa cambia la pregunta.
+**Con IA: escribir código sí, decidir no.** Pídale a la IA el código de un paso, no la conclusión. Antes de creerle: el ITT usa `asignado` del acta y se queda con todos los que respondieron, participen o no; el error estándar se agrupa por barrio porque se asignaron barrios; el LATE es el ITT dividido por la primera etapa; y «controlar» por algo medido después del programa cambia la pregunta.
 :::
 
 ## Segunda hora: su evaluación (con nota) {-}
@@ -42,14 +42,14 @@ Después de cada paso, anote el número y compárelo con el de alguien que use o
 Cada estudiante recibe su versión: `ruta_empleo_vXX.csv` y `acta_asignacion_vXX.csv`, dentro de [versiones_ruta_empleo.zip](dofile/L2_laboratorio/versiones_ruta_empleo.zip). Con el guion de la primera hora, cambiando `ejemplo` por su versión, llene la hoja impresa:
 
 1. Barrios donde el acta y el registro no coinciden (1 punto).
-2. ITT y su error estándar (1,5).
-3. Primera etapa (0,5).
+2. ITT, su error estándar e intervalo de confianza del 95% (1,5).
+3. Primera etapa entre quienes respondieron (0,5).
 4. LATE (1).
 5. Diferencia en la tasa de respuesta y cotas de Lee (1,5).
 6. Diferencia en empleo entre quienes participaron y quienes no (0,5).
 7. En seis líneas: qué parámetro se estima, para quién y con qué precisión; y por qué la comparación con el registro y la del punto 6 no son el efecto del programa (4).
 
-En cada número escriba la operación (comando, fórmula o pasos) de modo que otra persona pueda repetirla. «Lo dijo la IA» no es una operación.
+Todo en puntos porcentuales con un decimal, también la primera etapa. En cada número escriba la operación (comando, fórmula o pasos) de modo que otra persona pueda repetirla. «Lo dijo la IA» no es una operación.
 
 ## La base {-}
 
@@ -67,5 +67,5 @@ En cada número escriba la operación (comando, fórmula o pasos) de modo que ot
 En el acta: `barrio` y `asignado` (1 = asignado aleatoriamente a la oferta).
 
 ::: {.boxnote}
-**Para la sesión 14.** Empieza diferencias en diferencias: ¿qué se puede hacer cuando nadie asignó aleatoriamente el programa, pero hay datos de antes y después?
+**Para la sesión 15.** Parcial 1, el martes 16 de marzo, en papel: fundamentos y asignación aleatoria (sesiones 1 a 12 y este laboratorio). Diferencias en diferencias sigue el jueves 18.
 :::
