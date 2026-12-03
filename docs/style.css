@@ -212,6 +212,7 @@
 .boxsuccess ul { margin: 0; padding-left: 1.2em; }
 .boxsuccess li + li { margin-top: 0.45em; }
 .boxsuccess li::marker { color: oklch(0.80 0.12 25); }
+.book .book-body .page-inner section.normal .boxsuccess code { background: rgba(255,255,255,0.14) !important; color: #ffffff !important; border-radius: 4px; padding: 0.1em 0.35em; }
 
 /* Cajas heredadas: mismo lenguaje, sin rayas laterales */
 .boxcode, .box-stata, .box-colab, .box-verificacion, .box-cuidado, .box-resumen, .box-ejercicios,

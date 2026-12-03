@@ -16,7 +16,7 @@ PIE = """
 <script>
 (() => {
   const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
-    alto: document.documentElement.scrollHeight}, "*");
+    alto: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
   new ResizeObserver(avisar).observe(document.body);
   addEventListener("hashchange", avisar); addEventListener("load", avisar);
 })();
