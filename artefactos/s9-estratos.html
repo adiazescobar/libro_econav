@@ -1,0 +1,184 @@
+<title>Tres estimadores con estratos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Arriba, tres instituciones; abajo, qué estima cada método y con qué pesos. Todo es poblacional: no hay muestra ni azar. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.42 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#1e8a4c; --verde-bg:#e8f8f5;
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275); --barra:oklch(0.62 0.07 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); --barra:oklch(0.60 0.08 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); --barra:oklch(0.60 0.08 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.botones button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.inst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.inst{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid;border-radius:8px;padding:.6em .9em;margin:8px 0}
+.box.ej{border-color:var(--naranja);background:var(--naranja-bg)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.box.in{border-color:var(--line);background:var(--azul-bg)}
+.box h2{font:600 1rem var(--body);margin:0 0 4px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;font-size:.86rem;margin-bottom:4px}
+.ctrl input{grid-column:1/-1;width:100%;accent-color:var(--naranja);margin:0}
+.ctrl output{font:500 13px var(--mono)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:8px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+p{margin:0 0 8px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.lab{fill:var(--ink);font:500 12.5px var(--body)}
+.val{fill:var(--ink);font:500 12px var(--mono)}
+.gridl{stroke:var(--grid)} .axl{stroke:var(--muted)}
+.ate{stroke:var(--verde);stroke-width:2;stroke-dasharray:5 4}
+table{border-collapse:collapse;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:3px 6px;text-align:center}
+td:first-child{text-align:left}
+thead th{background:var(--head);font-weight:600}
+td.n{font-family:var(--mono);white-space:nowrap}
+.mini{display:inline-block;height:8px;background:var(--barra);vertical-align:middle;margin-left:6px;border-radius:2px}
+.nota{font-size:.82rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <h1>Tres estimadores con estratos</h1>
+  <p class="sub">Fundamentos · Sesión 9 · Tres instituciones asignan la oferta aleatoriamente, cada una con su propia probabilidad. ¿Qué estima la diferencia de promedios sin estratos, qué estima la regresión con efectos fijos de institución y cuál es el ATE? Los números son poblacionales: no hay muestra ni error de muestreo.</p>
+  <div class="botones" id="presets">
+    <button type="button" data-p="comun">Probabilidad común</button>
+    <button type="button" data-p="efecto">Probabilidades distintas, efecto común</button>
+    <button type="button" data-p="base">Probabilidades distintas, empleo sin oferta común</button>
+    <button type="button" data-p="todo">Todo distinto</button>
+    <button type="button" data-p="libro">Ejemplo del capítulo</button>
+  </div>
+  <div class="inst" id="inst"></div>
+
+  <div class="grid">
+    <div>
+      <h3>Qué estima cada método</h3>
+      <svg id="graf" viewBox="0 0 560 210" role="img" aria-label="Valor que estima cada método frente al ATE"></svg>
+      <div class="box ok" id="frase" aria-live="polite"></div>
+    </div>
+    <div>
+      <h3>Cuánto pesa cada institución</h3>
+      <table><thead><tr><th>Institución</th><th>En la población<br><i>q</i><sub>s</sub></th><th>Entre tratados<br><i>w</i><sub>1s</sub></th><th>Entre controles<br><i>w</i><sub>0s</sub></th><th>En los EF<br><i>λ</i><sub>s</sub></th></tr></thead><tbody id="pesos"></tbody></table>
+      <p class="nota" style="margin-top:6px"><i>w</i><sub>1s</sub> ∝ <i>q</i><sub>s</sub><i>p</i><sub>s</sub>, <i>w</i><sub>0s</sub> ∝ <i>q</i><sub>s</sub>(1 − <i>p</i><sub>s</sub>), <i>λ</i><sub>s</sub> ∝ <i>q</i><sub>s</sub><i>p</i><sub>s</sub>(1 − <i>p</i><sub>s</sub>). El ATE usa <i>q</i><sub>s</sub>; la diferencia sin estratos compara tratados pesados con <i>w</i><sub>1s</sub> contra controles pesados con <i>w</i><sub>0s</sub>; los efectos fijos promedian los efectos con <i>λ</i><sub>s</sub>.</p>
+      <div class="box in" id="desc"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, d = 3) => { if (!isFinite(v)) return "—"; let s = (+v).toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, cls = "tick", anchor = "middle") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, p); t.textContent = s; return t; };
+
+const NOM = ["A", "B", "C"];
+// n: tamaño relativo (0–10); p: probabilidad de oferta; m: empleo promedio sin oferta μ0; t: efecto promedio τ
+const CAMPOS = [
+  { k: "n", lab: "Tamaño relativo", min: 0, max: 10, step: 1, d: 0 },
+  { k: "p", lab: "Probabilidad de oferta <i>p</i><sub>s</sub>", min: .05, max: .95, step: .05, d: 2 },
+  { k: "m", lab: "Empleo sin oferta <i>μ</i><sub>0s</sub>", min: 0, max: 1, step: .05, d: 2 },
+  { k: "t", lab: "Efecto <i>τ</i><sub>s</sub>", min: -.1, max: .3, step: .01, d: 2 },
+];
+const PRESETS = {
+  comun:  [{ n: 4, p: .85, m: .70, t: .00 }, { n: 3, p: .85, m: .55, t: .05 }, { n: 3, p: .85, m: .40, t: .12 }],
+  efecto: [{ n: 4, p: .95, m: .70, t: .05 }, { n: 3, p: .80, m: .55, t: .05 }, { n: 3, p: .50, m: .40, t: .05 }],
+  base:   [{ n: 4, p: .95, m: .55, t: .00 }, { n: 3, p: .80, m: .55, t: .05 }, { n: 3, p: .50, m: .55, t: .12 }],
+  todo:   [{ n: 4, p: .95, m: .70, t: .00 }, { n: 3, p: .80, m: .55, t: .05 }, { n: 3, p: .50, m: .40, t: .12 }],
+  libro:  [{ n: 5, p: .90, m: .60, t: .02 }, { n: 5, p: .50, m: .40, t: .10 }, { n: 0, p: .70, m: .50, t: .05 }],
+};
+let estado = PRESETS.todo.map(o => ({ ...o }));
+
+// Construye los controles una vez.
+$("inst").innerHTML = NOM.map((nm, i) => `<div class="box ej"><h2>Institución ${nm}</h2>` +
+  CAMPOS.map(c => `<div class="ctrl"><label for="${c.k}${i}">${c.lab}</label><output id="o-${c.k}${i}"></output><input type="range" id="${c.k}${i}" min="${c.min}" max="${c.max}" step="${c.step}"></div>`).join("") + `</div>`).join("");
+
+function leer() { NOM.forEach((_, i) => CAMPOS.forEach(c => { estado[i][c.k] = +$(c.k + i).value; })); }
+function poner() { NOM.forEach((_, i) => CAMPOS.forEach(c => { $(c.k + i).value = estado[i][c.k]; })); }
+
+function calcula() {
+  const N = estado.reduce((a, s) => a + s.n, 0);
+  if (N === 0) return null;
+  const q = estado.map(s => s.n / N);
+  const sqp = estado.reduce((a, s, i) => a + q[i] * s.p, 0), sq1p = estado.reduce((a, s, i) => a + q[i] * (1 - s.p), 0);
+  const slam = estado.reduce((a, s, i) => a + q[i] * s.p * (1 - s.p), 0);
+  const w1 = estado.map((s, i) => q[i] * s.p / sqp), w0 = estado.map((s, i) => q[i] * (1 - s.p) / sq1p), lam = estado.map((s, i) => q[i] * s.p * (1 - s.p) / slam);
+  const sum = (w, f) => w.reduce((a, x, i) => a + x * f(estado[i]), 0);
+  const ate = sum(q, s => s.t), att = sum(w1, s => s.t), sesgo = sum(w1, s => s.m) - sum(w0, s => s.m), fe = sum(lam, s => s.t);
+  return { q, w1, w0, lam, ate, att, sesgo, dif: att + sesgo, fe, ey1: sum(w1, s => s.m + s.t), ey0: sum(w0, s => s.m) };
+}
+
+function dibujar() {
+  NOM.forEach((_, i) => CAMPOS.forEach(c => { $(`o-${c.k}${i}`).textContent = c.k === "n" ? estado[i].n : fmt(estado[i][c.k], c.d); }));
+  const R = calcula(), svg = $("graf"); svg.innerHTML = "";
+  if (!R) { $("pesos").innerHTML = ""; $("desc").textContent = ""; $("frase").textContent = "Las tres instituciones tienen tamaño 0: suba alguno."; return; }
+  // Gráfico: tres barras horizontales (diferencia sin estratos, EF, ATE) con la línea del ATE.
+  const filas = [["Diferencia sin estratos", R.dif, "var(--naranja)"], ["Efectos fijos de institución", R.fe, "var(--azul)"], ["ATE (lo que se quiere)", R.ate, "var(--verde)"]];
+  const vals = filas.map(f => f[1]).concat(0), lo = Math.min(-.02, ...vals), hi = Math.max(.05, ...vals);
+  const pad = (hi - lo) * .08, a = lo - pad, b = hi + pad;
+  const W = 560, H = 210, M = { l: 190, r: 64, t: 12, b: 30 }, sx = v => M.l + (v - a) / (b - a) * (W - M.l - M.r);
+  const paso = (b - a) > .4 ? .1 : (b - a) > .16 ? .05 : .02;
+  for (let t = Math.ceil(a / paso) * paso; t <= b + 1e-9; t += paso) { el("line", { x1: sx(t), x2: sx(t), y1: M.t, y2: H - M.b, class: "gridl" }, svg); txt(svg, sx(t), H - M.b + 15, fmt(t, 2)); }
+  el("line", { x1: sx(0), x2: sx(0), y1: M.t, y2: H - M.b, class: "axl" }, svg);
+  const bh = 34, gap = (H - M.t - M.b - 3 * bh) / 4;
+  filas.forEach(([nom, v, col], j) => {
+    const y = M.t + gap + j * (bh + gap);
+    txt(svg, M.l - 10, y + bh / 2 + 4, nom, "lab", "end");
+    el("rect", { x: Math.min(sx(0), sx(v)), y, width: Math.max(1, Math.abs(sx(v) - sx(0))), height: bh, rx: 3, style: `fill:${col};opacity:.85` }, svg);
+    txt(svg, v >= 0 ? sx(v) + 6 : sx(v) - 6, y + bh / 2 + 4, fmt(v), "val", v >= 0 ? "start" : "end");
+  });
+  el("line", { x1: sx(R.ate), x2: sx(R.ate), y1: M.t, y2: H - M.b, class: "ate" }, svg);
+
+  const maxw = Math.max(...R.q, ...R.w1, ...R.w0, ...R.lam);
+  const celda = w => `<td class="n">${fmt(w, 2)}<span class="mini" style="width:${Math.round(40 * w / maxw)}px"></span></td>`;
+  $("pesos").innerHTML = NOM.map((nm, i) => `<tr><td>${nm}</td>${celda(R.q[i])}${celda(R.w1[i])}${celda(R.w0[i])}${celda(R.lam[i])}</tr>`).join("");
+
+  $("desc").innerHTML = `Sin estratos: E[<i>Y</i> | <i>D</i> = 1] = ${fmt(R.ey1)} y E[<i>Y</i> | <i>D</i> = 0] = ${fmt(R.ey0)}. Diferencia = ${fmt(R.dif)} = ATT ${fmt(R.att)} + sesgo entre instituciones ${fmt(R.sesgo)}.`;
+
+  const cerca = (x, y) => Math.abs(x - y) < .0005;
+  const act = estado.filter(s => s.n > 0), pComun = act.every(s => cerca(s.p, act[0].p)), tComun = act.every(s => cerca(s.t, act[0].t)), mComun = act.every(s => cerca(s.m, act[0].m));
+  let f;
+  if (pComun) f = "Con la misma probabilidad en todas las instituciones, tratados y controles vienen de cada institución en la misma proporción: los tres números coinciden. Es la sesión 7.";
+  else if (cerca(R.sesgo, 0) && cerca(R.fe, R.ate) && cerca(R.dif, R.ate)) f = "Las probabilidades difieren, pero por estos valores los tres números coinciden.";
+  else {
+    const partes = [];
+    partes.push(cerca(R.sesgo, 0)
+      ? (mComun ? "El empleo sin oferta es igual en las tres, así que la diferencia sin estratos no tiene sesgo entre instituciones; pero estima el ATT, que pesa más a las instituciones con probabilidad alta." : "El sesgo entre instituciones es casi cero con estos valores.")
+      : `La diferencia sin estratos se aleja del ATE en ${fmt(R.dif - R.ate)}: tiene un sesgo entre instituciones de ${fmt(R.sesgo)}${tComun ? ", aunque el efecto sea igual en todas" : ""}.`);
+    partes.push(tComun || cerca(R.fe, R.ate)
+      ? (tComun ? "Los efectos fijos dan el ATE porque el efecto es el mismo en todas: no importa cómo se ponderen." : "Los efectos fijos coinciden con el ATE con estos valores.")
+      : `Los efectos fijos quitan el sesgo, pero ponderan con <i>λ</i><sub>s</sub> y se alejan del ATE en ${fmt(R.fe - R.ate)}: pesan más las instituciones con probabilidad cerca de 1/2.`);
+    f = partes.join(" ");
+  }
+  $("frase").innerHTML = f;
+}
+
+document.querySelectorAll("#presets button").forEach(b => b.addEventListener("click", () => {
+  estado = PRESETS[b.dataset.p].map(o => ({ ...o })); poner();
+  document.querySelectorAll("#presets button").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar();
+}));
+NOM.forEach((_, i) => CAMPOS.forEach(c => $(c.k + i).addEventListener("input", () => {
+  leer(); document.querySelectorAll("#presets button").forEach(x => x.setAttribute("aria-pressed", "false")); dibujar();
+})));
+document.querySelector('#presets [data-p="todo"]').setAttribute("aria-pressed", "true");
+poner(); dibujar();
+})();
+</script>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Sesión 9 Un experimento real: Jóvenes en Acción | Econometría Avanzada</title>
+  <meta name="description" content="Sesión 9 Un experimento real: Jóvenes en Acción | Econometría Avanzada" />
+  <meta name="generator" content="bookdown 0.44 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Sesión 9 Un experimento real: Jóvenes en Acción | Econometría Avanzada" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sesión 9 Un experimento real: Jóvenes en Acción | Econometría Avanzada" />
+  
+  
+  
+
+<meta name="author" content="Ana María Díaz" />
+
+
+<meta name="date" content="2026-12-03" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="lab-fundamentos.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="marca-libro"><a href="./"><span class="t">Econometría Avanzada</span><span class="s">Pontificia Universidad Javeriana</span></a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-usar-este-libro"><i class="fa fa-check"></i>Cómo usar este libro</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html"><i class="fa fa-check"></i>Prueba de entrada</a>
+<ul>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#antes-de-comenzar"><i class="fa fa-check"></i>Antes de comenzar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#puntaje-autom%C3%A1tico"><i class="fa fa-check"></i>Puntaje (automático)</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#recursos-para-repasar"><i class="fa fa-check"></i>Recursos para Repasar</a></li>
+</ul></li>
+<li class="part"><span><b>I Fundamentos</b></span></li>
+<li class="chapter" data-level="1" data-path="mco-simple.html"><a href="mco-simple.html"><i class="fa fa-check"></i><b>1</b> La regresión simple y cómo se encuentra MCO</a>
+<ul>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#objetivos-y-lecturas"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#la-pregunta-y-el-modelo"><i class="fa fa-check"></i>La pregunta y el modelo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-se-encuentra-la-recta.-m%C3%ADnimos-cuadrados"><i class="fa fa-check"></i>Cómo se encuentra la recta. Mínimos cuadrados</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#a-mano-con-cinco-personas"><i class="fa fa-check"></i>A mano con cinco personas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cu%C3%A1nto-explica-la-recta.-el-r2"><i class="fa fa-check"></i>Cuánto explica la recta. El <span class="math inline">\(R^2\)</span></a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#leer-la-salida-de-stata"><i class="fa fa-check"></i>Leer la salida de Stata</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#ejercicio-en-clase"><i class="fa fa-check"></i>Ejercicio en clase</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#lo-esencial"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="formas-funcionales.html"><a href="formas-funcionales.html"><i class="fa fa-check"></i><b>2</b> Leer cada forma de regresión</a>
+<ul>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#objetivos-y-lecturas-1"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-m%C3%A9todo-de-todo-el-cap%C3%ADtulo"><i class="fa fa-check"></i>El método de todo el capítulo</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#una-variable-dummy"><i class="fa fa-check"></i>1. Una variable dummy</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#resultado-binario.-el-modelo-de-probabilidad-lineal"><i class="fa fa-check"></i>2. Resultado binario. El modelo de probabilidad lineal</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#una-variable-con-varias-categor%C3%ADas"><i class="fa fa-check"></i>3. Una variable con varias categorías</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#logaritmos"><i class="fa fa-check"></i>4. Logaritmos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-t%C3%A9rmino-cuadr%C3%A1tico"><i class="fa fa-check"></i>5. Un término cuadrático</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#interacciones"><i class="fa fa-check"></i>6. Interacciones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#resumen-qu%C3%A9-es-beta-en-cada-forma"><i class="fa fa-check"></i>Resumen: qué es <span class="math inline">\(\beta\)</span> en cada forma</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#ejercicios-en-clase"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#lo-esencial-1"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="regresion-multiple.html"><a href="regresion-multiple.html"><i class="fa fa-check"></i><b>3</b> Regresión múltiple y sesgo por variable omitida</a>
+<ul>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#objetivos-y-lecturas-2"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#la-pregunta"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-f%C3%B3rmula-escrita-con-matrices"><i class="fa fa-check"></i>La misma fórmula, escrita con matrices</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#con-dos-regresores-misma-f%C3%B3rmula-una-columna-m%C3%A1s"><i class="fa fa-check"></i>Con dos regresores: misma fórmula, una columna más</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#el-sesgo-por-variable-omitida"><i class="fa fa-check"></i>El sesgo por variable omitida</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#ejercicios-en-clase-1"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#lo-esencial-2"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="supuestos.html"><a href="supuestos.html"><i class="fa fa-check"></i><b>4</b> Los supuestos de MCO y qué pasa cuando fallan</a>
+<ul>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#objetivos-y-lecturas-3"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-pregunta-1"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#los-cinco-supuestos"><i class="fa fa-check"></i>Los cinco supuestos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#mco-es-insesgado.-qu%C3%A9-supuestos-usa-la-demostraci%C3%B3n"><i class="fa fa-check"></i>MCO es insesgado. Qué supuestos usa la demostración</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-varianza-de-hatbeta-y-el-teorema-de-gaussmarkov"><i class="fa fa-check"></i>La varianza de <span class="math inline">\(\hat\beta\)</span> y el teorema de Gauss–Markov</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-pasa-cuando-falla-cada-supuesto"><i class="fa fa-check"></i>Qué pasa cuando falla cada supuesto</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#las-cuatro-formas-en-que-falla-la-exogeneidad"><i class="fa fa-check"></i>Las cuatro formas en que falla la exogeneidad</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#ejercicios-en-clase-2"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#lo-esencial-3"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="errores-estandar.html"><a href="errores-estandar.html"><i class="fa fa-check"></i><b>5</b> Errores estándar: clásicos, robustos y agrupados</a>
+<ul>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#objetivos-y-lecturas-4"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#la-pregunta-2"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#error-est%C3%A1ndar-no-es-desviaci%C3%B3n-est%C3%A1ndar"><i class="fa fa-check"></i>Error estándar no es desviación estándar</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#estimar-sigma2"><i class="fa fa-check"></i>Estimar <span class="math inline">\(\sigma^2\)</span></a></li>
+<li class="chapter" data-level="" data-path=""><a href="#del-error-est%C3%A1ndar-al-t-al-valor-p-y-al-intervalo"><i class="fa fa-check"></i>Del error estándar al <span class="math inline">\(t\)</span>, al valor <span class="math inline">\(p\)</span> y al intervalo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cuando-falla-1.4-el-s%C3%A1ndwich"><i class="fa fa-check"></i>Cuando falla 1.4: el sándwich</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-simulaci%C3%B3n-40-barrios"><i class="fa fa-check"></i>La simulación: 40 barrios</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-error-est%C3%A1ndar-usar"><i class="fa fa-check"></i>Qué error estándar usar</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#ejercicios-en-clase-3"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#lo-esencial-4"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="parametros-causales.html"><a href="parametros-causales.html"><i class="fa fa-check"></i><b>6</b> Parámetros causales y sesgo de selección</a>
+<ul>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#objetivos-y-lecturas-5"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#la-pregunta-3"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#resultados-potenciales"><i class="fa fa-check"></i>Resultados potenciales</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#los-par%C3%A1metros"><i class="fa fa-check"></i>Los parámetros</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-comparaci%C3%B3n-con-sin"><i class="fa fa-check"></i>La comparación con-sin</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-sesgo-de-selecci%C3%B3n"><i class="fa fa-check"></i>El sesgo de selección</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#ocho-personas"><i class="fa fa-check"></i>Ocho personas</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#con-el-ate-tres-piezas"><i class="fa fa-check"></i>Con el ATE: tres piezas</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#el-supuesto-de-independencia"><i class="fa fa-check"></i>El supuesto de independencia</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-idea-en-una-regresi%C3%B3n"><i class="fa fa-check"></i>La misma idea en una regresión</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-sesgo-de-selecci%C3%B3n-es-un-sesgo-por-variable-omitida"><i class="fa fa-check"></i>El sesgo de selección es un sesgo por variable omitida</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#del-papel-a-stata-m%C3%A1s-datos-no-corrigen-la-selecci%C3%B3n-la-asignaci%C3%B3n-aleatoria-s%C3%AD"><i class="fa fa-check"></i>Del papel a Stata: más datos no corrigen la selección; la asignación aleatoria sí</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-par%C3%A1metro-pide-la-decisi%C3%B3n-la-ficha"><i class="fa fa-check"></i>Qué parámetro pide la decisión: la ficha</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#ejercicios-en-clase-4"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#lo-esencial-5"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html"><i class="fa fa-check"></i><b>7</b> La asignación aleatoria: por qué funciona y cómo se analiza</a>
+<ul>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#objetivos-y-lecturas-6"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#la-pregunta-4"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#el-experimento-de-hoy"><i class="fa fa-check"></i>El experimento de hoy</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#setup-y-supuestos"><i class="fa fa-check"></i>Setup y supuestos</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#implicaciones"><i class="fa fa-check"></i>Implicaciones</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#la-tabla-de-balance"><i class="fa fa-check"></i>La tabla de balance</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#analizar-el-experimento-cuatro-escenarios"><i class="fa fa-check"></i>Analizar el experimento: cuatro escenarios</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-unidad-de-aleatorizaci%C3%B3n"><i class="fa fa-check"></i>La unidad de aleatorización</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#tipos-de-asignaci%C3%B3n-aleatoria"><i class="fa fa-check"></i>Tipos de asignación aleatoria</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#ejercicios-en-clase-5"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#lo-esencial-6"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html"><i class="fa fa-check"></i><b>8</b> Laboratorio de fundamentos: ¿es cierto lo que dice el informe?</a>
+<ul>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#antes-del-jueves-vs-code-listo"><i class="fa fa-check"></i>Antes del jueves: VS Code listo</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#primera-hora-del-csv-al-resultado-sin-nota"><i class="fa fa-check"></i>Primera hora: del CSV al resultado (sin nota)</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#segunda-hora-es-cierto-lo-que-dice-el-informe-con-nota"><i class="fa fa-check"></i>Segunda hora: ¿es cierto lo que dice el informe? (con nota)</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#la-base"><i class="fa fa-check"></i>La base</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#tarjeta-de-operaciones"><i class="fa fa-check"></i>Tarjeta de operaciones</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html"><i class="fa fa-check"></i><b>9</b> Un experimento real: Jóvenes en Acción</a>
+<ul>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#objetivos-y-lecturas-7"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#la-pregunta-5"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#la-ficha"><i class="fa fa-check"></i>La ficha</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#estratos-con-probabilidades-distintas"><i class="fa fa-check"></i>Estratos con probabilidades distintas</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#una-tabla-de-balance-real"><i class="fa fa-check"></i>Una tabla de balance real</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#controles"><i class="fa fa-check"></i>Controles</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#errores-est%C3%A1ndar"><i class="fa fa-check"></i>Errores estándar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#dos-alertas-para-las-pr%C3%B3ximas-sesiones"><i class="fa fa-check"></i>Dos alertas para las próximas sesiones</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#ejercicios-en-clase-6"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#lo-esencial-7"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="divider"></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Econometría Avanzada</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="jovenes-en-accion" class="section level1 hasAnchor" number="9">
+<h1><span class="header-section-number">Sesión 9</span> Un experimento real: Jóvenes en Acción<a href="jovenes-en-accion.html#jovenes-en-accion" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="objetivos-y-lecturas-7" class="section level2 unnumbered hasAnchor">
+<h2>Objetivos y lecturas<a href="jovenes-en-accion.html#objetivos-y-lecturas-7" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Al terminar esta clase usted lee el diseño de un experimento publicado y llena su ficha; explica por qué, cuando la probabilidad de tratamiento cambia entre estratos, la diferencia de promedios sin estratos está sesgada; muestra qué pondera la regresión con efectos fijos de estrato y cuándo coincide con el ATE; lee una tabla de balance real y el cambio que producen los controles; y decide si los errores estándar deben agruparse.</p>
+<div class="boxinfo">
+<p><strong>Lecturas</strong></p>
+<ul>
+<li>Attanasio, O., Kugler, A. y Meghir, C. (2008). <a href="https://www.nber.org/papers/w13931"><em>Training Disadvantaged Youth in Latin America: Evidence from a Randomized Trial</em></a>. NBER Working Paper 13931. Versión publicada: <em>American Economic Journal: Applied Economics</em> 3(3), 188–220 (2011); sus cifras difieren un poco. En clase usamos extractos del documento de trabajo.</li>
+<li>Duflo, Glennerster y Kremer (2007), «Using Randomization in Development Economics Research: A Toolkit», sección sobre estratificación.</li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Reproducir este capítulo.</strong> La simulación de 20 instituciones está en <a href="dofile/F9_estratos/F9_estratos.do">Stata</a>, que exporta la muestra (<a href="dofile/F9_estratos/F9_muestra.csv">CSV</a>); <a href="dofile/F9_estratos/F9_estratos.R">R</a> y <a href="dofile/F9_estratos/F9_estratos.py">Python</a> leen esa misma muestra y dan los mismos números.</p>
+</div>
+</div>
+<div id="la-pregunta-5" class="section level2 unnumbered hasAnchor">
+<h2>La pregunta<a href="jovenes-en-accion.html#la-pregunta-5" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>En la sesión 7 la asignación aleatoria la hizo la app, con probabilidad 1/2 para todos. En los programas reales casi nunca es así. Jóvenes en Acción ofreció en 2005 cursos de capacitación con práctica laboral a jóvenes de los estratos más bajos de siete ciudades de Colombia. Cada institución de capacitación presentó una lista con hasta 50% más candidatos que cupos, y los cupos se asignaron aleatoriamente <strong>dentro de cada institución</strong>. Como unas instituciones consiguieron más candidatos sobrantes que otras, la probabilidad de recibir la oferta cambió de una a otra: en promedio 0,85, con mediana 0,815 y desviación estándar 0,12 (nota 8 del artículo). ¿Qué hay que hacer con eso al analizar el experimento?</p>
+</div>
+<div id="la-ficha" class="section level2 unnumbered hasAnchor">
+<h2>La ficha<a href="jovenes-en-accion.html#la-ficha" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Casilla</th>
+<th>Jóvenes en Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Decisión</td>
+<td>Financiar o no capacitación con práctica laboral para jóvenes pobres</td>
+</tr>
+<tr class="even">
+<td>Para quién</td>
+<td>Jóvenes de 18 a 25 años de estratos 1 y 2 de las siete ciudades más grandes, inscritos y preseleccionados por una institución</td>
+</tr>
+<tr class="odd">
+<td>Frente a qué</td>
+<td>No recibir la oferta de cupo en 2005</td>
+</tr>
+<tr class="even">
+<td>Resultado y horizonte</td>
+<td>Empleo e ingresos entre agosto y octubre de 2006: 19 a 21 meses después de empezar el programa, más de un año después de terminar el curso</td>
+</tr>
+<tr class="odd">
+<td>Parámetro</td>
+<td>ITT de la oferta, dentro de institución</td>
+</tr>
+</tbody>
+</table>
+<p>La oferta y la capacitación casi coinciden: la probabilidad de capacitarse fue 96,1 puntos porcentuales mayor con oferta que sin ella (Tabla 5, mujeres). Por eso el ITT está muy cerca del efecto de capacitarse. La relación exacta entre los dos es el tema de la sesión 10.</p>
+</div>
+<div id="estratos-con-probabilidades-distintas" class="section level2 unnumbered hasAnchor">
+<h2>Estratos con probabilidades distintas<a href="jovenes-en-accion.html#estratos-con-probabilidades-distintas" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="setup" class="section level3 unnumbered hasAnchor">
+<h3>Setup<a href="jovenes-en-accion.html#setup" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Hay estratos <span class="math inline">\(s=1,\dots,S\)</span> (aquí, instituciones). En el estrato <span class="math inline">\(s\)</span> está una fracción <span class="math inline">\(q_s\)</span> de las personas, la oferta se asigna con probabilidad <span class="math inline">\(p_s\)</span>, el empleo promedio sin oferta es <span class="math inline">\(\mu_{0s}=E[Y_i(D=0)\mid s]\)</span> y el efecto promedio es <span class="math inline">\(\tau_s=E[\tau_i\mid s]\)</span>. La asignación es aleatoria dentro de cada estrato:</p>
+<p><span class="math display">\[\big(Y_i(D=1),Y_i(D=0)\big)\perp D_i \mid S_i=s .\]</span></p>
+<p>El parámetro que interesa es el ATE de la población del programa: <span class="math inline">\(\text{ATE}=\sum_s q_s\,\tau_s\)</span>.</p>
+</div>
+<div id="la-diferencia-de-promedios-sin-estratos" class="section level3 unnumbered hasAnchor">
+<h3>La diferencia de promedios sin estratos<a href="jovenes-en-accion.html#la-diferencia-de-promedios-sin-estratos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Entre los tratados, el estrato <span class="math inline">\(s\)</span> pesa <span class="math inline">\(w_{1s}=q_sp_s/\sum_r q_rp_r\)</span>; entre los controles, <span class="math inline">\(w_{0s}=q_s(1-p_s)/\sum_r q_r(1-p_r)\)</span>. Entonces</p>
+<p><span class="math display">\[
+\begin{aligned}
+E[Y\mid D=1]-E[Y\mid D=0]
+&amp;=\sum_s w_{1s}(\mu_{0s}+\tau_s)-\sum_s w_{0s}\,\mu_{0s}\\
+&amp;=\underbrace{\sum_s w_{1s}\,\tau_s}_{\text{ATT}}+\underbrace{\sum_s (w_{1s}-w_{0s})\,\mu_{0s}}_{\text{sesgo entre estratos}} .
+\end{aligned}
+\]</span></p>
+<p>El segundo término es un sesgo de selección: los tratados vienen más de los estratos con <span class="math inline">\(p_s\)</span> alta y los controles de los estratos con <span class="math inline">\(p_s\)</span> baja. Desaparece si <span class="math inline">\(p_s\)</span> es igual en todos los estratos (entonces <span class="math inline">\(w_{1s}=w_{0s}=q_s\)</span>) o si <span class="math inline">\(\mu_{0s}\)</span> es igual en todos. Que el efecto <span class="math inline">\(\tau_s\)</span> sea igual en todos los estratos <strong>no basta</strong>: con <span class="math inline">\(\tau_s=\tau\)</span> constante, la comparación sigue siendo <span class="math inline">\(\tau\)</span> más el sesgo entre estratos.</p>
+</div>
+<div id="lo-que-estima-la-regresión-con-efectos-fijos" class="section level3 unnumbered hasAnchor">
+<h3>Lo que estima la regresión con efectos fijos<a href="#lo-que-estima-la-regresi%C3%B3n-con-efectos-fijos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>La regresión es <span class="math inline">\(Y_i=\sum_s\alpha_s\,\mathbb 1\{S_i=s\}+\tau D_i+u_i\)</span>. Por FWL (sesión 3), <span class="math inline">\(\hat\tau\)</span> es la regresión de <span class="math inline">\(Y\)</span> contra el residuo de <span class="math inline">\(D\)</span> después de quitarle las dummies de estrato, <span class="math inline">\(\tilde D_i=D_i-\hat p_{s(i)}\)</span>, y por la fórmula de la sesión 1, <span class="math inline">\(\hat\tau=\widehat{\text{Cov}}(\tilde D,Y)/\widehat{\text{Var}}(\tilde D)\)</span>. En la población, dentro del estrato <span class="math inline">\(s\)</span>:</p>
+<ul>
+<li><span class="math inline">\(E[(D_i-p_s)^2\mid s]=p_s(1-p_s)\)</span>.</li>
+<li><span class="math inline">\(E[(D_i-p_s)\,Y_i(D=0)\mid s]=0\)</span>, porque <span class="math inline">\(D\)</span> es independiente de <span class="math inline">\(Y(D=0)\)</span> dentro del estrato.</li>
+<li><span class="math inline">\(E[(D_i-p_s)\,D_i\tau_i\mid s]=E[(D_i-p_s)D_i\mid s]\,\tau_s=p_s(1-p_s)\,\tau_s\)</span>.</li>
+</ul>
+<p>Sumando sobre estratos:</p>
+<p><span class="math display">\[
+\operatorname*{plim}\hat\tau_{EF}=\frac{\sum_s q_s\,p_s(1-p_s)\,\tau_s}{\sum_s q_s\,p_s(1-p_s)}=\sum_s\lambda_s\,\tau_s,
+\qquad \lambda_s=\frac{q_s\,p_s(1-p_s)}{\sum_r q_r\,p_r(1-p_r)} .
+\]</span></p>
+<p>Los efectos fijos quitan el sesgo entre estratos: <span class="math inline">\(\mu_{0s}\)</span> ya no aparece. Pero no promedian los efectos con el tamaño de cada estrato, <span class="math inline">\(q_s\)</span>, sino con <span class="math inline">\(q_s\,p_s(1-p_s)\)</span>: pesan más los estratos con <span class="math inline">\(p_s\)</span> cerca de 1/2, donde hay muchos tratados y muchos controles, y casi nada los estratos con <span class="math inline">\(p_s\)</span> cerca de 1. Coinciden con el ATE si <span class="math inline">\(p_s\)</span> es común (la sesión 7) o si <span class="math inline">\(\tau_s\)</span> es igual en todos los estratos.</p>
+</div>
+<div id="un-ejemplo-con-dos-instituciones" class="section level3 unnumbered hasAnchor">
+<h3>Un ejemplo con dos instituciones<a href="jovenes-en-accion.html#un-ejemplo-con-dos-instituciones" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table style="width:100%;">
+<colgroup>
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th align="center"><span class="math inline">\(q_s\)</span></th>
+<th align="center"><span class="math inline">\(p_s\)</span></th>
+<th align="center"><span class="math inline">\(\mu_{0s}\)</span></th>
+<th align="center"><span class="math inline">\(\tau_s\)</span></th>
+<th align="center"><span class="math inline">\(q_sp_s(1-p_s)\)</span></th>
+<th align="center"><span class="math inline">\(\lambda_s\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td align="center">0,5</td>
+<td align="center">0,9</td>
+<td align="center">0,60</td>
+<td align="center">0,02</td>
+<td align="center">0,045</td>
+<td align="center">0,265</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td align="center">0,5</td>
+<td align="center">0,5</td>
+<td align="center">0,40</td>
+<td align="center">0,10</td>
+<td align="center">0,125</td>
+<td align="center">0,735</td>
+</tr>
+</tbody>
+</table>
+<p>Con 100 inscritos en cada una, hay 90 + 50 = 140 tratados y 10 + 50 = 60 controles.</p>
+<ul>
+<li><strong>ATE</strong> <span class="math inline">\(=0{,}5(0{,}02)+0{,}5(0{,}10)=0{,}060\)</span>.</li>
+<li><strong>Sin estratos:</strong> <span class="math inline">\(E[Y\mid D=1]=(90\cdot0{,}62+50\cdot0{,}50)/140=0{,}577\)</span> y <span class="math inline">\(E[Y\mid D=0]=(10\cdot0{,}60+50\cdot0{,}40)/60=0{,}433\)</span>. La diferencia es <span class="math inline">\(0{,}144\)</span>: un ATT de <span class="math inline">\(0{,}049\)</span> más un sesgo entre instituciones de <span class="math inline">\(0{,}095\)</span>.</li>
+<li><strong>Efectos fijos:</strong> <span class="math inline">\(0{,}265(0{,}02)+0{,}735(0{,}10)=0{,}079\)</span>.</li>
+</ul>
+<p>Tres números distintos con los mismos datos. Para recuperar el ATE hay que estimar el efecto dentro de cada institución y promediarlo con <span class="math inline">\(q_s\)</span>: <span class="math inline">\(0{,}5(0{,}02)+0{,}5(0{,}10)=0{,}060\)</span>. En Stata, <code>reg y i.D##i.inst</code> seguido de <code>margins, dydx(D)</code>. Una alternativa equivalente pondera a cada tratado por <span class="math inline">\(1/p_s\)</span> y a cada control por <span class="math inline">\(1/(1-p_s)\)</span>.</p>
+</div>
+<div id="en-una-simulación" class="section level3 unnumbered hasAnchor">
+<h3>En una simulación<a href="#en-una-simulaci%C3%B3n" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>El do-file simula 20 instituciones con <span class="math inline">\(p_s\)</span> entre 0,60 y 0,97 (media 0,84, desviación estándar 0,12, como en el artículo), entre 200 y 400 inscritos cada una, más empleo sin oferta donde <span class="math inline">\(p_s\)</span> es alta y más efecto donde <span class="math inline">\(p_s\)</span> es baja. El ATE verdadero es 0,053.</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th align="center">Una muestra (N = 5.890)</th>
+<th align="center">Promedio en 500 muestras</th>
+<th align="center">DE en 500 muestras</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diferencia sin instituciones</td>
+<td align="center">0,154 (0,018)</td>
+<td align="center">0,132</td>
+<td align="center">0,018</td>
+</tr>
+<tr class="even">
+<td>Efectos fijos de institución</td>
+<td align="center">0,109 (0,019)</td>
+<td align="center">0,074</td>
+<td align="center">0,019</td>
+</tr>
+<tr class="odd">
+<td>Diferencia por institución, ponderada por tamaño</td>
+<td align="center">0,099 (0,024)</td>
+<td align="center">0,053</td>
+<td align="center">0,024</td>
+</tr>
+</tbody>
+</table>
+<p>Entre paréntesis, errores estándar robustos. El promedio de los efectos fijos, 0,074, es el que da la fórmula con los pesos <span class="math inline">\(\lambda_s\)</span> (0,075). El estimador ponderado por tamaño acierta en promedio, pero es menos preciso: las instituciones con <span class="math inline">\(p_s\)</span> cerca de 1 tienen muy pocos controles, y su diferencia propia es ruidosa. Si una institución se queda sin controles, no hay con qué comparar y sale del promedio.</p>
+<div class="boxnote">
+<p><strong>Pruébelo usted.</strong> Mueva la probabilidad, el empleo sin oferta y el efecto de tres instituciones, y mire cuándo los tres estimadores coinciden y cuándo se separan.</p>
+</div>
+<iframe class="artefacto" src="artefactos/s9-estratos.html" title="Tres estimadores con estratos" loading="lazy" style="width:100%;height:860px;border:0">
+</iframe>
+<script>
+window.addEventListener("message", e => {
+  if (!e.data || !e.data.artefacto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 8) + "px";
+  });
+});
+</script>
+</div>
+<div id="qué-hace-el-artículo" class="section level3 unnumbered hasAnchor">
+<h3>Qué hace el artículo<a href="#qu%C3%A9-hace-el-art%C3%ADculo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Todas las estimaciones de la Tabla 6 incluyen efectos fijos de institución, que es lo que pide el diseño. La nota 20 lo justifica así: comparar dentro de instituciones «no sería necesario si la probabilidad de asignación no variara entre instituciones <strong>o</strong> si la efectividad de la capacitación no difiriera entre instituciones». La primera condición es correcta. La segunda no basta: aunque el efecto sea igual en todas, si el empleo sin oferta cambia entre instituciones, la diferencia sin instituciones sigue sesgada. Y como el artículo dice que la efectividad probablemente sí cambia entre cursos, el 0,057 de la Tabla 6 es un promedio de efectos por institución con pesos <span class="math inline">\(q_s\,p_s(1-p_s)\)</span>, no necesariamente el ATE de todos los inscritos.</p>
+</div>
+</div>
+<div id="una-tabla-de-balance-real" class="section level2 unnumbered hasAnchor">
+<h2>Una tabla de balance real<a href="jovenes-en-accion.html#una-tabla-de-balance-real" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>La Tabla 3 compara a las mujeres con oferta y sin oferta en la línea base de 2004. Extracto:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Diferencia tratadas − controles</th>
+<th align="center">Muestra de línea base, sin EF</th>
+<th align="center">Muestra de seguimiento, con EF</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Empleo</td>
+<td align="center">0,011 (0,022)</td>
+<td align="center">0,009 (0,023)</td>
+</tr>
+<tr class="even">
+<td>Empleo remunerado</td>
+<td align="center">0,025 (0,021)</td>
+<td align="center">0,028 (0,022)</td>
+</tr>
+<tr class="odd">
+<td>Antigüedad en el empleo</td>
+<td align="center">1,174** (0,499)</td>
+<td align="center">0,942* (0,541)</td>
+</tr>
+<tr class="even">
+<td>Educación (años)</td>
+<td align="center">0,286*** (0,088)</td>
+<td align="center">0,329*** (0,044)</td>
+</tr>
+<tr class="odd">
+<td>Edad</td>
+<td align="center">−0,202** (0,085)</td>
+<td align="center">0,221** (0,090)</td>
+</tr>
+<tr class="even">
+<td>Casada</td>
+<td align="center">−0,016 (0,021)</td>
+<td align="center">−0,029 (0,022)</td>
+</tr>
+<tr class="odd">
+<td>N máximo</td>
+<td align="center">2.321</td>
+<td align="center">1.920</td>
+</tr>
+</tbody>
+</table>
+<p>La tabla completa tiene doce variables; tres salen distintas al 10% en cada columna. Por azar se esperan <span class="math inline">\(0{,}10\times12=1{,}2\)</span>. Tres no es alarmante por sí solo (las doce no son independientes), pero la educación sale distinta al 1% en las dos columnas, y no hay prueba conjunta. Fíjese también en la edad: cambia de signo entre columnas. Las columnas no difieren solo en los efectos fijos; la segunda usa solo a quienes respondieron el seguimiento. Un balance que cambia al quitar a quienes se perdieron es una primera señal de que la atrición puede importar (sesión 11).</p>
+</div>
+<div id="controles" class="section level2 unnumbered hasAnchor">
+<h2>Controles<a href="jovenes-en-accion.html#controles" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>La Tabla 6 da el efecto de la oferta sobre el empleo de las mujeres con dos especificaciones, ambas con efectos fijos de institución: 0,057 (0,021) sin controles de línea base y 0,047 (0,021) con edad, educación, estado civil, jefatura de hogar, embarazo y ciudad. Si la asignación aleatoria es válida, <strong>las dos son insesgadas</strong>. Cambian porque en esta muestra, por azar, las tratadas tienen más educación, y la educación predice el empleo: el control corrige esa diferencia de esta realización. El cambio, 0,010, es la mitad de un error estándar. Lo que no se puede hacer es elegir la especificación por cuál da el número más grande o más significativo.</p>
+</div>
+<div id="errores-estándar" class="section level2 unnumbered hasAnchor">
+<h2>Errores estándar<a href="#errores-est%C3%A1ndar" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>El artículo usa errores estándar robustos, sin agrupar. Está bien: la oferta se asignó persona por persona dentro de cada institución, así que la unidad de aleatorización es la persona (sesión 7). En Ruta Empleo se asignaron barrios completos, y allí hay que agrupar por barrio (sesión 5). Se podría defender agrupar por curso si los compañeros de un mismo curso comparten choques (un mismo instructor, una misma empresa de práctica); es una discusión sobre la correlación de los errores, no sobre la asignación.</p>
+</div>
+<div id="dos-alertas-para-las-próximas-sesiones" class="section level2 unnumbered hasAnchor">
+<h2>Dos alertas para las próximas sesiones<a href="#dos-alertas-para-las-pr%C3%B3ximas-sesiones" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ul>
+<li><strong>Atrición.</strong> Según la Tabla 1, el seguimiento encontró a 1.749 de 2.066 personas con oferta (84,7%) y a 1.814 de 2.287 sin oferta (79,3%). Pero la nota 12 dice que, en una regresión de seguir en la muestra, el coeficiente de la oferta es −0,0012 para mujeres. Con lo que publica el artículo no se puede decidir cuál de los dos describe la atrición relevante: falta saber qué controles tiene esa regresión y con qué muestra. Sesión 11.</li>
+<li><strong>Cumplimiento.</strong> Con oferta, la probabilidad de capacitarse fue 96,1 puntos porcentuales mayor. ¿Cómo se pasa del efecto de la oferta al efecto de capacitarse cuando el cumplimiento no es completo? Sesión 10.</li>
+</ul>
+</div>
+<div id="ejercicios-en-clase-6" class="section level2 unnumbered hasAnchor">
+<h2>Ejercicios en clase<a href="jovenes-en-accion.html#ejercicios-en-clase-6" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxejercicio">
+<p><strong>En parejas, 30 minutos.</strong> Use los extractos de este capítulo.</p>
+<ol style="list-style-type: decimal">
+<li>Llene la ficha de Jóvenes en Acción. ¿Por qué el parámetro es el ITT de la oferta y no el efecto de capacitarse? ¿Por qué, aun así, están cerca?</li>
+<li>Con la Tabla 1, calcule la tasa de seguimiento con oferta y sin oferta. ¿Qué le falta saber para reconciliarla con la nota 12?</li>
+<li>Dos instituciones del mismo tamaño. A: <span class="math inline">\(p=0{,}8\)</span>, <span class="math inline">\(\mu_0=0{,}50\)</span>, <span class="math inline">\(\tau=0\)</span>. B: <span class="math inline">\(p=0{,}5\)</span>, <span class="math inline">\(\mu_0=0{,}50\)</span>, <span class="math inline">\(\tau=0{,}08\)</span>. Calcule el ATE, los pesos <span class="math inline">\(\lambda\)</span> de los efectos fijos y lo que estima la regresión con efectos fijos. ¿La diferencia sin instituciones está sesgada aquí? ¿Por qué?</li>
+<li>Cambie solo <span class="math inline">\(\mu_0\)</span> de A a 0,70. ¿Qué pasa con la diferencia sin instituciones? ¿Y con la de efectos fijos?</li>
+<li>En la Tabla 3, ¿cuántas diferencias significativas al 10% esperaría por azar? ¿Qué concluye del 0,286*** en educación? ¿Por qué puede cambiar el signo de la edad entre columnas?</li>
+<li>La Tabla 6 da 0,057 y 0,047. ¿Cuál es insesgado si la asignación aleatoria es válida? ¿Por qué cambia? ¿Es grande el cambio frente al error estándar?</li>
+<li>¿Hay que agrupar los errores estándar en este diseño? Compare con Ruta Empleo en una línea.</li>
+</ol>
+</div>
+</div>
+<div id="lo-esencial-7" class="section level2 unnumbered hasAnchor">
+<h2>Lo esencial<a href="jovenes-en-accion.html#lo-esencial-7" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxsuccess">
+<ul>
+<li>Si la probabilidad de tratamiento cambia entre estratos y los resultados sin tratamiento también, la diferencia de promedios sin estratos está sesgada: compara personas de estratos distintos. Que el efecto sea igual en todos no lo arregla.</li>
+<li>La regresión con efectos fijos de estrato quita ese sesgo, pero promedia los efectos de cada estrato con pesos <span class="math inline">\(q_s\,p_s(1-p_s)\)</span>. Es el ATE solo si la probabilidad es común o el efecto es igual en todos los estratos.</li>
+<li>Para el ATE: efecto dentro de cada estrato, promediado con el tamaño del estrato (<code>reg y i.D##i.estrato</code> y <code>margins, dydx(D)</code>), o ponderar por el inverso de la probabilidad. Cuesta precisión.</li>
+<li>En una tabla de balance real, tres de doce al 10% no es alarma por sí sola; una variable al 1% en todas las columnas sí merece atención, y un balance que cambia al quitar a quienes se perdieron anticipa problemas de atrición.</li>
+<li>Con asignación aleatoria válida, con y sin controles de antes son insesgados; el cambio es azar de esa realización.</li>
+<li>Se agrupa al nivel en que se asignó (persona aquí, barrio en Ruta Empleo), salvo razones adicionales para errores correlacionados.</li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Para la sesión 10.</strong> En Jóvenes en Acción casi todas las personas con oferta se capacitaron. ¿Qué estima la comparación por oferta cuando muchas no la usan, y cómo se recupera el efecto de usarla?</p>
+</div>
+
+</div>
+</div>
+
+
+
+
+
+
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="lab-fundamentos.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": null,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection",
+    "scroll_highlight": true,
+    "depth": 2
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

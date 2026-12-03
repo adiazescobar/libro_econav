@@ -166,7 +166,7 @@ addEventListener("message", e => {
 | **Rotación** | Pocos recursos o programa universal | Más observaciones: todos son tratados en algún momento | Solo efectos de corto plazo |
 | **En la burbuja** | La asignación es por mérito o por puntaje | Se percibe justa: los muy apropiados entran directo y los no elegibles quedan fuera; se asigna aleatoriamente solo entre puntajes \(z_{\inf}\) y \(z_{\sup}\) | Solo efectos locales, para quienes están en la burbuja |
 
-**Otros tipos de asignación.** En el **tiempo**, se asigna aleatoriamente cuándo empieza cada unidad. Con **diseño de incentivos** (*encouragement*), no se asigna aleatoriamente el programa sino un empujón para tomarlo, como una invitación o un subsidio. Entonces asignar y recibir ya no coinciden, y lo que la asignación aleatoria identifica directamente es el efecto de ofrecer, el ITT (sesiones 8 y 9).
+**Otros tipos de asignación.** En el **tiempo**, se asigna aleatoriamente cuándo empieza cada unidad. Con **diseño de incentivos** (*encouragement*), no se asigna aleatoriamente el programa sino un empujón para tomarlo, como una invitación o un subsidio. Entonces asignar y recibir ya no coinciden, y lo que la asignación aleatoria identifica directamente es el efecto de ofrecer, el ITT (sesión 10).
 
 ## Ejercicios en clase {-}
 
