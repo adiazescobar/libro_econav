@@ -1,0 +1,138 @@
+# Cuando la regla no se cumple siempre: regresión discontinua difusa {#rd-difusa}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted distingue una regresión discontinua nítida de una difusa; estima los dos saltos (en la proporción tratada y en el resultado) y su cociente; reconoce que el diseño difuso es una variable instrumental local; explica para quiénes vale el efecto; y nombra los supuestos adicionales que necesita.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Cunningham, S. (2021). *Causal Inference: The Mixtape*. Capítulo 6, sección sobre el diseño difuso. [Versión en línea](https://mixtape-1ed.netlify.app/06-regression_discontinuity).
+- Lee, D. y Lemieux, T. (2010). «Regression Discontinuity Designs in Economics». *Journal of Economic Literature* 48(2), 281–355. Secciones sobre el diseño difuso.
+- Hahn, J., Todd, P. y Van der Klaauw, W. (2001). «Identification and Estimation of Treatment Effects with a Regression-Discontinuity Design». *Econometrica* 69(1), 201–209.
+- Cattaneo, M., Idrobo, N. y Titiunik, R. (2024). *A Practical Introduction to Regression Discontinuity Designs: Extensions*. Cambridge University Press (Cambridge Elements). Sección sobre el diseño difuso.
+- Un caso colombiano: Londoño-Vélez, J., Rodríguez, C. y Sánchez, F. (2020). «Upstream and Downstream Impacts of College Merit-Based Financial Aid for Low-Income Students: Ser Pilo Paga in Colombia». *American Economic Journal: Economic Policy* 12(2), 193–227.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F29_rd_difusa.do](dofile/F29_rd_difusa/F29_rd_difusa.do), que simula los datos y exporta [F29_rd.csv](dofile/F29_rd_difusa/F29_rd.csv). Las versiones en [R](dofile/F29_rd_difusa/F29_rd_difusa.R) y [Python](dofile/F29_rd_difusa/F29_rd_difusa.py) leen esa base y dan los mismos números.
+:::
+
+## La pregunta {-}
+
+Otra vez la Beca Talento, con 6.000 estudiantes nuevos. Ahora la regla no se cumple siempre:
+
+- Desde 60 puntos se **ofrece** la beca, pero no todos la toman: el 74% de quienes sacan 60 o más la recibe.
+- Con menos de 60, el 10% consigue una beca por otra vía (una beca departamental).
+
+En la sesión 27, pasar de 59,9 a 60 cambiaba la beca de 0 a 1 para todos. Ahora cambia la *probabilidad* de tener beca. ¿Se puede estimar el efecto de la beca?
+
+## Dos saltos {-}
+
+![Proporción con beca (izquierda) y proporción que se matricula (derecha), según el puntaje.](dofile/F29_rd_difusa/F29_rd.png)
+
+Con la regresión lineal local de la sesión 27 (ventana de ±10 y pendiente distinta a cada lado):
+
+- **Primera etapa:** la proporción con beca salta **63,5 puntos** en 60.
+- **Forma reducida:** la proporción que se matricula salta **13,6 puntos** en 60.
+
+Los 13,6 puntos son el efecto de *ofrecer* la beca: mezclan a quienes la tomaron con quienes no. No son el efecto de *recibirla*.
+
+## El cociente {-}
+
+Si solo el 63,5% de los estudiantes del umbral cambió de beca por cruzar 60, y la matrícula subió 13,6 puntos, el efecto para quienes cambiaron es
+\[
+\frac{13{,}6}{0{,}635}\approx 21{,}4 \text{ puntos}
+\]
+(21,3 con los números sin redondear).
+
+Es exactamente el estimador de Wald de la sesión 24. Aquí el instrumento es **ser elegible**: haber sacado 60 o más.
+
+```
+rdrobust matricula puntaje, c(60) h(10) kernel(uniform) fuzzy(beca)
+```
+
+da **21,3**. Lo mismo sale con `ivregress`, usando a quienes están a ±10 del umbral, `elegible` como instrumento y el puntaje con una pendiente a cada lado como control: **21,3** (EE 5,3).
+
+Con la ventana que escoge `rdrobust` (11,1 puntos), el efecto es **20,5**, con intervalo de confianza robusto de **7,6 a 33,4**.
+
+## ¿Para quiénes? {-}
+
+Como en las sesiones 10 y 25, hay tres tipos de estudiantes (no los vemos):
+
+- Quienes tendrían beca de todas formas (la departamental).
+- Quienes no la tomarían aunque se la ofrecieran.
+- Quienes la toman **solo si se la ofrecen**: los cumplidores.
+
+Cruzar 60 solo cambia la beca de los cumplidores. El cociente es el efecto para los **cumplidores con puntaje cercano a 60**: doblemente local. En la simulación ese efecto es 20.
+
+## La comparación equivocada {-}
+
+¿Y si se comparan becados con no becados del mismo puntaje, cerca del umbral? Una regresión de matrícula en beca y puntaje, con quienes están a ±10, da **29,3**.
+
+Está sesgada. Tomar la beca es una decisión: entre los no becados por encima de 60 están quienes no la quisieron, que se matriculan menos de todas formas; entre los becados por debajo están quienes consiguieron la departamental, que se matriculan más. Ser elegible, en cambio, depende solo del puntaje.
+
+## Supuestos {-}
+
+Además de la continuidad de los resultados potenciales (y de las revisiones de la sesión 28):
+
+- **Composición continua:** la proporción de cada tipo (siempre, nunca, cumplidores) no salta en 60. Si quienes no tomarían la beca se concentraran justo arriba, el cociente mezclaría grupos distintos.
+
+- **Primera etapa:** la probabilidad de tener beca tiene que saltar en 60. Si salta poco o se estima con poca precisión, el cociente divide por un número pequeño e incierto y se vuelve inestable: hay riesgo de instrumento débil.
+- **Exclusión:** cruzar 60 cambia la matrícula solo a través de la beca. Si, por ejemplo, quienes sacan 60 o más reciben también un diploma de honor que los anima a estudiar, parte de los 13,6 puntos no viene de la beca.
+- **Monotonicidad:** nadie deja de tomar una beca *porque* se la ofrecen.
+
+::: {.boxvideo}
+**Pruébelo usted.** Cambie cuántos toman la beca a cada lado del umbral y mire qué pasa con la primera etapa, la forma reducida y el cociente.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s29-rd-difusa.html" title="Cuando la regla no se cumple siempre" loading="lazy" style="width:100%;height:760px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s29-rd-difusa.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## En clase {-}
+
+La profesora corre `F29_rd_difusa.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | La regla y el gráfico | 10% con beca bajo 60, 74% desde 60 |
+| 2 | Primera etapa | salto de 63,5 puntos en la proporción con beca |
+| 3 | Forma reducida | salto de 13,6 puntos en la matrícula |
+| 4 | Difusa: el cociente | 21,3 (ventana ±10); 20,5 con la ventana de `rdrobust` |
+| 5 | `ivregress` y la comparación equivocada | 21,3 (EE 5,3); becados frente a no becados 29,3 |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.**
+
+1. La proporción con beca salta 0,635 en 60 y la matrícula salta 0,136. ¿Cuál es el efecto de la beca para los cumplidores, en puntos porcentuales?
+2. ¿Quiénes son los cumplidores en este ejemplo? ¿Para quiénes no vale el efecto estimado?
+3. Comparar becados y no becados cerca del umbral da 29,3. ¿Por qué es más grande que 21,3?
+4. Quienes sacan 60 o más también reciben un diploma de honor que los anima a estudiar. ¿Qué supuesto falla? ¿Hacia dónde sesga el cociente?
+5. Un ministro pregunta cuánto sube la matrícula si se *ofrece* la beca a quienes sacan 60 o más. ¿Le da 13,6 o 21,3? ¿Por qué?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- En una regresión discontinua difusa, cruzar el umbral cambia la probabilidad de recibir el tratamiento, no el tratamiento de todos.
+- Se estiman dos saltos: en la proporción tratada (primera etapa) y en el resultado (forma reducida). Su cociente es el efecto.
+- Es una variable instrumental local: el instrumento es estar por encima del umbral. Con la misma ventana, kernel uniforme y pendiente a cada lado, `rdrobust ..., fuzzy()` e `ivregress` dan el mismo coeficiente; la ventana óptima y el intervalo robusto de `rdrobust` son otra cosa.
+- El efecto vale para los cumplidores cercanos al umbral.
+- Además de continuidad (de resultados y de la composición de tipos), necesita primera etapa fuerte, exclusión y monotonicidad. Comparar tratados con no tratados cerca del umbral sigue sesgado.
+:::
+
+::: {.boxnote}
+Con esta sesión termina la unidad de regresión discontinua. Sigue: [un programa, varias preguntas](#integracion).
+:::

@@ -1,0 +1,338 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F29_rd_difusa.do 
+
+. * Sesion 29. Regresion discontinua difusa. Beca Talento (ficticia): desde 60 
+> puntos se ofrece la beca,
+. * pero no todos la toman, y algunos con menos de 60 la consiguen por otra via
+>  (una beca departamental).
+. * Requiere rdrobust (ssc install rdrobust). Exporta F29_rd.csv para R y Pytho
+> n.
+. version 18
+
+. clear all
+
+. set seed 20270719
+
+. set obs 6000
+Number of observations (_N) was 0, now 6,000.
+
+. gen id = _n
+
+. gen p0 = max(0, min(100, rnormal(55, 15)))
+
+. gen puntaje = round(p0, .1)
+
+. gen elegible = puntaje >= 60
+
+. * Tres tipos (no observados): 10% la consigue siempre, 25% nunca la toma, 65%
+>  la toma solo si se la ofrecen
+. gen t = runiform()
+
+. gen siempre = t < .10
+
+. gen nunca = t >= .75
+
+. gen beca = siempre | (!nunca & elegible)
+
+. * Efecto de la beca: 20 puntos para quienes la toman solo si se la ofrecen (c
+> umplidores)
+. gen efecto = cond(siempre, .10, cond(nunca, .05, .20))
+
+. gen u = runiform()
+
+. gen matricula = u < .05 + .004*p0 + .00012*(p0 - 50)^2 + .10*siempre - .12*nu
+> nca + efecto*beca
+
+. gen x = puntaje - 60
+
+. 
+. * Bloque 1. La regla ya no se cumple siempre
+. tabulate elegible beca, row
+
++----------------+
+| Key            |
+|----------------|
+|   frequency    |
+| row percentage |
++----------------+
+
+           |         beca
+  elegible |         0          1 |     Total
+-----------+----------------------+----------
+         0 |     3,373        371 |     3,744 
+           |     90.09       9.91 |    100.00 
+-----------+----------------------+----------
+         1 |       580      1,676 |     2,256 
+           |     25.71      74.29 |    100.00 
+-----------+----------------------+----------
+     Total |     3,953      2,047 |     6,000 
+           |     65.88      34.12 |    100.00 
+
+. preserve
+
+. gen intervalo = floor(puntaje) + .5
+
+. keep if inrange(puntaje, 40, 79.9)
+(1,252 observations deleted)
+
+. collapse (mean) beca matricula, by(intervalo)
+
+. twoway (scatter beca intervalo if intervalo < 60, mcolor(navy)) (scatter beca
+>  intervalo if intervalo > 60, mcolor(orange)), ///
+>         xline(60, lcolor(gs8) lpattern(dash)) ylabel(0(.2)1) xtitle("Puntaje"
+> ) ytitle("Proporción con beca") ///
+>         title("Primera etapa", size(medium)) legend(off) graphregion(color(wh
+> ite)) name(g1, replace)
+
+. twoway (scatter matricula intervalo if intervalo < 60, mcolor(navy)) (scatter
+>  matricula intervalo if intervalo > 60, mcolor(orange)), ///
+>         xline(60, lcolor(gs8) lpattern(dash)) ylabel(0(.2)1) xtitle("Puntaje"
+> ) ytitle("Proporción que se matricula") ///
+>         title("Forma reducida", size(medium)) legend(off) graphregion(color(w
+> hite)) name(g2, replace)
+
+. graph combine g1 g2, rows(1) graphregion(color(white)) xsize(8) ysize(3.5)
+
+. graph export F29_rd.png, replace width(1600)
+(file F29_rd.png not found)
+file F29_rd.png written in PNG format
+
+. restore
+
+. 
+. * Bloque 2. Primera etapa: cuanto salta la proporcion con beca en 60
+. rdrobust beca puntaje, c(60) h(10) kernel(uniform)
+
+Sharp RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =       600
+> 0
+-------------------+----------------------            BW type       =     Manua
+> l
+     Number of obs |      3744        2256            Kernel        =    Unifor
+> m
+Eff. Number of obs |      1488        1317            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |    10.000      10.000
+       BW bias (b) |    10.000      10.000
+         rho (h/b) |     1.000       1.000
+
+Outcome: beca. Running variable: puntaje.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .63478       | 15.4651       0.000     .572217     .73830
+> 5
+-------------------------------------------------------------------------------
+> -
+
+. 
+. * Bloque 3. Forma reducida: cuanto salta la matricula en 60
+. rdrobust matricula puntaje, c(60) h(10) kernel(uniform)
+
+Sharp RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =       600
+> 0
+-------------------+----------------------            BW type       =     Manua
+> l
+     Number of obs |      3744        2256            Kernel        =    Unifor
+> m
+Eff. Number of obs |      1488        1317            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |    10.000      10.000
+       BW bias (b) |    10.000      10.000
+         rho (h/b) |     1.000       1.000
+
+Outcome: matricula. Running variable: puntaje.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |   .1355       | 2.5065        0.012     .028336     .23156
+> 3
+-------------------------------------------------------------------------------
+> -
+
+. 
+. * Bloque 4. Regresion discontinua difusa: el cociente, con la misma ventana y
+>  con la ventana de rdrobust
+. rdrobust matricula puntaje, c(60) h(10) kernel(uniform) fuzzy(beca)
+
+Fuzzy RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =       600
+> 0
+-------------------+----------------------            BW type       =     Manua
+> l
+     Number of obs |      3744        2256            Kernel        =    Unifor
+> m
+Eff. Number of obs |      1488        1317            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |    10.000      10.000
+       BW bias (b) |    10.000      10.000
+         rho (h/b) |     1.000       1.000
+
+First-stage estimates. Outcome: beca. Running variable: puntaje.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .63478       | 15.4651       0.000     .580229     .68932
+> 5
+-------------------------------------------------------------------------------
+> -
+
+Treatment effect estimates. Outcome: matricula. Running variable: puntaje. Trea
+> tment Status: beca.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .21346       | 2.4805        0.013     .041513     .35414
+> 3
+-------------------------------------------------------------------------------
+> -
+
+. rdrobust matricula puntaje, c(60) fuzzy(beca)
+Mass points detected in the running variable.
+
+Fuzzy RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =       600
+> 0
+-------------------+----------------------            BW type       =      mser
+> d
+     Number of obs |      3744        2256            Kernel        = Triangula
+> r
+Eff. Number of obs |      1644        1413            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |    11.060      11.060
+       BW bias (b) |    17.105      17.105
+         rho (h/b) |     0.647       0.647
+        Unique obs |       432         332
+
+First-stage estimates. Outcome: beca. Running variable: puntaje.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .64365       | 18.2894       0.000     .586039     .70126
+> 3
+-------------------------------------------------------------------------------
+> -
+
+Treatment effect estimates. Outcome: matricula. Running variable: puntaje. Trea
+> tment Status: beca.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .20544       | 3.1206        0.002     .076352      .3342
+> 2
+-------------------------------------------------------------------------------
+> -
+Estimates adjusted for mass points in the running variable.
+
+. 
+. * Bloque 5. Lo mismo con ivregress, y la comparacion equivocada
+. * Instrumento: ser elegible; controles: el puntaje con pendiente distinta a c
+> ada lado
+. gen elegible_x = elegible*x
+
+. ivregress 2sls matricula x elegible_x (beca = elegible) if abs(x) <= 10, vce(
+> robust)
+
+Instrumental-variables 2SLS regression            Number of obs   =      2,805
+                                                  Wald chi2(3)    =     123.70
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.0925
+                                                  Root MSE        =     .45142
+
+------------------------------------------------------------------------------
+             |               Robust
+   matricula | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        beca |   .2134639   .0532567     4.01   0.000     .1090826    .3178452
+           x |   .0041668   .0038999     1.07   0.285    -.0034769    .0118105
+  elegible_x |   .0023069   .0060536     0.38   0.703     -.009558    .0141718
+       _cons |   .2532032   .0270537     9.36   0.000      .200179    .3062274
+------------------------------------------------------------------------------
+Endogenous: beca
+Exogenous:  x elegible_x elegible
+
+. reg matricula beca x if abs(x) <= 10, vce(robust)
+
+Linear regression                               Number of obs     =      2,805
+                                                F(2, 2802)        =     139.57
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0970
+                                                Root MSE          =     .45055
+
+------------------------------------------------------------------------------
+             |               Robust
+   matricula | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        beca |    .292736   .0216216    13.54   0.000       .25034    .3351319
+           x |    .001308   .0018199     0.72   0.472    -.0022604    .0048765
+       _cons |    .224884   .0116551    19.29   0.000     .2020306    .2477373
+------------------------------------------------------------------------------
+
+. 
+. display "Efecto verdadero para los cumplidores = 0,20"
+Efecto verdadero para los cumplidores = 0,20
+
+. export delimited id puntaje beca matricula using F29_rd.csv, replace
+file F29_rd.csv saved
+
+. 
+end of do-file

@@ -151,5 +151,5 @@ La profesora corre `F28_revisar_rd.do` bloque por bloque; antes de cada uno, ust
 :::
 
 ::: {.boxnote}
-Sigue: cuando la regla no se cumple siempre (regresión discontinua difusa).
+Sigue: [cuando la regla no se cumple siempre](#rd-difusa) (regresión discontinua difusa).
 :::
