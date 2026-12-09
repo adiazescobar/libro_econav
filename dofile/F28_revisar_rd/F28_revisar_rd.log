@@ -1,0 +1,495 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F28_revisar_rd.do 
+
+. * Sesion 28. Como revisar una regresion discontinua. Beca Talento (ficticia):
+>  60 o mas en un examen de 0 a 100.
+. * Dos mundos: limpio, y uno donde los colegios privados logran subir a 60 a p
+> arte de sus estudiantes con 56 a 59,8.
+. * Requiere rdrobust y rddensity (ssc install rdrobust; ssc install rddensity)
+> . Exporta F28_rd.csv para R y Python.
+. version 18
+
+. clear all
+
+. set seed 20270624
+
+. set obs 6000
+Number of observations (_N) was 0, now 6,000.
+
+. gen id = _n
+
+. gen p0 = max(0, min(100, rnormal(55, 15)))
+
+. * Caracteristicas previas al examen
+. gen privado = runiform() < .2 + .004*(p0 - 55)
+
+. gen educ_madre = round(9 + .08*(p0 - 55) + 2*privado + rnormal(0, 3))
+
+. * Mundo limpio: el puntaje es el del examen
+. gen puntaje = round(p0, .1)
+
+. * Mundo manipulado: 70% de los privados con 56 a 59,8 pasan a 60-61
+. gen puntaje_m = puntaje
+
+. replace puntaje_m = round(60 + runiform(), .1) if privado & inrange(puntaje, 
+> 56, 59.8) & runiform() < .7
+(87 real changes made)
+
+. gen u = runiform()
+
+. foreach m in "" "_m" {
+  2.         gen beca`m' = puntaje`m' >= 60
+  3.         gen matricula`m' = u < .05 + .004*p0 + .00012*(p0 - 50)^2 + .15*be
+> ca`m' + .25*privado
+  4. }
+
+. label var puntaje "Puntaje (mundo limpio)"
+
+. label var puntaje_m "Puntaje (mundo manipulado)"
+
+. 
+. * Bloque 1. rdrobust en el mundo limpio: ventana escogida con un criterio y s
+> u intervalo
+. rdrobust matricula puntaje, c(60)
+Mass points detected in the running variable.
+
+Sharp RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =       600
+> 0
+-------------------+----------------------            BW type       =      mser
+> d
+     Number of obs |      3787        2213            Kernel        = Triangula
+> r
+Eff. Number of obs |      1842        1392            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |    11.874      11.874
+       BW bias (b) |    18.298      18.298
+         rho (h/b) |     0.649       0.649
+        Unique obs |       428         329
+
+Outcome: matricula. Running variable: puntaje.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .15258       | 3.3764        0.001     .062922     .23705
+> 2
+-------------------------------------------------------------------------------
+> -
+Estimates adjusted for mass points in the running variable.
+
+. rdrobust matricula puntaje, c(60) h(10) kernel(uniform)
+
+Sharp RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =       600
+> 0
+-------------------+----------------------            BW type       =     Manua
+> l
+     Number of obs |      3787        2213            Kernel        =    Unifor
+> m
+Eff. Number of obs |      1554        1232            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |    10.000      10.000
+       BW bias (b) |    10.000      10.000
+         rho (h/b) |     1.000       1.000
+
+Outcome: matricula. Running variable: puntaje.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |   .1399       | 3.3422        0.001     .075508     .28963
+> 8
+-------------------------------------------------------------------------------
+> -
+
+. 
+. * Bloque 2. Cuantos estudiantes hay a cada lado: la densidad
+. rddensity puntaje, c(60)
+Computing data-driven bandwidth selectors.
+
+Point estimates and standard errors have been adjusted for repeated observation
+> s.
+(Use option nomasspoints to suppress this adjustment.)
+
+RD Manipulation test using local polynomial density estimation.
+
+     c =    60.000 | Left of c  Right of c          Number of obs =         600
+> 0
+-------------------+----------------------          Model         = unrestricte
+> d
+     Number of obs |      3787        2213          BW method     =         com
+> b
+Eff. Number of obs |      1113        1184          Kernel        =   triangula
+> r
+    Order est. (p) |         2           2          VCE method    =    jackknif
+> e
+    Order bias (q) |         3           3
+       BW est. (h) |     7.244       9.403
+
+Running variable: puntaje.
+------------------------------------------
+            Method |      T          P>|T|
+-------------------+----------------------
+            Robust |    0.3115      0.7554
+------------------------------------------
+
+P-values of binomial tests. (H0: prob = .5)
+-----------------------------------------------------
+ Window Length / 2 |       <c         >=c |     P>|T|
+-------------------+----------------------+----------
+             0.100 |       23          30 |    0.4101
+             0.200 |       23          30 |    0.4101
+             0.300 |       38          46 |    0.4452
+             0.400 |       55          58 |    0.8509
+             0.500 |       67          71 |    0.7985
+             0.600 |       85          84 |    1.0000
+             0.700 |      107          92 |    0.3210
+             0.800 |      121         110 |    0.5107
+             0.900 |      133         117 |    0.3428
+             1.000 |      146         131 |    0.4003
+-----------------------------------------------------
+
+. rddensity puntaje_m, c(60)
+Computing data-driven bandwidth selectors.
+
+Point estimates and standard errors have been adjusted for repeated observation
+> s.
+(Use option nomasspoints to suppress this adjustment.)
+
+RD Manipulation test using local polynomial density estimation.
+
+     c =    60.000 | Left of c  Right of c          Number of obs =         600
+> 0
+-------------------+----------------------          Model         = unrestricte
+> d
+     Number of obs |      3700        2300          BW method     =         com
+> b
+Eff. Number of obs |       800        1036          Kernel        =   triangula
+> r
+    Order est. (p) |         2           2          VCE method    =    jackknif
+> e
+    Order bias (q) |         3           3
+       BW est. (h) |     5.845       7.337
+
+Running variable: puntaje_m.
+------------------------------------------
+            Method |      T          P>|T|
+-------------------+----------------------
+            Robust |    3.8229      0.0001
+------------------------------------------
+
+P-values of binomial tests. (H0: prob = .5)
+-----------------------------------------------------
+ Window Length / 2 |       <c         >=c |     P>|T|
+-------------------+----------------------+----------
+             0.000 |        0          23 |    0.0000
+             0.000 |        0          23 |    0.0000
+             0.000 |        0          23 |    0.0000
+             0.000 |        0          23 |    0.0000
+             0.000 |        0          23 |    0.0000
+             0.000 |        0          23 |    0.0000
+             0.000 |        0          23 |    0.0000
+             0.000 |        0          23 |    0.0000
+             0.000 |        0          23 |    0.0000
+             0.000 |        0          23 |    0.0000
+-----------------------------------------------------
+
+. twoway (histogram puntaje if inrange(puntaje,40,80), width(1) start(40) color
+> (navy%50)) ///
+>         (histogram puntaje_m if inrange(puntaje_m,40,80), width(1) start(40) 
+> color(orange%50)), ///
+>         xline(60, lcolor(gs8) lpattern(dash)) xtitle("Puntaje") ytitle("Densi
+> dad") ///
+>         legend(order(1 "Mundo limpio" 2 "Mundo manipulado") rows(1) position(
+> 6)) graphregion(color(white))
+
+. graph export F28_densidad.png, replace width(1600)
+file F28_densidad.png written in PNG format
+
+. 
+. * Bloque 3. Caracteristicas previas en el umbral: no deberian saltar
+. foreach v in privado educ_madre {
+  2.         rdrobust `v' puntaje, c(60)
+  3.         rdrobust `v' puntaje_m, c(60)
+  4. }
+Mass points detected in the running variable.
+
+Sharp RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =       600
+> 0
+-------------------+----------------------            BW type       =      mser
+> d
+     Number of obs |      3787        2213            Kernel        = Triangula
+> r
+Eff. Number of obs |      1510        1209            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |     9.702       9.702
+       BW bias (b) |    14.778      14.778
+         rho (h/b) |     0.656       0.656
+        Unique obs |       428         329
+
+Outcome: privado. Running variable: puntaje.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .02081       | 0.6118        0.541    -.055603     .10607
+> 2
+-------------------------------------------------------------------------------
+> -
+Estimates adjusted for mass points in the running variable.
+Mass points detected in the running variable.
+
+Sharp RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =       600
+> 0
+-------------------+----------------------            BW type       =      mser
+> d
+     Number of obs |      3700        2300            Kernel        = Triangula
+> r
+Eff. Number of obs |       575         692            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |     4.449       4.449
+       BW bias (b) |     8.261       8.261
+         rho (h/b) |     0.539       0.539
+        Unique obs |       428         329
+
+Outcome: privado. Running variable: puntaje_m.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .44431       | 9.4828        0.000     .369147     .56149
+> 9
+-------------------------------------------------------------------------------
+> -
+Estimates adjusted for mass points in the running variable.
+Mass points detected in the running variable.
+
+Sharp RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =       600
+> 0
+-------------------+----------------------            BW type       =      mser
+> d
+     Number of obs |      3787        2213            Kernel        = Triangula
+> r
+Eff. Number of obs |      1746        1341            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |    11.272      11.272
+       BW bias (b) |    19.543      19.543
+         rho (h/b) |     0.577       0.577
+        Unique obs |       428         329
+
+Outcome: educ_madre. Running variable: puntaje.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .23525       | 1.1243        0.261    -.228793     .84444
+> 3
+-------------------------------------------------------------------------------
+> -
+Estimates adjusted for mass points in the running variable.
+Mass points detected in the running variable.
+
+Sharp RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =       600
+> 0
+-------------------+----------------------            BW type       =      mser
+> d
+     Number of obs |      3700        2300            Kernel        = Triangula
+> r
+Eff. Number of obs |      1411        1287            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |     9.683       9.683
+       BW bias (b) |    15.987      15.987
+         rho (h/b) |     0.606       0.606
+        Unique obs |       428         329
+
+Outcome: educ_madre. Running variable: puntaje_m.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .68761       | 2.6093        0.009     .190643     1.3414
+> 7
+-------------------------------------------------------------------------------
+> -
+Estimates adjusted for mass points in the running variable.
+
+. 
+. * Bloque 4. El efecto en el mundo manipulado
+. rdrobust matricula_m puntaje_m, c(60)
+Mass points detected in the running variable.
+
+Sharp RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =       600
+> 0
+-------------------+----------------------            BW type       =      mser
+> d
+     Number of obs |      3700        2300            Kernel        = Triangula
+> r
+Eff. Number of obs |      1600        1405            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |    10.927      10.927
+       BW bias (b) |    18.036      18.036
+         rho (h/b) |     0.606       0.606
+        Unique obs |       428         329
+
+Outcome: matricula_m. Running variable: puntaje_m.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .24534       | 5.9977        0.000     .172784     .34052
+> 6
+-------------------------------------------------------------------------------
+> -
+Estimates adjusted for mass points in the running variable.
+
+. 
+. * Bloque 5. Umbrales falsos en el mundo limpio: no deberia haber salto en 50 
+> ni en 70
+. rdrobust matricula puntaje if puntaje < 60, c(50)
+Mass points detected in the running variable.
+
+Sharp RD estimates using local polynomial regression.
+
+     Cutoff c = 50 | Left of c  Right of c            Number of obs =       378
+> 7
+-------------------+----------------------            BW type       =      mser
+> d
+     Number of obs |      2233        1554            Kernel        = Triangula
+> r
+Eff. Number of obs |       576         607            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |     3.751       3.751
+       BW bias (b) |     5.918       5.918
+         rho (h/b) |     0.634       0.634
+        Unique obs |       328         100
+
+Outcome: matricula. Running variable: puntaje.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect | -.05075       | -0.5478       0.584    -.180046     .10138
+> 8
+-------------------------------------------------------------------------------
+> -
+Estimates adjusted for mass points in the running variable.
+
+. rdrobust matricula puntaje if puntaje >= 60, c(70)
+Mass points detected in the running variable.
+
+Sharp RD estimates using local polynomial regression.
+
+     Cutoff c = 70 | Left of c  Right of c            Number of obs =       221
+> 3
+-------------------+----------------------            BW type       =      mser
+> d
+     Number of obs |      1225         988            Kernel        = Triangula
+> r
+Eff. Number of obs |       384         322            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |     3.592       3.592
+       BW bias (b) |     5.630       5.630
+         rho (h/b) |     0.638       0.638
+        Unique obs |       100         229
+
+Outcome: matricula. Running variable: puntaje.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect | -.05989       | -0.7252       0.468    -.270705     .12447
+> 9
+-------------------------------------------------------------------------------
+> -
+Estimates adjusted for mass points in the running variable.
+
+. 
+. display "Efecto verdadero en el umbral = 0,15"
+Efecto verdadero en el umbral = 0,15
+
+. export delimited id puntaje puntaje_m privado educ_madre matricula matricula_
+> m using F28_rd.csv, replace
+file F28_rd.csv saved
+
+. 
+end of do-file

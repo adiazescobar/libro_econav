@@ -1,0 +1,155 @@
+# ¿Se puede confiar en el salto? Cómo revisar una regresión discontinua {#rd-revisar}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted estima una regresión discontinua con `rdrobust` y lee su ventana y su intervalo de confianza; revisa si los estudiantes se amontonan justo sobre el umbral (prueba de densidad); revisa si las características previas saltan en el umbral; y usa umbrales falsos como prueba de que el salto no aparece donde no debería.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Cattaneo, M., Idrobo, N. y Titiunik, R. (2020). *A Practical Introduction to Regression Discontinuity Designs: Foundations*. Cambridge University Press (Cambridge Elements). Secciones 4 y 5.
+- Cunningham, S. (2021). *Causal Inference: The Mixtape*. Capítulo 6, secciones sobre manipulación y balance. [Versión en línea](https://mixtape-1ed.netlify.app/06-regression_discontinuity).
+- McCrary, J. (2008). «Manipulation of the Running Variable in the Regression Discontinuity Design: A Density Test». *Journal of Econometrics* 142(2), 698–714.
+- Camacho, A. y Conover, E. (2011). «Manipulation of Social Program Eligibility». *American Economic Journal: Economic Policy* 3(2), 41–65. Un caso colombiano: el puntaje del Sisbén.
+- Cattaneo, M., Jansson, M. y Ma, X. (2020). «Simple Local Polynomial Density Estimators». *Journal of the American Statistical Association* 115(531), 1449–1455. El método que usa `rddensity`.
+- Para más detalle: Calonico, S., Cattaneo, M. y Titiunik, R. (2014). «Robust Nonparametric Confidence Intervals for Regression-Discontinuity Designs». *Econometrica* 82(6), 2295–2326. Y la [clase en Stata](https://www.adiazescobar.com/libro_cortes/rdd-stata.html) del libro anterior.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F28_revisar_rd.do](dofile/F28_revisar_rd/F28_revisar_rd.do), que simula los datos y exporta [F28_rd.csv](dofile/F28_revisar_rd/F28_rd.csv). Las versiones en [R](dofile/F28_revisar_rd/F28_revisar_rd.R) y [Python](dofile/F28_revisar_rd/F28_revisar_rd.py) leen esa base y dan los mismos números. Las tres usan los paquetes `rdrobust` y `rddensity` (en Stata: `ssc install rdrobust` y `ssc install rddensity`).
+:::
+
+## La pregunta {-}
+
+Volvemos a la Beca Talento: matrícula pagada para quien saca 60 o más. En la sesión anterior la regresión lineal local dio un salto cercano a 15 puntos, y vimos que el resultado depende del ancho de la ventana.
+
+Ahora imagine dos mundos con los mismos 6.000 estudiantes:
+
+- En el **mundo limpio**, el puntaje es el que salió en el examen.
+- En el **mundo manipulado**, algunos colegios privados logran que se revise el examen de sus estudiantes con 56 a 59,8 hasta que pasen a 60. Lo consiguen para 87 estudiantes.
+
+El efecto verdadero de la beca es el mismo en los dos mundos: 15 puntos. ¿Puede distinguir, mirando solo los datos, en qué mundo está?
+
+## Escoger la ventana con un criterio {-}
+
+En lugar de escoger la ventana a ojo, `rdrobust` la escoge con un criterio: la que hace más pequeño el error cuadrático medio de la estimación, es decir, el mejor balance entre sesgo y varianza que vimos la sesión pasada. Además da más peso a los estudiantes más cercanos al umbral (un *kernel triangular*).
+
+```
+rdrobust matricula puntaje, c(60)
+```
+
+En el mundo limpio: ventana de **11,9 puntos**, 1.842 estudiantes a la izquierda y 1.392 a la derecha, efecto de **15,3 puntos**, intervalo de confianza robusto de **6,3 a 23,7**.
+
+Ese intervalo no es «efecto ± 1,96 EE». La regresión local tiene algo de sesgo, porque una recta no describe perfecto la curva. El intervalo robusto corrige ese sesgo y amplía el error estándar para tener en cuenta la corrección. Por eso no queda centrado en 15,3. Es el que se reporta hoy.
+
+Una nota técnica: el puntaje viene redondeado a un decimal, así que muchos estudiantes comparten el mismo valor. `rdrobust` lo detecta y avisa (*mass points*); el ajuste es automático.
+
+## ¿Se amontonan justo sobre 60? {-}
+
+Si se puede mover el puntaje, quienes estaban justo debajo pasan justo arriba. Debería haber **pocos estudiantes justo debajo y muchos justo arriba**.
+
+![Cuántos estudiantes hay en cada punto del puntaje, en los dos mundos.](dofile/F28_revisar_rd/F28_densidad.png)
+
+La prueba de densidad compara cuántos estudiantes hay a cada lado, muy cerca del umbral. La idea viene de McCrary (2008); `rddensity` usa la versión de Cattaneo, Jansson y Ma (2020):
+
+```
+rddensity puntaje, c(60)
+```
+
+| Mundo | Estadístico | Valor p |
+|---|---|---|
+| Limpio | 0,31 | 0,76 |
+| Manipulado | 3,82 | 0,0001 |
+
+En el mundo limpio la prueba no detecta amontonamiento. En el manipulado, sí.
+
+## ¿Saltan las características previas? {-}
+
+Cualquier característica fijada antes del examen (si el colegio es privado, la educación de la madre) no puede ser causada por la beca. Si salta en 60, es una señal de alerta: los de arriba y los de abajo difieren en algo más que la beca. Si ese algo afecta la matrícula, el efecto estimado está sesgado.
+
+Se corre la misma regresión discontinua con la característica en lugar de la matrícula:
+
+| Característica | Mundo limpio | Mundo manipulado |
+|---|---|---|
+| Colegio privado (proporción) | 0,02 (p = 0,54) | 0,44 (IC 0,37 a 0,56) |
+| Educación de la madre (años) | 0,24 (p = 0,26) | 0,69 (p = 0,009) |
+
+En el mundo manipulado, justo debajo de 60 el 8% viene de colegio privado; justo arriba, el 52%. Quienes lograron moverse no son un grupo cualquiera, y en esta simulación los de colegio privado se matriculan más.
+
+## Qué pasa con el efecto {-}
+
+En el mundo manipulado, `rdrobust` da un efecto de **24,5 puntos** (IC robusto 17,3 a 34,1). El intervalo ni siquiera incluye 15.
+
+La razón: los estudiantes de colegio privado se matriculan más con o sin beca. Ahora están concentrados justo arriba del umbral, y su mayor matrícula se le atribuye a la beca. Se rompió la continuidad: algo más, además de la beca, cambia en 60.
+
+## Umbrales falsos {-}
+
+Otra revisión: buscar un salto donde no hay programa. En el mundo limpio se corre `rdrobust` con umbral en 50 (solo con estudiantes bajo 60) y en 70 (solo con estudiantes desde 60), para que el umbral real no se mezcle.
+
+| Umbral falso | Efecto | Valor p |
+|---|---|---|
+| 50 | −5,1 | 0,58 |
+| 70 | −6,0 | 0,47 |
+
+Ninguno es distinto de cero. Si un umbral falso diera un salto grande, sospecharíamos que el salto en 60 también puede venir de la forma de la curva y no de la beca.
+
+## Lo que estas pruebas no dicen {-}
+
+- Pasar las pruebas no demuestra que no haya manipulación. Solo se revisa lo que se observa, y la prueba de densidad puede no detectar una manipulación pequeña o que mueva a la vez a gente hacia arriba y hacia abajo.
+- Con muchas características, alguna puede saltar por azar: aunque ninguna salte de verdad, con un nivel de 5% se espera que una de cada veinte dé significativa.
+- Conocer la institución vale tanto como las pruebas: ¿quién pone el puntaje? ¿Se sabe el umbral antes del examen? ¿Se puede pedir revisión?
+
+::: {.boxvideo}
+**Pruébelo usted.** Cambie entre el mundo limpio y el manipulado y mire qué pasa con el histograma, el colegio privado y el efecto.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s28-revisar-rd.html" title="¿Se puede confiar en el salto?" loading="lazy" style="width:100%;height:760px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s28-revisar-rd.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## En clase {-}
+
+La profesora corre `F28_revisar_rd.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | `rdrobust` en el mundo limpio | ventana 11,9; efecto 15,3; IC robusto 6,3 a 23,7 |
+| 2 | Prueba de densidad en los dos mundos | p = 0,76 (limpio); p = 0,0001 (manipulado) |
+| 3 | Características previas en el umbral | nada salta en el limpio; privado salta 0,44 en el manipulado |
+| 4 | El efecto en el mundo manipulado | 24,5 (verdadero 15) |
+| 5 | Umbrales falsos en 50 y 70 | −5,1 y −6,0; ninguno significativo |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.**
+
+1. `rdrobust` da efecto 15,3 e intervalo robusto de 6,3 a 23,7. ¿Por qué el intervalo no está centrado en 15,3?
+2. Entre 59 y 59,9 hay 131 estudiantes; entre 60 y 60,9, 215. ¿Qué sospecha? ¿Qué prueba usa?
+3. En el mundo manipulado, la proporción de colegio privado salta 0,44 en el umbral. ¿Por qué eso sesga el efecto hacia arriba y no hacia abajo?
+4. Un estudio pasa la prueba de densidad y ninguna característica salta. ¿Puede afirmar que no hubo manipulación?
+5. En el Sisbén, un programa calculaba el puntaje con la información de una encuesta en el hogar. En 1997 el algoritmo se divulgó a funcionarios municipales. El régimen subsidiado se recibe con puntaje **bajo** el umbral. ¿Qué esperaría ver en la densidad del puntaje en los años siguientes?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- `rdrobust` escoge la ventana con un criterio (el balance entre sesgo y varianza) y reporta un intervalo robusto que corrige el sesgo de la recta local.
+- Si el puntaje se puede mover, la gente se amontona justo sobre el umbral. La prueba de densidad (`rddensity`) lo revisa.
+- Las características fijadas antes del puntaje no deberían saltar en el umbral. Si saltan, es una señal de alerta: si esa diferencia afecta el resultado, el efecto está sesgado.
+- Los umbrales falsos no deberían mostrar salto.
+- Pasar estas pruebas no demuestra que el diseño sea válido; conocer cómo se asigna el puntaje es parte de la revisión.
+:::
+
+::: {.boxnote}
+Sigue: cuando la regla no se cumple siempre (regresión discontinua difusa).
+:::

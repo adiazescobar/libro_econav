@@ -119,5 +119,5 @@ La profesora corre `F27_rd.do` bloque por bloque; antes de cada uno, ustedes pre
 :::
 
 ::: {.boxnote}
-Sigue: ¿se puede manipular el puntaje? Cómo revisar un diseño de regresión discontinua.
+Sigue: ¿se puede manipular el puntaje? [Cómo revisar un diseño de regresión discontinua](#rd-revisar).
 :::
