@@ -1,0 +1,136 @@
+<title>Placebos para Montaña</title>
+<meta name="claude:search" content="Ejercicio interactivo de econometría sobre inferencia en controles sintéticos con placebos en el espacio. Muestra las brechas de Montaña y de 20 departamentos placebo, permite ordenar por brecha posterior o por la razón de errores y descartar placebos mal ajustados, con el puesto de Montaña y el valor p.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Sesión 23: placebos en el espacio; razón RMSPE después/antes; valor p por permutación. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.42 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#1e8a4c; --verde-bg:#e8f8f5;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.52 0.16 320);
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px;max-width:75ch}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.botones button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:6px 0 4px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;font-size:.85rem}
+.ctrl input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--ink)}
+.ctrl output{font:500 13px var(--mono)}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+p{margin:0 0 8px}
+.box{border:1px solid var(--line);border-radius:8px;padding:.6em .85em;margin:8px 0;background:var(--paper)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.box.mal{border-color:var(--naranja);background:var(--naranja-bg)}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.ley i{display:inline-block;width:16px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.lab{fill:var(--ink);font:500 12px var(--body)}
+.val{fill:var(--ink);font:500 12px var(--mono)}
+.gridl{stroke:var(--grid)}
+table.comp{width:100%;border-collapse:collapse;font-size:.86rem}
+table.comp th{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.comp th:first-child,table.comp td:first-child{text-align:left}
+table.comp td{padding:6px;border-bottom:1px solid var(--grid);text-align:right;font-family:var(--mono)}
+table.comp td:first-child{font-family:var(--body)}
+table.comp tr.tot td{font-weight:600;border-bottom:0}
+.malo{color:var(--naranja)} .bueno{color:var(--verde)}
+.nota{color:var(--muted);font-size:.78rem}
+
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin:8px 0}
+.cifras div{font-size:.82rem;color:var(--muted)}
+.cifras b{display:block;font:500 1.2rem var(--mono);color:var(--ink)}
+</style>
+<div class="wrap">
+  <h1>Placebos para Montaña</h1>
+  <p class="sub">Sesión 23 · ¿Pudo salir por azar? Cada uno de los 20 departamentos sin programa se trata como si hubiera recibido el subsidio en 2019 y se le arma su sintético. Compare a Montaña con esos placebos.</p>
+  <div class="botones" id="orden">
+    <button type="button" data-o="post">Ordenar por RMSPE después</button>
+    <button type="button" data-o="razon">Ordenar por la razón después/antes</button>
+  </div>
+  <div class="ctrls">
+    <label class="ctrl">Descartar placebos con RMSPE previo mayor que <output id="o-k"></output> veces el de Montaña<input type="range" id="k" min="1" max="6" step="0.5"></label>
+  </div>
+  <div class="grid2">
+    <div>
+      <svg id="graf" viewBox="0 0 520 320" role="img" aria-label="Brechas de Montaña y de los placebos, 2008 a 2024"></svg>
+      <div class="ley">
+        <span><i style="border-color:var(--azul)"></i>Montaña</span>
+        <span><i style="border-color:var(--gris)"></i>Placebos que se conservan</span>
+        <span><i style="border-color:var(--line);border-top-style:dotted"></i>Descartados</span>
+      </div>
+    </div>
+    <div>
+      <h3>Resultado</h3>
+      <div class="cifras" id="cifras"></div>
+      <div class="box" id="frase" aria-live="polite"></div>
+      <table class="comp" id="tabla"></table>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const B = {"1": [-0.5363, -0.4365, 0.2073, 0.1534, 0.4899, -0.7358, 0.7824, -0.2844, -0.7304, 0.7349, -0.266, -0.0397, 1.4636, 3.5886, 4.2296, 3.8076, 4.8784], "2": [-0.1226, 0.4638, 0.0868, -0.4321, -0.2631, -0.8877, -2.6178, -2.877, -3.0995, -3.7011, -3.5841, -3.6778, -5.9925, -5.5923, -4.7114, -4.3439, -4.0475], "3": [0.367, 0.1543, 0.4232, -0.7921, 0.0496, -0.4657, -0.4595, -0.0557, -0.3095, 0.3447, 0.7628, 0.3271, 0.0374, 0.299, 0.1467, 0.8875, 1.3358], "4": [0.2638, 0.1591, -0.5466, -0.1721, -0.3054, 0.0493, 0.0989, 0.3804, 0.9156, -0.2015, -0.4908, -0.9648, -4.0416, -2.1862, -0.5794, 0.2222, -0.0975], "5": [2.2938, 0.212, 0.9826, 0.48, 1.6264, -0.3303, 0.0311, 0.0128, -0.5892, -0.8908, -0.2522, -1.0095, -0.8633, -0.4542, -1.3941, -1.0527, -1.9262], "6": [0.0485, 0.0666, 0.0533, -0.223, -0.2467, -0.124, 0.2673, 0.7128, -0.2521, -0.1983, -0.1087, -0.5121, 2.3792, 0.2152, -0.8913, 0.0172, -0.3348], "7": [0.2505, -0.4102, 0.233, -0.3642, 0.16, 0.1603, -0.4342, 0.5974, 0.1915, 0.1787, -0.2851, -0.7927, -1.2067, -0.1382, 2.0361, 0.5414, 1.0613], "8": [-0.0559, -0.4082, -0.6334, 0.5872, -0.3515, -0.377, 0.2942, -0.1564, 0.3148, 0.6548, 1.2173, 1.4815, 1.9027, 1.2733, 0.1641, 1.0991, 0.7082], "9": [-0.1039, -0.5723, 0.1666, 0.583, -0.2924, 0.2321, 0.0527, -0.2281, 0.6814, -0.2474, 0.1249, 0.5015, -1.6907, -0.7568, 0.2082, -0.0248, 0.3191], "10": [0.2124, -0.3155, 0.1678, 0.344, -0.1477, -0.7483, -0.1624, 0.1395, 0.3964, 0.0462, -0.1727, -0.9178, -0.1413, -0.5593, -1.6393, -0.8664, -2.9684], "11": [-1.0077, -1.7294, -1.499, -0.9005, -1.5118, -0.9818, 0.6496, 0.3725, 0.5679, 0.9844, 0.6935, 0.957, 2.7051, 2.1646, 1.7125, 0.6131, 0.4688], "12": [-0.552, 0.1986, -0.3558, 0.4273, 0.2823, 0.7768, -0.1799, 0.3094, -0.7438, -0.463, 0.3441, 0.7266, -0.0437, -0.6521, -1.5921, -0.8082, -1.2721], "13": [0.3524, 0.2234, -0.0512, -0.1752, 0.2798, -0.4763, -0.1238, 0.31, -0.3284, 0.08, -0.1555, 0.6735, 0.0441, 0.4053, 1.612, 0.8448, 1.8956], "14": [0.3627, -0.6362, 0.1156, -0.4286, 0.198, 0.7786, 0.4186, -0.7038, -0.4319, 0.1364, 0.0549, -0.0226, -2.0808, 0.1127, 0.0302, 0.1213, 1.1737], "15": [-1.5789, 0.1475, -0.4705, -1.4051, 0.35, 0.7257, -0.0386, 0.6579, -0.1788, 1.0014, 1.4527, 0.5416, 2.8818, 2.6328, 0.9988, 2.6617, 2.9089], "16": [-0.0136, -0.3087, 0.0031, -0.3961, 0.2948, -0.1741, -0.2351, -0.3996, 0.5607, 0.2141, -0.4347, 0.2554, 2.487, 0.5441, 1.1532, -0.6378, -0.2265], "17": [0.1856, 2.2517, 1.8695, 0.2344, 1.1643, 1.399, 1.6403, 0.7109, 1.2893, 0.5145, -0.3148, 0.1771, 0.4653, 0.3128, -0.4507, -0.2123, 0.1833], "18": [-0.1399, 0.1084, 0.1224, -0.1847, 0.3469, -0.0108, -0.2397, -0.0393, -0.5282, 0.8554, -0.2631, -0.9544, 2.0106, 0.7967, -0.4315, -0.5257, -1.3669], "19": [-0.6191, 0.5727, -0.1868, 0.3908, 0.2228, -0.0957, 0.0778, 0.3654, 0.3141, -0.2427, -0.5202, -0.9971, 3.0396, 1.2872, -1.098, -0.7684, -1.1205], "20": [0.9485, 1.2997, 0.4763, 0.1272, -0.2666, 1.3376, -0.2284, -0.7196, -1.0838, -0.9836, -1.4508, -1.3618, -3.114, -3.1862, -1.9994, -3.1489, -2.4875], "21": [0.0652, -0.2062, -0.2314, 0.2321, 0.084, -0.5435, -0.2516, 0.7121, -0.0657, 0.2616, 0.0056, 0.5195, 1.1201, -0.4613, -0.1956, 1.0709, 0.5773]};
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, k = 2) => { let s = (+v).toFixed(k); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, cls = "tick", anchor = "middle") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, p); t.textContent = s; return t; };
+const anios = Array.from({ length: 17 }, (_, i) => 2008 + i);
+const rms = a => Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length);
+const U = Object.entries(B).map(([id, b]) => { const pre = rms(b.slice(0, 11)), post = rms(b.slice(11)); return { id, b, pre, post, razon: post / pre }; });
+const M = U.find(u => u.id === "1");
+let orden = "razon", K = 6;
+
+function dibujar() {
+  $("o-k").textContent = K >= 6 ? "∞ (ninguno)" : fmt(K, 1);
+  document.querySelectorAll("#orden button").forEach(b => b.setAttribute("aria-pressed", b.dataset.o === orden));
+  const vivos = U.filter(u => u.id === "1" || K >= 6 || u.pre <= K * M.pre);
+  const ord = [...vivos].sort((a, b) => b[orden] - a[orden]);
+  const puesto = ord.findIndex(u => u.id === "1") + 1, n = ord.length, p = puesto / n;
+  // gráfico
+  const svg = $("graf"); svg.textContent = "";
+  const W = 520, H = 320, Mg = { l: 36, r: 12, t: 12, b: 34 }, lo = -7, hi = 6;
+  const sx = a => Mg.l + (a - 2008) / 16 * (W - Mg.l - Mg.r), sy = v => Mg.t + (1 - (v - lo) / (hi - lo)) * (H - Mg.t - Mg.b);
+  for (let v = -6; v <= 6; v += 2) { el("line", { x1: Mg.l, x2: W - Mg.r, y1: sy(v), y2: sy(v), class: "gridl" }, svg); txt(svg, Mg.l - 6, sy(v) + 4, fmt(v, 0), "tick", "end"); }
+  for (let a = 2008; a <= 2024; a += 4) txt(svg, sx(a), H - 14, String(a));
+  el("line", { x1: Mg.l, x2: W - Mg.r, y1: sy(0), y2: sy(0), stroke: "var(--muted)" }, svg);
+  el("line", { x1: sx(2018.5), x2: sx(2018.5), y1: Mg.t, y2: H - Mg.b, stroke: "var(--muted)", "stroke-dasharray": "4 4" }, svg);
+  const linea = (b, color, ancho, dash) => el("polyline", { points: anios.map((a, t) => `${sx(a).toFixed(1)},${sy(Math.max(lo, Math.min(hi, b[t]))).toFixed(1)}`).join(" "), fill: "none", stroke: color, "stroke-width": ancho, "stroke-dasharray": dash || "" }, svg);
+  U.filter(u => u.id !== "1").forEach(u => { const vivo = vivos.includes(u); linea(u.b, vivo ? "var(--gris)" : "var(--line)", vivo ? 1.3 : 1, vivo ? "" : "2 3"); });
+  linea(M.b, "var(--azul)", 3.6);
+  txt(svg, sx(2013), Mg.t + 14, "antes del programa", "lab"); txt(svg, sx(2021.3), Mg.t + 14, "después", "lab");
+  // cifras
+  $("cifras").innerHTML = [["Puesto de Montaña", `${puesto} de ${n}`], ["Valor p", fmt(p, 3)], ["Valor p mínimo posible", fmt(1 / n, 3)]].map(([a, v]) => `<div>${a}<b>${v}</b></div>`).join("");
+  const caja = $("frase");
+  caja.className = "box " + (puesto === 1 ? "ok" : "mal");
+  caja.textContent = orden === "post"
+    ? (puesto === 1 ? `Por el RMSPE después, Montaña queda primera de ${n}.` : `Por el RMSPE después, Montaña queda ${puesto}.ª de ${n}: el departamento ${ord[0].id} la supera, pero su RMSPE previo es ${fmt(ord[0].pre)}, ${fmt(ord[0].pre / M.pre, 1)} veces el de Montaña. Su brecha grande viene de un mal ajuste, no de un programa. Pruebe con la razón o descarte placebos mal ajustados.`)
+    : `Por la razón después/antes, Montaña queda ${puesto === 1 ? "primera" : puesto + ".ª"} de ${n}: p = ${puesto}/${n} = ${fmt(p, 3)}. Es una medida de qué tan rara es su brecha entre departamentos parecidos, no una probabilidad exacta: Montaña no recibió el programa por asignación aleatoria. Con ${n} unidades no puede bajar de ${fmt(1 / n, 3)}.`;
+  $("tabla").innerHTML = `<tr><th>Puesto</th><th>Depto.</th><th>RMSPE antes</th><th>después</th><th>razón</th></tr>` +
+    ord.slice(0, 5).map((u, i) => `<tr${u.id === "1" ? ' class="tot"' : ""}><td>${i + 1}</td><td>${u.id === "1" ? "Montaña" : u.id}</td><td>${fmt(u.pre)}</td><td>${fmt(u.post)}</td><td>${fmt(u.razon)}</td></tr>`).join("");
+}
+document.querySelectorAll("#orden button").forEach(b => b.addEventListener("click", () => { orden = b.dataset.o; dibujar(); }));
+$("k").addEventListener("input", () => { K = +$("k").value; dibujar(); });
+$("k").value = K; dibujar();
+})();
+</script>

@@ -19,3 +19,4 @@ emparejamiento
 propensity-score
 sensibilidad
 sinteticos
+placebos-sinteticos

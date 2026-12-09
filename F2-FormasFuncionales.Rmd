@@ -450,7 +450,9 @@ Con tantos parámetros como grupos, MCO reproduce exactamente los cuatro promedi
 
 \[
 \beta_1=\bar y_{M,0}-\bar y_{H,0},\qquad
-\beta_2=\bar y_{H,1}-\bar y_{H,0},\qquad
+\beta_2=\bar y_{H,1}-\bar y_{H,0},
+\]
+\[
 \beta_3=\underbrace{\big(\bar y_{M,1}-\bar y_{H,1}\big)}_{\text{brecha con hijos}}-\underbrace{\big(\bar y_{M,0}-\bar y_{H,0}\big)}_{\text{brecha sin hijos}} .
 \]
 

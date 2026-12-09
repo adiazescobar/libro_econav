@@ -132,5 +132,5 @@ La profesora corre `F22_sinteticos.do` bloque por bloque; antes de cada uno, ust
 :::
 
 ::: {.boxnote}
-**Para la sesión 23.** Martes 20 de abril, en el salón. ¿Es 3,0 grande o pudo salir por azar? Placebos en el espacio y en el tiempo.
+**Para la [sesión 23](#placebos-sinteticos).** Martes 20 de abril, en el salón. ¿Es 3,0 grande o pudo salir por azar? Placebos en el espacio y en el tiempo.
 :::

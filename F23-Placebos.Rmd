@@ -1,0 +1,123 @@
+# ¿Pudo salir por azar? Placebos en controles sintéticos {#placebos-sinteticos}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted sabe hacer inferencia con una sola unidad tratada mediante placebos en el espacio; sabe por qué se compara la razón entre el error después y antes del programa, y no solo la brecha; interpreta el valor p de esa comparación y su límite; y revisa la estimación con un placebo en el tiempo y dejando fuera un donante.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Cunningham, S. (2021). *Causal Inference: The Mixtape*. Capítulo 10 (inferencia y placebos). [Versión en línea](https://mixtape-1ed.netlify.app/10-synthetic_control).
+- Abadie, A., Diamond, A. y Hainmueller, J. (2010). «Synthetic Control Methods for Comparative Case Studies». *Journal of the American Statistical Association* 105(490), 493–505. Sección 3.4: placebos en el espacio y la razón de errores.
+- Abadie, A. (2021). «Using Synthetic Controls: Feasibility, Data Requirements, and Methodological Aspects». *Journal of Economic Literature* 59(2), 391–425. Inferencia y pruebas de robustez.
+- Para más detalle: la clase de [controles sintéticos en Stata](https://www.adiazescobar.com/libro_cortes/controles-sinteticos-stata.html) del libro anterior.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F23_placebos.do](dofile/F23_placebos/F23_placebos.do), que usa los mismos datos de la sesión 22 ([F22_sinteticos.csv](dofile/F23_placebos/F22_sinteticos.csv)) y `synth`. Las versiones en [R](dofile/F23_placebos/F23_placebos.R) y [Python](dofile/F23_placebos/F23_placebos.py) dan los mismos números.
+:::
+
+## La pregunta {-}
+
+En la [sesión 22](#sinteticos), la brecha promedio entre Montaña y Montaña sintética fue **3,0 puntos** en 2019–2024. ¿Es mucho? Con una sola unidad tratada no hay un error estándar convencional confiable: no hay muchos tratados cuya variación promediar. Pero sí podemos preguntar algo concreto: **¿qué tan rara es la brecha de Montaña comparada con las brechas que aparecen en departamentos donde no hubo programa?**
+
+## Placebos en el espacio {-}
+
+La idea: repetir el método fingiendo que cada uno de los 20 departamentos sin programa fue el tratado. Para cada uno, construimos su sintético con los otros 19 y calculamos su brecha. Aquí dejamos a Montaña fuera de los donantes de los placebos, para que el efecto del subsidio no se cuele en ellos; Abadie, Diamond y Hainmueller la incluyen, y ambas variantes se usan. Esos departamentos no recibieron nada: sus brechas muestran cuánto se separa un sintético por puro azar y desajuste.
+
+![Brechas de Montaña y de los 20 placebos.](dofile/F23_placebos/F23_placebos.png)
+
+Antes de 2019, Montaña se mueve dentro de la nube de los placebos. Después, desde 2021, se sale de ella. En 2020 todavía no: ese año el choque separa a varios placebos tanto como a Montaña.
+
+## Por qué la razón y no solo la brecha {-}
+
+Algunos placebos ajustan mal desde antes. El departamento 2 tiene un error previo (RMSPE) de 2,19 puntos, cuatro veces el de Montaña, y su error después es 4,80, mayor que el de Montaña (3,44). Su brecha grande no dice nada del programa: su sintético nunca lo copió bien.
+
+Por eso se compara la **razón** entre el RMSPE después y el RMSPE antes:
+\[
+\text{razón}=\frac{\text{RMSPE } 2019\text{–}2024}{\text{RMSPE } 2008\text{–}2018}.
+\]
+
+| Puesto | Departamento | RMSPE antes | RMSPE después | Brecha promedio después | Razón |
+|---|---|---|---|---|---|
+| 1 | **Montaña** | 0,54 | 3,44 | 2,99 | **6,42** |
+| 2 | 4 | 0,40 | 1,93 | −1,27 | 4,79 |
+| 3 | 10 | 0,32 | 1,50 | −1,18 | 4,71 |
+| 4 | 13 | 0,26 | 1,12 | 0,91 | 4,25 |
+| 5 | 19 | 0,37 | 1,58 | 0,06 | 4,24 |
+| … | … | … | … | … | … |
+| 15 | 2 | 2,19 | 4,80 | −4,73 | 2,20 |
+| 21 | 17 | 1,25 | 0,32 | 0,08 | 0,26 |
+
+Montaña queda **primera de 21**.
+
+## El valor p {-}
+
+Si el programa no hubiera tenido efecto y Montaña fuera un departamento más, cualquiera de los 21 podría haber quedado primero. La probabilidad de que Montaña quede primera por azar es
+\[
+p=\frac{1}{21}\approx 0{,}048.
+\]
+Es la lógica de la inferencia por permutación: comparar el resultado observado con los que habrían salido si el tratamiento hubiera caído en cada una de las otras unidades. Dos límites:
+
+- **Con 21 unidades, 0,048 es el valor p más pequeño posible.** Con 10 donantes, el mínimo sería 1/11 ≈ 0,09: nunca se podría rechazar al 5%.
+- **Montaña no fue escogida al azar.** El valor p no viene de un diseño de asignación aleatoria; es una forma de decir qué tan rara es la brecha entre unidades parecidas.
+
+Una variante común descarta los placebos que ajustan mal antes; el umbral es una decisión del investigador (Abadie, Diamond y Hainmueller muestran cortes de 20, 5 y 2 veces el error cuadrático medio previo). Aquí, como ejemplo, si se quitan los que tienen un RMSPE previo mayor que el doble del de Montaña (los departamentos 2 y 17), quedan 19 y Montaña sigue primera: \(p=1/19\approx0{,}053\).
+
+## Dos revisiones más {-}
+
+**Placebo en el tiempo.** Fingimos que el subsidio empezó en 2014 y usamos solo datos hasta 2018, cuando todavía no existía. El sintético se construye con 2008–2013 (pesos: 21, 0,609; 15, 0,339; 17, 0,052). La brecha promedio en 2014–2018 es **0,19**: pequeña, aunque año a año oscila entre −0,6 y 1,1 (por año: 1,1; −0,5; −0,6; 0,9; 0,0), más que antes de 2014. No muestra una separación sistemática; si hubiera salido grande y de un solo signo, algo distinto del programa estaría separando a Montaña.
+
+**Dejar uno fuera.** El departamento 15 tenía el mayor peso (0,466). Sin él, `synth` usa el 21 (0,581), el 9 (0,329) y el 17 (0,090); el ajuste previo empeora (RMSPE 0,68) y la brecha promedio sube a **3,8**. El signo y el orden de magnitud se mantienen; el número exacto depende de qué donantes haya.
+
+::: {.boxvideo}
+**Pruébelo usted.** Ordene los 21 departamentos por la brecha después o por la razón, descarte los placebos que ajustan mal antes y mire cómo cambian el puesto de Montaña y el valor p.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s23-placebos.html" title="Placebos en controles sintéticos" loading="lazy" style="width:100%;height:760px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s23-placebos.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## En clase {-}
+
+La profesora corre `F23_placebos.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | Placebos en el espacio (21 corridas de `synth`) | Montaña primera de 21 por la razón (6,42); p = 0,048 |
+| 2 | Gráfico de brechas | Montaña se sale de la nube desde 2021 |
+| 3 | Placebo en el tiempo (fecha falsa 2014) | brecha promedio 2014–2018: 0,19 |
+| 4 | Dejar fuera el departamento 15 | RMSPE previo 0,68; brecha 3,8 |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.**
+
+1. Una unidad tratada tiene RMSPE previo 0,5 y posterior 2,0. Un placebo tiene 2,0 y 4,0. (a) ¿Cuál es la razón de cada uno? (b) ¿Cuál tiene el RMSPE posterior más grande? ¿Y la razón más grande?
+2. Hay 30 donantes y la tratada queda tercera por la razón. ¿Cuál es el valor p?
+3. Con 12 donantes y la tratada primera, ¿cuál es el valor p? ¿Se puede rechazar al 5%?
+4. En el placebo en el tiempo la brecha promedio sale de 4 puntos, con un RMSPE previo de 0,5. ¿Qué concluye?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- Con una sola unidad tratada, la inferencia compara su brecha con las de placebos: unidades sin programa tratadas como si lo hubieran recibido.
+- Se compara la razón RMSPE después / RMSPE antes, para no confundir un mal ajuste previo con un efecto.
+- Valor p = puesto de la tratada / número de unidades. Con pocas unidades, el valor p mínimo es grande.
+- El placebo en el tiempo debe dar una brecha cercana a cero; dejar fuera donantes muestra cuánto depende el número de cada uno.
+:::
+
+::: {.boxnote}
+**Con esta sesión cierra la unidad de controles sintéticos.** Sigue variables instrumentales.
+:::

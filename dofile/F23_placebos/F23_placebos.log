@@ -1,0 +1,552 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F23_placebos.do 
+
+. * Sesion 23. Inferencia en controles sinteticos: placebos. Mismos datos de la
+>  sesion 22 (F22_sinteticos.csv).
+. * Requiere synth (ssc install synth, replace).
+. version 18
+
+. clear all
+
+. set more off
+
+. import delimited F22_sinteticos.csv, clear
+(encoding automatically selected: ISO-8859-2)
+(6 vars, 357 obs)
+
+. tsset id anio
+
+Panel variable: id (strongly balanced)
+ Time variable: anio, 2008 to 2024
+         Delta: 1 unit
+
+. local pre
+
+. forvalues a = 2008/2018 {
+  2.     local pre `pre' ocup(`a')
+  3. }
+
+. local V 1 1 1 1 1 1 1 1 1 1 1
+
+. 
+. * Bloque 1. Placebos en el espacio: cada departamento hace de tratado; donant
+> es = los otros 19 sin programa
+. tempfile brechas
+
+. forvalues j = 1/21 {
+  2.     if `j' == 1 local don "2/21"
+  3.     else {
+  4.         local don
+  5.         forvalues k = 2/21 {
+  6.             if `k' != `j' local don `don' `k'
+  7.         }
+  8.     }
+  9.     quietly synth ocup `pre', trunit(`j') trperiod(2019) counit(`don') cus
+> tomV(`V') keep(tmp`j') replace
+ 10.     preserve
+ 11.     use tmp`j', clear
+ 12.     keep _time _Y_treated _Y_synthetic
+ 13.     drop if missing(_time)
+ 14.     gen id = `j'
+ 15.     gen brecha = _Y_treated - _Y_synthetic
+ 16.     capture append using `brechas'
+ 17.     save `brechas', replace
+ 18.     restore
+ 19.     erase tmp`j'.dta
+ 20. }
+(3 observations deleted)
+(file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    not found)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+(2 observations deleted)
+file /var/folders/_b/6m74tr516wjf3mps793mlkwm0000gn/T//St53281_qf86.000001
+    saved as .dta format
+
+. use `brechas', clear
+
+. rename _time anio
+
+. gen pre = anio <= 2018
+
+. gen b2 = brecha^2
+
+. collapse (mean) b2 (mean) brecha, by(id pre)
+
+. gen rmspe = sqrt(b2)
+
+. reshape wide rmspe b2 brecha, i(id) j(pre)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               42   ->   21          
+Number of variables                   5   ->   7           
+j variable (2 values)               pre   ->   (dropped)
+xij variables:
+                                  rmspe   ->   rmspe0 rmspe1
+                                     b2   ->   b20 b21
+                                 brecha   ->   brecha0 brecha1
+-----------------------------------------------------------------------------
+
+. rename (rmspe1 rmspe0 brecha0) (rmspe_pre rmspe_post brecha_post)
+
+. gen razon = rmspe_post / rmspe_pre
+
+. gsort -razon
+
+. gen puesto = _n
+
+. format rmspe_pre rmspe_post brecha_post razon %6.2f
+
+. list id rmspe_pre rmspe_post brecha_post razon puesto, noobs sep(0)
+
+  +------------------------------------------------------+
+  | id   rmspe_~e   rmspe_~t   brecha~t   razon   puesto |
+  |------------------------------------------------------|
+  |  1       0.54       3.44       2.99    6.42        1 |
+  |  4       0.40       1.93      -1.27    4.79        2 |
+  | 10       0.32       1.50      -1.18    4.71        3 |
+  | 13       0.26       1.12       0.91    4.25        4 |
+  | 19       0.37       1.58       0.06    4.24        5 |
+  |  6       0.27       1.07       0.15    3.90        6 |
+  | 16       0.32       1.18       0.60    3.67        7 |
+  |  7       0.33       1.13       0.25    3.47        8 |
+  | 18       0.35       1.15      -0.08    3.29        9 |
+  | 20       0.93       2.64      -2.55    2.84       10 |
+  | 15       0.90       2.31       2.10    2.56       11 |
+  | 21       0.32       0.74       0.44    2.33       12 |
+  |  8       0.55       1.24       1.10    2.26       13 |
+  |  9       0.36       0.80      -0.24    2.21       14 |
+  |  2       2.19       4.80      -4.73    2.20       15 |
+  | 14       0.45       0.98      -0.11    2.16       16 |
+  | 12       0.46       0.98      -0.61    2.12       17 |
+  | 11       1.07       1.66       1.44    1.54       18 |
+  |  3       0.45       0.68       0.51    1.53       19 |
+  |  5       0.98       1.21      -1.12    1.24       20 |
+  | 17       1.25       0.32       0.08    0.26       21 |
+  +------------------------------------------------------+
+
+. quietly sum puesto if id == 1
+
+. display "Montana queda en el puesto " r(mean) " de 21: valor p = " %5.3f r(me
+> an)/21
+Montana queda en el puesto 1 de 21: valor p = 0.048
+
+. quietly sum rmspe_pre if id == 1
+
+. quietly count if rmspe_pre > 2*r(mean)
+
+. display "placebos con RMSPE previo mayor que el doble del de Montana: " r(N)
+placebos con RMSPE previo mayor que el doble del de Montana: 2
+
+. export delimited id rmspe_pre rmspe_post brecha_post razon puesto using F23_r
+> azones.csv, replace
+file F23_razones.csv saved
+
+. 
+. * Bloque 2. Grafico de brechas: Montana frente a los placebos
+. use `brechas', clear
+
+. rename _time anio
+
+. twoway (line brecha anio if id != 1, connect(L) lcolor(gs12) lwidth(thin)) //
+> /
+>        (line brecha anio if id == 1, lcolor(navy) lwidth(thick)), ///
+>     xline(2018.5) yline(0) xlabel(2008(2)2024) ytitle("Brecha: real menos sin
+> tética (puntos)") xtitle("") ///
+>     legend(order(2 "Montaña" 1 "Placebos (20 departamentos)") position(6) row
+> s(1))
+
+. graph export F23_placebos.png, replace width(1400)
+file F23_placebos.png written in PNG format
+
+. 
+. * Bloque 3. Placebo en el tiempo: fingir que el programa empezo en 2014 (solo
+>  datos hasta 2018)
+. import delimited F22_sinteticos.csv, clear
+(encoding automatically selected: ISO-8859-2)
+(6 vars, 357 obs)
+
+. keep if anio <= 2018
+(126 observations deleted)
+
+. tsset id anio
+
+Panel variable: id (strongly balanced)
+ Time variable: anio, 2008 to 2018
+         Delta: 1 unit
+
+. synth ocup ocup(2008) ocup(2009) ocup(2010) ocup(2011) ocup(2012) ocup(2013),
+>  trunit(1) trperiod(2014) ///
+>     customV(1 1 1 1 1 1) keep(tmp_t) replace
+-------------------------------------------------------------------------------
+Synthetic Control Method for Comparative Case Studies
+-------------------------------------------------------------------------------
+
+First Step: Data Setup
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Data Setup successful
+-------------------------------------------------------------------------------
+                Treated Unit: 1
+               Control Units:  2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+                              21
+-------------------------------------------------------------------------------
+          Dependent Variable: ocup
+  MSPE minimized for periods: 2008 2009 2010 2011 2012 2013
+Results obtained for periods: 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017
+                              2018
+-------------------------------------------------------------------------------
+                  Predictors: ocup(2008) ocup(2009) ocup(2010) ocup(2011)
+                              ocup(2012) ocup(2013)
+-------------------------------------------------------------------------------
+Unless period is specified
+predictors are averaged over: 2008 2009 2010 2011 2012 2013
+-------------------------------------------------------------------------------
+
+Second Step: Run Optimization
+-------------------------------------------------------------------------------
+Using user supplied custom V-weights
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Optimization done
+-------------------------------------------------------------------------------
+
+Third Step: Obtain Results
+-------------------------------------------------------------------------------
+Loss: Root Mean Squared Prediction Error
+
+---------------------
+   RMSPE |   .390452 
+---------------------
+-------------------------------------------------------------------------------
+Unit Weights:
+
+-----------------------
+    Co_No | Unit_Weight
+----------+------------
+        2 |           0
+        3 |           0
+        4 |           0
+        5 |           0
+        6 |           0
+        7 |           0
+        8 |           0
+        9 |           0
+       10 |           0
+       11 |           0
+       12 |           0
+       13 |           0
+       14 |           0
+       15 |        .339
+       16 |           0
+       17 |        .052
+       18 |           0
+       19 |           0
+       20 |           0
+       21 |        .609
+-----------------------
+-------------------------------------------------------------------------------
+Predictor Balance:
+
+------------------------------------------------------
+                               |   Treated  Synthetic 
+-------------------------------+----------------------
+                    ocup(2008) |  38.71709   39.22901 
+                    ocup(2009) |  39.74605   39.91248 
+                    ocup(2010) |  41.07952   40.74606 
+                    ocup(2011) |  41.92514   41.75355 
+                    ocup(2012) |  42.61469   42.07421 
+                    ocup(2013) |   42.8529   43.29127 
+------------------------------------------------------
+-------------------------------------------------------------------------------
+
+. matrix list e(W_weights)
+
+e(W_weights)[20,2]
+    _Co_Number   _W_Weight
+ 2           2           0
+ 3           3           0
+ 4           4           0
+ 5           5           0
+ 6           6           0
+ 7           7           0
+ 8           8           0
+ 9           9           0
+10          10           0
+11          11           0
+12          12           0
+13          13           0
+14          14           0
+15          15        .339
+16          16           0
+17          17        .052
+18          18           0
+19          19           0
+20          20           0
+21          21        .609
+
+. use tmp_t, clear
+
+. gen brecha = _Y_treated - _Y_synthetic
+(9 missing values generated)
+
+. list _time brecha if !missing(_time), noobs sep(0)
+
+  +-------------------+
+  | _time      brecha |
+  |-------------------|
+  |  2008   -.5119213 |
+  |  2009   -.1664315 |
+  |  2010    .3334624 |
+  |  2011     .171591 |
+  |  2012     .540483 |
+  |  2013   -.4383704 |
+  |  2014    1.120793 |
+  |  2015   -.5200193 |
+  |  2016   -.5642715 |
+  |  2017    .8765581 |
+  |  2018    .0292996 |
+  +-------------------+
+
+. quietly sum brecha if _time >= 2014 & !missing(_time)
+
+. display "brecha promedio 2014-2018 con fecha falsa = " %5.2f r(mean)
+brecha promedio 2014-2018 con fecha falsa =  0.19
+
+. erase tmp_t.dta
+
+. 
+. * Bloque 4. Dejar uno fuera: sin el departamento 15 (el de mayor peso)
+. import delimited F22_sinteticos.csv, clear
+(encoding automatically selected: ISO-8859-2)
+(6 vars, 357 obs)
+
+. tsset id anio
+
+Panel variable: id (strongly balanced)
+ Time variable: anio, 2008 to 2024
+         Delta: 1 unit
+
+. local don
+
+. forvalues k = 2/21 {
+  2.     if `k' != 15 local don `don' `k'
+  3. }
+
+. synth ocup `pre', trunit(1) trperiod(2019) counit(`don') customV(`V') keep(tm
+> p_l) replace
+-------------------------------------------------------------------------------
+Synthetic Control Method for Comparative Case Studies
+-------------------------------------------------------------------------------
+
+First Step: Data Setup
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Data Setup successful
+-------------------------------------------------------------------------------
+                Treated Unit: 1
+               Control Units: 2 3 4 5 6 7 8 9 10 11 12 13 14 16 17 18 19 20 21
+-------------------------------------------------------------------------------
+          Dependent Variable: ocup
+  MSPE minimized for periods: 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017
+                              2018
+Results obtained for periods: 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017
+                              2018 2019 2020 2021 2022 2023 2024
+-------------------------------------------------------------------------------
+                  Predictors: ocup(2008) ocup(2009) ocup(2010) ocup(2011)
+                              ocup(2012) ocup(2013) ocup(2014) ocup(2015)
+                              ocup(2016) ocup(2017) ocup(2018)
+-------------------------------------------------------------------------------
+Unless period is specified
+predictors are averaged over: 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017
+                              2018
+-------------------------------------------------------------------------------
+
+Second Step: Run Optimization
+-------------------------------------------------------------------------------
+Using user supplied custom V-weights
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Optimization done
+-------------------------------------------------------------------------------
+
+Third Step: Obtain Results
+-------------------------------------------------------------------------------
+Loss: Root Mean Squared Prediction Error
+
+---------------------
+   RMSPE |  .6784197 
+---------------------
+-------------------------------------------------------------------------------
+Unit Weights:
+
+-----------------------
+    Co_No | Unit_Weight
+----------+------------
+        2 |           0
+        3 |           0
+        4 |           0
+        5 |           0
+        6 |           0
+        7 |           0
+        8 |           0
+        9 |        .329
+       10 |           0
+       11 |           0
+       12 |           0
+       13 |           0
+       14 |           0
+       16 |           0
+       17 |         .09
+       18 |           0
+       19 |           0
+       20 |           0
+       21 |        .581
+-----------------------
+-------------------------------------------------------------------------------
+Predictor Balance:
+
+------------------------------------------------------
+                               |   Treated  Synthetic 
+-------------------------------+----------------------
+                    ocup(2008) |  38.71709   39.80983 
+                    ocup(2009) |  39.74605    39.9919 
+                    ocup(2010) |  41.07952   41.02124 
+                    ocup(2011) |  41.92514    42.2838 
+                    ocup(2012) |  42.61469   42.01218 
+                    ocup(2013) |   42.8529   43.15162 
+                    ocup(2014) |  44.67089   43.69229 
+                    ocup(2015) |    44.488   44.77242 
+                    ocup(2016) |  44.87138    45.5998 
+                    ocup(2017) |  47.07312   45.88881 
+                    ocup(2018) |  47.52316   47.02522 
+------------------------------------------------------
+-------------------------------------------------------------------------------
+
+. matrix list e(W_weights)
+
+e(W_weights)[19,2]
+    _Co_Number   _W_Weight
+ 2           2           0
+ 3           3           0
+ 4           4           0
+ 5           5           0
+ 6           6           0
+ 7           7           0
+ 8           8           0
+ 9           9        .329
+10          10           0
+11          11           0
+12          12           0
+13          13           0
+14          14           0
+16          16           0
+17          17         .09
+18          18           0
+19          19           0
+20          20           0
+21          21        .581
+
+. use tmp_l, clear
+
+. gen brecha = _Y_treated - _Y_synthetic
+(2 missing values generated)
+
+. gen b2 = brecha^2
+(2 missing values generated)
+
+. quietly sum b2 if _time <= 2018
+
+. display "sin el 15: RMSPE previo = " %5.3f sqrt(r(mean))
+sin el 15: RMSPE previo = 0.678
+
+. quietly sum brecha if _time >= 2019 & !missing(_time)
+
+. display "sin el 15: brecha promedio 2019-2024 = " %5.2f r(mean)
+sin el 15: brecha promedio 2019-2024 =  3.84
+
+. erase tmp_l.dta
+
+. 
+end of do-file
