@@ -128,3 +128,7 @@ La profesora corre `F24_vi.do` bloque por bloque; antes de cada uno, ustedes pre
 - La exclusión no se puede comprobar con los datos. La primera etapa sí: si es débil, el cociente es impreciso y amplifica cualquier violación.
 - VI estima el efecto en los cumplidores y suele tener errores estándar más grandes que MCO. El error estándar sale de `ivregress`, no de dos etapas a mano.
 :::
+
+::: {.boxnote}
+Sigue: [cada instrumento, sus cumplidores; instrumentos débiles](#vi-cumplidores).
+:::

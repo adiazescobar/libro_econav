@@ -1,0 +1,416 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F25_cumplidores.do 
+
+. * Sesion 25. Variables instrumentales 2: cada instrumento, sus cumplidores; i
+> nstrumentos debiles.
+. * Caso ficticio: Ruta Empleo con dos empujes, vivir cerca de una sede y un re
+> cordatorio por mensaje de texto asignado aleatoriamente.
+. * Simula los datos, corre los bloques 1-5 y exporta F25_cumplidores.csv y F25
+> _piloto.csv para R y Python.
+. version 18
+
+. clear all
+
+. set seed 20270482
+
+. set obs 40000
+Number of observations (_N) was 0, now 40,000.
+
+. gen id = _n
+
+. gen urbano = runiform() < .5
+
+. * La motivacion no se observa
+. gen motivado = runiform() < .5
+
+. gen cerca = runiform() < .3 + .4*urbano
+
+. * El programa asigno aleatoriamente el recordatorio a la mitad
+. gen sms = runiform() < .5
+
+. * La distancia frena sobre todo a los no motivados; el recordatorio mueve sol
+> o a los motivados que lo habrian olvidado
+. gen d = runiform() < .05 + .30*motivado + .05*urbano + cerca*(.40 - .25*motiv
+> ado) + sms*(.40*motivado)
+
+. * El programa sirve a quien no esta motivado (20 puntos); al motivado no le c
+> ambia nada
+. gen empleo = runiform() < .30 + .06*urbano + .20*motivado + d*(.20 - .20*moti
+> vado)
+
+. label var cerca "Vive a menos de 2 km de una sede"
+
+. label var sms "Recibio el recordatorio"
+
+. label var d "Se inscribio en Ruta Empleo"
+
+. 
+. * Bloque 1. MCO y efecto promedio verdadero
+. reg empleo d urbano, robust
+
+Linear regression                               Number of obs     =     40,000
+                                                F(2, 39997)       =     490.56
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0237
+                                                Root MSE          =     .49227
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   .1319038   .0050184    26.28   0.000     .1220676    .1417399
+      urbano |   .0609219   .0049987    12.19   0.000     .0511244    .0707194
+       _cons |   .3657117   .0039198    93.30   0.000     .3580289    .3733945
+------------------------------------------------------------------------------
+
+. display "Efecto promedio verdadero = 0,10 (0,20 no motivados, 0 motivados)"
+Efecto promedio verdadero = 0,10 (0,20 no motivados, 0 motivados)
+
+. 
+. * Bloque 2. Dos primeras etapas. Solo porque simulamos, por motivacion
+. reg d cerca sms urbano, robust
+
+Linear regression                               Number of obs     =     40,000
+                                                F(3, 39996)       =    2192.14
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.1248
+                                                Root MSE          =     .46668
+
+------------------------------------------------------------------------------
+             |               Robust
+           d | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       cerca |   .2684066   .0051391    52.23   0.000     .2583339    .2784793
+         sms |   .1967468    .004666    42.17   0.000     .1876014    .2058922
+      urbano |   .0517724   .0051408    10.07   0.000     .0416964    .0618485
+       _cons |   .2068941   .0039986    51.74   0.000     .1990566    .2147315
+------------------------------------------------------------------------------
+
+. bysort motivado: reg d cerca sms urbano, robust
+
+-------------------------------------------------------------------------------
+-> motivado = 0
+
+Linear regression                               Number of obs     =     20,081
+                                                F(3, 20077)       =    1987.72
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.2251
+                                                Root MSE          =     .39485
+
+------------------------------------------------------------------------------
+             |               Robust
+           d | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       cerca |   .4042293   .0061367    65.87   0.000     .3922008    .4162577
+         sms |  -.0048175    .005573    -0.86   0.387    -.0157411    .0061061
+      urbano |   .0489955   .0061756     7.93   0.000     .0368907    .0611002
+       _cons |    .053063   .0040279    13.17   0.000     .0451679     .060958
+------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+-> motivado = 1
+
+Linear regression                               Number of obs     =     19,919
+                                                F(3, 19915)       =    1991.38
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.2052
+                                                Root MSE          =     .42418
+
+------------------------------------------------------------------------------
+             |               Robust
+           d | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       cerca |   .1383075   .0065998    20.96   0.000     .1253714    .1512436
+         sms |   .3981962   .0060188    66.16   0.000     .3863989    .4099935
+      urbano |    .049881   .0066092     7.55   0.000     .0369266    .0628355
+       _cons |   .3601609   .0060059    59.97   0.000     .3483889     .371933
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 3. VI con cada instrumento
+. ivregress 2sls empleo urbano (d = cerca), robust
+
+Instrumental-variables 2SLS regression            Number of obs   =     40,000
+                                                  Wald chi2(2)    =     329.06
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.0236
+                                                  Root MSE        =      .4923
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   .1454553   .0200117     7.27   0.000     .1062331    .1846775
+      urbano |   .0587865   .0058545    10.04   0.000     .0473119     .070261
+       _cons |   .3604711   .0084544    42.64   0.000     .3439007    .3770415
+------------------------------------------------------------------------------
+Endogenous: d
+Exogenous:  urbano cerca
+
+. estat firststage
+
+  First-stage regression summary statistics
+  --------------------------------------------------------------------------
+               |            Adjusted      Partial       Robust
+      Variable |   R-sq.       R-sq.        R-sq.    F(1,39997)   Prob > F
+  -------------+------------------------------------------------------------
+             d |  0.0859      0.0859       0.0625       2605.47    0.0000
+  --------------------------------------------------------------------------
+
+
+. ivregress 2sls empleo urbano sms (d = cerca), robust
+
+Instrumental-variables 2SLS regression            Number of obs   =     40,000
+                                                  Wald chi2(3)    =     329.29
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.0244
+                                                  Root MSE        =     .49209
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   .1451788   .0199632     7.27   0.000     .1060516    .1843061
+      urbano |   .0588729   .0058448    10.07   0.000     .0474173    .0703285
+         sms |  -.0285955   .0062806    -4.55   0.000    -.0409053   -.0162858
+       _cons |   .3748636    .007148    52.44   0.000     .3608538    .3888735
+------------------------------------------------------------------------------
+Endogenous: d
+Exogenous:  urbano sms cerca
+
+. ivregress 2sls empleo urbano cerca (d = sms), robust
+
+Instrumental-variables 2SLS regression            Number of obs   =     40,000
+                                                  Wald chi2(3)    =     324.13
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.0080
+                                                  Root MSE        =     .49621
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   -.000163   .0252209    -0.01   0.995    -.0495951    .0492691
+      urbano |   .0663976   .0055667    11.93   0.000      .055487    .0773082
+       cerca |   .0390107   .0086576     4.51   0.000     .0220421    .0559793
+       _cons |    .404934   .0085972    47.10   0.000     .3880838    .4217842
+------------------------------------------------------------------------------
+Endogenous: d
+Exogenous:  urbano cerca sms
+
+. estat firststage
+
+  First-stage regression summary statistics
+  --------------------------------------------------------------------------
+               |            Adjusted      Partial       Robust
+      Variable |   R-sq.       R-sq.        R-sq.    F(1,39996)   Prob > F
+  -------------+------------------------------------------------------------
+             d |  0.1248      0.1247       0.0425       1778.01    0.0000
+  --------------------------------------------------------------------------
+
+
+. 
+. * Bloque 4. Los dos instrumentos juntos
+. ivregress 2sls empleo urbano (d = cerca sms), robust
+
+Instrumental-variables 2SLS regression            Number of obs   =     40,000
+                                                  Wald chi2(2)    =     307.85
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.0219
+                                                  Root MSE        =     .49272
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   .0887406   .0156527     5.67   0.000     .0580618    .1194193
+      urbano |   .0677234   .0055181    12.27   0.000     .0569083    .0785386
+       _cons |   .3824036   .0069599    54.94   0.000     .3687624    .3960447
+------------------------------------------------------------------------------
+Endogenous: d
+Exogenous:  urbano cerca sms
+
+. estat firststage
+
+  First-stage regression summary statistics
+  --------------------------------------------------------------------------
+               |            Adjusted      Partial       Robust
+      Variable |   R-sq.       R-sq.        R-sq.    F(2,39996)   Prob > F
+  -------------+------------------------------------------------------------
+             d |  0.1248      0.1247       0.1024       2519.88    0.0000
+  --------------------------------------------------------------------------
+
+
+. 
+. keep id urbano motivado cerca sms d empleo
+
+. export delimited F25_cumplidores.csv, replace
+file F25_cumplidores.csv saved
+
+. 
+. * Bloque 5. Instrumento debil: 1.000 pilotos de 200 jovenes, solo con el reco
+> rdatorio
+. clear
+
+. set obs 200000
+Number of observations (_N) was 0, now 200,000.
+
+. gen piloto = ceil(_n/200)
+
+. gen urbano = runiform() < .5
+
+. gen motivado = runiform() < .5
+
+. gen cerca = runiform() < .3 + .4*urbano
+
+. gen sms = runiform() < .5
+
+. gen d = runiform() < .05 + .30*motivado + .05*urbano + cerca*(.40 - .25*motiv
+> ado) + sms*(.40*motivado)
+
+. gen empleo = runiform() < .30 + .06*urbano + .20*motivado + d*(.20 - .20*moti
+> vado)
+
+. keep piloto urbano sms d empleo
+
+. export delimited F25_piloto.csv, replace
+file F25_piloto.csv saved
+
+. * VI = forma reducida / primera etapa en cada piloto (igual a ivregress, mas 
+> rapido)
+. tempfile r
+
+. postfile P piloto b_vi f b_mco using `r'
+
+. forvalues p = 1/1000 {
+  2.         local en in `=(`p'-1)*200+1'/`=`p'*200'
+  3.         quietly reg d sms urbano `en'
+  4.         local pe = _b[sms]
+  5.         local f = (_b[sms]/_se[sms])^2
+  6.         quietly reg empleo sms urbano `en'
+  7.         local fr = _b[sms]
+  8.         quietly reg empleo d urbano `en'
+  9.         post P (`p') (`fr'/`pe') (`f') (_b[d])
+ 10. }
+
+. postclose P
+
+. use `r', clear
+
+. summarize b_vi b_mco f, detail
+
+                            b_vi
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -1.663437      -13.70387
+ 5%    -.7765999      -4.310044
+10%     -.508999      -3.644444       Obs               1,000
+25%    -.2332847      -2.888899       Sum of wgt.       1,000
+
+50%     .0062546                      Mean          -.0463501
+                        Largest       Std. dev.      .6416082
+75%     .2316164       1.074557
+90%     .4380624       1.081374       Variance       .4116611
+95%     .5946501       1.081854       Skewness      -10.50855
+99%     .9695837          1.825       Kurtosis       210.8039
+
+                            b_mco
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -.0246331       -.088092
+ 5%     .0189152      -.0847263
+10%     .0460922        -.06481       Obs               1,000
+25%     .0871624       -.064667       Sum of wgt.       1,000
+
+50%     .1311803                      Mean           .1339791
+                        Largest       Std. dev.      .0706179
+75%     .1791749       .3211152
+90%     .2262385       .3333333       Variance       .0049869
+95%     .2519254       .3654917       Skewness        .091901
+99%     .3011013       .3741973       Kurtosis       2.985689
+
+                              f
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     .3500288       .0006433
+ 5%     1.456986       .0192622
+10%     2.578471       .1477265       Obs               1,000
+25%     4.931092       .1576019       Sum of wgt.       1,000
+
+50%     8.938292                      Mean           9.741607
+                        Largest       Std. dev.      6.302358
+75%     13.06946       32.57699
+90%     18.36014       34.75688       Variance       39.71972
+95%     21.53718       35.51791       Skewness       .9938229
+99%     29.30093       36.82119       Kurtosis        4.18435
+
+. count if f < 10
+  586
+
+. count if abs(b_vi) > .5
+  175
+
+. * Con F de 10 o mas
+. summarize b_vi if f >= 10, detail
+
+                            b_vi
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -.6709601      -.8869721
+ 5%    -.4873726      -.8246252
+10%     -.346856      -.7656341       Obs                 414
+25%    -.1490936      -.6997679       Sum of wgt.         414
+
+50%     .0448896                      Mean            .025987
+                        Largest       Std. dev.       .281158
+75%     .2182213       .6717235
+90%     .3688827       .6915128       Variance       .0790498
+95%     .4493701        .840009       Skewness      -.3264699
+99%     .6435311       .8504562       Kurtosis       3.227607
+
+. * Figura: estimaciones de 1.000 pilotos, en puntos
+. gen vi = 100*b_vi
+
+. gen mco = 100*b_mco
+
+. twoway (histogram vi if inrange(vi,-150,150), width(5) start(-150) color(navy
+> %60)) ///
+>         (histogram mco, width(5) start(-150) color(orange%60)), ///
+>         xline(0, lcolor(green) lwidth(medthick)) xtitle("Estimacion en cada p
+> iloto (puntos)") ytitle("Densidad") ///
+>         legend(order(1 "VI con el recordatorio" 2 "MCO") rows(1) position(6))
+>  ///
+>         note("1.000 pilotos de 200 jovenes. Verde: efecto en los cumplidores 
+> del recordatorio (0). 12 VI fuera del eje.") ///
+>         graphregion(color(white)) xlabel(-150(50)150)
+
+. graph export F25_pilotos.png, replace width(1600)
+file F25_pilotos.png written in PNG format
+
+. count if !inrange(vi,-150,150)
+  12
+
+. 
+end of do-file

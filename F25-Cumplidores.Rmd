@@ -1,0 +1,119 @@
+# ¿El efecto de quién? Cumplidores e instrumentos débiles {#vi-cumplidores}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted explica por qué dos instrumentos válidos para el mismo programa pueden dar estimaciones distintas sin que ninguno esté mal; describe a los cumplidores de cada instrumento con la primera etapa por grupos; interpreta lo que da `ivregress` con dos instrumentos a la vez; y reconoce, con una simulación, qué le pasa a VI cuando la primera etapa es débil.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Angrist, J. y Pischke, J.-S. (2015). *Mastering 'Metrics*. Princeton University Press, capítulo 3 (cumplidores y LATE).
+- Cunningham, S. (2021). *Causal Inference: The Mixtape*. Capítulo 7, secciones sobre efectos heterogéneos e instrumentos débiles. [Versión en línea](https://mixtape-1ed.netlify.app/07-instrumental_variables).
+- Angrist, J. y Kolesár, M. (2024). «One Instrument to Rule Them All: The Bias and Coverage of Just-ID IV». *Journal of Econometrics* 240(2). Para quien quiera más sobre instrumentos débiles con un solo instrumento.
+- Para más detalle: la [clase de variables instrumentales](https://www.adiazescobar.com/libro_cortes/iv.html) del libro anterior (LATE con varios instrumentos).
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F25_cumplidores.do](dofile/F25_cumplidores/F25_cumplidores.do), que simula los datos y exporta [F25_cumplidores.csv](dofile/F25_cumplidores/F25_cumplidores.csv) y los 1.000 pilotos ([F25_piloto.csv](dofile/F25_cumplidores/F25_piloto.csv)). Las versiones en [R](dofile/F25_cumplidores/F25_cumplidores.R) y [Python](dofile/F25_cumplidores/F25_cumplidores.py) leen esas bases y dan los mismos coeficientes, errores estándar y percentiles (con el mismo método de percentiles de Stata).
+:::
+
+## La pregunta {-}
+
+En la [sesión 24](#vi), vivir cerca de una sede de Ruta Empleo sirvió de instrumento. Ahora el programa tiene dos empujes: la distancia y un **recordatorio** por mensaje de texto que el programa asignó aleatoriamente a la mitad de 40.000 jóvenes. Los dos mueven la inscripción, y los dos cumplen, en esta simulación, independencia y exclusión.
+
+Con la distancia, VI da **14,5 puntos** (EE 2,0). Con el recordatorio, **0,0** (EE 2,5). ¿Cuál está mal?
+
+Ninguno.
+
+## A quién mueve cada empuje {-}
+
+En la simulación el programa sube el empleo **20 puntos** a quien no está motivado y **nada** a quien sí lo está: el motivado consigue trabajo igual, con o sin el programa. El efecto promedio es 10.
+
+La primera etapa, separada por motivación (solo se puede porque simulamos; en una base real la motivación no se ve):
+
+| | Vivir cerca | Recordatorio |
+|---|---|---|
+| No motivados | **40,4** puntos | −0,5 |
+| Motivados | 13,8 | **39,8** |
+
+La distancia frena sobre todo a quien no está motivado: si la sede queda lejos, se inscribe mucho menos. El recordatorio mueve solo a los motivados (piense, por ejemplo, en quien quería inscribirse y lo iba dejando). **Cada instrumento tiene sus propios cumplidores.**
+
+- Los cumplidores de la distancia son, en su mayoría, no motivados: en el diseño de la simulación, la distancia mueve 40 puntos a los no motivados y 15 a los motivados (las estimaciones, 40,4 y 13,8, se acercan), así que 40 de cada 55 cumplidores, el 73%, no están motivados. Su efecto promedio es \(0{,}73\times20+0{,}27\times0\approx14{,}5\).
+- Los cumplidores del recordatorio son todos motivados. Su efecto es 0.
+
+Las dos estimaciones son correctas: cada una es el LATE de **sus** cumplidores. Ninguna es el efecto promedio de 10. Y MCO, 13,2, no es ninguna de las tres cosas.
+
+¿Cuál sirve? Depende de la pregunta. Para decidir si abrir más sedes en zonas alejadas importa el efecto en quienes se inscriben por tener la sede cerca: 14,5. Para decidir si mandar recordatorios importa el efecto en quienes responden al mensaje: 0.
+
+## Los dos instrumentos juntos {-}
+
+`ivregress 2sls empleo urbano (d = cerca sms)` da **8,9** (EE 1,6). No es el efecto promedio ni el de un grupo. En este diseño es un **promedio ponderado** de los dos LATE: unos 61% el de la distancia y 39% el del recordatorio, pesos que dependen de cuánto mueve cada instrumento la inscripción. Que salga un promedio con pesos positivos no es automático para cualquier combinación de instrumentos y controles. Un error estándar más pequeño no lo hace más interpretable, y el error estándar robusto usual no tiene en cuenta que los dos instrumentos apuntan a efectos distintos.
+
+Cuando hay más instrumentos que variables endógenas, existen pruebas de sobreidentificación (`estat overid`) que comparan lo que da cada instrumento. Con efectos distintos entre personas, pueden rechazar aunque los dos instrumentos sean válidos. Un rechazo dice que los instrumentos dan números distintos, no por qué: puede ser por cumplidores distintos o por una exclusión violada.
+
+## Cuando el empuje es débil {-}
+
+Antes de mandar el recordatorio a 40.000 jóvenes, el programa hizo pilotos de 200. En cada piloto, el recordatorio sube la inscripción unos 20 puntos, pero con tan pocos jóvenes la primera etapa se estima mal. Simulamos **1.000 pilotos** y en cada uno estimamos VI con el recordatorio y MCO. El efecto en los cumplidores del recordatorio es 0.
+
+![Estimaciones de VI y MCO en 1.000 pilotos de 200 jóvenes.](dofile/F25_cumplidores/F25_pilotos.png)
+
+- **La mediana de VI está cerca de 0, pero cada piloto puede dar casi cualquier cosa.** La mediana es 0,6 puntos (el promedio no sirve aquí: lo arrastran unos pocos pilotos extremos); la mitad de los pilotos queda entre −23 y 23, y uno de cada diez queda por fuera de −78 y 59. En 175 de los 1.000 pilotos la estimación se aleja más de 50 puntos del efecto verdadero, cuando el empleo solo puede ir de 0 a 100.
+- **MCO es mucho más estable, pero está centrado en el número equivocado**: mediana 13,1 y 90% de los pilotos entre 2 y 25, porque los motivados se inscriben más.
+- **El F de la primera etapa** (convencional, no robusto) tiene mediana 8,9: 586 pilotos quedan por debajo de 10. Aun en los 414 con F de 10 o más, VI va de −49 a 45 en el 90% de ellos.
+
+Un piloto con un instrumento débil no permite decir mucho. Antes de leer el coeficiente, se mira la primera etapa.
+
+::: {.boxvideo}
+**Pruébelo usted.** Mueva cuánto empuja un instrumento a los no motivados y a los motivados, y el efecto del programa en cada grupo. Mire quiénes son los cumplidores y qué estima VI.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s25-cumplidores.html" title="A quién mueve el empuje" loading="lazy" style="width:100%;height:700px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s25-cumplidores.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## En clase {-}
+
+La profesora corre `F25_cumplidores.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | MCO | 13,2 (efecto promedio verdadero: 10) |
+| 2 | Primeras etapas, todos y por motivación | cerca 26,8 y recordatorio 19,7; por grupo, la tabla de arriba |
+| 3 | VI con cada instrumento | distancia 14,5 (EE 2,0); recordatorio 0,0 (EE 2,5) |
+| 4 | Los dos juntos | 8,9 (EE 1,6) |
+| 5 | 1.000 pilotos de 200 jóvenes | VI: mediana 0,6, 90% entre −78 y 59; MCO: mediana 13,1 |
+
+El bloque 5 tarda menos de un minuto.
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.**
+
+1. Un instrumento sube la participación 30 puntos entre las mujeres y 10 entre los hombres; hay tantas mujeres como hombres. (a) ¿Qué proporción de los cumplidores son mujeres? (b) Si el programa sube el ingreso 50 mil pesos a las mujeres y 10 mil a los hombres, ¿cuál es el LATE?
+2. Con el mismo programa, otro instrumento mueve solo a los hombres. ¿Qué LATE estima?
+3. Un estudio de 150 personas reporta VI = 40 puntos con un F de la primera etapa de 3. ¿Qué le diría al autor?
+4. Dos instrumentos válidos dan 14,5 y 0. Un colega dice que «uno de los dos viola la exclusión». ¿Qué le responde?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- Cada instrumento identifica el efecto en **sus** cumplidores. Con efectos distintos entre personas, dos instrumentos válidos pueden dar números distintos.
+- La primera etapa por grupos muestra quiénes son los cumplidores; el LATE es el promedio del efecto ponderado por cuántos cumplidores hay en cada grupo.
+- Con varios instrumentos, 2SLS mezcla LATE distintos (aquí, un promedio ponderado). Una prueba de sobreidentificación puede rechazar por eso, aunque ningún instrumento viole la exclusión.
+- Con una primera etapa débil, VI puede salir casi cualquier número en una muestra. Se mira la primera etapa antes que el coeficiente.
+:::
+
+::: {.boxnote}
+Sigue una última sesión de variables instrumentales.
+:::
