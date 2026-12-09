@@ -1,0 +1,272 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F24_vi.do 
+
+. * Sesion 24. Variables instrumentales. Caso ficticio: vivir cerca de una sede
+>  de Ruta Empleo como instrumento.
+. * Simula los datos, corre los bloques 1-6 y exporta F24_vi.csv para R y Pytho
+> n.
+. version 18
+
+. clear all
+
+. set seed 20270429
+
+. set obs 5000
+Number of observations (_N) was 0, now 5,000.
+
+. gen id = _n
+
+. gen urbano = runiform() < .5
+
+. * La motivacion no se observa
+. gen motivado = runiform() < .5
+
+. * Las sedes estan sobre todo en zonas urbanas
+. gen cerca = runiform() < .3 + .4*urbano
+
+. * Inscribirse: mas si vive cerca y si esta motivado
+. gen d = runiform() < .15 + .35*cerca + .25*motivado + .05*urbano
+
+. * Empleo: el programa lo sube 10 puntos; lo urbano y la motivacion tambien
+. gen empleo = runiform() < .30 + .06*urbano + .20*motivado + .10*d
+
+. label var cerca "Vive a menos de 2 km de una sede"
+
+. label var d "Se inscribio en Ruta Empleo"
+
+. 
+. * Bloque 1. MCO. Solo porque simulamos podemos ver la motivacion
+. tabstat motivado, by(d)
+
+Summary for variables: motivado
+Group variable: d (Se inscribio en Ruta Empleo)
+
+       d |      Mean
+---------+----------
+       0 |  .3777525
+       1 |  .6398986
+---------+----------
+   Total |     .5018
+--------------------
+
+. reg empleo d, robust
+
+Linear regression                               Number of obs     =      5,000
+                                                F(1, 4998)        =     157.99
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0307
+                                                Root MSE          =     .49164
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   .1751875   .0139378    12.57   0.000     .1478633    .2025116
+       _cons |   .3899013   .0095051    41.02   0.000     .3712671    .4085354
+------------------------------------------------------------------------------
+
+. reg empleo d urbano, robust
+
+Linear regression                               Number of obs     =      5,000
+                                                F(2, 4997)        =      86.44
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0332
+                                                Root MSE          =     .49105
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   .1654872    .014225    11.63   0.000     .1376001    .1933744
+      urbano |   .0510222   .0141921     3.60   0.000     .0231995    .0788449
+       _cons |    .368613   .0111107    33.18   0.000     .3468311    .3903948
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 2. Primera etapa: vivir cerca sube la inscripcion
+. reg d cerca urbano, robust
+
+Linear regression                               Number of obs     =      5,000
+                                                F(2, 4997)        =     432.49
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.1464
+                                                Root MSE          =     .46142
+
+------------------------------------------------------------------------------
+             |               Robust
+           d | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       cerca |    .362522   .0144646    25.06   0.000     .3341651     .390879
+      urbano |   .0434872   .0144699     3.01   0.003     .0151197    .0718546
+       _cons |   .2672722   .0099355    26.90   0.000     .2477942    .2867501
+------------------------------------------------------------------------------
+
+. test cerca
+
+ ( 1)  cerca = 0
+
+       F(  1,  4997) =  628.14
+            Prob > F =    0.0000
+
+. 
+. * Bloque 3. Forma reducida: vivir cerca y el empleo
+. reg empleo cerca urbano, robust
+
+Linear regression                               Number of obs     =      5,000
+                                                F(2, 4997)        =      20.07
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0079
+                                                Root MSE          =     .49742
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       cerca |   .0367545   .0154092     2.39   0.017     .0065457    .0669633
+      urbano |   .0675856   .0154088     4.39   0.000     .0373776    .0977936
+       _cons |   .4198787   .0109798    38.24   0.000     .3983534     .441404
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 4. VI: forma reducida / primera etapa, y con ivregress
+. quietly reg empleo cerca urbano
+
+. scalar fr = _b[cerca]
+
+. quietly reg d cerca urbano
+
+. scalar pe = _b[cerca]
+
+. display "forma reducida / primera etapa = " %6.4f fr/pe
+forma reducida / primera etapa = 0.1014
+
+. ivregress 2sls empleo urbano (d = cerca), robust
+
+Instrumental-variables 2SLS regression            Number of obs   =      5,000
+                                                  Wald chi2(2)    =      41.13
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.0292
+                                                  Root MSE        =      .4919
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   .1013855   .0420965     2.41   0.016     .0188778    .1838932
+      urbano |   .0631766   .0160993     3.92   0.000     .0316225    .0947307
+       _cons |   .3927812   .0186213    21.09   0.000     .3562842    .4292782
+------------------------------------------------------------------------------
+Endogenous: d
+Exogenous:  urbano cerca
+
+. estat firststage
+
+  First-stage regression summary statistics
+  --------------------------------------------------------------------------
+               |            Adjusted      Partial       Robust
+      Variable |   R-sq.       R-sq.        R-sq.     F(1,4997)   Prob > F
+  -------------+------------------------------------------------------------
+             d |  0.1464      0.1461       0.1145        628.14    0.0000
+  --------------------------------------------------------------------------
+
+
+. 
+. * Bloque 5. Sin controlar por lo urbano: falla la independencia del instrumen
+> to
+. tab urbano cerca, row
+
++----------------+
+| Key            |
+|----------------|
+|   frequency    |
+| row percentage |
++----------------+
+
+           | Vive a menos de 2 km
+           |      de una sede
+    urbano |         0          1 |     Total
+-----------+----------------------+----------
+         0 |     1,718        746 |     2,464 
+           |     69.72      30.28 |    100.00 
+-----------+----------------------+----------
+         1 |       746      1,790 |     2,536 
+           |     29.42      70.58 |    100.00 
+-----------+----------------------+----------
+     Total |     2,464      2,536 |     5,000 
+           |     49.28      50.72 |    100.00 
+
+. ivregress 2sls empleo (d = cerca), robust
+
+Instrumental-variables 2SLS regression            Number of obs   =      5,000
+                                                  Wald chi2(1)    =      21.19
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.0306
+                                                  Root MSE        =     .49155
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   .1683897   .0365839     4.60   0.000     .0966867    .2400928
+       _cons |    .393118   .0186277    21.10   0.000     .3566083    .4296276
+------------------------------------------------------------------------------
+Endogenous: d
+Exogenous:  cerca
+
+. 
+. * Bloque 6. Dos etapas a mano: mismo coeficiente, error estandar equivocado
+. quietly reg d cerca urbano
+
+. predict dhat
+(option xb assumed; fitted values)
+
+. reg empleo dhat urbano, robust
+
+Linear regression                               Number of obs     =      5,000
+                                                F(2, 4997)        =      20.07
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0079
+                                                Root MSE          =     .49742
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        dhat |   .1013855   .0425055     2.39   0.017      .018056     .184715
+      urbano |   .0631766   .0162507     3.89   0.000     .0313181    .0950351
+       _cons |   .3927812   .0188165    20.87   0.000     .3558926    .4296697
+------------------------------------------------------------------------------
+
+. display "Efecto verdadero = 0,10 para todos"
+Efecto verdadero = 0,10 para todos
+
+. 
+. keep id urbano cerca d empleo motivado
+
+. export delimited F24_vi.csv, replace
+file F24_vi.csv saved
+
+. 
+end of do-file

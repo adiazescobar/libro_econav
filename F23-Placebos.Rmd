@@ -119,5 +119,5 @@ La profesora corre `F23_placebos.do` bloque por bloque; antes de cada uno, usted
 :::
 
 ::: {.boxnote}
-**Con esta sesión cierra la unidad de controles sintéticos.** Sigue variables instrumentales.
+**Con esta sesión cierra la unidad de controles sintéticos.** Sigue [variables instrumentales](#vi).
 :::

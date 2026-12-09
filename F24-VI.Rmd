@@ -1,0 +1,130 @@
+# Un empuje externo: variables instrumentales {#vi}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted sabe cuándo una variable que empuja a participar, sin ser asignada aleatoriamente, sirve como instrumento; estima la primera etapa, la forma reducida y su cociente, y obtiene el mismo número con `ivregress`; enuncia qué hay que creer para que ese cociente sea un efecto causal y cuál de esos supuestos no se puede verificar con los datos; y sabe por qué no se hacen las dos etapas a mano.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Angrist, J. y Pischke, J.-S. (2015). *Mastering 'Metrics*. Princeton University Press, capítulo 3 (de nuevo; ahora la segunda mitad).
+- Cunningham, S. (2021). *Causal Inference: The Mixtape*. Capítulo 7 (variables instrumentales). [Versión en línea](https://mixtape-1ed.netlify.app/07-instrumental_variables).
+- Card, D. (1995). «Using Geographic Variation in College Proximity to Estimate the Return to Schooling». En *Aspects of Labour Market Behaviour*, University of Toronto Press. El ejemplo clásico de distancia como instrumento.
+- Para más detalle: la [clase de variables instrumentales](https://www.adiazescobar.com/libro_cortes/iv.html) del libro anterior.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F24_vi.do](dofile/F24_vi/F24_vi.do), que simula los datos y exporta [F24_vi.csv](dofile/F24_vi/F24_vi.csv). Las versiones en [R](dofile/F24_vi/F24_vi.R) y [Python](dofile/F24_vi/F24_vi.py) leen esa base y dan los mismos coeficientes y errores estándar.
+:::
+
+## La pregunta {-}
+
+Ruta Empleo, el programa de las sesiones 19–21, abre sedes en varias ciudades y municipios. Nadie asigna aleatoriamente quién entra: se inscribe quien quiere. En una muestra de 5.000 jóvenes, el 47% se inscribió. Queremos el efecto de inscribirse sobre tener empleo un año después.
+
+MCO da **16,5 puntos** (EE 1,4), controlando por si la persona vive en zona urbana. Pero quien se inscribe está más motivado: como los datos son simulados, podemos verlo, y el 64% de los inscritos está motivado frente al 38% de quienes no se inscriben. La motivación también sube el empleo, y en una base real no se observa. En la sesión 21 vimos qué pasa cuando falta una variable así: ni el emparejamiento ni el propensity score lo arreglan.
+
+Hace falta algo que **empuje a inscribirse** y que no tenga que ver con la motivación.
+
+## Un empuje externo {-}
+
+Vivir cerca de una sede. Quien vive a menos de 2 km tiene menos costo de ir y se inscribe más. Si dónde quedan las sedes no tiene que ver con la motivación de la gente, la distancia hace lo que hizo la asignación aleatoria del cupo en la [sesión 10](#incumplimiento): mueve la participación de un grupo sin que nosotros escojamos quién.
+
+La diferencia con la sesión 10 es que **nadie asignó aleatoriamente la distancia**. Las sedes están sobre todo en zonas urbanas: el 71% de quienes viven en zona urbana está cerca de una sede, frente al 30% en zona rural. Por eso todo lo que sigue controla por lo urbano.
+
+Llamamos \(Z_i\) al instrumento (vivir cerca), \(D_i\) al tratamiento (inscribirse) e \(Y_i\) al resultado (estar empleado).
+
+## Tres regresiones {-}
+
+**Primera etapa.** ¿Vivir cerca sube la inscripción?
+\[
+D_i=\pi_0+\pi_1 Z_i+\pi_2\,\text{urbano}_i+v_i.
+\]
+\(\hat\pi_1=0{,}363\) (EE 0,014): vivir cerca sube la probabilidad de inscribirse en **36,3 puntos**. El estadístico F del instrumento es 628.
+
+**Forma reducida.** ¿Vivir cerca sube el empleo?
+\[
+Y_i=\rho_0+\rho_1 Z_i+\rho_2\,\text{urbano}_i+e_i.
+\]
+\(\hat\rho_1=0{,}037\) (EE 0,015): quienes viven cerca tienen **3,7 puntos** más de empleo.
+
+**El cociente.** Si vivir cerca solo afecta el empleo porque hace que la gente se inscriba, esos 3,7 puntos son el efecto del programa diluido entre todos los que viven cerca, y solo el 36,3% se inscribió por vivir cerca. Igual que en la sesión 10:
+\[
+\hat\beta_{VI}=\frac{\hat\rho_1}{\hat\pi_1}=\frac{0{,}0368}{0{,}3625}=0{,}101.
+\]
+`ivregress 2sls empleo urbano (d = cerca), robust` da el mismo número: **10,1 puntos** (EE 4,2). En la simulación el efecto verdadero es 10 para todos.
+
+Dos cosas que cambian frente a MCO:
+
+- **El número baja** de 16,5 a 10,1: VI no usa la diferencia en motivación entre inscritos y no inscritos, solo la parte de la inscripción que movió la distancia.
+- **El error estándar se triplica** (de 1,4 a 4,2). VI usa solo la variación que viene del instrumento, que es una parte de toda la variación en la inscripción. Es el precio de quitar el sesgo.
+
+## Qué hay que creer {-}
+
+Son los supuestos de la sesión 10, pero ahora el diseño no garantiza el primero.
+
+1. **Independencia (condicional).** Controlando por lo urbano, vivir cerca es como si se hubiera asignado aleatoriamente: no tiene que ver con la motivación ni con el empleo que la persona tendría sin el programa. Aquí lo creemos porque simulamos los datos así; en una base real hay que argumentarlo. ¿Las familias con más ganas de trabajar se mudan cerca de las sedes? ¿El programa puso las sedes donde había más empleo?
+2. **Exclusión.** Vivir cerca afecta el empleo **solo** a través de la inscripción. Fallaría si la sede también hace ferias de empleo abiertas a todos los vecinos, o reparte entre ellos avisos de vacantes: vivir cerca subiría el empleo también de quien no se inscribe. Este supuesto **no se puede comprobar con los datos**: no observamos qué empleo tendría quien vive cerca si no hubiera sede.
+3. **Primera etapa.** El instrumento tiene que mover el tratamiento. Esto sí se ve: 36,3 puntos, F = 628. La regla práctica clásica pide F > 10; para usar el intervalo usual del 5%, Lee, McCrary, Moreira y Porter (2022, *American Economic Review*) piden F > 104. Con una primera etapa débil, el cociente divide por un número pequeño y cualquier violación de los otros supuestos se amplifica.
+4. **Monotonía.** Nadie se inscribe *menos* por vivir cerca.
+
+Con estos supuestos, \(\hat\beta_{VI}\) estima el efecto **en los cumplidores**: quienes se inscriben si viven cerca y no se inscriben si viven lejos. Quien se inscribe de todos modos, o quien no se inscribe aunque viva al lado, no aporta. Con el control urbano, es un promedio ponderado de los efectos en los cumplidores de cada zona. En la simulación el efecto es 10 para todos y todo coincide; en general no tiene por qué ser así.
+
+## Si no se controla por lo urbano {-}
+
+Sin el control, `ivregress 2sls empleo (d = cerca)` da **16,8 puntos**. Lo urbano sube el empleo directamente y también hace más probable vivir cerca de una sede. Sin el control, vivir cerca se lleva parte del efecto de vivir en la ciudad: ya no es como si se hubiera asignado aleatoriamente. Falla la independencia (sin condicionar en lo urbano), no la exclusión.
+
+El cociente no se protege solo. Si el instrumento está ligado a algo que afecta el resultado y no se controla, VI puede quedar tan lejos del efecto verdadero como MCO.
+
+## No haga las dos etapas a mano {-}
+
+El nombre «mínimos cuadrados en dos etapas» sugiere una receta: (1) regresar \(D\) en \(Z\) y urbano y guardar la predicción \(\hat D\); (2) regresar \(Y\) en \(\hat D\) y urbano. El coeficiente sale idéntico, **10,1**. El error estándar no: esa segunda regresión calcula los residuos como \(Y-\hat\beta\hat D-\ldots\), con la inscripción predicha, cuando los residuos correctos usan la inscripción observada, \(Y-\hat\beta D-\ldots\). Aquí, con errores robustos en las dos, la diferencia es pequeña (4,25 frente a 4,21), pero puede ser grande. El error estándar se toma de `ivregress`.
+
+::: {.boxvideo}
+**Pruébelo usted.** Mueva la fuerza de la primera etapa y un efecto directo de vivir cerca sobre el empleo, y mire cómo se aleja la estimación de VI del efecto verdadero y cuánto se abre un intervalo aproximado.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s24-vi.html" title="Un empuje externo" loading="lazy" style="width:100%;height:700px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s24-vi.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## En clase {-}
+
+La profesora corre `F24_vi.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | Motivación por inscripción y MCO | 64% vs 38% motivados; MCO 17,5 y 16,5 con urbano |
+| 2 | Primera etapa | vivir cerca: +36,3 puntos de inscripción; F = 628 |
+| 3 | Forma reducida | vivir cerca: +3,7 puntos de empleo |
+| 4 | Cociente e `ivregress` | 0,0368 / 0,3625 = 0,101; EE 4,2 |
+| 5 | Sin controlar por lo urbano | 71% vs 30% cerca; VI 16,8 |
+| 6 | Dos etapas a mano | mismo 10,1; EE 4,25 en vez de 4,21 |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.**
+
+1. La primera etapa es 0,20 y la forma reducida 0,03. (a) ¿Cuál es la estimación de VI? (b) Si la primera etapa fuera 0,05 con la misma forma reducida, ¿cuál sería?
+2. Un estudio usa la lluvia en el mes de la siembra como instrumento del ingreso agrícola para estudiar la salud infantil. Dé una razón por la que podría fallar la exclusión.
+3. Vivir cerca de una sede tiene, además, un efecto directo de 1 punto sobre el empleo (la sede hace ferias de empleo abiertas a los vecinos). Con una primera etapa de 0,36, ¿cuánto se aleja la estimación de VI del efecto verdadero? ¿Y con una primera etapa de 0,05?
+4. ¿Para quiénes es el efecto que estima VI en Ruta Empleo? Describa a una persona que no aporta a esa estimación.
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- Un instrumento empuja el tratamiento sin estar ligado a lo que no observamos. VI = forma reducida / primera etapa, como el cociente de Wald de la sesión 10.
+- Sin asignación aleatoria, la independencia del instrumento hay que argumentarla, normalmente condicional en controles.
+- La exclusión no se puede comprobar con los datos. La primera etapa sí: si es débil, el cociente es impreciso y amplifica cualquier violación.
+- VI estima el efecto en los cumplidores y suele tener errores estándar más grandes que MCO. El error estándar sale de `ivregress`, no de dos etapas a mano.
+:::
