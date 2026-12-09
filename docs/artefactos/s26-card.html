@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Crecer cerca de una universidad</title>
+<meta name="claude:search" content="Ejercicio interactivo de econometría con los datos de Card (1995): compara MCO y variables instrumentales con y sin controles para el retorno de la educación, y revisa el balance del instrumento (crecer cerca de una universidad) en IQ, KWW y educación de los padres.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Sesión 26: Card (1995). MCO y VI con y sin controles; balance del instrumento en desviaciones estándar. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.42 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#1e8a4c; --verde-bg:#e8f8f5;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.52 0.16 320);
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px;max-width:75ch}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.botones button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:6px 0 4px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;font-size:.85rem}
+.ctrl input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--ink)}
+.ctrl output{font:500 13px var(--mono)}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+p{margin:0 0 8px}
+.box{border:1px solid var(--line);border-radius:8px;padding:.6em .85em;margin:8px 0;background:var(--paper)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.box.mal{border-color:var(--naranja);background:var(--naranja-bg)}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.ley i{display:inline-block;width:16px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.lab{fill:var(--ink);font:500 12px var(--body)}
+.val{fill:var(--ink);font:500 12px var(--mono)}
+.gridl{stroke:var(--grid)}
+table.comp{width:100%;border-collapse:collapse;font-size:.86rem}
+table.comp th{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.comp th:first-child,table.comp td:first-child{text-align:left}
+table.comp td{padding:6px;border-bottom:1px solid var(--grid);text-align:right;font-family:var(--mono)}
+table.comp td:first-child{font-family:var(--body)}
+table.comp tr.tot td{font-weight:600;border-bottom:0}
+.malo{color:var(--naranja)} .bueno{color:var(--verde)}
+.nota{color:var(--muted);font-size:.78rem}
+
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin:8px 0}
+.cifras div{font-size:.82rem;color:var(--muted)}
+.cifras b{display:block;font:500 1.2rem var(--mono);color:var(--ink)}
+</style>
+<div class="wrap">
+  <h1>Crecer cerca de una universidad</h1>
+  <p class="sub">Sesión 26 · Card (1995), 3.010 hombres de Estados Unidos. Retorno de un año de educación sobre el salario, con MCO y con VI (instrumento: crecer cerca de una universidad de cuatro años). Cambie entre sin controles y con los controles de Card.</p>
+  <div class="botones" id="modo">
+    <button type="button" data-c="0">Sin controles</button>
+    <button type="button" data-c="1">Con los controles de Card</button>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>Retorno de un año de educación (%), intervalo del 95%</h3>
+      <svg id="coef" viewBox="0 0 520 150" role="img" aria-label="Estimaciones de MCO y VI con intervalos del 95%"></svg>
+      <h3>Balance del instrumento: diferencia entre quienes crecieron cerca y lejos (desviaciones estándar)</h3>
+      <svg id="bal" viewBox="0 0 520 190" role="img" aria-label="Diferencias en IQ, KWW y educación de los padres según la cercanía, con intervalos del 95%"></svg>
+    </div>
+    <div>
+      <h3>Lectura</h3>
+      <div class="cifras" id="cifras"></div>
+      <div class="box" id="frase" aria-live="polite"></div>
+      <p class="nota">Controles de Card: experiencia y su cuadrado, raza, sur y ciudad en 1976, región y ciudad en 1966. Errores estándar robustos. Las diferencias de balance se dividen por la desviación estándar de cada variable (IQ 15,4; KWW 8,6; padre 3,7; madre 3,2) y usan solo a quienes tienen el dato. KWW e IQ se midieron cuando muchos ya estudiaban. Los intervalos son estimación ± 1,96 EE. Con un F de 14 en la primera etapa (lejos de 104), el intervalo usual de VI puede ser optimista. Algunos controles (residencia en 1976, experiencia) no son anteriores a la educación.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, k = 1) => { let s = (+v).toFixed(k); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, cls = "tick", anchor = "middle") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, p); t.textContent = s; return t; };
+// [estimación, EE] en puntos porcentuales; [sin controles, con controles]
+const COEF = { MCO: [[5.21, 0.29], [7.47, 0.36]], VI: [[18.81, 2.61], [13.15, 5.40]] };
+const BAL = [["IQ", 15.42, [2.596, 0.749], [0.673, 0.679]], ["KWW", 8.61, [2.974, 0.344], [0.958, 0.342]],
+             ["Educación del padre", 3.72, [1.135, 0.170], [0.202, 0.165]], ["Educación de la madre", 3.18, [0.594, 0.136], [-0.086, 0.135]]];
+let C = 1;
+function dibujar() {
+  document.querySelectorAll("#modo button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.c === C));
+  const g = $("coef"); g.textContent = "";
+  const sx = v => 150 + v / 30 * 350;
+  for (let v = 0; v <= 30; v += 5) { el("line", { x1: sx(v), x2: sx(v), y1: 10, y2: 120, class: "gridl" }, g); txt(g, sx(v), 136, fmt(v, 0)); }
+  [["MCO", "var(--azul)"], ["VI", "var(--naranja)"]].forEach(([k, col], i) => {
+    const [b, se] = COEF[k][C], y = 40 + i * 50;
+    txt(g, 140, y + 4, k, "lab", "end");
+    el("line", { x1: sx(Math.max(0, b - 1.96 * se)), x2: sx(Math.min(30, b + 1.96 * se)), y1: y, y2: y, stroke: col, "stroke-width": 3 }, g);
+    el("circle", { cx: sx(b), cy: y, r: 6, fill: col }, g);
+    txt(g, sx(b), y - 12, `${fmt(b)} [${fmt(b - 1.96 * se)}; ${fmt(b + 1.96 * se)}]`, "val");
+  });
+  const h = $("bal"); h.textContent = "";
+  const bx = v => 190 + (v + 0.2) / 0.6 * 310;
+  for (let v = -0.2; v <= 0.4001; v += 0.1) { el("line", { x1: bx(v), x2: bx(v), y1: 8, y2: 168, class: "gridl" }, h); txt(h, bx(v), 184, fmt(v, 1)); }
+  el("line", { x1: bx(0), x2: bx(0), y1: 8, y2: 168, stroke: "var(--muted)", "stroke-width": 1.5 }, h);
+  let desb = [];
+  BAL.forEach(([n, sd, sin, con], i) => {
+    const [b, se] = C ? con : sin, z = b / sd, zs = se / sd, y = 28 + i * 38, sig = Math.abs(b / se) > 1.96;
+    if (sig) desb.push(n);
+    txt(h, 180, y + 4, n, "lab", "end");
+    el("line", { x1: bx(z - 1.96 * zs), x2: bx(z + 1.96 * zs), y1: y, y2: y, stroke: sig ? "var(--naranja)" : "var(--verde)", "stroke-width": 3 }, h);
+    el("circle", { cx: bx(z), cy: y, r: 5.5, fill: sig ? "var(--naranja)" : "var(--verde)" }, h);
+  });
+  const vi = COEF.VI[C], mco = COEF.MCO[C];
+  $("cifras").innerHTML = [["MCO", fmt(mco[0]) + "%"], ["VI", fmt(vi[0]) + "%"], ["Variables desbalanceadas", `${desb.length} de 4`]].map(([a, v]) => `<div>${a}<b>${v}</b></div>`).join("");
+  const c = $("frase");
+  if (!C) { c.className = "box mal"; c.textContent = `Sin controles, quienes crecieron cerca de una universidad tienen más habilidad medida y padres más educados (las cuatro diferencias son significativas). La cercanía no se repartió al azar: viven más en ciudades y fuera del sur. VI da ${fmt(vi[0])}%, pero arrastra esas ventajas.`; }
+  else { c.className = "box"; c.textContent = `Con los controles, solo KWW sigue con una diferencia significativa (0,11 desviaciones estándar); menos diferencias significativas no demuestran balance. VI da ${fmt(vi[0])}% frente a ${fmt(mco[0])}% de MCO, pero su intervalo, de ${fmt(vi[0] - 1.96 * vi[1])}% a ${fmt(vi[0] + 1.96 * vi[1])}%, incluye a MCO: la comparación no es concluyente.`; }
+}
+document.querySelectorAll("#modo button").forEach(b => b.addEventListener("click", () => { C = +b.dataset.c; dibujar(); }));
+dibujar();
+})();
+</script>
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>

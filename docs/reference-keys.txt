@@ -22,3 +22,4 @@ sinteticos
 placebos-sinteticos
 vi
 vi-cumplidores
+vi-card

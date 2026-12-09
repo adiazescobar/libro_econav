@@ -1,0 +1,132 @@
+# Crecer cerca de una universidad: VI con datos reales {#vi-card}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted reproduce un estudio clásico de variables instrumentales con datos reales; lee la primera etapa, la forma reducida y VI con un resultado en logaritmos; revisa si el instrumento está balanceado en variables que no debería mover; y discute por qué VI puede dar más que MCO y qué se puede concluir con un intervalo ancho.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Angrist, J. e Imbens, G. (1995). «Two-Stage Least Squares Estimation of Average Causal Effects in Models with Variable Treatment Intensity». *Journal of the American Statistical Association* 90(430), 431–442. Para la educación con muchos valores.
+- Card, D. (1995). «Using Geographic Variation in College Proximity to Estimate the Return to Schooling». En L. Christofides, E. K. Grant y R. Swidinsky (eds.), *Aspects of Labour Market Behaviour: Essays in Honour of John Vanderkamp*, University of Toronto Press, 201–222.
+- Wooldridge, J. (2020). *Introductory Econometrics: A Modern Approach*, 7.ª ed. Cengage. Ejemplo 15.4 (los mismos datos).
+- Cunningham, S. (2021). *Causal Inference: The Mixtape*. Capítulo 7. [Versión en línea](https://mixtape-1ed.netlify.app/07-instrumental_variables).
+- Para más detalle: la [clase de variables instrumentales](https://www.adiazescobar.com/libro_cortes/iv.html) del libro anterior.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F26_card.do](dofile/F26_card/F26_card.do), que lee `card.dta`, la base que acompaña el libro de Wooldridge, directamente de su [fuente en Boston College](http://fmwww.bc.edu/ec-p/data/wooldridge/card.dta) (hace falta conexión a internet; no la copiamos aquí). Las versiones en [R](dofile/F26_card/F26_card.R) y [Python](dofile/F26_card/F26_card.py) leen la misma base y dan los mismos números.
+:::
+
+## La pregunta {-}
+
+¿Cuánto sube el salario un año más de educación? Es una de las preguntas más estudiadas en economía laboral, y tiene el problema de la [sesión 24](#vi): quienes estudian más son distintos (más habilidad, familias con más recursos), y eso también sube el salario.
+
+David Card propuso un empuje externo: **haber crecido cerca de una universidad de cuatro años**. Quien tiene una universidad cerca paga menos por estudiar (puede vivir con su familia) y estudia más.
+
+Los datos son 3.010 hombres de Estados Unidos que tenían entre 14 y 24 años en 1966 (la variable mide si en 1966 vivían en un condado con universidad; «crecer cerca» es una abreviatura) y fueron entrevistados de nuevo en 1976. El 68% creció en un condado con una universidad de cuatro años. El resultado es el logaritmo del salario por hora en 1976.
+
+Card controla por experiencia y su cuadrado, raza, si vive en el sur y en una ciudad en 1976, y región y ciudad en 1966. Las sedes universitarias no están repartidas al azar: hay más en ciudades y fuera del sur.
+
+## MCO {-}
+
+Sin controles, un año más de educación se asocia con un salario **5,2%** más alto. Con los controles, **7,5%** (EE 0,4). Como el salario está en logaritmos, el coeficiente por 100 es aproximadamente el cambio porcentual.
+
+## Las tres regresiones {-}
+
+**Primera etapa.** Crecer cerca de una universidad sube la educación en **0,32 años** (EE 0,085). El F es **14,1**: pasa la regla de 10, pero está lejos de 104 (sesión 24). El intervalo usual puede ser optimista.
+
+**Forma reducida.** Quienes crecieron cerca ganan **4,2%** más (EE 1,8).
+
+**VI.**
+\[
+\hat\beta_{VI}=\frac{0{,}0421}{0{,}3199}=0{,}132.
+\]
+`ivregress` da lo mismo: **13,2%** por año (EE 5,4). El intervalo de 95% va de **2,6% a 23,7%**.
+
+**Sin controles,** VI da 18,8%. Como en la sesión 24, sin los controles la cercanía arrastra la ventaja de vivir en ciudad y fuera del sur.
+
+## ¿Está balanceado el instrumento? {-}
+
+Si crecer cerca de una universidad es como si se hubiera asignado aleatoriamente (dados los controles), quienes crecieron cerca no deberían tener, en promedio, más habilidad ni padres más educados. La base trae cuatro variables para revisarlo: un puntaje de IQ de la escuela, un puntaje de conocimiento del mundo laboral (KWW) medido en 1966, y la educación del padre y de la madre. No están para todos.
+
+| Variable | Sin controles | Con los controles de Card |
+|---|---|---|
+| IQ (puntos; n = 2.061) | **2,6** (EE 0,75) | 0,7 (EE 0,68) |
+| KWW (puntos; n = 2.963) | **3,0** (EE 0,34) | **1,0** (EE 0,34) |
+| Educación del padre (años; n = 2.320) | **1,1** (EE 0,17) | 0,2 (EE 0,17) |
+| Educación de la madre (años; n = 2.657) | **0,6** (EE 0,14) | −0,1 (EE 0,13) |
+
+Sin controles, quienes crecieron cerca tienen más habilidad medida y padres más educados: la cercanía no se repartió al azar. Con los controles, casi todas las diferencias se vuelven pequeñas y no significativas, pero **KWW sigue siendo 1 punto mayor** (0,11 desviaciones estándar). Tres salvedades:
+
+- KWW e IQ se midieron cuando muchos ya estaban estudiando, así que en parte podrían reflejar la educación misma.
+- Algunos controles tampoco son anteriores a la educación: dónde se vive en 1976 y la experiencia, que en estos datos es edad menos educación menos 6. Con controles así, la comparación no es un diagnóstico limpio con variables previas.
+- Que haya menos diferencias significativas no demuestra que el instrumento esté balanceado: diferencias no significativas pueden ser también falta de precisión.
+
+El ejercicio informa sobre la independencia del instrumento, no sobre la exclusión, que nunca se puede probar con los datos. Dice cuánto confiar: los controles ayudan, y queda una diferencia que obliga a ser cauto.
+
+## ¿Por qué VI da más que MCO? {-}
+
+Se esperaría lo contrario: si los más hábiles estudian más, MCO debería exagerar el efecto, y VI debería dar menos. Hay cuatro explicaciones posibles, y no se excluyen entre sí:
+
+1. **Cumplidores distintos (sesión 25).** VI estima el efecto en quienes estudian más *porque* tienen una universidad cerca: probablemente jóvenes de familias con menos recursos, para quienes el costo pesa. Si para ellos un año más rinde más que en promedio, el LATE supera al efecto promedio. Es compatible con el argumento de Card sobre los costos de estudiar, pero esta réplica no demuestra ese mecanismo. Además, como la educación tiene muchos valores, VI da un promedio ponderado de los efectos de pasar de un año al siguiente, en los márgenes que la cercanía movió y con monotonía (Angrist e Imbens, 1995); no es un promedio con igual peso por persona.
+2. **Error de medición en la educación.** Si los años reportados tienen un error *clásico* (no relacionado con la educación verdadera ni con lo demás), MCO se va hacia cero y VI lo corrige si el error tampoco está ligado a la cercanía. Card lo discute; aquí, además, la experiencia se calcula con la educación y hereda su error.
+3. **Un instrumento no del todo válido.** Si la cercanía se asocia con alguna ventaja que no se controló (KWW sugiere que podría pasar), la forma reducida incluye esa ventaja y VI la divide por una primera etapa de 0,32: la exagera.
+4. **Azar.** El intervalo de VI va de 2,6% a 23,7%. Incluye a MCO (7,5%). Con estos datos, VI no permite decir que el efecto sea mayor que el de MCO.
+
+La conclusión honesta: si el instrumento es válido, la estimación del retorno para quienes la cercanía empujó a estudiar es positiva e imprecisa, y la comparación con MCO no es concluyente.
+
+::: {.boxvideo}
+**Pruébelo usted.** Compare MCO y VI con y sin controles, y revise el balance del instrumento en desviaciones estándar.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s26-card.html" title="Crecer cerca de una universidad" loading="lazy" style="width:100%;height:680px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s26-card.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## En clase {-}
+
+La profesora corre `F26_card.do` bloque por bloque; antes de cada uno, ustedes predicen. En la sala, quien quiera lo corre también.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | Datos y MCO | 68% creció cerca; 5,2% sin controles, 7,5% con controles |
+| 2 | Primera etapa | +0,32 años; F = 14,1 |
+| 3 | Forma reducida | +4,2% de salario |
+| 4 | Cociente e `ivregress` | 0,0421 / 0,3199 = 0,132; EE 0,054 |
+| 5 | Sin controles | VI 18,8% |
+| 6 | Balance del instrumento | sin controles, las cuatro diferencias significativas; con controles, solo KWW |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.**
+
+1. Con primera etapa 0,32 años y forma reducida 0,042 (en logaritmos), ¿cuánto es VI? Expréselo en porcentaje por año con la aproximación 100 × coeficiente.
+2. Sin controles, quienes crecieron cerca tienen 2,6 puntos más de IQ. La desviación estándar del IQ es 15,4. ¿Cuántas desviaciones estándar es eso (dos decimales)?
+3. El intervalo de VI va de 2,6% a 23,7% y MCO da 7,5%. ¿Puede concluir que el retorno es mayor que el de MCO? ¿Qué sí puede concluir?
+4. Dé dos razones por las que VI puede dar más que MCO. ¿Cuál de ellas haría que el número de VI estuviera mal?
+5. Un colega propone usar como instrumento si el condado tiene una universidad de dos años. ¿Qué revisaría primero?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- En Card (1995), crecer cerca de una universidad sube la educación 0,32 años y el salario 4,2%: VI da 13,2% por año, frente a 7,5% de MCO, con un intervalo que va de 2,6% a 23,7%.
+- Los controles importan: sin ellos, la cercanía arrastra la ventaja de vivir en ciudad y fuera del sur.
+- El balance del instrumento informa sobre su independencia, no sobre la exclusión; y con controles medidos después de la educación no es un diagnóstico limpio.
+- VI puede superar a MCO por cumplidores con retornos altos, error de medición, un instrumento imperfecto o azar. Hay que decir cuál se cree y por qué.
+:::
+
+::: {.boxnote}
+**Con esta sesión cierra la unidad de variables instrumentales.**
+:::

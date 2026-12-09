@@ -115,5 +115,5 @@ El bloque 5 tarda menos de un minuto.
 :::
 
 ::: {.boxnote}
-Sigue una última sesión de variables instrumentales.
+Sigue la última sesión de variables instrumentales, con [datos reales](#vi-card).
 :::
