@@ -1,0 +1,123 @@
+# Justo arriba y justo abajo: regresión discontinua {#rd}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted reconoce un diseño de regresión discontinua (un programa que se asigna por una regla sobre un puntaje); explica por qué comparar justo arriba y justo abajo del umbral identifica un efecto y qué supuesto lo permite; estima el salto con una regresión lineal local; y entiende qué cambia al ensanchar o angostar la ventana.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Cunningham, S. (2021). *Causal Inference: The Mixtape*. Capítulo 6 (regresión discontinua). [Versión en línea](https://mixtape-1ed.netlify.app/06-regression_discontinuity).
+- Lee, D. y Lemieux, T. (2010). «Regression Discontinuity Designs in Economics». *Journal of Economic Literature* 48(2), 281–355. Secciones 1–3.
+- Gelman, A. e Imbens, G. (2019). «Why High-Order Polynomials Should Not Be Used in Regression Discontinuity Designs». *Journal of Business & Economic Statistics* 37(3), 447–456.
+- Cattaneo, M., Idrobo, N. y Titiunik, R. (2020). *A Practical Introduction to Regression Discontinuity Designs: Foundations*. Cambridge University Press (Cambridge Elements).
+- Para más detalle: la [clase de regresión discontinua](https://www.adiazescobar.com/libro_cortes/rdd.html) y la [clase en Stata](https://www.adiazescobar.com/libro_cortes/rdd-stata.html) del libro anterior.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F27_rd.do](dofile/F27_rd/F27_rd.do), que simula los datos y exporta [F27_rd.csv](dofile/F27_rd/F27_rd.csv). Las versiones en [R](dofile/F27_rd/F27_rd.R) y [Python](dofile/F27_rd/F27_rd.py) leen esa base y dan los mismos números.
+:::
+
+## La pregunta {-}
+
+La Beca Talento (un programa ficticio) paga la matrícula en educación superior a quien saca **60 o más** en un examen de 0 a 100. Nadie más la recibe y nadie con 60 o más se queda sin ella: la regla se cumple siempre. De 6.000 estudiantes, el 37% obtuvo la beca.
+
+Entre los becados se matricula el 54%; entre los demás, el 25%. ¿Son 29 puntos el efecto de la beca?
+
+No. Quien saca más en el examen se matricularía más aunque no hubiera beca. La comparación mezcla el efecto de la beca con la diferencia de puntaje.
+
+## La idea {-}
+
+Compare a estudiantes con 59,9 y con 60,0. Sus puntajes son casi iguales. La intuición del diseño es que, si nada más cambia en 60, tampoco deberían diferir mucho en lo demás (lo que sabían, su colegio, sus ganas de estudiar), y lo que los separa es la beca. Si la matrícula da un **salto** justo en 60, ese salto se lee como el efecto de la beca.
+
+![Proporción que se matricula según el puntaje.](dofile/F27_rd/F27_rd.png)
+
+La matrícula cambia con el puntaje de forma curva (cerca de 60 sube a ambos lados) y en 60 da un salto.
+
+El supuesto que lo permite es la **continuidad**: la matrícula promedio que tendrían los estudiantes sin beca, y también la que tendrían con beca, cambia de manera suave al pasar por 60. Así, el salto solo puede venir de que en 60 se pasa de no tener beca a tenerla. Nada más cambia justo en el umbral. Si, por ejemplo, otra institución también premiara a quien saca 60, el salto mezclaría los dos programas.
+
+Dos diferencias con lo que vimos antes:
+
+- **No hay traslape.** En emparejamiento (sesiones 19–21) se comparaban personas con las mismas características, unas tratadas y otras no. Aquí nadie con 59 tiene beca y nadie con 61 deja de tenerla. Hay que extrapolar un poco desde cada lado hasta el umbral.
+- **El efecto es local.** Se estima para estudiantes con un puntaje cercano a 60. No dice cuánto sirve la beca a quien saca 40 o 90.
+
+## Controlar por el puntaje en toda la muestra {-}
+
+Una primera idea: regresar la matrícula en la beca y el puntaje, con todos los estudiantes. Da **20,2 puntos** (EE 2,0). En la simulación el efecto verdadero es 15.
+
+El problema: la matrícula no sube en línea recta con el puntaje. Una sola recta, ajustada con estudiantes que sacaron 20 y 95, describe mal lo que pasa cerca de 60, y la diferencia se la lleva la beca.
+
+## Regresión lineal local {-}
+
+Mejor usar solo a los estudiantes cerca del umbral, por ejemplo entre 50 y 70, y permitir una pendiente distinta a cada lado:
+\[
+\text{matrícula}_i=\alpha+\tau\,\text{beca}_i+\beta\,(\text{puntaje}_i-60)+\gamma\,\text{beca}_i\times(\text{puntaje}_i-60)+u_i,\qquad |\text{puntaje}_i-60|\le10.
+\]
+Restar 60 hace que \(\tau\) sea la distancia entre las dos rectas justo en el umbral. El resultado: **15,3 puntos** (EE 3,6).
+
+## ¿Qué tan ancha la ventana? {-}
+
+| Ventana | Estudiantes | Efecto | EE |
+|---|---|---|---|
+| ±20 | 4.757 | 14,6 | 2,6 |
+| ±10 | 2.773 | 15,3 | 3,6 |
+| ±5 | 1.440 | 15,1 | 5,1 |
+| ±2,5 | 751 | 12,3 | 7,1 |
+
+Con una ventana ancha hay más estudiantes y el error estándar es menor, pero se usan estudiantes lejanos, para quienes una recta puede describir mal la relación: más riesgo de sesgo. Con una ventana angosta, los estudiantes se parecen más a los del umbral, pero son pocos y la estimación es imprecisa. Es un balance entre sesgo y varianza. En la próxima sesión veremos cómo escogerla con un criterio y cómo revisar que el resultado no dependa de esa elección.
+
+Una advertencia: ajustar polinomios de grado alto (cúbico, cuártico) en toda la muestra parece flexible, pero puede dar estimaciones engañosas en el umbral (Gelman e Imbens, 2019). Lo usual hoy es la regresión lineal local.
+
+::: {.boxvideo}
+**Pruébelo usted.** Cambie el ancho de la ventana y compare la regresión local con una sola recta en toda la muestra.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s27-rd.html" title="Justo arriba y justo abajo" loading="lazy" style="width:100%;height:720px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s27-rd.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## En clase {-}
+
+La profesora corre `F27_rd.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | La regla y el gráfico | nadie bajo 60 con beca, todos desde 60 con beca; salto en 60 |
+| 2 | Becados frente a no becados | 29,4 puntos |
+| 3 | Una recta en toda la muestra | 20,2 |
+| 4 | Lineal local, ventana ±10 | 15,3 (EE 3,6) |
+| 5 | Cuatro ventanas | de 12,3 a 15,3; el EE crece al angostar |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.**
+
+1. ¿Por qué la diferencia de 29 puntos entre becados y no becados no es el efecto de la beca?
+2. Las rectas de la regresión local llegan al umbral en 0,31 desde la izquierda y en 0,46 desde la derecha. ¿Cuál es el efecto estimado, en puntos?
+3. Con ventana ±2,5 el efecto es 12,3 (EE 7,1); con ±20, 14,6 (EE 2,6). ¿Qué gana y qué pierde con cada una?
+4. Algunos colegios piden revisar el examen de quienes sacaron 58 o 59 hasta que lleguen a 60. ¿Qué supuesto se pone en duda? ¿Qué vería en los datos?
+5. Un ministro quiere saber si conviene bajar el umbral a 40. ¿Le sirve el efecto estimado? ¿Por qué?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- En una regresión discontinua el tratamiento se asigna por una regla sobre un puntaje. Se compara justo arriba con justo abajo del umbral.
+- El supuesto es la continuidad: el resultado promedio con y sin el programa cambia suavemente en el umbral; nada más cambia allí.
+- Se estima con una regresión lineal local, con pendiente distinta a cada lado. Una recta en toda la muestra puede estar sesgada.
+- La ventana es un balance entre sesgo y varianza. El efecto vale para quienes están cerca del umbral.
+:::
+
+::: {.boxnote}
+Sigue: ¿se puede manipular el puntaje? Cómo revisar un diseño de regresión discontinua.
+:::

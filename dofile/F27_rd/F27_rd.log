@@ -1,0 +1,183 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F27_rd.do 
+
+. * Sesion 27. Regresion discontinua nitida. Caso ficticio: Beca Talento para q
+> uien saca 60 o mas en un examen de 0 a 100.
+. * Simula los datos, corre los bloques 1-5 y exporta F27_rd.csv para R y Pytho
+> n.
+. version 18
+
+. clear all
+
+. set seed 20270598
+
+. set obs 6000
+Number of observations (_N) was 0, now 6,000.
+
+. gen id = _n
+
+. * Puntaje del examen
+. gen puntaje = round(max(0, min(100, rnormal(55, 15))), 0.1)
+
+. * La beca se asigna por regla: 60 o mas
+. gen beca = puntaje >= 60
+
+. * Matricula en educacion superior: sube suavemente con el puntaje; la beca su
+> ma 15 puntos
+. gen matricula = runiform() < .05 + .004*puntaje + .00012*(puntaje - 50)^2 + .
+> 15*beca
+
+. gen x = puntaje - 60
+
+. label var puntaje "Puntaje en el examen (0 a 100)"
+
+. label var beca "Recibio la Beca Talento"
+
+. label var matricula "Se matriculo en educacion superior"
+
+. 
+. * Bloque 1. La regla y el grafico
+. tab beca if puntaje < 60
+
+ Recibio la |
+       Beca |
+    Talento |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |      3,803      100.00      100.00
+------------+-----------------------------------
+      Total |      3,803      100.00
+
+. tab beca if puntaje >= 60
+
+ Recibio la |
+       Beca |
+    Talento |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          1 |      2,197      100.00      100.00
+------------+-----------------------------------
+      Total |      2,197      100.00
+
+. preserve
+
+. gen bin = floor(puntaje/2)*2 + 1
+
+. collapse (mean) matricula (count) n = id, by(bin)
+
+. twoway (scatter matricula bin if bin < 60 & bin > 20, mcolor(navy)) (scatter 
+> matricula bin if bin >= 60 & bin < 96, mcolor(orange)), ///
+>         xline(60, lcolor(gs8) lpattern(dash)) xtitle("Puntaje en el examen") 
+> ytitle("Proporcion que se matricula") ///
+>         legend(order(1 "Sin beca" 2 "Con beca") rows(1) position(6)) note("Pr
+> omedios en intervalos de 2 puntos, entre 20 y 96 (en los extremos hay muy poc
+> os estudiantes).") ///
+>         graphregion(color(white)) ylabel(0(.2)1) xlabel(20(10)100)
+
+. graph export F27_rd.png, replace width(1600)
+file F27_rd.png written in PNG format
+
+. restore
+
+. 
+. * Bloque 2. Comparar con y sin beca
+. reg matricula beca, robust
+
+Linear regression                               Number of obs     =      6,000
+                                                F(1, 5998)        =     534.90
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0878
+                                                Root MSE          =     .45725
+
+------------------------------------------------------------------------------
+             |               Robust
+   matricula | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        beca |   .2944037   .0127294    23.13   0.000     .2694495    .3193579
+       _cons |   .2476992   .0070011    35.38   0.000     .2339745    .2614239
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 3. Controlar por el puntaje en toda la muestra
+. reg matricula beca x, robust
+
+Linear regression                               Number of obs     =      6,000
+                                                F(2, 5997)        =     294.43
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0931
+                                                Root MSE          =     .45594
+
+------------------------------------------------------------------------------
+             |               Robust
+   matricula | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        beca |   .2022081   .0201878    10.02   0.000     .1626328    .2417835
+           x |   .0037572   .0006194     6.07   0.000      .002543    .0049715
+       _cons |   .3008999   .0114505    26.28   0.000     .2784528     .323347
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 4. Regresion lineal local: solo cerca del umbral, pendiente distinta
+>  a cada lado
+. reg matricula i.beca##c.x if abs(x) <= 10, robust
+
+Linear regression                               Number of obs     =      2,773
+                                                F(3, 2769)        =      48.58
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0510
+                                                Root MSE          =     .47242
+
+------------------------------------------------------------------------------
+             |               Robust
+   matricula | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      1.beca |   .1532727   .0362242     4.23   0.000     .0822435    .2243019
+           x |   .0051822   .0040621     1.28   0.202    -.0027828    .0131472
+             |
+    beca#c.x |
+          1  |    .002816   .0064176     0.44   0.661    -.0097677    .0153997
+             |
+       _cons |   .3069764   .0238981    12.85   0.000     .2601165    .3538364
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 5. El ancho de la ventana
+. foreach h in 20 10 5 2.5 {
+  2.         quietly reg matricula i.beca##c.x if abs(x) <= `h', robust
+  3.         display "ventana " %4.1f `h' ":  efecto " %6.3f _b[1.beca] "  (EE 
+> " %5.3f _se[1.beca] ")  n = " e(N)
+  4. }
+ventana 20.0:  efecto  0.146  (EE 0.026)  n = 4757
+ventana 10.0:  efecto  0.153  (EE 0.036)  n = 2773
+ventana  5.0:  efecto  0.151  (EE 0.051)  n = 1440
+ventana  2.5:  efecto  0.123  (EE 0.071)  n = 751
+
+. display "Efecto verdadero en el umbral = 0,15"
+Efecto verdadero en el umbral = 0,15
+
+. 
+. export delimited id puntaje beca matricula x using F27_rd.csv, replace
+file F27_rd.csv saved
+
+. 
+end of do-file

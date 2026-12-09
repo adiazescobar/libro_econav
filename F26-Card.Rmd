@@ -128,5 +128,5 @@ La profesora corre `F26_card.do` bloque por bloque; antes de cada uno, ustedes p
 :::
 
 ::: {.boxnote}
-**Con esta sesión cierra la unidad de variables instrumentales.**
+**Con esta sesión cierra la unidad de variables instrumentales.** Sigue [regresión discontinua](#rd).
 :::

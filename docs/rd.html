@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Sesión 26 Justo arriba y justo abajo: regresión discontinua | Econometría Avanzada</title>
+  <meta name="description" content="Sesión 26 Justo arriba y justo abajo: regresión discontinua | Econometría Avanzada" />
+  <meta name="generator" content="bookdown 0.44 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Sesión 26 Justo arriba y justo abajo: regresión discontinua | Econometría Avanzada" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sesión 26 Justo arriba y justo abajo: regresión discontinua | Econometría Avanzada" />
+  
+  
+  
+
+<meta name="author" content="Ana María Díaz" />
+
+
+<meta name="date" content="2026-12-09" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="vi-card.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="marca-libro"><a href="./"><span class="t">Econometría Avanzada</span><span class="s">Pontificia Universidad Javeriana</span></a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-usar-este-libro"><i class="fa fa-check"></i>Cómo usar este libro</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html"><i class="fa fa-check"></i>Prueba de entrada</a>
+<ul>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#antes-de-comenzar"><i class="fa fa-check"></i>Antes de comenzar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#puntaje-autom%C3%A1tico"><i class="fa fa-check"></i>Puntaje (automático)</a></li>
+<li class="chapter" data-level="" data-path="prueba-de-entrada.html"><a href="prueba-de-entrada.html#recursos-para-repasar"><i class="fa fa-check"></i>Recursos para Repasar</a></li>
+</ul></li>
+<li class="part"><span><b>I Fundamentos</b></span></li>
+<li class="chapter" data-level="1" data-path="mco-simple.html"><a href="mco-simple.html"><i class="fa fa-check"></i><b>1</b> La regresión simple y cómo se encuentra MCO</a>
+<ul>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#objetivos-y-lecturas"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#la-pregunta-y-el-modelo"><i class="fa fa-check"></i>La pregunta y el modelo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#c%C3%B3mo-se-encuentra-la-recta.-m%C3%ADnimos-cuadrados"><i class="fa fa-check"></i>Cómo se encuentra la recta. Mínimos cuadrados</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#a-mano-con-cinco-personas"><i class="fa fa-check"></i>A mano con cinco personas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cu%C3%A1nto-explica-la-recta.-el-r2"><i class="fa fa-check"></i>Cuánto explica la recta. El <span class="math inline">\(R^2\)</span></a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#leer-la-salida-de-stata"><i class="fa fa-check"></i>Leer la salida de Stata</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#ejercicio-en-clase"><i class="fa fa-check"></i>Ejercicio en clase</a></li>
+<li class="chapter" data-level="" data-path="mco-simple.html"><a href="mco-simple.html#lo-esencial"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="formas-funcionales.html"><a href="formas-funcionales.html"><i class="fa fa-check"></i><b>2</b> Leer cada forma de regresión</a>
+<ul>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#objetivos-y-lecturas-1"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-m%C3%A9todo-de-todo-el-cap%C3%ADtulo"><i class="fa fa-check"></i>El método de todo el capítulo</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#una-variable-dummy"><i class="fa fa-check"></i>1. Una variable dummy</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#resultado-binario.-el-modelo-de-probabilidad-lineal"><i class="fa fa-check"></i>2. Resultado binario. El modelo de probabilidad lineal</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#una-variable-con-varias-categor%C3%ADas"><i class="fa fa-check"></i>3. Una variable con varias categorías</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#logaritmos"><i class="fa fa-check"></i>4. Logaritmos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-t%C3%A9rmino-cuadr%C3%A1tico"><i class="fa fa-check"></i>5. Un término cuadrático</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#interacciones"><i class="fa fa-check"></i>6. Interacciones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#resumen-qu%C3%A9-es-beta-en-cada-forma"><i class="fa fa-check"></i>Resumen: qué es <span class="math inline">\(\beta\)</span> en cada forma</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#ejercicios-en-clase"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="formas-funcionales.html"><a href="formas-funcionales.html#lo-esencial-1"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="regresion-multiple.html"><a href="regresion-multiple.html"><i class="fa fa-check"></i><b>3</b> Regresión múltiple y sesgo por variable omitida</a>
+<ul>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#objetivos-y-lecturas-2"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#la-pregunta"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-f%C3%B3rmula-escrita-con-matrices"><i class="fa fa-check"></i>La misma fórmula, escrita con matrices</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#con-dos-regresores-misma-f%C3%B3rmula-una-columna-m%C3%A1s"><i class="fa fa-check"></i>Con dos regresores: misma fórmula, una columna más</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#el-sesgo-por-variable-omitida"><i class="fa fa-check"></i>El sesgo por variable omitida</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#ejercicios-en-clase-1"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="regresion-multiple.html"><a href="regresion-multiple.html#lo-esencial-2"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="supuestos.html"><a href="supuestos.html"><i class="fa fa-check"></i><b>4</b> Los supuestos de MCO y qué pasa cuando fallan</a>
+<ul>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#objetivos-y-lecturas-3"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-pregunta-1"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#los-cinco-supuestos"><i class="fa fa-check"></i>Los cinco supuestos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#mco-es-insesgado.-qu%C3%A9-supuestos-usa-la-demostraci%C3%B3n"><i class="fa fa-check"></i>MCO es insesgado. Qué supuestos usa la demostración</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#la-varianza-de-hatbeta-y-el-teorema-de-gaussmarkov"><i class="fa fa-check"></i>La varianza de <span class="math inline">\(\hat\beta\)</span> y el teorema de Gauss–Markov</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-pasa-cuando-falla-cada-supuesto"><i class="fa fa-check"></i>Qué pasa cuando falla cada supuesto</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#las-cuatro-formas-en-que-falla-la-exogeneidad"><i class="fa fa-check"></i>Las cuatro formas en que falla la exogeneidad</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#ejercicios-en-clase-2"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="supuestos.html"><a href="supuestos.html#lo-esencial-3"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="errores-estandar.html"><a href="errores-estandar.html"><i class="fa fa-check"></i><b>5</b> Errores estándar: clásicos, robustos y agrupados</a>
+<ul>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#objetivos-y-lecturas-4"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#la-pregunta-2"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#error-est%C3%A1ndar-no-es-desviaci%C3%B3n-est%C3%A1ndar"><i class="fa fa-check"></i>Error estándar no es desviación estándar</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#estimar-sigma2"><i class="fa fa-check"></i>Estimar <span class="math inline">\(\sigma^2\)</span></a></li>
+<li class="chapter" data-level="" data-path=""><a href="#del-error-est%C3%A1ndar-al-t-al-valor-p-y-al-intervalo"><i class="fa fa-check"></i>Del error estándar al <span class="math inline">\(t\)</span>, al valor <span class="math inline">\(p\)</span> y al intervalo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cuando-falla-1.4-el-s%C3%A1ndwich"><i class="fa fa-check"></i>Cuando falla 1.4: el sándwich</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-simulaci%C3%B3n-40-barrios"><i class="fa fa-check"></i>La simulación: 40 barrios</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-error-est%C3%A1ndar-usar"><i class="fa fa-check"></i>Qué error estándar usar</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#ejercicios-en-clase-3"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="errores-estandar.html"><a href="errores-estandar.html#lo-esencial-4"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="parametros-causales.html"><a href="parametros-causales.html"><i class="fa fa-check"></i><b>6</b> Parámetros causales y sesgo de selección</a>
+<ul>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#objetivos-y-lecturas-5"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#la-pregunta-3"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#resultados-potenciales"><i class="fa fa-check"></i>Resultados potenciales</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#los-par%C3%A1metros"><i class="fa fa-check"></i>Los parámetros</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-comparaci%C3%B3n-con-sin"><i class="fa fa-check"></i>La comparación con-sin</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-sesgo-de-selecci%C3%B3n"><i class="fa fa-check"></i>El sesgo de selección</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#ocho-personas"><i class="fa fa-check"></i>Ocho personas</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#con-el-ate-tres-piezas"><i class="fa fa-check"></i>Con el ATE: tres piezas</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#el-supuesto-de-independencia"><i class="fa fa-check"></i>El supuesto de independencia</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-idea-en-una-regresi%C3%B3n"><i class="fa fa-check"></i>La misma idea en una regresión</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#el-sesgo-de-selecci%C3%B3n-es-un-sesgo-por-variable-omitida"><i class="fa fa-check"></i>El sesgo de selección es un sesgo por variable omitida</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#del-papel-a-stata-m%C3%A1s-datos-no-corrigen-la-selecci%C3%B3n-la-asignaci%C3%B3n-aleatoria-s%C3%AD"><i class="fa fa-check"></i>Del papel a Stata: más datos no corrigen la selección; la asignación aleatoria sí</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-par%C3%A1metro-pide-la-decisi%C3%B3n-la-ficha"><i class="fa fa-check"></i>Qué parámetro pide la decisión: la ficha</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#ejercicios-en-clase-4"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="parametros-causales.html"><a href="parametros-causales.html#lo-esencial-5"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html"><i class="fa fa-check"></i><b>7</b> La asignación aleatoria: por qué funciona y cómo se analiza</a>
+<ul>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#objetivos-y-lecturas-6"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#la-pregunta-4"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#el-experimento-de-hoy"><i class="fa fa-check"></i>El experimento de hoy</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#setup-y-supuestos"><i class="fa fa-check"></i>Setup y supuestos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-hace-la-asignaci%C3%B3n-aleatoria"><i class="fa fa-check"></i>Qué hace la asignación aleatoria</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#implicaciones"><i class="fa fa-check"></i>Implicaciones</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#la-tabla-de-balance"><i class="fa fa-check"></i>La tabla de balance</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#analizar-el-experimento-cuatro-escenarios"><i class="fa fa-check"></i>Analizar el experimento: cuatro escenarios</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-unidad-de-aleatorizaci%C3%B3n"><i class="fa fa-check"></i>La unidad de aleatorización</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#tipos-de-asignaci%C3%B3n-aleatoria"><i class="fa fa-check"></i>Tipos de asignación aleatoria</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#ejercicios-en-clase-5"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="asignacion-aleatoria.html"><a href="asignacion-aleatoria.html#lo-esencial-6"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html"><i class="fa fa-check"></i><b>8</b> Laboratorio de fundamentos: ¿es cierto lo que dice el informe?</a>
+<ul>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#antes-del-jueves-vs-code-listo"><i class="fa fa-check"></i>Antes del jueves: VS Code listo</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#primera-hora-del-csv-al-resultado-sin-nota"><i class="fa fa-check"></i>Primera hora: del CSV al resultado (sin nota)</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#segunda-hora-es-cierto-lo-que-dice-el-informe-con-nota"><i class="fa fa-check"></i>Segunda hora: ¿es cierto lo que dice el informe? (con nota)</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#la-base"><i class="fa fa-check"></i>La base</a></li>
+<li class="chapter" data-level="" data-path="lab-fundamentos.html"><a href="lab-fundamentos.html#tarjeta-de-operaciones"><i class="fa fa-check"></i>Tarjeta de operaciones</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html"><i class="fa fa-check"></i><b>9</b> Un experimento real: Jóvenes en Acción</a>
+<ul>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#objetivos-y-lecturas-7"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#la-pregunta-5"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#la-ficha"><i class="fa fa-check"></i>La ficha</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#estratos-con-probabilidades-distintas"><i class="fa fa-check"></i>Estratos con probabilidades distintas</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#una-tabla-de-balance-real"><i class="fa fa-check"></i>Una tabla de balance real</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#controles"><i class="fa fa-check"></i>Controles</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#errores-est%C3%A1ndar"><i class="fa fa-check"></i>Errores estándar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#dos-alertas-para-las-pr%C3%B3ximas-sesiones"><i class="fa fa-check"></i>Dos alertas para las próximas sesiones</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#ejercicios-en-clase-6"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="jovenes-en-accion.html"><a href="jovenes-en-accion.html#lo-esencial-7"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="incumplimiento.html"><a href="incumplimiento.html"><i class="fa fa-check"></i><b>10</b> No todos usan lo que se les ofrece: ITT, LATE y cumplidores</a>
+<ul>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#objetivos-y-lecturas-8"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#la-pregunta-6"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#notaci%C3%B3n"><i class="fa fa-check"></i>Notación</a></li>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#cuatro-tipos-de-personas"><i class="fa fa-check"></i>Cuatro tipos de personas</a></li>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#tres-comparaciones"><i class="fa fa-check"></i>Tres comparaciones</a></li>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#del-itt-al-efecto-en-las-cumplidoras"><i class="fa fa-check"></i>Del ITT al efecto en las cumplidoras</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qui%C3%A9nes-son-las-cumplidoras"><i class="fa fa-check"></i>Quiénes son las cumplidoras</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-simulaci%C3%B3n-de-la-clase"><i class="fa fa-check"></i>La simulación de la clase</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#j%C3%B3venes-en-acci%C3%B3n-otra-vez"><i class="fa fa-check"></i>Jóvenes en Acción, otra vez</a></li>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#ejercicios-en-clase-7"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="incumplimiento.html"><a href="incumplimiento.html#lo-esencial-8"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="atricion.html"><a href="atricion.html"><i class="fa fa-check"></i><b>11</b> ¿La muestra es la que usted cree? Atrición</a>
+<ul>
+<li class="chapter" data-level="" data-path="atricion.html"><a href="atricion.html#objetivos-y-lecturas-9"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="atricion.html"><a href="atricion.html#la-pregunta-7"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#notaci%C3%B3n-1"><i class="fa fa-check"></i>Notación</a></li>
+<li class="chapter" data-level="" data-path="atricion.html"><a href="atricion.html#cuatro-tipos-de-respuesta"><i class="fa fa-check"></i>Cuatro tipos de respuesta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-compara-la-diferencia-entre-encontrados"><i class="fa fa-check"></i>Qué compara la diferencia entre encontrados</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#diagnosticar-la-atrici%C3%B3n"><i class="fa fa-check"></i>Diagnosticar la atrición</a></li>
+<li class="chapter" data-level="" data-path="atricion.html"><a href="atricion.html#cuatro-maneras-de-responder-una-escalera-de-supuestos"><i class="fa fa-check"></i>Cuatro maneras de responder: una escalera de supuestos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-l%C3%B3gica-el-salario-de-quienes-trabajan"><i class="fa fa-check"></i>La misma lógica: el salario de quienes trabajan</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-simulaci%C3%B3n-de-la-clase-1"><i class="fa fa-check"></i>La simulación de la clase</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#j%C3%B3venes-en-acci%C3%B3n-otra-vez-1"><i class="fa fa-check"></i>Jóvenes en Acción, otra vez</a></li>
+<li class="chapter" data-level="" data-path="atricion.html"><a href="atricion.html#ejercicios-en-clase-8"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="atricion.html"><a href="atricion.html#lo-esencial-9"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="poder.html"><a href="poder.html"><i class="fa fa-check"></i><b>12</b> ¿Cuántas personas hacen falta? Poder estadístico</a>
+<ul>
+<li class="chapter" data-level="" data-path="poder.html"><a href="poder.html#objetivos-y-lecturas-10"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="poder.html"><a href="poder.html#la-pregunta-8"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="poder.html"><a href="poder.html#poder-una-frecuencia"><i class="fa fa-check"></i>Poder: una frecuencia</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-f%C3%B3rmula"><i class="fa fa-check"></i>La fórmula</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#lo-que-pide-la-implementaci%C3%B3n"><i class="fa fa-check"></i>Lo que pide la implementación</a></li>
+<li class="chapter" data-level="" data-path="poder.html"><a href="poder.html#poco-poder-dos-lecturas-equivocadas"><i class="fa fa-check"></i>Poco poder: dos lecturas equivocadas</a></li>
+<li class="chapter" data-level="" data-path="poder.html"><a href="poder.html#en-la-sala"><i class="fa fa-check"></i>En la sala</a></li>
+<li class="chapter" data-level="" data-path="poder.html"><a href="poder.html#ejercicios-en-clase-9"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="poder.html"><a href="poder.html#lo-esencial-10"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="13" data-path="did.html"><a href="did.html"><i class="fa fa-check"></i><b>13</b> Cuando nadie asignó aleatoriamente: diferencias en diferencias</a>
+<ul>
+<li class="chapter" data-level="" data-path="did.html"><a href="did.html#objetivos-y-lecturas-11"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="did.html"><a href="did.html#la-pregunta-9"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="did.html"><a href="did.html#tres-comparaciones-1"><i class="fa fa-check"></i>Tres comparaciones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-misma-cuenta-en-una-regresi%C3%B3n"><i class="fa fa-check"></i>La misma cuenta en una regresión</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#antes-de-creerle-mirar-los-a%C3%B1os-previos"><i class="fa fa-check"></i>Antes de creerle: mirar los años previos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-caso-salario-m%C3%ADnimo-en-nueva-jersey"><i class="fa fa-check"></i>Un caso: salario mínimo en Nueva Jersey</a></li>
+<li class="chapter" data-level="" data-path="did.html"><a href="did.html#una-receta-para-revisar-un-did"><i class="fa fa-check"></i>Una receta para revisar un DiD</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#en-el-sal%C3%B3n"><i class="fa fa-check"></i>En el salón</a></li>
+<li class="chapter" data-level="" data-path="did.html"><a href="did.html#ejercicios-en-clase-10"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="did.html"><a href="did.html#lo-esencial-11"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="lab-ruta-empleo.html"><a href="lab-ruta-empleo.html"><i class="fa fa-check"></i><b>14</b> Laboratorio de la unidad: evaluar Ruta Empleo</a>
+<ul>
+<li class="chapter" data-level="" data-path="lab-ruta-empleo.html"><a href="lab-ruta-empleo.html#antes-de-llegar"><i class="fa fa-check"></i>Antes de llegar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#primera-hora-la-evaluaci%C3%B3n-paso-a-paso-sin-nota"><i class="fa fa-check"></i>Primera hora: la evaluación paso a paso (sin nota)</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#segunda-hora-su-evaluaci%C3%B3n-con-nota"><i class="fa fa-check"></i>Segunda hora: su evaluación (con nota)</a></li>
+<li class="chapter" data-level="" data-path="lab-ruta-empleo.html"><a href="lab-ruta-empleo.html#la-base-1"><i class="fa fa-check"></i>La base</a></li>
+</ul></li>
+<li class="chapter" data-level="15" data-path="did-twfe.html"><a href="did-twfe.html"><i class="fa fa-check"></i><b>15</b> Muchos años, entradas en momentos distintos: estudio de eventos y efectos fijos</a>
+<ul>
+<li class="chapter" data-level="" data-path="did-twfe.html"><a href="did-twfe.html#objetivos-y-lecturas-12"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="did-twfe.html"><a href="did-twfe.html#la-pregunta-10"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#una-regresi%C3%B3n-para-muchos-a%C3%B1os"><i class="fa fa-check"></i>Una regresión para muchos años</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#estudio-de-eventos-un-coeficiente-por-a%C3%B1o"><i class="fa fa-check"></i>Estudio de eventos: un coeficiente por año</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-solo-n%C3%BAmero-cuidado-con-la-regresi%C3%B3n"><i class="fa fa-check"></i>Un solo número: cuidado con la regresión</a></li>
+<li class="chapter" data-level="" data-path="did-twfe.html"><a href="did-twfe.html#la-alternativa-comparar-solo-con-quien-no-tiene-el-programa"><i class="fa fa-check"></i>La alternativa: comparar solo con quien no tiene el programa</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-se-puede-saber"><i class="fa fa-check"></i>Qué se puede saber</a></li>
+<li class="chapter" data-level="" data-path="did-twfe.html"><a href="did-twfe.html#en-la-sala-1"><i class="fa fa-check"></i>En la sala</a></li>
+<li class="chapter" data-level="" data-path="did-twfe.html"><a href="did-twfe.html#ejercicios-en-clase-11"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="did-twfe.html"><a href="did-twfe.html#lo-esencial-12"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="16" data-path="did-supuestos.html"><a href="did-supuestos.html"><i class="fa fa-check"></i><b>16</b> Cuando tendencias paralelas no es creíble: firmar el sesgo, covariables y triple diferencias</a>
+<ul>
+<li class="chapter" data-level="" data-path="did-supuestos.html"><a href="did-supuestos.html#objetivos-y-lecturas-13"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="did-supuestos.html"><a href="did-supuestos.html#la-pregunta-11"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#los-a%C3%B1os-previos-delatan-el-problema"><i class="fa fa-check"></i>Los años previos delatan el problema</a></li>
+<li class="chapter" data-level="" data-path="did-supuestos.html"><a href="did-supuestos.html#firmar-el-sesgo-y-acotarlo"><i class="fa fa-check"></i>Firmar el sesgo, y acotarlo</a></li>
+<li class="chapter" data-level="" data-path="did-supuestos.html"><a href="did-supuestos.html#comparar-dentro-de-grupos-que-se-mueven-igual"><i class="fa fa-check"></i>Comparar dentro de grupos que se mueven igual</a></li>
+<li class="chapter" data-level="" data-path="did-supuestos.html"><a href="did-supuestos.html#triple-diferencias"><i class="fa fa-check"></i>Triple diferencias</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#en-el-sal%C3%B3n-1"><i class="fa fa-check"></i>En el salón</a></li>
+<li class="chapter" data-level="" data-path="did-supuestos.html"><a href="did-supuestos.html#ejercicios-en-clase-12"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="did-supuestos.html"><a href="did-supuestos.html#lo-esencial-13"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="17" data-path="lab-did.html"><a href="lab-did.html"><i class="fa fa-check"></i><b>17</b> Laboratorio: Ruta Empleo llega en dos olas</a>
+<ul>
+<li class="chapter" data-level="" data-path="lab-did.html"><a href="lab-did.html#antes-de-llegar-1"><i class="fa fa-check"></i>Antes de llegar</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#primera-hora-la-evaluaci%C3%B3n-paso-a-paso-sin-nota-1"><i class="fa fa-check"></i>Primera hora: la evaluación paso a paso (sin nota)</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#segunda-hora-su-evaluaci%C3%B3n-con-nota-1"><i class="fa fa-check"></i>Segunda hora: su evaluación (con nota)</a></li>
+<li class="chapter" data-level="" data-path="lab-did.html"><a href="lab-did.html#la-base-2"><i class="fa fa-check"></i>La base</a></li>
+</ul></li>
+<li class="chapter" data-level="18" data-path="emparejamiento.html"><a href="emparejamiento.html"><i class="fa fa-check"></i><b>18</b> La gente decide entrar: comparar dentro de celdas</a>
+<ul>
+<li class="chapter" data-level="" data-path="emparejamiento.html"><a href="emparejamiento.html#objetivos-y-lecturas-14"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="emparejamiento.html"><a href="emparejamiento.html#la-pregunta-12"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-comparaci%C3%B3n-ingenua"><i class="fa fa-check"></i>La comparación ingenua</a></li>
+<li class="chapter" data-level="" data-path="emparejamiento.html"><a href="emparejamiento.html#comparar-dentro-de-celdas"><i class="fa fa-check"></i>Comparar dentro de celdas</a></li>
+<li class="chapter" data-level="" data-path="emparejamiento.html"><a href="emparejamiento.html#dos-supuestos"><i class="fa fa-check"></i>Dos supuestos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#la-regresi%C3%B3n-con-celdas-da-otro-n%C3%BAmero"><i class="fa fa-check"></i>La regresión con celdas da otro número</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#m%C3%A1s-variables-menos-parejas"><i class="fa fa-check"></i>Más variables, menos parejas</a></li>
+<li class="chapter" data-level="" data-path="emparejamiento.html"><a href="emparejamiento.html#lo-que-el-emparejamiento-no-arregla"><i class="fa fa-check"></i>Lo que el emparejamiento no arregla</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#en-el-sal%C3%B3n-2"><i class="fa fa-check"></i>En el salón</a></li>
+<li class="chapter" data-level="" data-path="emparejamiento.html"><a href="emparejamiento.html#ejercicios-en-clase-13"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="emparejamiento.html"><a href="emparejamiento.html#lo-esencial-14"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="19" data-path="propensity-score.html"><a href="propensity-score.html"><i class="fa fa-check"></i><b>19</b> Cuando las celdas se vacían: el propensity score</a>
+<ul>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#objetivos-y-lecturas-15"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#la-pregunta-13"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#el-propensity-score"><i class="fa fa-check"></i>El propensity score</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#soporte-com%C3%BAn-mirar-antes-de-estimar"><i class="fa fa-check"></i>Soporte común: mirar antes de estimar</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#tres-formas-de-usarlo"><i class="fa fa-check"></i>Tres formas de usarlo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#revisar-el-balance-despu%C3%A9s-de-ponderar"><i class="fa fa-check"></i>Revisar el balance después de ponderar</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#pesos-grandes"><i class="fa fa-check"></i>Pesos grandes</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#en-clase"><i class="fa fa-check"></i>En clase</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#ejercicios-en-clase-14"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#lo-esencial-15"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="20" data-path="sensibilidad.html"><a href="sensibilidad.html"><i class="fa fa-check"></i><b>20</b> Lo que no se ve: diagnóstico y sensibilidad</a>
+<ul>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#objetivos-y-lecturas-16"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#la-pregunta-14"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#el-mismo-ipw-dos-respuestas"><i class="fa fa-check"></i>El mismo IPW, dos respuestas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-placebo-el-empleo-del-a%C3%B1o-anterior"><i class="fa fa-check"></i>Un placebo: el empleo del año anterior</a></li>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#dos-intentos-que-no-arreglan-el-problema"><i class="fa fa-check"></i>Dos intentos que no arreglan el problema</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#de-d%C3%B3nde-sale-el-sesgo"><i class="fa fa-check"></i>De dónde sale el sesgo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#sensibilidad-cu%C3%A1nto-tendr%C3%ADa-que-pesar"><i class="fa fa-check"></i>Sensibilidad: ¿cuánto tendría que pesar?</a></li>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#en-clase-1"><i class="fa fa-check"></i>En clase</a></li>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#ejercicios-en-clase-15"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#lo-esencial-16"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="21" data-path="sinteticos.html"><a href="sinteticos.html"><i class="fa fa-check"></i><b>21</b> Una sola unidad tratada: controles sintéticos</a>
+<ul>
+<li class="chapter" data-level="" data-path="sinteticos.html"><a href="sinteticos.html#objetivos-y-lecturas-17"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="sinteticos.html"><a href="sinteticos.html#la-pregunta-15"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="sinteticos.html"><a href="sinteticos.html#dos-comparaciones-que-fallan"><i class="fa fa-check"></i>Dos comparaciones que fallan</a></li>
+<li class="chapter" data-level="" data-path="sinteticos.html"><a href="sinteticos.html#la-idea-un-promedio-ponderado-que-copie-el-pasado"><i class="fa fa-check"></i>La idea: un promedio ponderado que copie el pasado</a></li>
+<li class="chapter" data-level="" data-path="sinteticos.html"><a href="sinteticos.html#el-resultado"><i class="fa fa-check"></i>El resultado</a></li>
+<li class="chapter" data-level="" data-path="sinteticos.html"><a href="sinteticos.html#lo-que-hay-que-creer"><i class="fa fa-check"></i>Lo que hay que creer</a></li>
+<li class="chapter" data-level="" data-path="sinteticos.html"><a href="sinteticos.html#en-stata"><i class="fa fa-check"></i>En Stata</a></li>
+<li class="chapter" data-level="" data-path="sinteticos.html"><a href="sinteticos.html#en-clase-2"><i class="fa fa-check"></i>En clase</a></li>
+<li class="chapter" data-level="" data-path="sinteticos.html"><a href="sinteticos.html#ejercicios-en-clase-16"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="sinteticos.html"><a href="sinteticos.html#lo-esencial-17"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="22" data-path="placebos-sinteticos.html"><a href="placebos-sinteticos.html"><i class="fa fa-check"></i><b>22</b> ¿Pudo salir por azar? Placebos en controles sintéticos</a>
+<ul>
+<li class="chapter" data-level="" data-path="placebos-sinteticos.html"><a href="placebos-sinteticos.html#objetivos-y-lecturas-18"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="placebos-sinteticos.html"><a href="placebos-sinteticos.html#la-pregunta-16"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="placebos-sinteticos.html"><a href="placebos-sinteticos.html#placebos-en-el-espacio"><i class="fa fa-check"></i>Placebos en el espacio</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#por-qu%C3%A9-la-raz%C3%B3n-y-no-solo-la-brecha"><i class="fa fa-check"></i>Por qué la razón y no solo la brecha</a></li>
+<li class="chapter" data-level="" data-path="placebos-sinteticos.html"><a href="placebos-sinteticos.html#el-valor-p"><i class="fa fa-check"></i>El valor p</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#dos-revisiones-m%C3%A1s"><i class="fa fa-check"></i>Dos revisiones más</a></li>
+<li class="chapter" data-level="" data-path="placebos-sinteticos.html"><a href="placebos-sinteticos.html#en-clase-3"><i class="fa fa-check"></i>En clase</a></li>
+<li class="chapter" data-level="" data-path="placebos-sinteticos.html"><a href="placebos-sinteticos.html#ejercicios-en-clase-17"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="placebos-sinteticos.html"><a href="placebos-sinteticos.html#lo-esencial-18"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="23" data-path="vi.html"><a href="vi.html"><i class="fa fa-check"></i><b>23</b> Un empuje externo: variables instrumentales</a>
+<ul>
+<li class="chapter" data-level="" data-path="vi.html"><a href="vi.html#objetivos-y-lecturas-19"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="vi.html"><a href="vi.html#la-pregunta-17"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="vi.html"><a href="vi.html#un-empuje-externo"><i class="fa fa-check"></i>Un empuje externo</a></li>
+<li class="chapter" data-level="" data-path="vi.html"><a href="vi.html#tres-regresiones"><i class="fa fa-check"></i>Tres regresiones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-hay-que-creer"><i class="fa fa-check"></i>Qué hay que creer</a></li>
+<li class="chapter" data-level="" data-path="vi.html"><a href="vi.html#si-no-se-controla-por-lo-urbano"><i class="fa fa-check"></i>Si no se controla por lo urbano</a></li>
+<li class="chapter" data-level="" data-path="vi.html"><a href="vi.html#no-haga-las-dos-etapas-a-mano"><i class="fa fa-check"></i>No haga las dos etapas a mano</a></li>
+<li class="chapter" data-level="" data-path="vi.html"><a href="vi.html#en-clase-4"><i class="fa fa-check"></i>En clase</a></li>
+<li class="chapter" data-level="" data-path="vi.html"><a href="vi.html#ejercicios-en-clase-18"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="vi.html"><a href="vi.html#lo-esencial-19"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="24" data-path="vi-cumplidores.html"><a href="vi-cumplidores.html"><i class="fa fa-check"></i><b>24</b> ¿El efecto de quién? Cumplidores e instrumentos débiles</a>
+<ul>
+<li class="chapter" data-level="" data-path="vi-cumplidores.html"><a href="vi-cumplidores.html#objetivos-y-lecturas-20"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="vi-cumplidores.html"><a href="vi-cumplidores.html#la-pregunta-18"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#a-qui%C3%A9n-mueve-cada-empuje"><i class="fa fa-check"></i>A quién mueve cada empuje</a></li>
+<li class="chapter" data-level="" data-path="vi-cumplidores.html"><a href="vi-cumplidores.html#los-dos-instrumentos-juntos"><i class="fa fa-check"></i>Los dos instrumentos juntos</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#cuando-el-empuje-es-d%C3%A9bil"><i class="fa fa-check"></i>Cuando el empuje es débil</a></li>
+<li class="chapter" data-level="" data-path="vi-cumplidores.html"><a href="vi-cumplidores.html#en-clase-5"><i class="fa fa-check"></i>En clase</a></li>
+<li class="chapter" data-level="" data-path="vi-cumplidores.html"><a href="vi-cumplidores.html#ejercicios-en-clase-19"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="vi-cumplidores.html"><a href="vi-cumplidores.html#lo-esencial-20"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="25" data-path="vi-card.html"><a href="vi-card.html"><i class="fa fa-check"></i><b>25</b> Crecer cerca de una universidad: VI con datos reales</a>
+<ul>
+<li class="chapter" data-level="" data-path="vi-card.html"><a href="vi-card.html#objetivos-y-lecturas-21"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="vi-card.html"><a href="vi-card.html#la-pregunta-19"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="vi-card.html"><a href="vi-card.html#mco"><i class="fa fa-check"></i>MCO</a></li>
+<li class="chapter" data-level="" data-path="vi-card.html"><a href="vi-card.html#las-tres-regresiones"><i class="fa fa-check"></i>Las tres regresiones</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#est%C3%A1-balanceado-el-instrumento"><i class="fa fa-check"></i>¿Está balanceado el instrumento?</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#por-qu%C3%A9-vi-da-m%C3%A1s-que-mco"><i class="fa fa-check"></i>¿Por qué VI da más que MCO?</a></li>
+<li class="chapter" data-level="" data-path="vi-card.html"><a href="vi-card.html#en-clase-6"><i class="fa fa-check"></i>En clase</a></li>
+<li class="chapter" data-level="" data-path="vi-card.html"><a href="vi-card.html#ejercicios-en-clase-20"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="vi-card.html"><a href="vi-card.html#lo-esencial-21"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="26" data-path="rd.html"><a href="rd.html"><i class="fa fa-check"></i><b>26</b> Justo arriba y justo abajo: regresión discontinua</a>
+<ul>
+<li class="chapter" data-level="" data-path="rd.html"><a href="rd.html#objetivos-y-lecturas-22"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="rd.html"><a href="rd.html#la-pregunta-20"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="rd.html"><a href="rd.html#la-idea"><i class="fa fa-check"></i>La idea</a></li>
+<li class="chapter" data-level="" data-path="rd.html"><a href="rd.html#controlar-por-el-puntaje-en-toda-la-muestra"><i class="fa fa-check"></i>Controlar por el puntaje en toda la muestra</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#regresi%C3%B3n-lineal-local"><i class="fa fa-check"></i>Regresión lineal local</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#qu%C3%A9-tan-ancha-la-ventana"><i class="fa fa-check"></i>¿Qué tan ancha la ventana?</a></li>
+<li class="chapter" data-level="" data-path="rd.html"><a href="rd.html#en-clase-7"><i class="fa fa-check"></i>En clase</a></li>
+<li class="chapter" data-level="" data-path="rd.html"><a href="rd.html#ejercicios-en-clase-21"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="rd.html"><a href="rd.html#lo-esencial-22"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="divider"></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Econometría Avanzada</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="rd" class="section level1 hasAnchor" number="26">
+<h1><span class="header-section-number">Sesión 26</span> Justo arriba y justo abajo: regresión discontinua<a href="rd.html#rd" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="objetivos-y-lecturas-22" class="section level2 unnumbered hasAnchor">
+<h2>Objetivos y lecturas<a href="rd.html#objetivos-y-lecturas-22" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Al terminar esta clase usted reconoce un diseño de regresión discontinua (un programa que se asigna por una regla sobre un puntaje); explica por qué comparar justo arriba y justo abajo del umbral identifica un efecto y qué supuesto lo permite; estima el salto con una regresión lineal local; y entiende qué cambia al ensanchar o angostar la ventana.</p>
+<div class="boxinfo">
+<p><strong>Lecturas</strong></p>
+<ul>
+<li>Cunningham, S. (2021). <em>Causal Inference: The Mixtape</em>. Capítulo 6 (regresión discontinua). <a href="https://mixtape-1ed.netlify.app/06-regression_discontinuity">Versión en línea</a>.</li>
+<li>Lee, D. y Lemieux, T. (2010). «Regression Discontinuity Designs in Economics». <em>Journal of Economic Literature</em> 48(2), 281–355. Secciones 1–3.</li>
+<li>Gelman, A. e Imbens, G. (2019). «Why High-Order Polynomials Should Not Be Used in Regression Discontinuity Designs». <em>Journal of Business &amp; Economic Statistics</em> 37(3), 447–456.</li>
+<li>Cattaneo, M., Idrobo, N. y Titiunik, R. (2020). <em>A Practical Introduction to Regression Discontinuity Designs: Foundations</em>. Cambridge University Press (Cambridge Elements).</li>
+<li>Para más detalle: la <a href="https://www.adiazescobar.com/libro_cortes/rdd.html">clase de regresión discontinua</a> y la <a href="https://www.adiazescobar.com/libro_cortes/rdd-stata.html">clase en Stata</a> del libro anterior.</li>
+</ul>
+</div>
+<div class="boxnote">
+<p><strong>Reproducir este capítulo.</strong> Todo sale de <a href="dofile/F27_rd/F27_rd.do">F27_rd.do</a>, que simula los datos y exporta <a href="dofile/F27_rd/F27_rd.csv">F27_rd.csv</a>. Las versiones en <a href="dofile/F27_rd/F27_rd.R">R</a> y <a href="dofile/F27_rd/F27_rd.py">Python</a> leen esa base y dan los mismos números.</p>
+</div>
+</div>
+<div id="la-pregunta-20" class="section level2 unnumbered hasAnchor">
+<h2>La pregunta<a href="rd.html#la-pregunta-20" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>La Beca Talento (un programa ficticio) paga la matrícula en educación superior a quien saca <strong>60 o más</strong> en un examen de 0 a 100. Nadie más la recibe y nadie con 60 o más se queda sin ella: la regla se cumple siempre. De 6.000 estudiantes, el 37% obtuvo la beca.</p>
+<p>Entre los becados se matricula el 54%; entre los demás, el 25%. ¿Son 29 puntos el efecto de la beca?</p>
+<p>No. Quien saca más en el examen se matricularía más aunque no hubiera beca. La comparación mezcla el efecto de la beca con la diferencia de puntaje.</p>
+</div>
+<div id="la-idea" class="section level2 unnumbered hasAnchor">
+<h2>La idea<a href="rd.html#la-idea" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Compare a estudiantes con 59,9 y con 60,0. Sus puntajes son casi iguales. La intuición del diseño es que, si nada más cambia en 60, tampoco deberían diferir mucho en lo demás (lo que sabían, su colegio, sus ganas de estudiar), y lo que los separa es la beca. Si la matrícula da un <strong>salto</strong> justo en 60, ese salto se lee como el efecto de la beca.</p>
+<div class="float">
+<img src="dofile/F27_rd/F27_rd.png" alt="Proporción que se matricula según el puntaje." />
+<div class="figcaption">Proporción que se matricula según el puntaje.</div>
+</div>
+<p>La matrícula cambia con el puntaje de forma curva (cerca de 60 sube a ambos lados) y en 60 da un salto.</p>
+<p>El supuesto que lo permite es la <strong>continuidad</strong>: la matrícula promedio que tendrían los estudiantes sin beca, y también la que tendrían con beca, cambia de manera suave al pasar por 60. Así, el salto solo puede venir de que en 60 se pasa de no tener beca a tenerla. Nada más cambia justo en el umbral. Si, por ejemplo, otra institución también premiara a quien saca 60, el salto mezclaría los dos programas.</p>
+<p>Dos diferencias con lo que vimos antes:</p>
+<ul>
+<li><strong>No hay traslape.</strong> En emparejamiento (sesiones 19–21) se comparaban personas con las mismas características, unas tratadas y otras no. Aquí nadie con 59 tiene beca y nadie con 61 deja de tenerla. Hay que extrapolar un poco desde cada lado hasta el umbral.</li>
+<li><strong>El efecto es local.</strong> Se estima para estudiantes con un puntaje cercano a 60. No dice cuánto sirve la beca a quien saca 40 o 90.</li>
+</ul>
+</div>
+<div id="controlar-por-el-puntaje-en-toda-la-muestra" class="section level2 unnumbered hasAnchor">
+<h2>Controlar por el puntaje en toda la muestra<a href="rd.html#controlar-por-el-puntaje-en-toda-la-muestra" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Una primera idea: regresar la matrícula en la beca y el puntaje, con todos los estudiantes. Da <strong>20,2 puntos</strong> (EE 2,0). En la simulación el efecto verdadero es 15.</p>
+<p>El problema: la matrícula no sube en línea recta con el puntaje. Una sola recta, ajustada con estudiantes que sacaron 20 y 95, describe mal lo que pasa cerca de 60, y la diferencia se la lleva la beca.</p>
+</div>
+<div id="regresión-lineal-local" class="section level2 unnumbered hasAnchor">
+<h2>Regresión lineal local<a href="#regresi%C3%B3n-lineal-local" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Mejor usar solo a los estudiantes cerca del umbral, por ejemplo entre 50 y 70, y permitir una pendiente distinta a cada lado:
+<span class="math display">\[
+\text{matrícula}_i=\alpha+\tau\,\text{beca}_i+\beta\,(\text{puntaje}_i-60)+\gamma\,\text{beca}_i\times(\text{puntaje}_i-60)+u_i,\qquad |\text{puntaje}_i-60|\le10.
+\]</span>
+Restar 60 hace que <span class="math inline">\(\tau\)</span> sea la distancia entre las dos rectas justo en el umbral. El resultado: <strong>15,3 puntos</strong> (EE 3,6).</p>
+</div>
+<div id="qué-tan-ancha-la-ventana" class="section level2 unnumbered hasAnchor">
+<h2>¿Qué tan ancha la ventana?<a href="#qu%C3%A9-tan-ancha-la-ventana" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<thead>
+<tr class="header">
+<th>Ventana</th>
+<th>Estudiantes</th>
+<th>Efecto</th>
+<th>EE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>±20</td>
+<td>4.757</td>
+<td>14,6</td>
+<td>2,6</td>
+</tr>
+<tr class="even">
+<td>±10</td>
+<td>2.773</td>
+<td>15,3</td>
+<td>3,6</td>
+</tr>
+<tr class="odd">
+<td>±5</td>
+<td>1.440</td>
+<td>15,1</td>
+<td>5,1</td>
+</tr>
+<tr class="even">
+<td>±2,5</td>
+<td>751</td>
+<td>12,3</td>
+<td>7,1</td>
+</tr>
+</tbody>
+</table>
+<p>Con una ventana ancha hay más estudiantes y el error estándar es menor, pero se usan estudiantes lejanos, para quienes una recta puede describir mal la relación: más riesgo de sesgo. Con una ventana angosta, los estudiantes se parecen más a los del umbral, pero son pocos y la estimación es imprecisa. Es un balance entre sesgo y varianza. En la próxima sesión veremos cómo escogerla con un criterio y cómo revisar que el resultado no dependa de esa elección.</p>
+<p>Una advertencia: ajustar polinomios de grado alto (cúbico, cuártico) en toda la muestra parece flexible, pero puede dar estimaciones engañosas en el umbral (Gelman e Imbens, 2019). Lo usual hoy es la regresión lineal local.</p>
+<div class="boxvideo">
+<p><strong>Pruébelo usted.</strong> Cambie el ancho de la ventana y compare la regresión local con una sola recta en toda la muestra.</p>
+</div>
+<iframe class="artefacto" src="artefactos/s27-rd.html" title="Justo arriba y justo abajo" loading="lazy" style="width:100%;height:720px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s27-rd.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+</div>
+<div id="en-clase-7" class="section level2 unnumbered hasAnchor">
+<h2>En clase<a href="rd.html#en-clase-7" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>La profesora corre <code>F27_rd.do</code> bloque por bloque; antes de cada uno, ustedes predicen.</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bloque</th>
+<th>Qué hace</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>La regla y el gráfico</td>
+<td>nadie bajo 60 con beca, todos desde 60 con beca; salto en 60</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Becados frente a no becados</td>
+<td>29,4 puntos</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Una recta en toda la muestra</td>
+<td>20,2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Lineal local, ventana ±10</td>
+<td>15,3 (EE 3,6)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Cuatro ventanas</td>
+<td>de 12,3 a 15,3; el EE crece al angostar</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="ejercicios-en-clase-21" class="section level2 unnumbered hasAnchor">
+<h2>Ejercicios en clase<a href="rd.html#ejercicios-en-clase-21" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxejercicio">
+<p><strong>En parejas, 20 minutos, en papel.</strong></p>
+<ol style="list-style-type: decimal">
+<li>¿Por qué la diferencia de 29 puntos entre becados y no becados no es el efecto de la beca?</li>
+<li>Las rectas de la regresión local llegan al umbral en 0,31 desde la izquierda y en 0,46 desde la derecha. ¿Cuál es el efecto estimado, en puntos?</li>
+<li>Con ventana ±2,5 el efecto es 12,3 (EE 7,1); con ±20, 14,6 (EE 2,6). ¿Qué gana y qué pierde con cada una?</li>
+<li>Algunos colegios piden revisar el examen de quienes sacaron 58 o 59 hasta que lleguen a 60. ¿Qué supuesto se pone en duda? ¿Qué vería en los datos?</li>
+<li>Un ministro quiere saber si conviene bajar el umbral a 40. ¿Le sirve el efecto estimado? ¿Por qué?</li>
+</ol>
+</div>
+</div>
+<div id="lo-esencial-22" class="section level2 unnumbered hasAnchor">
+<h2>Lo esencial<a href="rd.html#lo-esencial-22" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="boxsuccess">
+<ul>
+<li>En una regresión discontinua el tratamiento se asigna por una regla sobre un puntaje. Se compara justo arriba con justo abajo del umbral.</li>
+<li>El supuesto es la continuidad: el resultado promedio con y sin el programa cambia suavemente en el umbral; nada más cambia allí.</li>
+<li>Se estima con una regresión lineal local, con pendiente distinta a cada lado. Una recta en toda la muestra puede estar sesgada.</li>
+<li>La ventana es un balance entre sesgo y varianza. El efecto vale para quienes están cerca del umbral.</li>
+</ul>
+</div>
+<div class="boxnote">
+<p>Sigue: ¿se puede manipular el puntaje? Cómo revisar un diseño de regresión discontinua.</p>
+</div>
+
+</div>
+</div>
+
+
+
+
+
+
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="vi-card.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": null,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection",
+    "scroll_highlight": true,
+    "depth": 2
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
