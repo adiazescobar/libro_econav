@@ -1,0 +1,324 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F30_integracion.do 
+
+. * Sesion 30. Un programa, varias preguntas. Beca Talento (ficticia): se ofrec
+> e desde 60 puntos; tomarla es voluntario.
+. * A la mitad de los elegibles, escogida con asignacion aleatoria, se le hace 
+> una visita para explicarle la beca.
+. * La motivacion de cada estudiante no se observa: cambia quien toma la beca y
+>  quien se matricula.
+. * El efecto de la beca es mayor para puntajes bajos. Requiere rdrobust (ssc i
+> nstall rdrobust). Exporta F30_beca.csv.
+. version 18
+
+. clear all
+
+. set seed 20270827
+
+. set obs 10000
+Number of observations (_N) was 0, now 10,000.
+
+. gen id = _n
+
+. gen p0 = max(0, min(100, rnormal(55, 15)))
+
+. gen puntaje = round(p0, .1)
+
+. gen elegible = puntaje >= 60
+
+. gen motivacion = rnormal()
+
+. gen estrato_alto = runiform() < .4 + .005*(p0 - 55)
+
+. gen visita = elegible & runiform() < .5
+
+. gen beca = elegible & (runiform() < invlogit(.2 + 1.5*motivacion + 1.5*visita
+> ))
+
+. * Probabilidad de matricularse sin beca y con beca (resultados potenciales)
+. gen tau = .30 - .006*(p0 - 60)
+
+. gen base = .10 + .005*p0 + .12*motivacion + .05*estrato_alto
+
+. gen y0 = min(1, max(0, base))
+
+. gen y1 = min(1, max(0, base + tau))
+
+. gen matricula = runiform() < cond(beca, y1, y0)
+
+. * Efecto verdadero de cada estudiante: solo existe en una simulacion
+. gen efecto = y1 - y0
+
+. 
+. * Bloque 1. Becados frente a no becados, sin y con controles
+. reg matricula beca, vce(robust)
+
+Linear regression                               Number of obs     =     10,000
+                                                F(1, 9998)        =    1613.46
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.1241
+                                                Root MSE          =     .46664
+
+------------------------------------------------------------------------------
+             |               Robust
+   matricula | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        beca |   .4067965   .0101274    40.17   0.000     .3869447    .4266482
+       _cons |   .3612552   .0055396    65.21   0.000     .3503965    .3721138
+------------------------------------------------------------------------------
+
+. reg matricula beca puntaje estrato_alto, vce(robust)
+
+Linear regression                               Number of obs     =     10,000
+                                                F(3, 9996)        =     582.81
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.1311
+                                                Root MSE          =     .46483
+
+------------------------------------------------------------------------------
+             |               Robust
+   matricula | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        beca |   .3510408   .0128287    27.36   0.000      .325894    .3761876
+     puntaje |   .0025138   .0003797     6.62   0.000     .0017694    .0032581
+estrato_alto |   .0499958   .0095908     5.21   0.000     .0311959    .0687957
+       _cons |   .2158207   .0193944    11.13   0.000     .1778037    .2538377
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 2. En el umbral: efecto de ofrecer la beca (forma reducida) y de rec
+> ibirla (difusa)
+. rdrobust matricula puntaje, c(60)
+Mass points detected in the running variable.
+
+Sharp RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =      1000
+> 0
+-------------------+----------------------            BW type       =      mser
+> d
+     Number of obs |      6215        3785            Kernel        = Triangula
+> r
+Eff. Number of obs |      2402        2058            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |     9.345       9.345
+       BW bias (b) |    14.526      14.526
+         rho (h/b) |     0.643       0.643
+        Unique obs |       460         348
+
+Outcome: matricula. Running variable: puntaje.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .18758       | 4.9069        0.000     .110391     .25723
+> 3
+-------------------------------------------------------------------------------
+> -
+Estimates adjusted for mass points in the running variable.
+
+. rdrobust matricula puntaje, c(60) fuzzy(beca)
+Mass points detected in the running variable.
+
+Fuzzy RD estimates using local polynomial regression.
+
+     Cutoff c = 60 | Left of c  Right of c            Number of obs =      1000
+> 0
+-------------------+----------------------            BW type       =      mser
+> d
+     Number of obs |      6215        3785            Kernel        = Triangula
+> r
+Eff. Number of obs |      2402        2058            VCE method    =         N
+> N
+    Order est. (p) |         1           1
+    Order bias (q) |         2           2
+       BW est. (h) |     9.345       9.345
+       BW bias (b) |    14.526      14.526
+         rho (h/b) |     0.643       0.643
+        Unique obs |       460         348
+
+First-stage estimates. Outcome: beca. Running variable: puntaje.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |   .6365       | 24.4790       0.000     .593549     .67945
+> 7
+-------------------------------------------------------------------------------
+> -
+
+Treatment effect estimates. Outcome: matricula. Running variable: puntaje. Trea
+> tment Status: beca.
+-------------------------------------------------------------------------------
+> -
+                   | Point         | Robust Inference
+                   | Estimate      | z-stat        P>|z|    [95% Conf. Interval
+> ]
+-------------------+-----------------------------------------------------------
+> -
+         RD Effect |  .29471       | 5.1185        0.000     .178859     .40083
+> 2
+-------------------------------------------------------------------------------
+> -
+Estimates adjusted for mass points in the running variable.
+WARNING: bandwidths automatically computed for sharp RD estimation because perf
+> ect compliance was detected on at least one side of the threshold.
+
+. 
+. * Bloque 3. La visita, asignada aleatoriamente entre los elegibles
+. reg estrato_alto visita if elegible, vce(robust)
+
+Linear regression                               Number of obs     =      3,785
+                                                F(1, 3783)        =       0.09
+                                                Prob > F          =     0.7582
+                                                R-squared         =     0.0000
+                                                Root MSE          =     .49982
+
+------------------------------------------------------------------------------
+             |               Robust
+estrato_alto | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      visita |   .0050031   .0162499     0.31   0.758    -.0268564    .0368626
+       _cons |   .4798928   .0115716    41.47   0.000     .4572056      .50258
+------------------------------------------------------------------------------
+
+. reg puntaje visita if elegible, vce(robust)
+
+Linear regression                               Number of obs     =      3,785
+                                                F(1, 3783)        =       3.29
+                                                Prob > F          =     0.0698
+                                                R-squared         =     0.0009
+                                                Root MSE          =     8.0935
+
+------------------------------------------------------------------------------
+             |               Robust
+     puntaje | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      visita |   .4767954   .2629078     1.81   0.070    -.0386593      .99225
+       _cons |   70.01914   .1816518   385.46   0.000       69.663    70.37529
+------------------------------------------------------------------------------
+
+. reg beca visita if elegible, vce(robust)
+
+Linear regression                               Number of obs     =      3,785
+                                                F(1, 3783)        =     259.57
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0645
+                                                Root MSE          =     .45991
+
+------------------------------------------------------------------------------
+             |               Robust
+        beca | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      visita |   .2415187   .0149907    16.11   0.000      .212128    .2709093
+       _cons |   .5324397   .0115566    46.07   0.000     .5097819    .5550974
+------------------------------------------------------------------------------
+
+. reg matricula visita if elegible, vce(robust)
+
+Linear regression                               Number of obs     =      3,785
+                                                F(1, 3783)        =      13.84
+                                                Prob > F          =     0.0002
+                                                R-squared         =     0.0036
+                                                Root MSE          =     .48101
+
+------------------------------------------------------------------------------
+             |               Robust
+   matricula | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      visita |   .0582105   .0156461     3.72   0.000     .0275348    .0888861
+       _cons |   .6042895   .0113263    53.35   0.000     .5820834    .6264957
+------------------------------------------------------------------------------
+
+. ivregress 2sls matricula (beca = visita) if elegible, vce(robust)
+
+Instrumental-variables 2SLS regression            Number of obs   =      3,785
+                                                  Wald chi2(1)    =      15.80
+                                                  Prob > chi2     =     0.0001
+                                                  R-squared       =     0.1260
+                                                  Root MSE        =     .45038
+
+------------------------------------------------------------------------------
+             |               Robust
+   matricula | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        beca |   .2410185   .0606413     3.97   0.000     .1221637    .3598732
+       _cons |   .4759617   .0404981    11.75   0.000      .396587    .5553365
+------------------------------------------------------------------------------
+Endogenous: beca
+Exogenous:  visita
+
+. 
+. * Bloque 4. Los parametros verdaderos (solo en la simulacion)
+. summarize efecto
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      efecto |     10,000    .3282263    .0902456    .033814   .6519145
+
+. summarize efecto if beca
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      efecto |      2,479    .2367523    .0493436    .033814   .3002969
+
+. summarize efecto if abs(p0 - 60) < 1
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      efecto |        497    .2992406    .0088291   .1503449   .3059844
+
+. summarize efecto if abs(p0 - 55) < 1
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      efecto |        499    .3293785    .0086704   .2163624   .3359734
+
+. * Efecto para quienes toman la beca solo si los visitan (cumplidores de la vi
+> sita)
+. gen peso = elegible*(invlogit(.2 + 1.5*motivacion + 1.5) - invlogit(.2 + 1.5*
+> motivacion))
+
+. summarize efecto [aweight = peso] if elegible
+
+    Variable |     Obs      Weight        Mean   Std. dev.       Min        Max
+-------------+-----------------------------------------------------------------
+      efecto |   3,785  903.832844    .2380645   .0486221    .033814   .3002969
+
+. 
+. export delimited id puntaje estrato_alto visita beca matricula efecto using F
+> 30_beca.csv, replace
+file F30_beca.csv saved
+
+. 
+end of do-file

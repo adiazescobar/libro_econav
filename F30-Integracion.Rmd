@@ -1,0 +1,129 @@
+# Un programa, varias preguntas {#integracion}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted reconoce que, con los mismos datos, diseños distintos estiman efectos para poblaciones distintas; relaciona cada número con la decisión que puede informar usando la ficha de la pregunta; y distingue lo que ningún diseño de los disponibles puede responder.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Repase la ficha de la pregunta de la [sesión 6](#parametros-causales).
+- Imbens, G. (2010). «Better LATE Than Nothing: Some Comments on Deaton (2009) and Heckman and Urzua (2009)». *Journal of Economic Literature* 48(2), 399–423.
+- Heckman, J. y Vytlacil, E. (2005). «Structural Equations, Treatment Effects, and Econometric Policy Evaluation». *Econometrica* 73(3), 669–738. Introducción (lectura opcional).
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F30_integracion.do](dofile/F30_integracion/F30_integracion.do), que simula los datos y exporta [F30_beca.csv](dofile/F30_integracion/F30_beca.csv). Las versiones en [R](dofile/F30_integracion/F30_integracion.R) y [Python](dofile/F30_integracion/F30_integracion.py) leen esa base y dan los mismos números.
+:::
+
+## La pregunta {-}
+
+Una última versión de la Beca Talento, con 10.000 estudiantes:
+
+- Se **ofrece** a quien saca 60 o más; tomarla es voluntario.
+- A la mitad de los elegibles, escogida con **asignación aleatoria**, se le hace una **visita** para explicarle la beca.
+- La **motivación** de cada estudiante no se observa. Los más motivados toman más la beca y se matriculan más.
+- El efecto de la beca es **mayor para puntajes bajos**: alrededor de 30 puntos en 60, 33 en 55 y 24 en 70.
+
+Con esta base se pueden calcular varios números. ¿Cuál es «el efecto de la beca»?
+
+## Seis números con los mismos datos {-}
+
+| Estimador | Resultado (puntos porcentuales) |
+|---|---|
+| Becados frente a no becados | 40,7 (EE 1,0) |
+| Lo mismo, controlando por puntaje y estrato | 35,1 (EE 1,3) |
+| Salto de la matrícula en 60: efecto de *ofrecer* la beca (`rdrobust`) | 18,8 (IC robusto 11,0 a 25,7) |
+| Regresión discontinua difusa en 60: efecto de *recibirla* (`rdrobust ..., fuzzy(beca)`) | 29,5 (IC robusto 17,9 a 40,1) |
+| Efecto de la visita sobre la matrícula (entre elegibles) | 5,8 (EE 1,6) |
+| Variable instrumental: la visita como instrumento de la beca | 24,1 (EE 6,1) |
+
+Los dos primeros comparan a quien tomó la beca con quien no la tomó. Esa decisión depende de la motivación, que también cambia la matrícula. Controlar por puntaje y estrato no la quita: no se observa.
+
+Los cuatro últimos usan algo que el estudiante no escoge: el umbral o la visita. Son creíbles, pero cada uno habla de un grupo o de un tratamiento distinto:
+
+- En el **umbral**, la matrícula salta 18,8 puntos: es el efecto de *ofrecer* la beca cerca de 60. Dividido por cuánto sube allí la proporción con beca (0,64), da 29,5: el efecto de *recibirla* para quienes la toman con un puntaje **cercano a 60**.
+- La **visita** (5,8) es el efecto total de *visitar* a los elegibles sobre su matrícula, un ITT. El balance es compatible con la asignación aleatoria: visitados y no visitados tienen casi la misma proporción de estrato alto (diferencia 0,005) y un puntaje parecido (diferencia 0,48 puntos, p = 0,07). Una prueba de balance no demuestra que la asignación funcionó; lo que da confianza es saber que la visita se asignó aleatoriamente.
+- La **variable instrumental** divide ese 5,8 por cuánto sube la visita la proporción con beca (24,2 puntos). Da el efecto de recibir la beca para quienes la toman **solo si los visitan**, con puntajes **de 60 a 100**.
+
+29,5 y 24,1 no se contradicen. Como el efecto baja con el puntaje, el efecto en 60 es mayor que el promedio de los elegibles.
+
+## Lo que solo se ve en una simulación {-}
+
+Como los datos son simulados, se conoce el efecto de cada estudiante:
+
+| Parámetro | Valor verdadero | ¿Qué estimador se le acerca? |
+|---|---|---|
+| Efecto de la beca con puntaje entre 59 y 61 | 29,9 | La regresión discontinua difusa (29,5) |
+| Efecto de la beca para los cumplidores de la visita | 23,8 | La variable instrumental (24,1) |
+| Efecto para los becados (ATT) | 23,7 | Ninguno directamente |
+| Efecto de la beca con puntaje entre 54 y 56 | 32,9 | Ninguno: nadie con 55 recibe la beca |
+| Efecto para todos (ATE) | 32,8 | Ninguno |
+
+Las filas de 60 y 55 promedian a todos los estudiantes de esa franja, no solo a quienes toman la beca: son aproximaciones del parámetro de cada diseño, no el parámetro exacto.
+
+El ATT y el efecto para los cumplidores de la visita casi coinciden aquí (23,7 y 23,8). No hay por qué esperarlo en general: quienes toman la beca solo si los visitan pueden beneficiarse más o menos que el resto de los becados, y eso no se puede verificar con los datos.
+
+## La ficha de la pregunta {-}
+
+Recuerde las cinco casillas: la decisión, para quién, frente a qué alternativa, el resultado y su horizonte, y el parámetro. El número correcto depende de la decisión y de la alternativa:
+
+| Decisión (frente a qué) | Parámetro | Número que sirve |
+|---|---|---|
+| ¿Visitar a todos los elegibles? (frente a no visitar) | Efecto de visitar (ITT) | 5,8 |
+| ¿Seguir ofreciendo la beca cerca de 60? (frente a no ofrecerla) | Efecto de ofrecer en el umbral | 18,8 |
+| ¿Cuánto le sirve la beca a quien la toma con 60? | Efecto de recibirla en el umbral | 29,5 |
+| ¿Bajar el umbral a 55? (frente a la regla actual) | Efecto de ofrecer la beca a quienes sacan 55 a 60: cuántos la tomarían y cuánto les serviría | No identificado: la RD en 60 da una pista, pero extrapolar exige suponer cómo cambian la toma y el efecto con el puntaje |
+| ¿Ofrecer la beca a todos? (frente a la regla actual) | Efecto de ofrecerla a quienes hoy sacan menos de 60 | No identificado |
+| ¿Cuánto ganaron los becados actuales? | ATT | No identificado directamente |
+
+El ATE compara a todos con beca frente a nadie con beca: no es la alternativa de ninguna de estas decisiones, y tampoco está identificado. Ninguna decisión se responde con 40,7 o 35,1.
+
+::: {.boxvideo}
+**Pruébelo usted.** Escoja una decisión y mire qué número sirve, cuál no y por qué.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s30-integracion.html" title="Un programa, varias preguntas" loading="lazy" style="width:100%;height:760px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s30-integracion.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## En clase {-}
+
+La profesora corre `F30_integracion.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | Becados frente a no becados, sin y con controles | 40,7 y 35,1 |
+| 2 | En el umbral: ofrecer y recibir | 18,8 (ofrecer); 29,5 (recibir, IC robusto 17,9 a 40,1) |
+| 3 | La visita: balance, primera etapa, ITT y variable instrumental | balance compatible con el azar; 24,2; 5,8; 24,1 |
+| 4 | Los parámetros verdaderos | cerca de 60: 29,9; cumplidores de la visita: 23,8; ATT 23,7; cerca de 55: 32,9; ATE 32,8 |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.**
+
+1. La visita sube 24,2 puntos la proporción con beca y el efecto de la beca para esos cumplidores es 24,1. ¿Cuánto sube la matrícula por visitar, en puntos porcentuales?
+2. La regresión discontinua da 29,5 y la variable instrumental 24,1. ¿Se contradicen? ¿Por qué?
+3. Controlar por puntaje y estrato baja la comparación de 40,7 a 35,1. ¿Por qué no basta?
+4. Llene la ficha de la pregunta para la decisión «visitar a todos los elegibles».
+5. La ministra quiere ofrecer la beca desde 55 en lugar de 60. ¿Qué número le daría? ¿Qué tendría que suponer?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- Con los mismos datos, cada diseño creíble estima un efecto distinto: de ofrecer o de recibir, en el umbral, para los cumplidores de un instrumento, para todos los asignados a una intervención.
+- Comparar a quien toma el programa con quien no lo toma está sesgado si la decisión depende de algo no observado que también afecta el resultado; los controles observados no lo arreglan.
+- El número útil depende de la decisión y de su alternativa: llene la ficha de la pregunta antes de escoger el estimador.
+- Algunas preguntas (el ATE, un umbral distinto) no se responden con los datos disponibles sin supuestos adicionales. Decirlo también es un resultado.
+:::

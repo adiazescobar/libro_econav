@@ -1,0 +1,146 @@
+<title>Un programa, varias preguntas</title>
+<meta name="claude:search" content="Ejercicio interactivo de econometría que integra el curso: con los mismos datos de una beca ficticia, comparación ingenua, controles, regresión discontinua difusa, visita asignada aleatoriamente e instrumento estiman efectos para grupos distintos; el estudiante escoge una decisión y ve qué número sirve según la ficha de la pregunta.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Sesión 30: un programa, varias preguntas. Cifras del do-file del capítulo. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.42 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#1e8a4c; --verde-bg:#e8f8f5;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.52 0.16 320);
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px;max-width:75ch}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.botones button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:6px 0 4px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;font-size:.85rem}
+.ctrl input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--ink)}
+.ctrl output{font:500 13px var(--mono)}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+p{margin:0 0 8px}
+.box{border:1px solid var(--line);border-radius:8px;padding:.6em .85em;margin:8px 0;background:var(--paper)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.box.mal{border-color:var(--naranja);background:var(--naranja-bg)}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.ley i{display:inline-block;width:16px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.lab{fill:var(--ink);font:500 12px var(--body)}
+.val{fill:var(--ink);font:500 12px var(--mono)}
+.gridl{stroke:var(--grid)}
+table.comp{width:100%;border-collapse:collapse;font-size:.86rem}
+table.comp th{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.comp th:first-child,table.comp td:first-child{text-align:left}
+table.comp td{padding:6px;border-bottom:1px solid var(--grid);text-align:right;font-family:var(--mono)}
+table.comp td:first-child{font-family:var(--body)}
+table.comp tr.tot td{font-weight:600;border-bottom:0}
+.malo{color:var(--naranja)} .bueno{color:var(--verde)}
+.nota{color:var(--muted);font-size:.78rem}
+
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin:8px 0}
+.cifras div{font-size:.82rem;color:var(--muted)}
+.cifras b{display:block;font:500 1.2rem var(--mono);color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 2px}
+@media (max-width:820px){.grid3{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+code{font-family:var(--mono);font-size:.92em}
+.ficha{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;font-size:.88rem;margin:6px 0}
+.ficha dt{color:var(--muted)} .ficha dd{margin:0}
+label.sw{display:inline-flex;gap:6px;align-items:center;font-size:.86rem;margin:2px 0 6px}
+</style>
+<div class="wrap">
+  <h1>Un programa, varias preguntas</h1>
+  <p class="sub">Sesión 30 · Beca Talento (ficticia): se ofrece desde 60 puntos, tomarla es voluntario, y a la mitad de los elegibles se le hace una visita asignada aleatoriamente. 10.000 estudiantes simulados. Escoja una decisión.</p>
+  <div class="botones" id="dec"></div>
+  <label class="sw"><input type="checkbox" id="ver"> Mostrar los efectos verdaderos (solo existen en una simulación)</label>
+  <div class="grid2">
+    <figure><h3>Seis números con los mismos datos (puntos porcentuales)</h3>
+      <svg id="g" viewBox="0 0 520 330" role="img" aria-label="Estimaciones con intervalos de confianza de 95%"></svg>
+      <div class="ley"><span><i style="border-color:var(--ink)"></i>Estimación e IC 95%</span><span id="ley-v" hidden><i style="border-color:var(--verde)"></i>Rombo: efecto verdadero aproximado del grupo de esa fila; líneas: ATT y ATE verdaderos</span></div>
+    </figure>
+    <div>
+      <h3>Ficha de la pregunta</h3>
+      <dl class="ficha" id="ficha"></dl>
+      <div class="box" id="frase" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="nota">Intervalos: estimación ± 1,96 EE robusto; para la regresión discontinua, el intervalo robusto de <code>rdrobust</code>. Cifras de <code>F30_integracion.do</code>.</p>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+const fmt = (v, k = 1) => (+v).toFixed(k).replace("-", "−").replace(".", ",");
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, cls = "tick", anchor = "middle") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, p); t.textContent = s; return t; };
+const E = [
+  { k: "ing", n: "Becados frente a no becados", b: 40.7, lo: 38.7, hi: 42.7, v: null, g: "nadie: mezcla efecto y motivación" },
+  { k: "ctr", n: "Con controles (puntaje, estrato)", b: 35.1, lo: 32.6, hi: 37.6, v: null, g: "nadie: la motivación no se observa" },
+  { k: "rf",  n: "Ofrecer en 60 (salto)", b: 18.8, lo: 11.0, hi: 25.7, v: null, g: "estudiantes cerca de 60 (efecto de la oferta)" },
+  { k: "rd",  n: "Recibir en 60 (RD difusa)", b: 29.5, lo: 17.9, hi: 40.1, v: 29.9, g: "quienes toman la beca con puntaje cercano a 60" },
+  { k: "itt", n: "Efecto de visitar (ITT)", b: 5.8, lo: 2.8, hi: 8.9, v: null, g: "todos los elegibles (efecto de la visita, no de la beca)" },
+  { k: "iv",  n: "VI: visita como instrumento", b: 24.1, lo: 12.2, hi: 36.0, v: 23.8, g: "quienes toman la beca solo si los visitan, puntajes 60 a 100" } ];
+const D = [
+  { id: "visita", n: "¿Visitar a todos los elegibles?", usa: "itt",
+    f: ["Hacer visitas a todos los elegibles", "Estudiantes con 60 o más", "No visitar", "Matrícula ese año", "Efecto de la visita (ITT)"],
+    t: "Sirve el efecto de visitar: 5,8 puntos. Viene de una asignación aleatoria y responde exactamente a la decisión. No hace falta dividir por la primera etapa: lo que se decide es la visita, no la beca." },
+  { id: "umbral", n: "¿Seguir ofreciendo la beca cerca de 60?", usa: "rf",
+    f: ["Seguir ofreciendo la beca en el umbral", "Estudiantes con puntaje cercano a 60", "No ofrecerla", "Matrícula ese año", "Efecto de ofrecer en el umbral"],
+    t: "Sirve el salto de la matrícula en 60: 18,8 puntos (11,0 a 25,7). Se decide la oferta, y no todos la toman. No sirve para quien saca 90." },
+  { id: "recibir", n: "¿Cuánto le sirve la beca a quien la toma con 60?", usa: "rd",
+    f: ["Entender el efecto de recibir la beca", "Quienes la toman con puntaje cercano a 60", "Que no la hubieran recibido", "Matrícula ese año", "Efecto de recibirla en el umbral"],
+    t: "Sirve la regresión discontinua difusa: 29,5 puntos, con un intervalo amplio (17,9 a 40,1). Es 18,8 dividido por cuánto sube la proporción con beca en 60 (0,64)." },
+  { id: "bajar", n: "¿Bajar el umbral a 55?", usa: null,
+    f: ["Ofrecer la beca desde 55", "Estudiantes con 55 a 60", "La regla actual (60)", "Matrícula ese año", "Efecto de ofrecerla en 55–60: cuántos la tomarían y cuánto les serviría"],
+    t: "Ningún número lo identifica: nadie con 55 recibe la oferta. El umbral en 60 (18,8 ofrecer, 29,5 recibir) es una pista, pero usarla exige suponer cómo cambian la toma y el efecto con el puntaje. En esta simulación el efecto de la beca cerca de 55 es 32,9." },
+  { id: "todos", n: "¿Ofrecer la beca a todos?", usa: null,
+    f: ["Ofrecer la beca a todos", "Quienes hoy sacan menos de 60", "La regla actual", "Matrícula ese año", "Efecto de ofrecerla a quienes hoy no son elegibles"],
+    t: "Ningún número lo identifica: nadie con menos de 60 recibe la oferta. No es el ATE: el ATE compara a todos con beca frente a nadie, y aquí la alternativa es la regla actual. 40,7 y 35,1 no sirven: mezclan el efecto con la motivación." },
+  { id: "becados", n: "¿Cuánto ganaron los becados actuales?", usa: null,
+    f: ["Rendir cuentas sobre la beca actual", "Quienes hoy tienen la beca", "Que no la hubieran tenido", "Matrícula ese año", "Efecto para los becados (ATT)"],
+    t: "Ningún diseño lo da directamente. La VI (24,1) da el efecto para quienes la toman solo si los visitan; es un número para un subgrupo de los becados, no para todos. En esta simulación casi coincide con el ATT verdadero (23,7), pero no hay por qué esperarlo ni se puede comprobar con los datos." } ];
+let SEL = "visita";
+$("dec").innerHTML = D.map(d => `<button type="button" data-d="${d.id}">${d.n}</button>`).join("");
+function dibujar() {
+  const d = D.find(x => x.id === SEL), ver = $("ver").checked;
+  document.querySelectorAll("#dec button").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === SEL));
+  $("ley-v").hidden = !ver;
+  const svg = $("g"); svg.textContent = "";
+  const W = 520, H = 330, M = { l: 200, r: 16, t: 30, b: 30 }, sx = v => M.l + v / 50 * (W - M.l - M.r), fila = i => M.t + 14 + i * ((H - M.t - M.b - 14) / 6);
+  for (let v = 0; v <= 50; v += 10) { el("line", { x1: sx(v), x2: sx(v), y1: M.t, y2: H - M.b, class: "gridl" }, svg); txt(svg, sx(v), H - M.b + 16, fmt(v, 0)); }
+  E.forEach((e, i) => { const y = fila(i), on = d.usa === e.k, op = d.usa === null ? (e.k === "ing" || e.k === "ctr" ? .3 : .75) : (on ? 1 : .3);
+    const g = el("g", { opacity: op }, svg);
+    const tl = txt(g, M.l - 8, y + 4, e.n, "lab", "end"); if (on) tl.setAttribute("font-weight", "700");
+    el("line", { x1: sx(e.lo), x2: sx(e.hi), y1: y, y2: y, stroke: on ? "var(--accent)" : "var(--ink)", "stroke-width": on ? 3 : 2 }, g);
+    el("circle", { cx: sx(e.b), cy: y, r: on ? 6 : 4.5, fill: on ? "var(--accent)" : "var(--ink)" }, g);
+    txt(g, sx(e.b), y - 9, fmt(e.b), "val");
+    if (ver && e.v !== null) { el("path", { d: `M${sx(e.v)} ${y + 7} l5 6 l-5 6 l-5 -6 z`, fill: "var(--verde)" }, g); txt(g, sx(e.v) + 8, y + 18, `≈ verdadero ${fmt(e.v)}`, "tick", "start"); } });
+  if (ver) { [["ATT", 23.7, "end", -4], ["ATE", 32.8, "start", 4]].forEach(([n, v, an, dx]) => { el("line", { x1: sx(v), x2: sx(v), y1: M.t - 6, y2: H - M.b, stroke: "var(--verde)", "stroke-dasharray": "2 4", opacity: .7 }, svg); txt(svg, sx(v) + dx, M.t - 12, `${n} ${fmt(v)}`, "tick", an); }); }
+  const et = ["Decisión", "Para quién", "Frente a qué", "Resultado y horizonte", "Parámetro"];
+  $("ficha").innerHTML = et.map((a, i) => `<dt>${a}</dt><dd>${d.f[i]}</dd>`).join("");
+  const c = $("frase"); c.className = d.usa === null ? (d.id === "becados" ? "box" : "box mal") : "box ok"; c.textContent = d.t;
+}
+document.querySelectorAll("#dec button").forEach(b => b.addEventListener("click", () => { SEL = b.dataset.d; dibujar(); }));
+$("ver").addEventListener("change", dibujar);
+dibujar();
+})();
+</script>
