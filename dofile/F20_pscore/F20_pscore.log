@@ -1,0 +1,353 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F20_pscore.do 
+
+. * Sesion 20. Propensity score: emparejar y ponderar. Caso ficticio (Ruta Empl
+> eo con inscripcion voluntaria).
+. * Simula los datos, corre los bloques 1-7 y exporta F20_pscore.csv para R y P
+> ython.
+. version 18
+
+. clear all
+
+. set seed 20270408
+
+. set obs 4000
+Number of observations (_N) was 0, now 4,000.
+
+. gen id = _n
+
+. gen educ = 6 + floor(11*runiform())
+
+. gen edad = 18 + floor(11*runiform())
+
+. gen meses = floor(25*runiform())
+
+. gen mujer = runiform() < .5
+
+. * Quien se inscribe: menos educacion, mas meses sin empleo, mas joven
+. gen xb = .3 - .45*(educ-11) + .08*(meses-12) - .08*(edad-23) + .2*mujer
+
+. gen p = invlogit(xb)
+
+. gen d = runiform() < p
+
+. * Empleo sin programa y efecto (sobre 0/1); el efecto baja con la educacion
+. gen p0 = .20 + .04*(educ-6) - .006*meses - .06*mujer
+
+. gen tau = .18 - .012*(educ-6)
+
+. gen empleo = runiform() < p0 + tau*d
+
+. sum tau if d
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+         tau |      2,213    .1372219    .0337217        .06        .18
+
+. scalar att_v = r(mean)
+
+. display "ATT verdadero = " %6.4f att_v
+ATT verdadero = 0.1372
+
+. 
+. * Bloque 1. Comparacion ingenua y balance
+. reg empleo d, vce(robust)
+
+Linear regression                               Number of obs     =      4,000
+                                                F(1, 3998)        =       2.01
+                                                Prob > F          =     0.1568
+                                                R-squared         =     0.0005
+                                                Root MSE          =     .48501
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |  -.0218685   .0154435    -1.42   0.157    -.0521465    .0084094
+       _cons |   .3905988   .0115442    33.84   0.000     .3679657    .4132318
+------------------------------------------------------------------------------
+
+. tabstat educ edad meses mujer, by(d) stat(mean) nototal format(%6.2f)
+
+Summary statistics: Mean
+Group variable: d 
+
+       d |      educ      edad     meses     mujer
+---------+----------------------------------------
+       0 |     12.93     23.34     10.43      0.48
+       1 |      9.56     22.73     13.11      0.51
+--------------------------------------------------
+
+. * celdas exactas con las cuatro variables
+. egen celda = group(educ edad meses mujer)
+
+. bysort celda: egen nc = total(1-d)
+
+. count if d & nc == 0
+  1,848
+
+. local sin = r(N)
+
+. count if d
+  2,213
+
+. display "inscritos sin pareja exacta: `sin' de " r(N)
+inscritos sin pareja exacta: 1848 de 2213
+
+. 
+. * Bloque 2. El propensity score y el soporte comun
+. logit d educ edad meses mujer
+
+Iteration 0:  Log likelihood = -2749.8611  
+Iteration 1:  Log likelihood = -2028.1377  
+Iteration 2:  Log likelihood = -2022.1116  
+Iteration 3:  Log likelihood = -2022.1044  
+Iteration 4:  Log likelihood = -2022.1044  
+
+Logistic regression                                    Number of obs =   4,000
+                                                       LR chi2(4)    = 1455.51
+                                                       Prob > chi2   =  0.0000
+Log likelihood = -2022.1044                            Pseudo R2     =  0.2647
+
+------------------------------------------------------------------------------
+           d | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |  -.4353199   .0144895   -30.04   0.000    -.4637188    -.406921
+        edad |  -.0826004   .0123296    -6.70   0.000     -.106766   -.0584349
+       meses |   .0743841   .0056158    13.25   0.000     .0633773    .0853908
+       mujer |   .1830296   .0775184     2.36   0.018     .0310963    .3349629
+       _cons |   6.063343   .3469207    17.48   0.000     5.383391    6.743296
+------------------------------------------------------------------------------
+
+. predict ps, pr
+
+. sum ps if d
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+          ps |      2,213    .6981203    .2319798   .0489492   .9807888
+
+. sum ps if !d
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+          ps |      1,787    .3738443    .2350375   .0386205   .9606941
+
+. twoway (histogram ps if d, width(.05) start(0) color(navy%60)) ///
+>        (histogram ps if !d, width(.05) start(0) color(cranberry%45)), ///
+>        legend(order(1 "Inscritos" 2 "No inscritos") position(6) rows(1)) ///
+>        xtitle("Propensity score") ytitle("Densidad") scheme(s1color)
+
+. graph export F20_soporte.png, replace width(1400)
+file F20_soporte.png written in PNG format
+
+. 
+. * Bloque 3. Comparar dentro de quintiles del propensity score
+. xtile q = ps, nq(5)
+
+. preserve
+
+. collapse (mean) empleo educ (count) n=id, by(q d)
+
+. reshape wide empleo educ n, i(q) j(d)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               10   ->   5           
+Number of variables                   5   ->   7           
+j variable (2 values)                 d   ->   (dropped)
+xij variables:
+                                 empleo   ->   empleo0 empleo1
+                                   educ   ->   educ0 educ1
+                                      n   ->   n0 n1
+-----------------------------------------------------------------------------
+
+. gen dif = empleo1 - empleo0
+
+. list q n0 n1 educ0 educ1 empleo0 empleo1 dif, noobs sep(0)
+
+  +-----------------------------------------------------------------------+
+  | q    n0    n1      educ0      educ1    empleo0    empleo1         dif |
+  |-----------------------------------------------------------------------|
+  | 1   679   121   15.02356   14.79339   .4845361   .4545455   -.0299906 |
+  | 2   522   278   13.31226   13.33453   .3812261   .4280576    .0468315 |
+  | 3   346   454   11.25434   11.05286   .3583815   .4317181    .0733365 |
+  | 4   179   621   8.988827    8.78583   .2178771   .3462158    .1283387 |
+  | 5    61   739   7.360656   7.031123   .1147541   .3125846    .1978305 |
+  +-----------------------------------------------------------------------+
+
+. sum dif [fw=n1]
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+         dif |      2,213    .1213647    .0662706  -.0299906   .1978305
+
+. display "ATT por quintiles = " %6.4f r(mean)
+ATT por quintiles = 0.1214
+
+. restore
+
+. 
+. * Bloque 4. Emparejar por el propensity score (vecino mas cercano)
+. teffects psmatch (empleo) (d educ edad meses mujer, logit), atet
+
+Treatment-effects estimation                   Number of obs      =      4,000
+Estimator      : propensity-score matching     Matches: requested =          1
+Outcome model  : matching                                     min =          1
+Treatment model: logit                                        max =          4
+------------------------------------------------------------------------------
+             |              AI robust
+      empleo | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ATET         |
+           d |
+   (1 vs 0)  |   .1509263   .0211789     7.13   0.000     .1094164    .1924363
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 5. Ponderar: IPW a mano y con teffects
+. gen w = cond(d, 1, ps/(1-ps))
+
+. reg empleo d [pw=w]
+(sum of wgt is 4,347.90864188224)
+
+Linear regression                               Number of obs     =      4,000
+                                                F(1, 3998)        =      48.46
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0211
+                                                Root MSE          =     .45487
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   .1335089   .0191787     6.96   0.000      .095908    .1711098
+       _cons |   .2352214   .0162045    14.52   0.000     .2034514    .2669913
+------------------------------------------------------------------------------
+
+. teffects ipw (empleo) (d educ edad meses mujer, logit), atet
+
+Iteration 0:  EE criterion = 5.936e-28  
+Iteration 1:  EE criterion = 3.329e-33  
+
+Treatment-effects estimation                    Number of obs     =      4,000
+Estimator      : inverse-probability weights
+Outcome model  : weighted mean
+Treatment model: logit
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ATET         |
+           d |
+   (1 vs 0)  |   .1335089   .0185607     7.19   0.000     .0971307    .1698871
+-------------+----------------------------------------------------------------
+POmean       |
+           d |
+          0  |   .2352214   .0156713    15.01   0.000     .2045061    .2659366
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 6. Balance antes y despues de ponderar
+. tebalance summarize
+
+Covariate balance summary
+
+                         Raw     Weighted
+-----------------------------------------
+Number of obs =        4,000      4,000.0
+Treated obs   =        2,213      2,035.9
+Control obs   =        1,787      1,964.1
+-----------------------------------------
+
+-----------------------------------------------------------------
+                |Standardized differences          Variance ratio
+                |        Raw    Weighted           Raw   Weighted
+----------------+------------------------------------------------
+           educ |  -1.246701   -.0590002      1.186426   1.043205
+           edad |  -.1913011   -.0332505      .9374471     .97093
+          meses |   .3800491    .0230366      1.034674   1.012747
+          mujer |   .0699548    -.052239      1.001816   1.004947
+-----------------------------------------------------------------
+
+. 
+. * Bloque 7. Pesos extremos
+. sum w if !d, detail
+
+                              w
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     .0603011        .040172
+ 5%     .0923013       .0436311
+10%     .1242872       .0466157       Obs               1,787
+25%     .2179716       .0473881       Sum of wgt.       1,787
+
+50%     .4575445                      Mean           1.194689
+                        Largest       Std. dev.      2.172247
+75%     1.226574       20.56976
+90%     3.023327       23.09751       Variance       4.718658
+95%     4.621378       24.06617       Skewness       5.039194
+99%     10.64777       24.44146       Kurtosis       38.61112
+
+. gsort -w
+
+. list id educ meses ps w in 1/5 if !d, noobs
+
+  +-------------------------------------------+
+  |   id   educ   meses         ps          w |
+  |-------------------------------------------|
+  | 2857      6      21   .9606941   24.44146 |
+  | 2158      6      15   .9601056   24.06617 |
+  | 2892      6      20   .9585019   23.09751 |
+  | 2647      6      14   .9536388   20.56976 |
+  | 2746      6      21   .9510286   19.42008 |
+  +-------------------------------------------+
+
+. quietly sum w if !d
+
+. scalar suma = r(sum)
+
+. quietly sum w if !d
+
+. gen w2 = w^2
+
+. quietly sum w2 if !d
+
+. display "tamano efectivo de los controles = " %6.1f (suma^2)/r(sum) " de " r(
+> N)
+tamano efectivo de los controles =  415.2 de 1787
+
+. display "ATT verdadero = " %6.4f att_v
+ATT verdadero = 0.1372
+
+. 
+. keep id educ edad meses mujer d empleo
+
+. export delimited F20_pscore.csv, replace
+file F20_pscore.csv saved
+
+. 
+end of do-file

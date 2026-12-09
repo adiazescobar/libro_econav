@@ -141,5 +141,5 @@ La profesora corre `F19_emparejamiento.do` bloque por bloque; antes de cada uno,
 :::
 
 ::: {.boxnote}
-**Para la sesión 20.** Jueves 8 de abril, en la sala: el propensity score, para comparar cuando las celdas se vacían.
+**Para la sesión 20.** Jueves 8 de abril, en la sala: [el propensity score](#propensity-score), para comparar cuando las celdas se vacían.
 :::

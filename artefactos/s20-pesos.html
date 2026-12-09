@@ -1,0 +1,153 @@
+<title>Soporte y pesos</title>
+<meta name="claude:search" content="Ejercicio interactivo de econometría sobre el propensity score y la ponderación por probabilidad inversa (IPW). Un deslizador cambia la fuerza de la selección y otro les pone un techo a los pesos; un gráfico muestra la distribución de inscritos, no inscritos y no inscritos ponderados, con balance y tamaño efectivo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Sesión 20: soporte común, pesos de IPW para el ATT, tamaño efectivo y techo a los pesos, con una sola característica. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.42 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#1e8a4c; --verde-bg:#e8f8f5;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.52 0.16 320);
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px;max-width:75ch}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.botones button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:6px 0 4px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;font-size:.85rem}
+.ctrl input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--ink)}
+.ctrl output{font:500 13px var(--mono)}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+p{margin:0 0 8px}
+.box{border:1px solid var(--line);border-radius:8px;padding:.6em .85em;margin:8px 0;background:var(--paper)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.box.mal{border-color:var(--naranja);background:var(--naranja-bg)}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.ley i{display:inline-block;width:16px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.lab{fill:var(--ink);font:500 12px var(--body)}
+.val{fill:var(--ink);font:500 12px var(--mono)}
+.gridl{stroke:var(--grid)}
+table.comp{width:100%;border-collapse:collapse;font-size:.86rem}
+table.comp th{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.comp th:first-child,table.comp td:first-child{text-align:left}
+table.comp td{padding:6px;border-bottom:1px solid var(--grid);text-align:right;font-family:var(--mono)}
+table.comp td:first-child{font-family:var(--body)}
+table.comp tr.tot td{font-weight:600;border-bottom:0}
+.malo{color:var(--naranja)} .bueno{color:var(--verde)}
+.nota{color:var(--muted);font-size:.78rem}
+
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin:8px 0}
+.cifras div{font-size:.82rem;color:var(--muted)}
+.cifras b{display:block;font:500 1.2rem var(--mono);color:var(--ink)}
+</style>
+<div class="wrap">
+  <h1>Soporte y pesos</h1>
+  <p class="sub">Sesión 20 · El propensity score. Una sola característica, la desventaja (menos educación, más meses sin empleo), con distribución normal. Quien tiene más desventaja se inscribe con más probabilidad: p(x) = 1/(1 + e<sup>−b·x</sup>). Para el efecto en los inscritos, cada no inscrito pesa p/(1 − p) = e<sup>b·x</sup>.</p>
+  <div class="botones" id="presets">
+    <button type="button" data-b="0">Sin selección</button>
+    <button type="button" data-b="1">Selección moderada</button>
+    <button type="button" data-b="2.5">Selección fuerte</button>
+  </div>
+  <div class="ctrls">
+    <label class="ctrl">Fuerza de la selección, b <output id="o-b"></output><input type="range" id="b" min="0" max="4" step="0.1"></label>
+    <label class="ctrl">Techo para los pesos <output id="o-k"></output><input type="range" id="k" min="1" max="51" step="1"></label>
+  </div>
+  <div class="grid2">
+    <div>
+      <svg id="graf" viewBox="0 0 520 300" role="img" aria-label="Distribución de la desventaja en inscritos, no inscritos y no inscritos ponderados"></svg>
+      <div class="ley">
+        <span><i style="border-color:var(--azul)"></i>Inscritos</span>
+        <span><i style="border-color:var(--naranja)"></i>No inscritos</span>
+        <span><i style="border-color:var(--verde);border-top-style:dashed"></i>No inscritos ponderados</span>
+      </div>
+    </div>
+    <div>
+      <h3>Con estos supuestos</h3>
+      <div class="cifras" id="cifras"></div>
+      <div class="box" id="frase" aria-live="polite"></div>
+      <p class="nota">Cuentas exactas sobre la distribución, sin muestra. Diferencia estandarizada: diferencia de medias de la desventaja entre inscritos y no inscritos (sin ponderar o ponderados), dividida por la desviación estándar promedio. Tamaño efectivo: (Σw)²/Σw², por cada 1.000 no inscritos; es un diagnóstico de cuánto se concentran los pesos, no una equivalencia exacta.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => { let s = (+v).toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const miles = v => Math.round(v).toLocaleString("es-CO");
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, cls = "tick", anchor = "middle") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, p); t.textContent = s; return t; };
+const X = []; for (let x = -8; x <= 11.0001; x += 0.01) X.push(+x.toFixed(2));   // rango amplio: las colas ponderadas no se truncan
+const phi = x => Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
+let b = 1, K = 51;   // K = 51: sin techo
+
+function momentos(f) { const s = f.reduce((a, c) => a + c, 0), m = X.reduce((a, x, i) => a + x * f[i], 0) / s;
+  return { s, m, v: X.reduce((a, x, i) => a + (x - m) ** 2 * f[i], 0) / s }; }
+
+function dibujar() {
+  $("o-b").textContent = fmt(b, 1); $("o-k").textContent = K > 50 ? "sin techo" : fmt(K, 0);
+  document.querySelectorAll("#presets button").forEach(e => e.setAttribute("aria-pressed", Math.abs(+e.dataset.b - b) < 1e-9));
+  const p = X.map(x => 1 / (1 + Math.exp(-b * x)));
+  const w = X.map(x => Math.min(Math.exp(b * x), K > 50 ? Infinity : K));
+  const f1 = X.map((x, i) => phi(x) * p[i]), f0 = X.map((x, i) => phi(x) * (1 - p[i])), fw = f0.map((v, i) => v * w[i]);
+  const M1 = momentos(f1), M0 = momentos(f0), MW = momentos(fw);
+  const sdp = Math.sqrt((M1.v + M0.v) / 2), dAntes = (M1.m - M0.m) / sdp, dDesp = (M1.m - MW.m) / Math.sqrt((M1.v + MW.v) / 2);
+  const Ew = fw.reduce((a, c) => a + c, 0) / M0.s, Ew2 = f0.reduce((a, c, i) => a + c * w[i] * w[i], 0) / M0.s, ef = 1000 * Ew * Ew / Ew2;
+  const capado = K <= 50 && X.some((x, i) => Math.exp(b * x) > K && f0[i] > 1e-6 * M0.s / X.length);
+  const w2 = Math.min(Math.exp(2 * b), K > 50 ? Infinity : K);
+  // Gráfico: densidades normalizadas
+  const svg = $("graf"); svg.textContent = "";
+  const W = 520, H = 300, Mg = { l: 14, r: 14, t: 14, b: 34 };
+  const n1 = X.map((x, i) => f1[i] / M1.s / 0.01), n0 = X.map((x, i) => f0[i] / M0.s / 0.01), nw = X.map((x, i) => fw[i] / MW.s / 0.01);
+  const hi = Math.max(...n1, ...n0, ...nw) * 1.08;
+  const sx = x => Mg.l + (x + 4) / 8 * (W - Mg.l - Mg.r), sy = v => Mg.t + (1 - v / hi) * (H - Mg.t - Mg.b);
+  for (let v = -4; v <= 4; v++) { el("line", { x1: sx(v), x2: sx(v), y1: Mg.t, y2: H - Mg.b, class: "gridl" }, svg); txt(svg, sx(v), H - 18, fmt(v, 0)); }
+  txt(svg, W / 2, H - 3, "desventaja (en desviaciones estándar)");
+  el("line", { x1: Mg.l, x2: W - Mg.r, y1: sy(0), y2: sy(0), stroke: "var(--muted)" }, svg);
+  const linea = (n, color, dash) => el("polyline", { points: X.filter(x => x >= -4 && x <= 4).map(x => { const i = X.indexOf(x); return `${sx(x).toFixed(1)},${sy(n[i]).toFixed(1)}`; }).join(" "), fill: "none", stroke: color, "stroke-width": 2.4, "stroke-dasharray": dash || "" }, svg);
+  linea(n0, "var(--naranja)"); linea(n1, "var(--azul)").setAttribute("stroke-width", 5); linea(nw, "var(--verde)", "7 5");
+  // Cifras
+  $("cifras").innerHTML = [
+    ["Diferencia estandarizada, sin ponderar", fmt(dAntes)],
+    ["Ponderando", fmt(dDesp)],
+    ["Peso de un no inscrito con desventaja +2", fmt(w2, 1)],
+    ["Tamaño efectivo por 1.000 no inscritos", miles(ef)]
+  ].map(([a, v]) => `<div>${a}<b>${v}</b></div>`).join("");
+  // Frase
+  const partes = [];
+  if (b < 0.05) partes.push("Sin selección, inscritos y no inscritos tienen la misma desventaja: todos los pesos valen 1 y no hay nada que corregir.");
+  else {
+    partes.push(`Los inscritos tienen ${fmt(dAntes)} desviaciones estándar más de desventaja.`);
+    partes.push(K > 50 ? `Con los pesos completos, los no inscritos ponderados quedan iguales a los inscritos (diferencia ${fmt(dDesp)}), pero 1.000 no inscritos valen como ${miles(ef)}: un no inscrito con desventaja 2 pesa ${fmt(w2, 1)}.`
+      : capado ? `Con un techo de ${fmt(K, 0)} en los pesos, el tamaño efectivo pasa a ${miles(ef)} por 1.000, pero el balance empeora: queda una diferencia de ${fmt(dDesp)}. El techo reduce la varianza y puede sesgar el efecto en los inscritos.`
+      : `Con esta selección ningún peso llega a ${fmt(K, 0)}: el techo no cambia nada (diferencia ${fmt(dDesp)}, tamaño efectivo ${miles(ef)} por 1.000).`);
+    if (K > 50 && ef < 300) partes.push("Pocos no inscritos deciden el resultado: el soporte es delgado. Si recorta la muestra a la zona donde hay de los dos, el número vale para otra población: dígalo.");
+  }
+  const caja = $("frase"); caja.className = "box " + (((K > 50 || !capado) && ef >= 300) || b < 0.05 ? "ok" : "mal"); caja.textContent = partes.join(" ");
+}
+$("b").addEventListener("input", () => { b = +$("b").value; dibujar(); });
+$("k").addEventListener("input", () => { K = +$("k").value; dibujar(); });
+document.querySelectorAll("#presets button").forEach(e => e.addEventListener("click", () => { b = +e.dataset.b; $("b").value = b; dibujar(); }));
+$("b").value = b; $("k").value = K; dibujar();
+})();
+</script>

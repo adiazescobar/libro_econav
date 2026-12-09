@@ -31,7 +31,7 @@
   
   
 <link rel="prev" href="lab-did.html"/>
-
+<link rel="next" href="propensity-score.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -370,6 +370,32 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="" data-path="emparejamiento.html"><a href="emparejamiento.html#ejercicios-en-clase-13"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
 <li class="chapter" data-level="" data-path="emparejamiento.html"><a href="emparejamiento.html#lo-esencial-14"><i class="fa fa-check"></i>Lo esencial</a></li>
 </ul></li>
+<li class="chapter" data-level="19" data-path="propensity-score.html"><a href="propensity-score.html"><i class="fa fa-check"></i><b>19</b> Cuando las celdas se vacían: el propensity score</a>
+<ul>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#objetivos-y-lecturas-15"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#la-pregunta-13"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#el-propensity-score"><i class="fa fa-check"></i>El propensity score</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#soporte-com%C3%BAn-mirar-antes-de-estimar"><i class="fa fa-check"></i>Soporte común: mirar antes de estimar</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#tres-formas-de-usarlo"><i class="fa fa-check"></i>Tres formas de usarlo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#revisar-el-balance-despu%C3%A9s-de-ponderar"><i class="fa fa-check"></i>Revisar el balance después de ponderar</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#pesos-grandes"><i class="fa fa-check"></i>Pesos grandes</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#en-clase"><i class="fa fa-check"></i>En clase</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#ejercicios-en-clase-14"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="propensity-score.html"><a href="propensity-score.html#lo-esencial-15"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
+<li class="chapter" data-level="20" data-path="sensibilidad.html"><a href="sensibilidad.html"><i class="fa fa-check"></i><b>20</b> Lo que no se ve: diagnóstico y sensibilidad</a>
+<ul>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#objetivos-y-lecturas-16"><i class="fa fa-check"></i>Objetivos y lecturas</a></li>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#la-pregunta-14"><i class="fa fa-check"></i>La pregunta</a></li>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#el-mismo-ipw-dos-respuestas"><i class="fa fa-check"></i>El mismo IPW, dos respuestas</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#un-placebo-el-empleo-del-a%C3%B1o-anterior"><i class="fa fa-check"></i>Un placebo: el empleo del año anterior</a></li>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#dos-intentos-que-no-arreglan-el-problema"><i class="fa fa-check"></i>Dos intentos que no arreglan el problema</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#de-d%C3%B3nde-sale-el-sesgo"><i class="fa fa-check"></i>De dónde sale el sesgo</a></li>
+<li class="chapter" data-level="" data-path=""><a href="#sensibilidad-cu%C3%A1nto-tendr%C3%ADa-que-pesar"><i class="fa fa-check"></i>Sensibilidad: ¿cuánto tendría que pesar?</a></li>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#en-clase-1"><i class="fa fa-check"></i>En clase</a></li>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#ejercicios-en-clase-15"><i class="fa fa-check"></i>Ejercicios en clase</a></li>
+<li class="chapter" data-level="" data-path="sensibilidad.html"><a href="sensibilidad.html#lo-esencial-16"><i class="fa fa-check"></i>Lo esencial</a></li>
+</ul></li>
 <li class="divider"></li>
 
 </ul>
@@ -667,24 +693,18 @@ addEventListener("message", e => {
 </ul>
 </div>
 <div class="boxnote">
-<p><strong>Para la sesión 20.</strong> Jueves 8 de abril, en la sala: el propensity score, para comparar cuando las celdas se vacían.</p>
+<p><strong>Para la sesión 20.</strong> Jueves 8 de abril, en la sala: <a href="propensity-score.html#propensity-score">el propensity score</a>, para comparar cuando las celdas se vacían.</p>
 </div>
 
 </div>
 </div>
-
-
-
-
-
-
             </section>
 
           </div>
         </div>
       </div>
-<a href="lab-did.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-
+<a href="lab-did.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="propensity-score.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>

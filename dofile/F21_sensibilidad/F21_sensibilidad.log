@@ -1,0 +1,358 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F21_sensibilidad.do 
+
+. * Sesion 21. Diagnostico y sensibilidad del propensity score. Caso ficticio (
+> Ruta Empleo con inscripcion voluntaria).
+. * Simula los datos, corre los bloques 1-6 y exporta F21_sensibilidad.csv para
+>  R y Python.
+. version 18
+
+. clear all
+
+. set seed 20270454
+
+. set obs 6000
+Number of observations (_N) was 0, now 6,000.
+
+. gen id = _n
+
+. gen educ = 6 + floor(11*runiform())
+
+. gen edad = 18 + floor(11*runiform())
+
+. gen meses = floor(25*runiform())
+
+. gen mujer = runiform() < .5
+
+. gen motivado = runiform() < .5
+
+. gen xb = .3 - .45*(educ-11) + .08*(meses-12) - .08*(edad-23) + .2*mujer
+
+. gen p0 = .32 + .04*(educ-6) - .006*meses - .06*mujer + .20*(motivado - .5)
+
+. gen tau = .18 - .012*(educ-6)
+
+. assert inrange(p0, 0, 1) & inrange(p0 + tau, 0, 1)
+
+. * Empleo el anio anterior al programa: mismas causas, nadie tenia el programa
+. gen previo = runiform() < p0
+
+. * Escenario A: la motivacion sube el empleo pero no cambia quien se inscribe
+. gen dA = runiform() < invlogit(xb)
+
+. gen empleoA = runiform() < p0 + tau*dA
+
+. * Escenario B: los motivados ademas se inscriben mas
+. gen dB = runiform() < invlogit(xb + 1.6*(motivado - .5))
+
+. gen empleoB = runiform() < p0 + tau*dB
+
+. foreach e in A B {
+  2.     quietly sum tau if d`e'
+  3.     scalar att`e' = r(mean)
+  4.     display "ATT verdadero `e' = " %6.4f att`e'
+  5. }
+ATT verdadero A = 0.1374
+ATT verdadero B = 0.1360
+
+. 
+. * Bloque 1. IPW en los dos escenarios
+. teffects ipw (empleoA) (dA educ edad meses mujer, logit), atet
+
+Iteration 0:  EE criterion = 4.811e-28  
+Iteration 1:  EE criterion = 1.388e-32  
+
+Treatment-effects estimation                    Number of obs     =      6,000
+Estimator      : inverse-probability weights
+Outcome model  : weighted mean
+Treatment model: logit
+------------------------------------------------------------------------------
+             |               Robust
+     empleoA | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ATET         |
+          dA |
+   (1 vs 0)  |   .1424811   .0189135     7.53   0.000     .1054113     .179551
+-------------+----------------------------------------------------------------
+POmean       |
+          dA |
+          0  |   .3243648    .017039    19.04   0.000      .290969    .3577605
+------------------------------------------------------------------------------
+
+. teffects ipw (empleoB) (dB educ edad meses mujer, logit), atet
+
+Iteration 0:  EE criterion = 5.691e-24  
+Iteration 1:  EE criterion = 6.567e-34  
+
+Treatment-effects estimation                    Number of obs     =      6,000
+Estimator      : inverse-probability weights
+Outcome model  : weighted mean
+Treatment model: logit
+------------------------------------------------------------------------------
+             |               Robust
+     empleoB | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ATET         |
+          dB |
+   (1 vs 0)  |   .2105838   .0176916    11.90   0.000      .175909    .2452587
+-------------+----------------------------------------------------------------
+POmean       |
+          dB |
+          0  |   .3021751    .015678    19.27   0.000     .2714468    .3329034
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 2. Placebo: el "efecto" sobre el empleo del anio anterior
+. teffects ipw (previo) (dA educ edad meses mujer, logit), atet
+
+Iteration 0:  EE criterion = 3.751e-28  
+Iteration 1:  EE criterion = 1.324e-32  
+
+Treatment-effects estimation                    Number of obs     =      6,000
+Estimator      : inverse-probability weights
+Outcome model  : weighted mean
+Treatment model: logit
+------------------------------------------------------------------------------
+             |               Robust
+      previo | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ATET         |
+          dA |
+   (1 vs 0)  |   .0002293    .019927     0.01   0.991    -.0388268    .0392855
+-------------+----------------------------------------------------------------
+POmean       |
+          dA |
+          0  |   .3489344   .0184216    18.94   0.000     .3128286    .3850401
+------------------------------------------------------------------------------
+
+. teffects ipw (previo) (dB educ edad meses mujer, logit), atet
+
+Iteration 0:  EE criterion = 5.691e-24  
+Iteration 1:  EE criterion = 7.161e-34  
+
+Treatment-effects estimation                    Number of obs     =      6,000
+Estimator      : inverse-probability weights
+Outcome model  : weighted mean
+Treatment model: logit
+------------------------------------------------------------------------------
+             |               Robust
+      previo | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ATET         |
+          dB |
+   (1 vs 0)  |   .0841463   .0160676     5.24   0.000     .0526544    .1156382
+-------------+----------------------------------------------------------------
+POmean       |
+          dB |
+          0  |   .2989219   .0142067    21.04   0.000     .2710773    .3267664
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 3. Agregar el empleo previo al score
+. teffects ipw (empleoB) (dB educ edad meses mujer previo, logit), atet
+
+Iteration 0:  EE criterion = 1.722e-24  
+Iteration 1:  EE criterion = 4.195e-33  
+
+Treatment-effects estimation                    Number of obs     =      6,000
+Estimator      : inverse-probability weights
+Outcome model  : weighted mean
+Treatment model: logit
+------------------------------------------------------------------------------
+             |               Robust
+     empleoB | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ATET         |
+          dB |
+   (1 vs 0)  |   .2077544    .017703    11.74   0.000     .1730573    .2424516
+-------------+----------------------------------------------------------------
+POmean       |
+          dB |
+          0  |   .3050045   .0157017    19.42   0.000     .2742297    .3357793
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 4. Doble robustez: score y modelo del resultado
+. teffects ipwra (empleoB educ edad meses mujer) (dB educ edad meses mujer, log
+> it), atet
+
+Iteration 0:  EE criterion = 5.691e-24  
+Iteration 1:  EE criterion = 5.196e-34  
+
+Treatment-effects estimation                    Number of obs     =      6,000
+Estimator      : IPW regression adjustment
+Outcome model  : linear
+Treatment model: logit
+------------------------------------------------------------------------------
+             |               Robust
+     empleoB | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ATET         |
+          dB |
+   (1 vs 0)  |   .2035201   .0173534    11.73   0.000      .169508    .2375321
+-------------+----------------------------------------------------------------
+POmean       |
+          dB |
+          0  |   .3092389   .0153021    20.21   0.000     .2792473    .3392305
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 5. De donde sale el sesgo en B (solo se puede porque simulamos la mo
+> tivacion)
+. logit dB educ edad meses mujer
+
+Iteration 0:  Log likelihood = -4122.2883  
+Iteration 1:  Log likelihood = -3237.6159  
+Iteration 2:  Log likelihood =   -3226.59  
+Iteration 3:  Log likelihood = -3226.5603  
+Iteration 4:  Log likelihood = -3226.5603  
+
+Logistic regression                                    Number of obs =   6,000
+                                                       LR chi2(4)    = 1791.46
+                                                       Prob > chi2   =  0.0000
+Log likelihood = -3226.5603                            Pseudo R2     =  0.2173
+
+------------------------------------------------------------------------------
+          dB | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |  -.3774418   .0110323   -34.21   0.000    -.3990647   -.3558188
+        edad |   -.075118   .0096719    -7.77   0.000    -.0940744   -.0561615
+       meses |   .0679669    .004321    15.73   0.000     .0594979    .0764359
+       mujer |   .1741562    .060979     2.86   0.004     .0546395    .2936728
+       _cons |   5.291799   .2679077    19.75   0.000      4.76671    5.816888
+------------------------------------------------------------------------------
+
+. predict ps, pr
+
+. gen w = cond(dB, 1, ps/(1-ps))
+
+. quietly sum motivado if dB
+
+. scalar m1 = r(mean)
+
+. quietly sum motivado [aw=w] if !dB
+
+. scalar m0 = r(mean)
+
+. display "motivados: inscritos " %5.3f m1 "  no inscritos ponderados " %5.3f m
+> 0 "  brecha " %5.3f m1-m0
+motivados: inscritos 0.610  no inscritos ponderados 0.221  brecha 0.389
+
+. display "sesgo aproximado = 0,20 x brecha = " %6.4f .20*(m1-m0)
+sesgo aproximado = 0,20 x brecha = 0.0778
+
+. quietly teffects ipw (empleoB) (dB educ edad meses mujer, logit), atet
+
+. display "IPW - verdadero = " %6.4f _b[ATET:r1vs0.dB] - attB
+IPW - verdadero = 0.0746
+
+. 
+. * Bloque 6. Sensibilidad: que combinacion borraria el efecto estimado en A
+. quietly teffects ipw (empleoA) (dA educ edad meses mujer, logit), atet
+
+. scalar ipwA = _b[ATET:r1vs0.dA]
+
+. foreach brecha in .1 .2 .3 .5 {
+  2.     display "brecha " %3.1f `brecha' ": la variable tendria que subir el e
+> mpleo " %5.1f 100*ipwA/`brecha' " puntos"
+  3. }
+brecha 0.1: la variable tendria que subir el empleo 142.5 puntos
+brecha 0.2: la variable tendria que subir el empleo  71.2 puntos
+brecha 0.3: la variable tendria que subir el empleo  47.5 puntos
+brecha 0.5: la variable tendria que subir el empleo  28.5 puntos
+
+. * Referencia: cuanto sube el empleo un anio mas de educacion, y cuanto difier
+> en en educacion
+. reg empleoA educ edad meses mujer if !dA
+
+      Source |       SS           df       MS      Number of obs   =     2,652
+-------------+----------------------------------   F(4, 2647)      =     43.56
+       Model |  40.9281987         4  10.2320497   Prob > F        =    0.0000
+    Residual |  621.754682     2,647  .234890322   R-squared       =    0.0618
+-------------+----------------------------------   Adj R-squared   =    0.0603
+       Total |  662.682881     2,651  .249974682   Root MSE        =    .48465
+
+------------------------------------------------------------------------------
+     empleoA | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |   .0453555   .0036424    12.45   0.000     .0382134    .0524977
+        edad |  -.0001838   .0030022    -0.06   0.951    -.0060706    .0057031
+       meses |  -.0068541   .0013353    -5.13   0.000    -.0094725   -.0042356
+       mujer |  -.0440419    .018872    -2.33   0.020    -.0810473   -.0070366
+       _cons |   .0231945   .0885558     0.26   0.793    -.1504509      .19684
+------------------------------------------------------------------------------
+
+. logit dA educ edad meses mujer
+
+Iteration 0:  Log likelihood = -4118.4241  
+Iteration 1:  Log likelihood = -3022.8796  
+Iteration 2:  Log likelihood = -3013.1006  
+Iteration 3:  Log likelihood = -3013.0912  
+Iteration 4:  Log likelihood = -3013.0912  
+
+Logistic regression                                    Number of obs =   6,000
+                                                       LR chi2(4)    = 2210.67
+                                                       Prob > chi2   =  0.0000
+Log likelihood = -3013.0912                            Pseudo R2     =  0.2684
+
+------------------------------------------------------------------------------
+          dA | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |  -.4392451   .0120238   -36.53   0.000    -.4628112    -.415679
+        edad |  -.1009215   .0101422    -9.95   0.000    -.1207999   -.0810432
+       meses |   .0799383   .0045624    17.52   0.000     .0709961    .0888805
+       mujer |   .1836018   .0635678     2.89   0.004     .0590112    .3081924
+       _cons |   6.461253   .2864075    22.56   0.000     5.899904    7.022601
+------------------------------------------------------------------------------
+
+. predict psA, pr
+
+. gen wA = cond(dA, 1, psA/(1-psA))
+
+. tabstat educ meses if dA, stat(mean)
+
+   Stats |      educ     meses
+---------+--------------------
+    Mean |  9.549283  13.19564
+------------------------------
+
+. tabstat educ meses if !dA, stat(mean)
+
+   Stats |      educ     meses
+---------+--------------------
+    Mean |  12.85709  10.27979
+------------------------------
+
+. display "ATT verdadero A = " %6.4f attA "   B = " %6.4f attB
+ATT verdadero A = 0.1374   B = 0.1360
+
+. 
+. keep id educ edad meses mujer motivado previo dA empleoA dB empleoB
+
+. export delimited F21_sensibilidad.csv, replace
+file F21_sensibilidad.csv saved
+
+. 
+end of do-file

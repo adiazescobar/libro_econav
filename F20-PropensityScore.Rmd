@@ -1,0 +1,127 @@
+# Cuando las celdas se vacían: el propensity score {#propensity-score}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted sabe qué es el propensity score y por qué basta comparar a quienes tienen el mismo; revisa el soporte común en un gráfico; estima el efecto en los tratados emparejando y ponderando (IPW); revisa el balance después de ponderar; y reconoce cuándo unos pocos pesos grandes deciden el resultado.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Cunningham, S. (2021). *Causal Inference: The Mixtape*. Capítulo 5, sección 5.3 (emparejamiento aproximado, incluido el propensity score). [Versión en línea](https://mixtape-1ed.netlify.app/05-matching_and_subclassification).
+- Rosenbaum, P. y Rubin, D. (1983). «The Central Role of the Propensity Score in Observational Studies for Causal Effects». *Biometrika* 70(1), 41–55. El resultado de la clase: comparar dentro de un mismo propensity score basta.
+- Imbens, G. (2015). «Matching Methods in Practice: Three Examples». *Journal of Human Resources* 50(2), 373–419. Soporte común, recorte y balance con datos reales.
+- Para más detalle: las clases de [propensity score matching](https://www.adiazescobar.com/libro_cortes/psm.html) y de [IPW](https://www.adiazescobar.com/libro_cortes/ipw.html) del libro anterior.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F20_pscore.do](dofile/F20_pscore/F20_pscore.do), que simula los datos y exporta [F20_pscore.csv](dofile/F20_pscore/F20_pscore.csv). Las versiones en [R](dofile/F20_pscore/F20_pscore.R) y [Python](dofile/F20_pscore/F20_pscore.py) leen ese archivo y dan los mismos números (los errores estándar de `teffects` solo los da Stata).
+:::
+
+## La pregunta {-}
+
+Seguimos con la inscripción voluntaria a Ruta Empleo de la sesión 19, pero ahora se conocen cuatro características de cada joven: años de educación (6 a 16), edad (18 a 28), meses sin empleo (0 a 24) y si es mujer. Se inscriben 2.213 de 4.000, sobre todo quienes tienen menos educación y llevan más meses sin empleo. En la simulación, el efecto baja con la educación (18 puntos con 6 años, 6 con 16) y el efecto promedio en los inscritos es **13,7 puntos**.
+
+La comparación ingenua da **−2,2** (EE 1,5): los inscritos tienen 3,4 años menos de educación y 2,7 meses más sin empleo. Comparar dentro de celdas, como en la sesión 19, ya no alcanza: con las cuatro variables exactas, **1.848 de los 2.213 inscritos** no tienen ningún no inscrito igual.
+
+## El propensity score {-}
+
+El propensity score es la probabilidad de inscribirse dadas las características: \(p(X)=P(D=1\mid X)\). Rosenbaum y Rubin (1983) mostraron que, si dentro de las celdas de \(X\) inscribirse no tiene que ver con el empleo sin el programa, lo mismo pasa entre personas con el **mismo** \(p(X)\). En vez de igualar cuatro variables, basta igualar un número.
+
+El supuesto no cambia: sigue siendo independencia condicional en las \(X\) que se observan. El propensity score solo cambia cómo se compara. Y hay que estimarlo; aquí, con un logit de `d` en las cuatro variables (sesión 2: lo usamos solo para predecir la probabilidad).
+
+## Soporte común: mirar antes de estimar {-}
+
+![Propensity score estimado de inscritos y no inscritos.](dofile/F20_pscore/F20_soporte.png)
+
+Los no inscritos se concentran en scores bajos y los inscritos en scores altos, pero hay de los dos en casi todo el rango: el menor score de un inscrito es 0,05 y el mayor de un no inscrito, 0,96. Entre 0,9 y 1 hay muchos inscritos y muy pocos no inscritos: allí cada comparación descansa en pocas personas.
+
+## Tres formas de usarlo {-}
+
+**Dentro de quintiles del score.** Es la idea de las celdas de la sesión 19 con el score como única variable: cinco grupos de 800 personas.
+
+| Quintil | No inscritos | Inscritos | Diferencia de empleo |
+|:-:|:-:|:-:|:-:|
+| 1 | 679 | 121 | −3,0 |
+| 2 | 522 | 278 | 4,7 |
+| 3 | 346 | 454 | 7,3 |
+| 4 | 179 | 621 | 12,8 |
+| 5 | 61 | 739 | 19,8 |
+
+Ponderadas por los inscritos, **12,1**. Queda algo por debajo de 13,7. Dentro de algunos quintiles queda desbalance (en el quintil 5, 7,0 años de educación frente a 7,4; en otros, como el 2, casi nada), y además hay variación muestral: cinco grupos son pocos.
+
+**Emparejar.** A cada inscrito se le busca el no inscrito con el score más cercano (con reemplazo): `teffects psmatch`. Da **15,1** (EE 2,1). Es un vecino por inscrito (con empates, algunos reciben dos a cuatro); los pocos no inscritos de score alto se reutilizan muchas veces, y eso, junto con la variación muestral, aleja el número de 13,7.
+
+**Ponderar (IPW).** Para el efecto en los inscritos, cada inscrito pesa 1 y cada no inscrito pesa
+\[
+w=\frac{p(X)}{1-p(X)}.
+\]
+Un no inscrito que se parecía mucho a los inscritos (score alto) pesa mucho; uno muy distinto (score bajo) pesa casi nada. Así, en las \(X\) del modelo, los no inscritos ponderados se parecen a los inscritos. Con `reg empleo d [pw=w]` o con `teffects ipw`: **13,4** (EE 1,9).
+
+## Revisar el balance después de ponderar {-}
+
+La diferencia estandarizada (diferencia de medias dividida por la desviación estándar) de la educación pasa de **−1,25** a **−0,06**; la de meses sin empleo, de 0,38 a 0,02. Es la tabla de balance de la sesión 7, ahora después de ponderar: dice que, en esas medias, los ponderados se parecen a los inscritos. No prueba que el modelo del score sea el correcto (pueden faltar varianzas o interacciones) y no dice nada de lo que no se observa.
+
+::: {.boxvideo}
+**Pruébelo usted.** Suba la fuerza de la selección y mire cómo se separan las dos distribuciones, cómo crece el mayor peso y cómo se encoge el número de controles que de verdad cuentan. Después póngales un techo a los pesos y mire qué pasa con el balance.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s20-pesos.html" title="Propensity score: soporte y pesos" loading="lazy" style="width:100%;height:720px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s20-pesos.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## Pesos grandes {-}
+
+El no inscrito de mayor peso tiene 6 años de educación, 21 meses sin empleo y un score de 0,96: pesa 24, como 24 personas. Los cinco más pesados pesan entre 19 y 24. Una medida útil es el **tamaño efectivo**:
+\[
+n_{\text{ef}}=\frac{\left(\sum w\right)^2}{\sum w^2}.
+\]
+Aquí los 1.787 no inscritos valen como **415**: el resultado descansa en pocos. El tamaño efectivo es un diagnóstico de concentración, no una equivalencia exacta. Cuando los pesos se disparan, el soporte es delgado: en la población puede haber de los dos, pero en la muestra hay pocos. Las salidas habituales son recortar la muestra a la zona donde hay de los dos, sabiendo que eso cambia la población para la que vale el número, o cambiar la pregunta. Recortar los pesos (ponerles techo) reduce la varianza pero puede sesgar el efecto en los inscritos.
+
+## En clase {-}
+
+La profesora corre `F20_pscore.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | Comparación ingenua, balance y celdas exactas | −2,2; 1.848 de 2.213 inscritos sin pareja exacta |
+| 2 | Logit del score y gráfico de soporte | score de 0,05 a 0,98 en inscritos, de 0,04 a 0,96 en no inscritos |
+| 3 | Dentro de quintiles del score | 12,1 |
+| 4 | Emparejar por el score | 15,1 (EE 2,1) |
+| 5 | IPW a mano y con `teffects` | 13,4 (EE 1,9) |
+| 6 | Balance después de ponderar | educación de −1,25 a −0,06 |
+| 7 | Pesos extremos | mayor peso 24; tamaño efectivo 415 de 1.787 |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.**
+
+1. Cuatro no inscritos tienen scores 0,2; 0,5; 0,8 y 0,95. Calcule el peso de cada uno para el efecto en los inscritos.
+2. Hay tres grupos de no inscritos: A (score 0,2; 100 personas; empleo 50%), B (0,5; 50; 40%) y C (0,8; 10; 30%). El empleo de los inscritos es 45%. (a) ¿Cuál es el empleo ponderado de los no inscritos? (b) ¿Cuánto da el IPW? (c) ¿Y la comparación ingenua?
+3. Tres estratos del score: 20 inscritos con diferencia 2; 30 con diferencia 6; 50 con diferencia 10. ¿Efecto en los inscritos?
+4. Cinco no inscritos con pesos 1, 1, 1, 1 y 16. ¿Cuál es su tamaño efectivo?
+5. Después de ponderar, todas las diferencias estandarizadas son menores que 0,05 en valor absoluto. ¿Prueba eso que el IPW da el efecto?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- El propensity score es la probabilidad de entrar dadas las características. Comparar a quienes tienen el mismo score basta, si basta comparar a quienes tienen las mismas características.
+- El supuesto es el mismo de la sesión 19: no hay nada no observado que mueva a la vez la entrada y el resultado.
+- Mire el soporte común antes de estimar. Emparejar y ponderar usan el score de formas distintas y dan números distintos.
+- Para el efecto en los tratados, IPW pesa a cada no tratado por \(p/(1-p)\). Revise el balance después de ponderar y el tamaño efectivo.
+- Pesos enormes señalan soporte delgado: si recorta la muestra, diga para quién vale el número.
+:::
+
+::: {.boxnote}
+**Para la [sesión 21](#sensibilidad).** Martes 13 de abril, en el salón. Diagnóstico y sensibilidad: ¿cuánto tendría que pesar lo que no se observa para cambiar la conclusión?
+:::

@@ -16,3 +16,5 @@ did-twfe
 did-supuestos
 lab-did
 emparejamiento
+propensity-score
+sensibilidad

@@ -1,0 +1,135 @@
+# Lo que no se ve: diagnóstico y sensibilidad {#sensibilidad}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted sabe usar un resultado previo al programa como placebo; entiende por qué agregar variables al score o usar un estimador doblemente robusto no resuelve una variable omitida; escribe el sesgo como el producto de dos números; y responde la pregunta de sensibilidad: ¿qué tan fuerte tendría que ser lo que no se observa para borrar el efecto?
+
+::: {.boxinfo}
+**Lecturas**
+
+- Cunningham, S. (2021). *Causal Inference: The Mixtape*. Capítulo 5, sección 5.3. [Versión en línea](https://mixtape-1ed.netlify.app/05-matching_and_subclassification).
+- Imbens, G. (2015). «Matching Methods in Practice: Three Examples». *Journal of Human Resources* 50(2), 373–419. El resultado previo como placebo.
+- Cinelli, C. y Hazlett, C. (2020). «Making Sense of Sensitivity: Extending Omitted Variable Bias». *Journal of the Royal Statistical Society B* 82(1), 39–67. Comparar lo no observado con lo observado.
+- Para más detalle: la clase de [IPW](https://www.adiazescobar.com/libro_cortes/ipw.html) del libro anterior.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F21_sensibilidad.do](dofile/F21_sensibilidad/F21_sensibilidad.do), que simula los datos y exporta [F21_sensibilidad.csv](dofile/F21_sensibilidad/F21_sensibilidad.csv). Las versiones en [R](dofile/F21_sensibilidad/F21_sensibilidad.R) y [Python](dofile/F21_sensibilidad/F21_sensibilidad.py) leen ese archivo y dan los mismos números (los errores estándar de `teffects` solo los da Stata).
+:::
+
+## La pregunta {-}
+
+En la sesión 20, el IPW funcionó porque todo lo que movía la inscripción y el empleo estaba en las cuatro \(X\). En la vida real nunca lo sabemos. Hoy simulamos 6.000 jóvenes con las mismas cuatro características y una más que el investigador **no ve**: la motivación (la mitad son motivados). Los motivados tienen 20 puntos más de probabilidad de empleo, con o sin programa.
+
+Hay dos escenarios con los mismos jóvenes:
+
+- **A.** La motivación sube el empleo, pero no cambia quién se inscribe.
+- **B.** La motivación sube el empleo **y** los motivados se inscriben más.
+
+En los dos, el efecto verdadero en los inscritos es de unos 13,7 puntos (13,7 en A y 13,6 en B).
+
+## El mismo IPW, dos respuestas {-}
+
+Con el score de la sesión 20 (logit en educación, edad, meses sin empleo y mujer):
+
+- En A, el IPW da **14,2** (EE 1,9). Cerca del verdadero.
+- En B, da **21,1** (EE 1,8). Unos 7,5 puntos de más.
+
+Desde los datos, A y B se ven igual: el balance en las \(X\) después de ponderar es bueno en los dos. Lo que falla en B no aparece en ninguna tabla de balance, porque la motivación no está en la tabla.
+
+## Un placebo: el empleo del año anterior {-}
+
+Hay una variable que ayuda: el empleo el año **antes** del programa. Tiene las mismas causas que el empleo sin programa (incluida la motivación), y nadie tenía todavía el programa. Su «efecto» verdadero es cero. Si el IPW encuentra un efecto ahí, algo separa a los grupos que el score no corrige: una variable omitida, o un score mal especificado.
+
+- En A, el placebo da **0,0** (EE 2,0): no se detecta diferencia.
+- En B, da **8,4** (EE 1,6): una discrepancia clara, del tamaño del sesgo de B (21,1 − 13,6 = 7,5).
+
+Un placebo limpio no demuestra que no haya confusión: puede faltar precisión, o lo omitido puede mover el empleo posterior y no el previo. Pero un placebo sucio cuestiona la comparación y es difícil de ignorar.
+
+## Dos intentos que no arreglan el problema {-}
+
+**Agregar el empleo previo al score.** Da **20,8** (EE 1,8). Casi nada cambia: el empleo previo es una medida ruidosa de la motivación (sí o no, un solo año), y controlar por él no iguala la motivación.
+
+**Doble robustez (IPWRA).** Combina el score con una regresión del empleo en las \(X\) (`teffects ipwra`). Da **20,4** (EE 1,7). Doblemente robusto quiere decir que, si las \(X\) del modelo bastan para comparar (independencia condicional) y hay soporte, basta con especificar bien *uno* de los dos modelos: el del score o el del empleo sin programa. Si falta una variable necesaria, como aquí la motivación, IPWRA no lo corrige.
+
+## De dónde sale el sesgo {-}
+
+Como simulamos, aquí sí podemos mirar la motivación. En B, el 61,0% de los inscritos son motivados; entre los no inscritos *ponderados*, el 22,1%. La brecha es 0,389. Entonces
+\[
+\text{sesgo} \approx \underbrace{0{,}20}_{\text{efecto de la motivación en el empleo}} \times \underbrace{0{,}389}_{\text{brecha en motivación tras ponderar}} \approx 7{,}8 \text{ puntos},
+\]
+cerca de los 7,5 que separan 21,1 de 13,6. Es la fórmula de variable omitida de la sesión 3, con los grupos ya ponderados. Es una aproximación: supone que la motivación suma lo mismo a todos y que las \(X\) quedaron balanceadas; lo que falta lo explican el balance imperfecto y el azar de la muestra. En A la brecha es apenas 0,007 porque la motivación no cambia quién se inscribe: el producto es casi cero.
+
+## Sensibilidad: ¿cuánto tendría que pesar? {-}
+
+En la práctica no vemos la motivación. Pero la fórmula permite hacer la pregunta al revés: **¿qué combinación de efecto y brecha llevaría a cero la estimación?** Piense en una variable oculta que vale sí o no y que sube el empleo. En A, el IPW da 14,2. Para llevarlo a cero,
+\[
+\text{efecto de la variable oculta} \times \text{brecha} = 14{,}2.
+\]
+
+| Brecha en la variable oculta (inscritos menos no inscritos ponderados) | Efecto que tendría que tener sobre el empleo |
+|---|---|
+| 0,1 | 142 puntos (imposible: el empleo es una probabilidad) |
+| 0,2 | 71 puntos |
+| 0,3 | 47 puntos |
+| 0,5 | 28 puntos |
+
+Para decidir si eso es mucho o poco, se suele comparar con lo que sí se observa. Entre los no inscritos, un año más de educación sube el empleo **4,5 puntos**, y los inscritos tienen **3,3 años menos** de educación: antes de ponderar, la educación movía la comparación unos 4,5 × 3,3 ≈ **15 puntos** (hacia abajo, porque los inscritos tienen menos). Los meses sin empleo, apenas 0,7 × 2,9 ≈ **2 puntos**.
+
+Esa comparación es un escenario hipotético, no una medición: dice que *si* lo no observado dejara, después de ponderar, un sesgo hacia arriba tan grande como el desbalance bruto de la educación, la estimación desaparecería; uno del tamaño del de los meses la dejaría casi intacta. Si eso es creíble es una discusión sobre el programa, no una cuenta. La sensibilidad no da un número correcto: dice qué hay que creer para mantener la conclusión. (Cinelli y Hazlett formalizan esta comparación.)
+
+::: {.boxvideo}
+**Pruébelo usted.** Mueva el efecto de la variable oculta y la brecha. La curva marca las combinaciones que llevan la estimación a cero; la barra compara el sesgo con las referencias del texto.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s21-sensibilidad.html" title="Sensibilidad: cuánto tendría que pesar lo no observado" loading="lazy" style="width:100%;height:720px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s21-sensibilidad.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## En clase {-}
+
+La profesora corre `F21_sensibilidad.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | IPW en A y en B | 14,2 (EE 1,9) y 21,1 (EE 1,8); verdaderos 13,7 y 13,6 |
+| 2 | Placebo con el empleo del año anterior | A: 0,0 (EE 2,0); B: 8,4 (EE 1,6) |
+| 3 | Empleo previo dentro del score (B) | 20,8 (EE 1,8) |
+| 4 | IPWRA (B) | 20,4 (EE 1,7) |
+| 5 | De dónde sale el sesgo (B) | 0,20 × 0,389 ≈ 7,8 |
+| 6 | Sensibilidad en A y referencias | brecha 0,3 → 47 puntos; educación ≈ 15, meses ≈ 2 |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.**
+
+1. Una variable oculta sube el empleo 15 puntos. Entre los inscritos, el 60% la tiene; entre los no inscritos ponderados, el 40%. ¿Cuánto es el sesgo aproximado? Si el IPW da 10, ¿cuál sería el efecto corregido?
+2. El IPW da 8 puntos. ¿Qué brecha haría falta para borrarlo si la variable oculta sube el empleo 20 puntos? ¿Y si lo sube 40?
+3. El placebo con el empleo previo da 0,5 (EE 1,8). ¿Prueba eso que no hay variables omitidas?
+4. Un compañero dice: «usé IPWRA, que es doblemente robusto, así que no me preocupan las variables omitidas». ¿Qué le responde?
+5. Entre los no inscritos, un año de educación sube el empleo 3 puntos, y los inscritos tienen 2 años menos. ¿De qué magnitud era lo que la educación movía la comparación antes de ponderar? Si el IPW da 9, ¿lo llevaría a cero un sesgo hacia arriba de ese tamaño?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- El balance después de ponderar solo habla de las \(X\) que se observan. Dos mundos con el mismo balance pueden tener sesgos muy distintos.
+- Un resultado medido antes del programa sirve de placebo: su efecto verdadero es cero. Si el IPW encuentra uno, algo no observado separa a los grupos.
+- Agregar al score una medida ruidosa de lo omitido, o usar un estimador doblemente robusto, no arregla la falta de una variable necesaria.
+- Sesgo ≈ efecto de lo no observado en el resultado × brecha en lo no observado tras ponderar (una aproximación).
+- Sensibilidad: diga qué tan fuerte tendría que ser lo no observado para borrar el efecto y compárelo con lo que sí observa.
+:::
+
+::: {.boxnote}
+**Para la sesión 22.** Cuando hay una sola unidad tratada (una ciudad, un país), no hay muchos no tratados para emparejar: controles sintéticos.
+:::

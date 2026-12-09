@@ -1,0 +1,149 @@
+<title>Cuánto tendría que pesar</title>
+<meta name="claude:search" content="Ejercicio interactivo de econometría sobre análisis de sensibilidad a variables omitidas después del propensity score. Deslizadores para el efecto de una variable oculta sobre el empleo y su brecha entre inscritos y no inscritos ponderados; una curva marca las combinaciones que borran el efecto estimado y una barra compara el sesgo con referencias observadas.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Sesión 21: sensibilidad. Sesgo ≈ efecto de la variable oculta × brecha tras ponderar; curva que borra el efecto y referencias observadas. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.42 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#1e8a4c; --verde-bg:#e8f8f5;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.52 0.16 320);
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px;max-width:75ch}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.botones button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:6px 0 4px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;font-size:.85rem}
+.ctrl input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--ink)}
+.ctrl output{font:500 13px var(--mono)}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+p{margin:0 0 8px}
+.box{border:1px solid var(--line);border-radius:8px;padding:.6em .85em;margin:8px 0;background:var(--paper)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.box.mal{border-color:var(--naranja);background:var(--naranja-bg)}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.ley i{display:inline-block;width:16px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.lab{fill:var(--ink);font:500 12px var(--body)}
+.val{fill:var(--ink);font:500 12px var(--mono)}
+.gridl{stroke:var(--grid)}
+table.comp{width:100%;border-collapse:collapse;font-size:.86rem}
+table.comp th{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.comp th:first-child,table.comp td:first-child{text-align:left}
+table.comp td{padding:6px;border-bottom:1px solid var(--grid);text-align:right;font-family:var(--mono)}
+table.comp td:first-child{font-family:var(--body)}
+table.comp tr.tot td{font-weight:600;border-bottom:0}
+.malo{color:var(--naranja)} .bueno{color:var(--verde)}
+.nota{color:var(--muted);font-size:.78rem}
+
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin:8px 0}
+.cifras div{font-size:.82rem;color:var(--muted)}
+.cifras b{display:block;font:500 1.2rem var(--mono);color:var(--ink)}
+</style>
+<div class="wrap">
+  <h1>Cuánto tendría que pesar</h1>
+  <p class="sub">Sesión 21 · Diagnóstico y sensibilidad. Una variable que no se observa (sí o no) sube el empleo en δ puntos, y entre los inscritos es más común que entre los no inscritos ponderados: la brecha es g. El sesgo del IPW es aproximadamente δ × g. ¿Qué combinaciones llevarían a cero el efecto estimado?</p>
+  <div class="botones" id="presets">
+    <button type="button" data-e="14.2" data-d="20" data-g="0.007">Motivación en A</button>
+    <button type="button" data-e="21.1" data-d="20" data-g="0.389">Motivación en B</button>
+    <button type="button" data-e="14.2" data-d="47.3" data-g="0.3">Justo en la curva</button>
+  </div>
+  <div class="ctrls">
+    <label class="ctrl">Efecto estimado (IPW), puntos <output id="o-e"></output><input type="range" id="e" min="2" max="25" step="0.1"></label>
+    <label class="ctrl">Efecto de la variable oculta, δ (puntos) <output id="o-d"></output><input type="range" id="d" min="0" max="80" step="0.1"></label>
+    <label class="ctrl">Brecha tras ponderar, g <output id="o-g"></output><input type="range" id="g" min="0" max="0.6" step="0.001"></label>
+  </div>
+  <div class="grid2">
+    <div>
+      <svg id="graf" viewBox="0 0 520 320" role="img" aria-label="Plano de brecha y efecto de la variable oculta con la curva que borra el efecto estimado"></svg>
+      <div class="ley">
+        <span><i style="border-color:var(--naranja)"></i>δ × g = efecto: la estimación llega a cero</span>
+        <span><i style="border-color:var(--azul);border-top-width:8px;width:8px;border-radius:50%"></i>Su combinación</span>
+      </div>
+    </div>
+    <div>
+      <h3>Con estos supuestos</h3>
+      <div class="cifras" id="cifras"></div>
+      <svg id="barra" viewBox="0 0 520 120" role="img" aria-label="Sesgo de la combinación elegida comparado con referencias observadas"></svg>
+      <div class="box" id="frase" aria-live="polite"></div>
+      <p class="nota">Referencias del capítulo (escenario A): antes de ponderar, la educación movía la comparación unos 15 puntos (4,5 por año × 3,3 años) y los meses sin empleo unos 2 (0,7 por mes × 2,9 meses). Compararlas con el sesgo es un escenario hipotético, no una medición. δ × g es una aproximación: supone que la variable oculta (sí o no) suma lo mismo a todos y que las características observadas quedaron balanceadas.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const fmt = (v, k = 1) => { let s = (+v).toFixed(k); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return s.replace("-", "−").replace(".", ","); };
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, cls = "tick", anchor = "middle") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, p); t.textContent = s; return t; };
+let E = 14.2, D = 20, G = 0.007;
+const REF = [["Meses sin empleo", 2.0], ["Motivación en B", 7.8], ["Educación", 15.0]];
+
+function dibujar() {
+  $("o-e").textContent = fmt(E); $("o-d").textContent = fmt(D, 1); $("o-g").textContent = fmt(G, 3);
+  document.querySelectorAll("#presets button").forEach(b => b.setAttribute("aria-pressed", Math.abs(+b.dataset.e - E) < 1e-9 && Math.abs(+b.dataset.d - D) < 1e-9 && Math.abs(+b.dataset.g - G) < 1e-9));
+  const sesgo = D * G, corr = E - sesgo;
+  // Plano brecha × efecto
+  const svg = $("graf"); svg.textContent = "";
+  const W = 520, H = 320, M = { l: 44, r: 14, t: 12, b: 40 };
+  const sx = g => M.l + g / 0.6 * (W - M.l - M.r), sy = d => M.t + (1 - d / 80) * (H - M.t - M.b);
+  for (let g = 0; g <= 0.6001; g += 0.1) { el("line", { x1: sx(g), x2: sx(g), y1: M.t, y2: H - M.b, class: "gridl" }, svg); txt(svg, sx(g), H - M.b + 16, fmt(g, 1)); }
+  for (let d = 0; d <= 80; d += 20) { el("line", { x1: M.l, x2: W - M.r, y1: sy(d), y2: sy(d), class: "gridl" }, svg); txt(svg, M.l - 6, sy(d) + 4, fmt(d, 0), "tick", "end"); }
+  txt(svg, (M.l + W - M.r) / 2, H - 4, "brecha tras ponderar, g");
+  const ty = txt(svg, 12, (M.t + H - M.b) / 2, "efecto de la variable oculta, δ", "tick"); ty.setAttribute("transform", `rotate(-90 12 ${(M.t + H - M.b) / 2})`);
+  const pts = []; for (let g = E / 80; g <= 0.6001; g += 0.005) pts.push([g, E / g]);
+  const zona = `M${sx(pts[0][0])},${sy(80)} ` + pts.map(([g, d]) => `L${sx(g).toFixed(1)},${sy(d).toFixed(1)}`).join(" ") + ` L${sx(0.6)},${sy(80)} Z`;
+  el("path", { d: zona, fill: "var(--naranja-bg)", stroke: "none" }, svg);
+  el("polyline", { points: pts.map(([g, d]) => `${sx(g).toFixed(1)},${sy(d).toFixed(1)}`).join(" "), fill: "none", stroke: "var(--naranja)", "stroke-width": 2.4 }, svg);
+  txt(svg, sx(0.5), sy(E / 0.5) + 22, `δ × g = ${fmt(E)}`, "val");
+  txt(svg, sx(0.44), sy(74), "se anula o cambia de signo", "lab");
+  el("circle", { cx: sx(G), cy: sy(D), r: 7, fill: "var(--azul)", stroke: "var(--paper)", "stroke-width": 2 }, svg);
+  // Barra del sesgo con referencias
+  const b = $("barra"); b.textContent = "";
+  const TOPE = 50, bx = v => 14 + Math.min(v, TOPE) / TOPE * (520 - 28);
+  for (let v = 0; v <= TOPE; v += 10) { el("line", { x1: bx(v), x2: bx(v), y1: 26, y2: 70, class: "gridl" }, b); txt(b, bx(v), 84, fmt(v, 0)); }
+  txt(b, 260, 112, "puntos de sesgo");
+  el("rect", { x: bx(0), y: 36, width: Math.max(0, bx(sesgo) - bx(0)), height: 22, fill: "var(--azul)", rx: 3 }, b);
+  el("line", { x1: bx(E), x2: bx(E), y1: 22, y2: 74, stroke: "var(--naranja)", "stroke-width": 2.4 }, b);
+  txt(b, bx(E), 16, `efecto ${fmt(E)}`, "val");
+  REF.forEach(([n, v], i) => { el("line", { x1: bx(v), x2: bx(v), y1: 30, y2: 64, stroke: "var(--muted)", "stroke-dasharray": "3 3" }, b); txt(b, bx(v), 99, n.split(" ")[0], "lab"); });
+  $("cifras").innerHTML = [["Sesgo aproximado, δ × g", fmt(sesgo)], ["Efecto corregido", fmt(corr)]].map(([a, v]) => `<div>${a}<b>${v}</b></div>`).join("");
+  const cerca = REF.reduce((a, r) => Math.abs(r[1] - sesgo) < Math.abs(a[1] - sesgo) ? r : a);
+  const nombre = cerca[0][0].toLowerCase() + cerca[0].slice(1);
+  const caja = $("frase");
+  let estado, texto;
+  if (G === 0 || D === 0) { estado = "ok"; texto = G === 0 ? `Sin brecha no hay sesgo por esta vía: ningún δ lleva la estimación a cero. El efecto sigue en ${fmt(E)}.` : `Si la variable oculta no mueve el empleo, no hay sesgo por esta vía: el efecto sigue en ${fmt(E)}.`; }
+  else if (Math.abs(corr) < 0.05) { estado = "mal"; texto = `Con δ = ${fmt(D, 1)} y g = ${fmt(G, 3)}, el sesgo (${fmt(sesgo)}) iguala a la estimación: el efecto corregido es cero. ¿Es creíble una variable oculta así? Compárela con las referencias.`; }
+  else if (corr > 0) { estado = "ok"; const nec = E / G; texto = `Con δ = ${fmt(D, 1)} y g = ${fmt(G, 3)}, el sesgo es ${fmt(sesgo)} puntos: el efecto corregido baja a ${fmt(corr)}, pero sigue positivo. Para llevarlo a cero con esta brecha, δ tendría que ser ${nec <= 100 ? fmt(nec, 0) + " puntos" : "de más de 100 puntos: imposible, porque el empleo es una probabilidad"}. El sesgo se parece más a la referencia de ${nombre} (${fmt(cerca[1])}).`; }
+  else { estado = "mal"; texto = `Con δ = ${fmt(D, 1)} y g = ${fmt(G, 3)}, el sesgo (${fmt(sesgo)}) supera a la estimación: el efecto corregido cambia de signo (${fmt(corr)}). ¿Es creíble una variable oculta así? Compárela con las referencias: educación ${fmt(15)}, meses ${fmt(2)}.`; }
+  if (sesgo > TOPE) texto += ` (La barra llega hasta ${TOPE}; el sesgo es mayor.)`;
+  caja.className = "box " + estado; caja.textContent = texto;
+}
+$("e").addEventListener("input", () => { E = +$("e").value; dibujar(); });
+$("d").addEventListener("input", () => { D = +$("d").value; dibujar(); });
+$("g").addEventListener("input", () => { G = +$("g").value; dibujar(); });
+document.querySelectorAll("#presets button").forEach(e => e.addEventListener("click", () => { E = +e.dataset.e; $("e").value = E; D = +e.dataset.d; G = +e.dataset.g; $("d").value = D; $("g").value = G; dibujar(); }));
+$("e").value = E; $("d").value = D; $("g").value = G; dibujar();
+})();
+</script>
