@@ -125,5 +125,5 @@ La profesora corre `F17_did3.do` bloque por bloque; antes de cada uno, ustedes p
 :::
 
 ::: {.boxnote}
-**Para la sesión 18.** Jueves 1 de abril, en la sala.
+**Para la sesión 18.** Jueves 1 de abril, en la sala: [laboratorio de diferencias en diferencias](#lab-did). Traiga el programa listo (Stata 18 o posterior, R o Python).
 :::

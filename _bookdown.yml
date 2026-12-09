@@ -25,3 +25,4 @@ rmd_files:
   - L2-LabRutaEmpleo.Rmd  # Laboratorio de la unidad s14 (jueves 11-mar, sala): evaluar Ruta Empleo (acta vs registro, balance, ITT agrupado, LATE, Lee, trampas); versiones por estudiante, clave en rediseno/unidad_sorteo/laboratorio2/PRIVADO
   - F16-TWFE.Rmd  # DiD 2 s16 (jueves 18-mar-2027, sala): TWFE, estudio de eventos, entradas en momentos distintos (Goodman-Bacon), Callaway-Sant'Anna, qué se puede saber
   - F17-DiD-Supuestos.Rmd  # DiD 3 s17 (martes 30-mar-2027, salón): firmar y acotar el sesgo con los años previos (Rambachan-Roth simple), tendencias paralelas condicionales, triple diferencias
+  - L3-LabDiD.Rmd  # Laboratorio DiD s18 (jueves 1-abr-2027, sala): Ruta Empleo en dos olas (EF, estudio de eventos, Bacon, CS sin y con urbano, trampa urbano x año); versiones por estudiante, clave en rediseno/unidad_did/laboratorio3/PRIVADO

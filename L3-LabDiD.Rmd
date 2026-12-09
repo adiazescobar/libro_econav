@@ -1,0 +1,67 @@
+# Laboratorio: Ruta Empleo llega en dos olas {#lab-did}
+
+**Sesión 18 · jueves 1 de abril de 2027 · sala de cómputo · individual · IA permitida.**
+
+Ruta Empleo, el mismo programa ficticio del [laboratorio de la sesión 14](#lab-ruta-empleo), ya no se asigna aleatoriamente: el Ministerio lo lleva a 40 municipios en 2016 y a otros 40 en 2019; 120 municipios nunca lo reciben. Usted tiene la tasa de empleo formal de los 200 municipios de 2014 a 2021. Hoy hace la evaluación completa con lo de las sesiones 13, 16 y 17: efectos fijos de municipio y año, estudio de eventos, las comparaciones escondidas, Callaway–Sant'Anna y tendencias paralelas condicionales.
+
+## Antes de llegar {-}
+
+Tenga listo el programa que usó en las sesiones anteriores (Stata 18 o posterior, R o Python en VS Code). Descargue [lab_did.zip](dofile/L3_laboratorio/lab_did.zip), descomprímalo en una carpeta propia y ábrala. Stata no necesita paquetes nuevos; en R, corra `instalar_paquetes.R`; en Python, `pip install -r requirements.txt`.
+
+**Prueba:** corra el paso 1 del guion. Si ve 200 municipios de 2014 a 2021, está listo.
+
+## Primera hora: la evaluación paso a paso (sin nota) {-}
+
+La profesora corre el guion en Stata con la **base de ejemplo**. Usted lo sigue en el programa que prefiera; los tres guiones tienen los mismos siete pasos y dan los mismos números en lo que calculan los tres (Stata añade el error estándar de Callaway–Sant'Anna y los pesos de Goodman-Bacon).
+
+- Datos: [ruta_empleo_did_ejemplo.csv](dofile/L3_laboratorio/ruta_empleo_did_ejemplo.csv)
+- Guiones: [Stata](dofile/L3_laboratorio/L3_guiado.do) · [R](dofile/L3_laboratorio/L3_guiado.R) · [Python](dofile/L3_laboratorio/L3_guiado.py)
+
+| Paso | Qué hace | Sesión | En la base de ejemplo |
+|---|---|:-:|---|
+| 1 | Abrir la base y contar municipios por ola y tipo | — | urbanos: 30 de 40 en 2016, 20 de 40 en 2019, 30 de 120 que nunca entran |
+| 2 | Promedios por ola y año; y, entre los que nunca entran, por tipo | 13 | la ola de 2016 crece más desde 2016; la de 2019, desde 2019. Sin programa, los rurales suben 5,5 puntos de 2014 a 2021 y los urbanos 15,1 |
+| 3 | Un solo número: efectos fijos de municipio y año | 16 | 3,81 puntos (EE agrupado 0,33) |
+| 4 | Estudio de eventos, referencia $k=-1$ | 16, 17 | antes: −0,92; −0,62; −0,18; −0,44. Después: de 2,05 ($k=0$) a 9,07 ($k=5$) |
+| 5 | Las cuatro comparaciones 2×2 escondidas en el paso 3 | 16 | 2016 frente a nunca 6,00; 2019 frente a nunca 3,19; 2016 frente a 2019 3,01; 2019 frente a 2016 −1,30 |
+| 6 | Callaway–Sant'Anna contra los que nunca entran, sin y con urbano | 16, 17 | 4,64 sin urbano; 2,97 con urbano (EE 0,15) |
+| 7 | La trampa: efectos fijos con urbano × año | 16, 17 | 2,16 (EE 0,12) |
+
+En la base de ejemplo sabemos la respuesta porque inventamos los datos: el efecto promedio en los municipios tratados, en sus años con programa, es 3,0 puntos, y crece con los años en el programa. Cuatro preguntas para la discusión:
+
+- ¿Por qué los coeficientes previos del paso 4 son negativos? Mire la proporción de urbanos de cada ola (paso 1) y cómo crece el empleo urbano en los que nunca entran (paso 2).
+- ¿Por qué la comparación «2019 frente a 2016» del paso 5 da negativo si el programa sube el empleo en todos los municipios? (Dos razones: el control ya tiene programa y su efecto sigue creciendo; y es más urbano que la ola de 2019.)
+- El paso 3 da 3,81 y el verdadero es 3,0. El paso 7 arregla la tendencia urbana y da 2,16: se aleja por el otro lado. ¿Qué arregló y qué dejó igual?
+- ¿Por qué urbano puede ir en Callaway–Sant'Anna? Ser de antes del programa y no cambiar con él es necesario, pero no basta: además hay que creer que, dentro de cada tipo, los que nunca entran se mueven como se habrían movido los tratados, y que hay municipios de los dos tipos en cada grupo. Aquí es cierto porque así construimos los datos; con datos reales se defiende, no se prueba. En Stata, los coeficientes previos de `estat aggregation, dynamic` comparan cada año con el anterior, no con $k=-1$; por eso no coinciden con los del paso 4.
+
+::: {.boxnote}
+**Con IA: escribir código sí, decidir no.** Pídale a la IA el código de un paso, no la conclusión. Antes de creerle: `d` vale 1 solo desde el año de entrada y solo en municipios que entran; en el estudio de eventos los que nunca entran van en la referencia $k=-1$; Callaway–Sant'Anna compara cada ola con los que nunca entran, usando el año anterior a la entrada como base; y una covariable solo sirve si es de antes del programa.
+:::
+
+## Segunda hora: su evaluación (con nota) {-}
+
+Cada estudiante recibe su versión, `ruta_empleo_did_vXX.csv`, dentro de [versiones_ruta_empleo_did.zip](dofile/L3_laboratorio/versiones_ruta_empleo_did.zip). Cada versión es otra realización del mismo proceso: otros municipios en cada ola, otro tamaño y otro crecimiento del efecto. Con el guion de la primera hora, cambiando `ejemplo` por su versión, llene la hoja impresa:
+
+1. Proporción de municipios urbanos en cada ola y entre los que nunca entran (1 punto).
+2. Efectos fijos de municipio y año: coeficiente y error estándar agrupado (1).
+3. Estudio de eventos: coeficientes de $k=-3$, $k=-2$ y $k=2$ (1,5).
+4. La comparación 2×2 que usa la ola de 2016 como control de la de 2019 (1).
+5. Callaway–Sant'Anna, efecto promedio global, sin urbano y con urbano (1,5).
+6. Efectos fijos con urbano × año (1).
+7. En seis líneas: cuál de los números de 2, 5 con urbano y 6 reportaría y bajo qué supuesto; qué problema tienen los otros dos y en qué dirección los mueve en su versión (3).
+
+Efectos en puntos, con dos decimales. En cada número escriba la operación (comando, fórmula o pasos) de modo que otra persona pueda repetirla. «Lo dijo la IA» no es una operación.
+
+## La base {-}
+
+| Variable | Qué es |
+|---|---|
+| `muni` | código del municipio |
+| `anio` | año, de 2014 a 2021 |
+| `urbano` | 1 = municipio urbano (no cambia en el tiempo) |
+| `entrada` | año en que el municipio recibió el programa: 2016, 2019 o 0 si nunca lo recibió |
+| `empleo` | tasa de empleo formal (%) |
+
+::: {.boxnote}
+**Para la sesión 19.** Martes 6 de abril, en el salón.
+:::
