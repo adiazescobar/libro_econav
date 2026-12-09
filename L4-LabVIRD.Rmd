@@ -1,0 +1,64 @@
+# Laboratorio: la Beca Talento y la universidad cerca {#lab-vi-rd}
+
+**Laboratorio 4 · fecha por definir · sala de cómputo · individual · IA permitida.**
+
+Este laboratorio junta las dos últimas unidades. La Beca Talento (ficticia) se ofrece a quien saca 60 o más en el examen, pero no todos la toman y algunos con menos de 60 tienen otra beca: una [regresión discontinua difusa](#rd-difusa). Además, unos estudiantes viven cerca de una universidad y otros no: un instrumento para estimar cuánto cambia el ingreso por matricularse, como en [Card (1995)](#vi-card). Usted tiene, para cada estudiante, el puntaje, la beca, la matrícula, el colegio, la educación de la madre, si vive en zona urbana, si vive cerca de una universidad y el ingreso a los 28 años.
+
+## Antes de llegar {-}
+
+Tenga listo el programa que usó en las sesiones anteriores (Stata 18 o posterior, R o Python en VS Code). Descargue [lab_vi_rd.zip](dofile/L4_laboratorio/lab_vi_rd.zip), descomprímalo en una carpeta propia y ábrala. En Stata instale `rdrobust` y `rddensity` (`ssc install rdrobust`, `ssc install rddensity`); en R, corra `instalar_paquetes.R`; en Python, `pip install -r requirements.txt`.
+
+**Prueba:** corra el paso 1 del guion. Si ve 8.000 estudiantes, está listo.
+
+## Primera hora: la evaluación paso a paso (sin nota) {-}
+
+La profesora corre el guion en Stata con la **base de ejemplo**. Usted lo sigue en el programa que prefiera; los tres guiones tienen los mismos cinco pasos y dan los mismos números.
+
+- Datos: [beca_universidad_ejemplo.csv](dofile/L4_laboratorio/beca_universidad_ejemplo.csv)
+- Guiones: [Stata](dofile/L4_laboratorio/L4_guiado.do) · [R](dofile/L4_laboratorio/L4_guiado.R) · [Python](dofile/L4_laboratorio/L4_guiado.py)
+
+| Paso | Qué hace | Sesión | En la base de ejemplo |
+|---|---|:-:|---|
+| 1 | Abrir la base y ver la regla | 29 | con menos de 60, 10,3% tiene beca; con 60 o más, 74,0% |
+| 2 | Regresión discontinua difusa en 60: primera etapa, forma reducida y efecto | 28, 29 | 0,616; 0,120; efecto 0,196 (IC robusto 0,071 a 0,325) |
+| 3 | Revisar la regresión discontinua: densidad, colegio privado, umbral falso en 50 | 28 | densidad p = 0,50; privado 0,029 (p = 0,32); umbral falso 0,062 (p = 0,30) |
+| 4 | Variables instrumentales: MCO, primera etapa, forma reducida y VI, con urbano | 24–26 | MCO 451; primera etapa 0,116 (F 89); forma reducida 43; VI 373 (EE 73) |
+| 5 | Sin el control urbano | 24, 26 | cerca de una universidad: 25% de los rurales y 66% de los urbanos; VI 835 |
+
+El ingreso está en miles de pesos mensuales. En la base de ejemplo sabemos la respuesta porque inventamos los datos: la beca sube 20 puntos la matrícula de los cumplidores y matricularse sube el ingreso en 350 mil pesos mensuales. Cuatro preguntas para la discusión:
+
+- ¿Por qué la forma reducida (0,120) es menor que el efecto difuso (0,196)? ¿Para quiénes vale cada uno?
+- ¿Qué habría visto en el paso 3 si los colegios privados lograran subir a 60 el puntaje de sus estudiantes? ¿Hacia dónde movería el efecto, y qué tendría que suponer para saberlo?
+- ¿Por qué MCO (451) es mayor que la VI (373)? Piense en algo que no está en la base y que sube a la vez la matrícula y el ingreso.
+- ¿Por qué la VI sin urbano (835) se dispara? Mire el paso 5: las zonas urbanas tienen más universidades cerca y pagan más.
+
+::: {.boxnote}
+**Con IA: escribir código sí, decidir no.** Pídale a la IA el código de un paso, no la conclusión. Antes de creerle: en la regresión discontinua difusa el tratamiento es `beca` y va en `fuzzy()`; la variable de asignación es `puntaje` con umbral `c(60)`. En variables instrumentales, el instrumento es `cerca`, la variable endógena es `matricula`, y `urbano` va como control en las dos etapas. El estadístico F es el de `cerca` en la primera etapa.
+:::
+
+## Segunda hora: su evaluación (con nota) {-}
+
+Cada estudiante recibe su versión, `beca_universidad_vXX.csv`, dentro de [versiones_beca_universidad.zip](dofile/L4_laboratorio/versiones_beca_universidad.zip). Cada versión es otra realización del mismo tipo de proceso, con otros efectos; en algunas pueden fallar supuestos que en la base de ejemplo se cumplen. Con el guion de la primera hora, cambiando `ejemplo` por su versión, llene la hoja impresa:
+
+1. Proporción con beca entre quienes sacan menos de 60 y entre quienes sacan 60 o más (1 punto).
+2. `rdrobust` en 60: primera etapa, forma reducida, efecto difuso y su intervalo robusto (2).
+3. Prueba de densidad en 60 (valor p) y salto en `privado` en 60 (coeficiente y valor p robusto) (1,5).
+4. MCO del ingreso en matrícula y urbano; primera etapa: coeficiente de `cerca` y estadístico F (1,5).
+5. VI con urbano (coeficiente y error estándar robusto) y VI sin urbano (1).
+6. En ocho líneas: ¿confía en el efecto difuso de 2 como efecto de la beca? ¿Qué número reportaría como efecto de matricularse sobre el ingreso, para quiénes vale, y qué problema tienen los otros dos? (3).
+
+Proporciones y efectos sobre la matrícula con tres decimales; efectos sobre el ingreso en miles de pesos, sin decimales. En cada número escriba la operación (comando, fórmula o pasos) de modo que otra persona pueda repetirla. «Lo dijo la IA» no es una operación.
+
+## La base {-}
+
+| Variable | Qué es |
+|---|---|
+| `id` | código del estudiante |
+| `puntaje` | puntaje en el examen, de 0 a 100 (la beca se ofrece con 60 o más) |
+| `beca` | 1 = tiene beca (la Beca Talento o una departamental) |
+| `matricula` | 1 = se matriculó en educación superior |
+| `privado` | 1 = estudió en colegio privado |
+| `educ_madre` | años de educación de la madre |
+| `urbano` | 1 = vive en zona urbana |
+| `cerca` | 1 = vive cerca de una universidad |
+| `ingreso` | ingreso a los 28 años, en miles de pesos mensuales |

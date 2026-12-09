@@ -127,3 +127,7 @@ La profesora corre `F30_integracion.do` bloque por bloque; antes de cada uno, us
 - El número útil depende de la decisión y de su alternativa: llene la ficha de la pregunta antes de escoger el estimador.
 - Algunas preguntas (el ATE, un umbral distinto) no se responden con los datos disponibles sin supuestos adicionales. Decirlo también es un resultado.
 :::
+
+::: {.boxnote}
+Sigue: [laboratorio 4, la Beca Talento y la universidad cerca](#lab-vi-rd), que junta variables instrumentales y regresión discontinua.
+:::

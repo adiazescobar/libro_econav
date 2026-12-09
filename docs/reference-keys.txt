@@ -27,3 +27,4 @@ rd
 rd-revisar
 rd-difusa
 integracion
+lab-vi-rd
