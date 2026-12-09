@@ -1,0 +1,354 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F19_emparejamiento.do 
+
+. * Sesion 19. La gente decide entrar: emparejamiento exacto. Caso ficticio (Ru
+> ta Empleo con inscripcion voluntaria).
+. * Simula los datos, corre los bloques 1-7 y exporta F19_emparejamiento.csv pa
+> ra R y Python.
+. version 18
+
+. clear all
+
+. set seed 20270450
+
+. set obs 4000
+Number of observations (_N) was 0, now 4,000.
+
+. gen id = _n
+
+. * educ: 1 basica, 2 media, 3 superior
+. gen u = runiform()
+
+. gen educ = 1 + (u > .35) + (u > .75)
+
+. gen mujer = runiform() < .5
+
+. gen edad = 18 + floor(11*runiform())
+
+. gen muni = 1 + floor(30*runiform())
+
+. gen motivado = runiform() < .5
+
+. * Probabilidad de inscribirse: depende de educacion y sexo (escenario A)
+. gen p = cond(educ==1, cond(mujer, .80, .70), cond(educ==2, cond(mujer, .35, .
+> 25), cond(mujer, .10, 0)))
+
+. gen d = runiform() < p
+
+. * Empleo sin programa y efecto del programa (en puntos, sobre 0/1)
+. gen p0 = cond(educ==1, .30, cond(educ==2, .45, .65)) - .08*mujer
+
+. gen tau = cond(educ==1, .14, cond(educ==2, .06, .02))
+
+. gen e = runiform()
+
+. gen empleo = e < p0 + tau*d
+
+. * Escenario B: los motivados se inscriben mas y consiguen mas empleo con o si
+> n programa
+. gen pB = min(max(p + .3*motivado - .15, 0), 1) * (p > 0)
+
+. gen dB = runiform() < pB
+
+. gen empleoB = e < p0 + .16*motivado - .08 + tau*dB
+
+. label define ed 1 "basica" 2 "media" 3 "superior"
+
+. label values educ ed
+
+. egen celda = group(educ mujer), label
+
+. 
+. * Bloque 1. Quien se inscribe, y la comparacion ingenua
+. table educ mujer, stat(mean d) nformat(%4.2f)
+
+---------------------------------
+           |         mujer       
+           |     0      1   Total
+-----------+---------------------
+educ       |                     
+  basica   |  0.72   0.81    0.77
+  media    |  0.25   0.36    0.30
+  superior |  0.00   0.10    0.05
+  Total    |  0.35   0.44    0.40
+---------------------------------
+
+. reg empleo d, vce(robust)
+
+Linear regression                               Number of obs     =      4,000
+                                                F(1, 3998)        =      14.52
+                                                Prob > F          =     0.0001
+                                                R-squared         =     0.0036
+                                                Root MSE          =     .49789
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |  -.0611835   .0160564    -3.81   0.000    -.0926629   -.0297041
+       _cons |   .4877746   .0101782    47.92   0.000     .4678196    .5077295
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 2. Balance: los inscritos son distintos
+. tab educ d, col nofreq
+
+           |           d
+      educ |         0          1 |     Total
+-----------+----------------------+----------
+    basica |     13.30      66.10 |     34.25 
+     media |     46.08      30.62 |     39.95 
+  superior |     40.61       3.28 |     25.80 
+-----------+----------------------+----------
+     Total |    100.00     100.00 |    100.00 
+
+. tab mujer d, col nofreq
+
+           |           d
+     mujer |         0          1 |     Total
+-----------+----------------------+----------
+         0 |     53.29      43.10 |     49.25 
+         1 |     46.71      56.90 |     50.75 
+-----------+----------------------+----------
+     Total |    100.00     100.00 |    100.00 
+
+. 
+. * Bloque 3. Comparar dentro de celdas, a mano
+. preserve
+
+. collapse (mean) empleo (count) n=id, by(educ mujer d)
+
+. reshape wide empleo n, i(educ mujer) j(d)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               11   ->   6           
+Number of variables                   5   ->   6           
+j variable (2 values)                 d   ->   (dropped)
+xij variables:
+                                 empleo   ->   empleo0 empleo1
+                                      n   ->   n0 n1
+-----------------------------------------------------------------------------
+
+. gen dif = empleo1 - empleo0
+(1 missing value generated)
+
+. list educ mujer n0 n1 empleo0 empleo1 dif, noobs sep(0)
+
+  +---------------------------------------------------------------+
+  |     educ   mujer    n0    n1    empleo0    empleo1        dif |
+  |---------------------------------------------------------------|
+  |   basica       0   186   484   .3333333   .4586777   .1253443 |
+  |   basica       1   135   565   .2444444   .3752213   .1307768 |
+  |    media       0   609   200   .4449918       .475   .0300082 |
+  |    media       1   503   286   .3658052   .4090909   .0432857 |
+  | superior       0   491     .   .6924644          .          . |
+  | superior       1   489    52    .586912   .5961539   .0092418 |
+  +---------------------------------------------------------------+
+
+. sum dif [fw=n1]
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+         dif |      1,587    .0966714     .044612   .0092418   .1307768
+
+. display "ATT a mano = " %6.4f r(mean)
+ATT a mano = 0.0967
+
+. restore
+
+. 
+. * Bloque 4. Lo mismo con teffects. Stata se queja: hay personas sin pareja ex
+> acta
+. capture noisily teffects nnmatch (empleo educ mujer) (d), atet ematch(educ mu
+> jer) osample(sinpareja)
+491 observations have no exact matches; they are identified in the osample()
+variable
+
+. tab educ mujer if sinpareja
+
+           |   mujer
+      educ |         0 |     Total
+-----------+-----------+----------
+  superior |       491 |       491 
+-----------+-----------+----------
+     Total |       491 |       491 
+
+. * son los hombres con educacion superior: ninguno se inscribio. Sin ellos:
+. teffects nnmatch (empleo educ mujer) (d) if !sinpareja, atet ematch(educ muje
+> r)
+
+Treatment-effects estimation                   Number of obs      =      3,509
+Estimator      : nearest-neighbor matching     Matches: requested =          1
+Outcome model  : matching                                     min =         52
+Distance metric: Mahalanobis                                  max =        609
+------------------------------------------------------------------------------
+             |              AI robust
+      empleo | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ATET         |
+           d |
+   (1 vs 0)  |   .0966714    .021484     4.50   0.000     .0545634    .1387793
+------------------------------------------------------------------------------
+
+. * el ATE de todos no se puede sin ellos: no hay con quien comparar a los no i
+> nscritos de esa celda
+. 
+. * Bloque 5. Regresion con celdas: otro promedio
+. reg empleo d i.celda, vce(robust)
+
+Linear regression                               Number of obs     =      4,000
+                                                F(6, 3993)        =      39.65
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0530
+                                                Root MSE          =     .48571
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+           d |   .0704994   .0193296     3.65   0.000     .0326026    .1083962
+             |
+       celda |
+   basica 1  |  -.0798558   .0261898    -3.05   0.002    -.1312024   -.0285091
+    media 0  |   .0620289   .0273121     2.27   0.023      .008482    .1155759
+    media 1  |   -.017012   .0265685    -0.64   0.522    -.0691011     .035077
+ superior 0  |   .3195117   .0312931    10.21   0.000     .2581597    .3808637
+ superior 1  |   .2080714   .0307789     6.76   0.000     .1477276    .2684153
+             |
+       _cons |   .3729527   .0233404    15.98   0.000     .3271924     .418713
+------------------------------------------------------------------------------
+
+. * pesos de la regresion: n * p(1-p) en cada celda
+. preserve
+
+. collapse (mean) pd=d (count) n=id, by(celda)
+
+. gen peso_reg = n*pd*(1-pd)
+
+. gen peso_att = n*pd
+
+. foreach w in peso_reg peso_att {
+  2.     quietly sum `w'
+  3.     replace `w' = `w'/r(sum)
+  4. }
+(5 real changes made)
+(5 real changes made)
+
+. list celda n pd peso_att peso_reg, noobs sep(0)
+
+  +---------------------------------------------------+
+  |      celda     n         pd   peso_att   peso_reg |
+  |---------------------------------------------------|
+  |   basica 0   670   .7223881    .304978    .215598 |
+  |   basica 1   700   .8071429   .3560176   .1748419 |
+  |    media 0   809   .2472188   .1260239   .2415795 |
+  |    media 1   789   .3624842   .1802142   .2925623 |
+  | superior 0   491          0          0          0 |
+  | superior 1   541   .0961183   .0327662   .0754182 |
+  +---------------------------------------------------+
+
+. restore
+
+. 
+. * Bloque 6. Mas variables, mas celdas vacias: edad exacta y municipio
+. egen celda2 = group(educ mujer edad muni)
+
+. bysort celda2: egen nt = total(d)
+
+. bysort celda2: egen nc = total(1-d)
+
+. count if d & nc == 0
+  755
+
+. display "inscritos sin pareja: " r(N)
+inscritos sin pareja: 755
+
+. quietly levelsof celda2
+
+. display "celdas: " r(r)
+celdas: 1698
+
+. 
+. * Bloque 7. Escenario B: la motivacion no se observa
+. reg empleoB dB, vce(robust)
+
+Linear regression                               Number of obs     =      4,000
+                                                F(1, 3998)        =       1.35
+                                                Prob > F          =     0.2449
+                                                R-squared         =     0.0003
+                                                Root MSE          =     .49859
+
+------------------------------------------------------------------------------
+             |               Robust
+     empleoB | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+          dB |   .0187418   .0161163     1.16   0.245    -.0128551    .0503387
+       _cons |   .4545455   .0101475    44.79   0.000     .4346507    .4744402
+------------------------------------------------------------------------------
+
+. teffects nnmatch (empleoB educ mujer) (dB) if !sinpareja, atet ematch(educ mu
+> jer)
+
+Treatment-effects estimation                   Number of obs      =      3,509
+Estimator      : nearest-neighbor matching     Matches: requested =          1
+Outcome model  : matching                                     min =         87
+Distance metric: Mahalanobis                                  max =        613
+------------------------------------------------------------------------------
+             |              AI robust
+     empleoB | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ATET         |
+          dB |
+   (1 vs 0)  |   .1909146   .0197696     9.66   0.000     .1521668    .2296623
+------------------------------------------------------------------------------
+
+. sum tau if dB
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+         tau |      1,591    .1095537    .0420989        .02        .14
+
+. display "ATT verdadero escenario B = " %6.4f r(mean)
+ATT verdadero escenario B = 0.1096
+
+. sum tau if d
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+         tau |      1,587     .111569    .0403046        .02        .14
+
+. display "ATT verdadero escenario A = " %6.4f r(mean)
+ATT verdadero escenario A = 0.1116
+
+. 
+. keep id educ mujer edad muni d empleo dB empleoB
+
+. export delimited F19_emparejamiento.csv, replace
+file F19_emparejamiento.csv saved
+
+. 
+end of do-file

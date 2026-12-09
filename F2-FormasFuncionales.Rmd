@@ -155,7 +155,7 @@ P(y=1\mid x)=\beta_0+\beta_1x
 \operatorname{Var}(u\mid x)=(1-p)^2p+p^2(1-p)=p(1-p)\,[(1-p)+p]=p(1-p),
 \]
 que depende de \(x\). No sesga \(\hat\beta_1\), pero los errores estándar clásicos están mal y se usan robustos (sesión 5).
-- **Logit y probit** obligan la predicción a quedarse en \((0,1)\), pero sus coeficientes no se leen como cambios de probabilidad. En el curso los usamos solo para el puntaje de propensión.
+- **Logit y probit** obligan la predicción a quedarse en \((0,1)\), pero sus coeficientes no se leen como cambios de probabilidad. En el curso los usamos solo para el propensity score.
 
 ## 3. Una variable con varias categorías {-}
 

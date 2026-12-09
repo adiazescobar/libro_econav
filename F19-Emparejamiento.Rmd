@@ -1,0 +1,145 @@
+# La gente decide entrar: comparar dentro de celdas {#emparejamiento}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted sabe qué supone el emparejamiento (que, dentro de cada celda de características observadas, quién entra es como si fuera al azar, y que haya con quién comparar); calcula a mano el efecto en los tratados comparando dentro de celdas; sabe por qué una regresión con las mismas celdas da otro número; y reconoce cuándo las celdas se quedan vacías.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Cunningham, S. (2021). *Causal Inference: The Mixtape*. Yale University Press. Capítulo 5, secciones 5.1 (subclasificación) y 5.2 (emparejamiento exacto). [Versión en línea](https://mixtape-1ed.netlify.app/05-matching_and_subclassification).
+- Angrist, J. y Pischke, J.-S. (2009). *Mostly Harmless Econometrics*. Princeton University Press. Sección 3.3.1: regresión y emparejamiento ponderan distinto.
+- Angrist, J. (1998). «Estimating the Labor Market Impact of Voluntary Military Service Using Social Security Data on Military Applicants». *Econometrica* 66(2), 249–288. El ejemplo clásico: quién se enlista lo decide la persona.
+- Para más detalle: la [clase de emparejamiento exacto](https://www.adiazescobar.com/libro_cortes/emparejamiento-exacto.html) del libro anterior.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F19_emparejamiento.do](dofile/F19_emparejamiento/F19_emparejamiento.do), que simula los datos y exporta [F19_emparejamiento.csv](dofile/F19_emparejamiento/F19_emparejamiento.csv). Las versiones en [R](dofile/F19_emparejamiento/F19_emparejamiento.R) y [Python](dofile/F19_emparejamiento/F19_emparejamiento.py) leen ese archivo y dan los mismos números (el error estándar de `teffects` solo lo da Stata).
+:::
+
+## La pregunta {-}
+
+Ruta Empleo abre inscripciones: cualquier joven del servicio público de empleo puede entrar. Nadie asigna; cada quien decide. Hay 4.000 jóvenes, de los que se inscriben 1.587. Un año después se mide si tienen empleo formal. Se conoce su educación (básica, media o superior), si son mujeres, su edad y su municipio.
+
+En la simulación sabemos la respuesta: el programa sube el empleo 14 puntos a quien tiene educación básica, 6 a quien tiene media y 2 a quien tiene superior. Entre los inscritos, el efecto promedio es 11,2 puntos.
+
+## La comparación ingenua {-}
+
+Entre los inscritos, 42,7% tiene empleo formal; entre los que no se inscribieron, 48,8%. La diferencia es **−6,1 puntos** (EE 1,6): el programa parecería quitar empleo.
+
+No es el programa: es quién se inscribe. Se inscribe el 77% de quienes tienen educación básica, el 30% de quienes tienen media y el 5% de quienes tienen superior. Dos de cada tres inscritos tienen educación básica, contra uno de cada siete no inscritos, y con educación básica se consigue menos empleo con o sin programa. Es la identidad de la sesión 6: diferencia de medias = ATT + sesgo de selección. Aquí el sesgo es cerca de \(-6{,}1-11{,}2=-17\) puntos.
+
+## Comparar dentro de celdas {-}
+
+Si quién se inscribe depende solo de la educación y el sexo, la salida es comparar a inscritos y no inscritos **con la misma educación y el mismo sexo**. Cada combinación es una celda:
+
+| Educación | Mujer | No inscritos | Inscritos | Empleo, no inscritos | Empleo, inscritos | Diferencia |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Básica | 0 | 186 | 484 | 33,3 | 45,9 | 12,5 |
+| Básica | 1 | 135 | 565 | 24,4 | 37,5 | 13,1 |
+| Media | 0 | 609 | 200 | 44,5 | 47,5 | 3,0 |
+| Media | 1 | 503 | 286 | 36,6 | 40,9 | 4,3 |
+| Superior | 0 | 491 | 0 | 69,2 | — | — |
+| Superior | 1 | 489 | 52 | 58,7 | 59,6 | 0,9 |
+
+El efecto en los inscritos (ATT) es el promedio de las diferencias, ponderado por el número de **inscritos** de cada celda:
+
+\[
+\text{ATT}=\frac{484\times12{,}5+565\times13{,}1+200\times3{,}0+286\times4{,}3+52\times0{,}9}{1.587}\approx 9{,}7 \text{ puntos.}
+\]
+
+El verdadero es 11,2; la diferencia cabe en el error de muestreo (EE 2,1). Con `teffects nnmatch (empleo educ mujer) (d), atet ematch(educ mujer)` Stata da exactamente lo mismo, 9,67, y añade el error estándar de Abadie e Imbens; pero antes hay que sacar la celda que no tiene inscritos (siguiente sección).
+
+## Dos supuestos {-}
+
+1. **No confusión dada la celda** (independencia condicional): dentro de cada celda, inscribirse no tiene que ver con el empleo que la persona tendría sin el programa. Es la asignación aleatoria de la sesión 7, pero solo dentro de cada celda y sin nadie que la garantice. No se puede probar con los datos.
+2. **Soporte común**: en cada celda con inscritos tiene que haber no inscritos con quienes compararlos. Esto sí se ve en los datos.
+
+Esto basta para el efecto en los inscritos. Para el efecto promedio en todos (ATE) hace falta además lo simétrico: que, dentro de cada celda, inscribirse tampoco tenga que ver con el empleo que la persona tendría **con** el programa, y que cada celda tenga inscritos.
+
+Los hombres con educación superior no se inscribieron: ninguno. No hacen falta para el ATT, porque no hay inscritos que comparar. Pero no se puede calcular el efecto promedio en **todos** los jóvenes (ATE): no hay con quién comparar a esos 491. Stata lo dice: «no exact matches». Protesta aunque se pida el ATT, porque para su error estándar también busca pareja a los no inscritos. Al sacar esa celda no se pierde ningún inscrito, así que el ATT no cambia: 9,67 (EE 2,1). El ATE, en cambio, solo puede decirse para las demás celdas. Es la ficha de la sesión 6: para quién vale el número.
+
+## La regresión con celdas da otro número {-}
+
+¿Y si se corre `reg empleo d i.celda`? Compara también dentro de celdas, pero da **7,0** (EE 1,9), no 9,7. La razón es la de la sesión 9: la regresión pondera cada celda por \(n\,p(1-p)\), donde \(p\) es la proporción de inscritos en la celda. Le da más peso a las celdas mitad y mitad, no a las que tienen más inscritos.
+
+| Celda | Proporción inscrita | Peso en el ATT | Peso en la regresión |
+|---|:-:|:-:|:-:|
+| Básica, hombre | 0,72 | 0,30 | 0,22 |
+| Básica, mujer | 0,81 | 0,36 | 0,17 |
+| Media, hombre | 0,25 | 0,13 | 0,24 |
+| Media, mujer | 0,36 | 0,18 | 0,29 |
+| Superior, mujer | 0,10 | 0,03 | 0,08 |
+
+Si el efecto fuera igual en todas las celdas, daría lo mismo. Aquí es mayor en básica, donde casi todos se inscriben, y la regresión le quita peso justo ahí (Angrist, 1998). La regresión no está mal: responde con otro promedio de los efectos de cada celda, con pesos que favorecen a las celdas mitad y mitad. Con los efectos verdaderos daría 8,8, no 11,2.
+
+::: {.boxvideo}
+**Pruébelo usted.** Cambie los pesos: efecto en los inscritos, regresión, todos los jóvenes. Saque o devuelva una celda y mire qué pasa con cada promedio. Después pase a «Con motivación».
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s19-celdas.html" title="Comparar dentro de celdas: pesos y soporte" loading="lazy" style="width:100%;height:720px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s19-celdas.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## Más variables, menos parejas {-}
+
+¿Por qué no comparar también por edad exacta y municipio, por si acaso? Con 3 niveles de educación, 2 sexos, 11 edades y 30 municipios hay 1.980 celdas posibles para 4.000 personas. En los datos aparecen 1.698, y **755 de los 1.587 inscritos** quedan en celdas sin ningún no inscrito. Agregar una variable que de verdad influye en la inscripción y en el empleo hace la independencia condicional más creíble; agregar cualquier variable deja más celdas sin pareja. (En la simulación, edad y municipio no influyen en nada: están para ver el costo.) Es la maldición de la dimensionalidad. El propensity score de la sesión 20 resume las variables en un número para comparar sin celdas exactas; no crea soporte donde no lo hay.
+
+## Lo que el emparejamiento no arregla {-}
+
+Escenario B: además, los jóvenes más motivados se inscriben más **y** consiguen más empleo con o sin programa. La motivación no está en los datos.
+
+- Comparación ingenua: 1,9 puntos.
+- Emparejamiento exacto por educación y sexo: **19,1** puntos.
+- Verdadero: 11,0.
+
+Dentro de cada celda, los inscritos siguen siendo los más motivados: el emparejamiento quita la selección por lo que se observa, no por lo que no se observa. Firme el sesgo: si lo que falta empuja a la vez a inscribirse y al empleo, el emparejamiento exagera. La sesión 21 muestra cómo preguntar cuánta motivación haría falta para cambiar la conclusión.
+
+## En el salón {-}
+
+La profesora corre `F19_emparejamiento.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | Quién se inscribe; comparación ingenua | 77% en básica, 5% en superior; −6,1 puntos |
+| 2 | Balance: inscritos frente a no inscritos | 66% de los inscritos con básica, 13% de los no inscritos |
+| 3 | Diferencias dentro de celdas, a mano | 9,7 puntos; una celda sin inscritos |
+| 4 | `teffects nnmatch` con `ematch` | «no exact matches»: hombres con superior; sin ellos, 9,67 (EE 2,1) |
+| 5 | Regresión con celdas y sus pesos | 7,0 (EE 1,9) |
+| 6 | Celdas con edad exacta y municipio | 1.698 celdas; 755 inscritos sin pareja |
+| 7 | Escenario B: motivación no observada | ingenua 1,9; emparejamiento 19,1; verdadero 11,0 |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.** Tres celdas: A tiene 60 inscritos (empleo 50%) y 40 no inscritos (40%); B, 30 inscritos (60%) y 70 no inscritos (55%); C, 10 inscritos (70%) y 90 no inscritos (70%).
+
+1. Calcule el efecto en los inscritos (ATT) comparando dentro de celdas.
+2. Calcule el efecto promedio en todos (ATE), suponiendo además que dentro de cada celda inscribirse tampoco tiene que ver con el empleo que se tendría con el programa.
+3. Calcule lo que daría la regresión con celdas: pondere cada diferencia por \(n\,p(1-p)\).
+4. Calcule la comparación ingenua y el sesgo de selección frente al ATT.
+5. Si agrega una celda D con 20 inscritos y ningún no inscrito, ¿qué pasa con el ATT? ¿Y si la motivación, que no se observa, sube tanto la inscripción como el empleo?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- Cuando la gente decide entrar, la comparación ingenua mezcla el efecto con quién entra.
+- Emparejar compara dentro de celdas con las mismas características. Supone que, dentro de cada celda, entrar no tiene que ver con lo que pasaría sin el programa (no se puede probar) y que hay con quién comparar (sí se puede ver).
+- El ATT pondera las celdas por sus tratados; el ATE, por todos; la regresión, por \(n\,p(1-p)\). Si el efecto cambia entre celdas, son números distintos.
+- Las variables que influyen en entrar y en el resultado hacen el supuesto más creíble; cualquier variable de más deja menos parejas.
+- Emparejar no arregla lo que no se observa. Firme el sesgo.
+:::
+
+::: {.boxnote}
+**Para la sesión 20.** Jueves 8 de abril, en la sala: el propensity score, para comparar cuando las celdas se vacían.
+:::
