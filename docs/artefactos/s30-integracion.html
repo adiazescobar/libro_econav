@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
 <title>Un programa, varias preguntas</title>
 <meta name="claude:search" content="Ejercicio interactivo de econometría que integra el curso: con los mismos datos de una beca ficticia, comparación ingenua, controles, regresión discontinua difusa, visita asignada aleatoriamente e instrumento estiman efectos para grupos distintos; el estudiante escoge una decisión y ve qué número sirve según la ficha de la pregunta.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -144,3 +149,13 @@ $("ver").addEventListener("change", dibujar);
 dibujar();
 })();
 </script>
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>

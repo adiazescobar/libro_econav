@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
 <title>Cuando la regla no se cumple siempre</title>
 <meta name="claude:search" content="Ejercicio interactivo de econometría sobre regresión discontinua difusa: una beca ficticia que se ofrece desde 60 puntos pero no todos toman; deslizadores de quiénes tienen beca a cada lado del umbral, primera etapa, forma reducida, cociente (variable instrumental local) y comparación equivocada entre becados y no becados.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -147,3 +152,13 @@ $("inicio").addEventListener("click", () => { A = 75; B = 10; SEED = 1; $("a").v
 $("a").value = A; $("b").value = B; base(); dibujar();
 })();
 </script>
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>

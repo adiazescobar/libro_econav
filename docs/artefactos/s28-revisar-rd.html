@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
 <title>¿Se puede confiar en el salto?</title>
 <meta name="claude:search" content="Ejercicio interactivo de econometría sobre cómo revisar una regresión discontinua: la Beca Talento ficticia en un mundo limpio y en uno donde algunos colegios privados suben el puntaje de sus estudiantes a 60; histograma del puntaje, salto en la proporción de colegio privado y en la matrícula, prueba de densidad y efecto estimado.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -160,3 +165,13 @@ document.querySelectorAll("#modo button").forEach(b => b.addEventListener("click
 dibujar();
 })();
 </script>
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>
