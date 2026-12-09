@@ -1,0 +1,136 @@
+# Una sola unidad tratada: controles sintéticos {#sinteticos}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted sabe por qué, con una sola unidad tratada, ni el antes y después ni las diferencias en diferencias contra el promedio sirven si las tendencias previas no son paralelas; construye un control sintético como un promedio ponderado de unidades no tratadas que reproduce el pasado de la tratada; lee los pesos, el ajuste antes del programa y la brecha después; y sabe qué supuestos sostienen esa brecha como efecto.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Cunningham, S. (2021). *Causal Inference: The Mixtape*. Capítulo 10. [Versión en línea](https://mixtape-1ed.netlify.app/10-synthetic_control).
+- Abadie, A., Diamond, A. y Hainmueller, J. (2010). «Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of California's Tobacco Control Program». *Journal of the American Statistical Association* 105(490), 493–505. El artículo que popularizó el método.
+- Abadie, A. (2021). «Using Synthetic Controls: Feasibility, Data Requirements, and Methodological Aspects». *Journal of Economic Literature* 59(2), 391–425. Cuándo usarlo y cuándo no.
+- Para más detalle: las clases de [controles sintéticos](https://www.adiazescobar.com/libro_cortes/controles-sinteticos.html) y [en Stata](https://www.adiazescobar.com/libro_cortes/controles-sinteticos-stata.html) del libro anterior.
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F22_sinteticos.do](dofile/F22_sinteticos/F22_sinteticos.do), que simula los datos y exporta [F22_sinteticos.csv](dofile/F22_sinteticos/F22_sinteticos.csv). Usa `synth` (`ssc install synth, replace`). Las versiones en [R](dofile/F22_sinteticos/F22_sinteticos.R) y [Python](dofile/F22_sinteticos/F22_sinteticos.py) leen ese archivo y dan los mismos pesos y brechas.
+:::
+
+## La pregunta {-}
+
+En 2019 el departamento de Montaña (ficticio) lanza un subsidio al primer empleo para jóvenes. Ningún otro departamento lo hace. Tenemos la tasa de ocupación juvenil de Montaña y de otros 20 departamentos entre 2008 y 2024: once años antes y seis después.
+
+En la simulación, el subsidio sube la ocupación de Montaña 1 punto en 2019, 2 en 2020, 3 en 2021 y 4 desde 2022. El **efecto promedio en 2019–2024 es 3,0 puntos**. En 2020 hay un choque (la pandemia) que golpea a todos los departamentos, a unos más que a otros.
+
+Con una sola unidad tratada no hay muchos tratados que promediar ni muchos controles idénticos que emparejar. Hay que construir el contrafactual de Montaña: qué habría pasado sin el subsidio.
+
+## Dos comparaciones que fallan {-}
+
+**Antes y después.** La ocupación de Montaña sube **9,2 puntos** entre 2008–2018 y 2019–2024. Pero ya venía subiendo, y en 2020 hubo un choque. El antes y después mezcla todo eso con el efecto.
+
+**Diferencias en diferencias contra el promedio de los 20.** Da **7,2**. El supuesto es que, sin el subsidio, Montaña y el promedio se habrían movido en paralelo. La figura muestra que no: Montaña estaba 2,1 puntos *por debajo* del promedio en 2008 y 3,6 *por encima* en 2018. Crecía más rápido desde antes. DiD le atribuye esa diferencia de tendencias al programa.
+
+![Montaña y el promedio de los 20 departamentos sin programa.](dofile/F22_sinteticos/F22_promedio.png)
+
+## La idea: un promedio ponderado que copie el pasado {-}
+
+En vez del promedio simple de los 20, buscamos **pesos** \(w_2,\dots,w_{21}\) para los departamentos sin programa tales que su promedio ponderado reproduzca la ocupación de Montaña año por año entre 2008 y 2018:
+\[
+\text{Montaña sintética}_t=\sum_{j=2}^{21} w_j\,\text{ocup}_{jt},\qquad w_j\ge 0,\qquad \sum_j w_j=1.
+\]
+Los pesos se escogen para que la diferencia entre Montaña y su versión sintética antes de 2019 sea lo más pequeña posible. Que sean no negativos y sumen 1 obliga a **interpolar**: la sintética está siempre dentro del rango de los donantes, sin extrapolar como podría hacerlo una regresión.
+
+Después de 2019, la brecha entre Montaña y Montaña sintética es la estimación del efecto.
+
+## El resultado {-}
+
+`synth` pone peso en cinco departamentos y cero en los demás:
+
+| Departamento | 15 | 8 | 21 | 11 | 17 | Los otros 15 |
+|---|---|---|---|---|---|---|
+| Peso | 0,466 | 0,258 | 0,159 | 0,076 | 0,042 | 0 |
+
+Antes de 2019 la sintética sigue de cerca a Montaña: la raíz del error cuadrático medio (RMSPE) es **0,54 puntos**. Después se separan.
+
+![Montaña y Montaña sintética.](dofile/F22_sinteticos/F22_sintetico.png)
+
+| Año | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | Promedio |
+|---|---|---|---|---|---|---|---|
+| Brecha (Montaña − sintética) | 0,0 | 1,5 | 3,6 | 4,2 | 3,8 | 4,9 | **3,0** |
+| Efecto verdadero | 1 | 2 | 3 | 4 | 4 | 4 | 3,0 |
+
+El promedio coincide con el verdadero; año por año hay errores de alrededor de un punto, del orden del error previo. Como simulamos, sabemos que las características de Montaña (nivel, tendencia y sensibilidad al choque, no sus series observadas, que tienen ruido propio) se fijaron como una mezcla de las de los departamentos 15 (0,5), 21 (0,3) y 8 (0,2). `synth` pone la mayor parte del peso en esos mismos tres, aunque con otras proporciones (al 21 le da 0,159).
+
+## Lo que hay que creer {-}
+
+- **El programa no cambió nada antes de 2019** (no anticipación). Si los empleadores contrataron jóvenes en 2018 esperando el subsidio, el ajuste previo ya estaría contaminado.
+- **Lo que hizo crecer a Montaña antes de 2019 también está en los donantes**, en la misma mezcla. Un buen ajuste en muchos años previos hace esto creíble; con pocos años, un buen ajuste puede ser casualidad.
+- **Nada más le pasó solo a Montaña después de 2019.** Si en 2020 Montaña abre además una zona franca, la brecha mezcla las dos cosas.
+- **Los donantes no reciben el programa ni sus efectos.** Un departamento vecino que adopta algo parecido, o al que se van los empleos, debe salir de los donantes.
+- **La sintética reacciona a choques nuevos como habría reaccionado Montaña.** Antes de 2019 no hubo pandemia, así que el ajuste previo no la pone a prueba; aquí la sintética la siguió bastante bien porque sus donantes se parecen a Montaña también en cuánto los golpea el choque (0,36 frente a 0,37 en la simulación), pero eso no se puede comprobar con los datos previos.
+
+Hoy estimamos la brecha. Si pudo salir por azar queda para la sesión 23: con una sola unidad tratada, los errores estándar habituales no sirven bien, y una forma de hacer inferencia es con placebos.
+
+::: {.boxvideo}
+**Pruébelo usted.** Mueva los pesos de cuatro departamentos y trate de copiar la ocupación de Montaña antes de 2019. Mire el error previo y la brecha después. Luego compare con los pesos que escoge `synth`.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s22-sintetico.html" title="Controles sintéticos: arme a Montaña" loading="lazy" style="width:100%;height:760px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s22-sintetico.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## En Stata {-}
+
+```stata
+tsset id anio
+synth ocup ocup(2008) ocup(2009) ... ocup(2018), trunit(1) trperiod(2019) ///
+    customV(1 1 1 1 1 1 1 1 1 1 1) keep(F22_synth) replace
+```
+
+Los predictores son la ocupación de cada año previo. `synth` divide cada uno por su desviación estándar y `customV` les da a todos la misma importancia después de esa división. En la práctica se agregan otras características (educación, estructura productiva) y `synth` escoge también su importancia; aquí lo dejamos en lo más simple. `keep()` guarda la serie de Montaña y de su sintética para graficar.
+
+## En clase {-}
+
+La profesora corre `F22_sinteticos.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | Antes y después en Montaña | 9,2 (verdadero 3,0) |
+| 2 | DiD contra el promedio de los 20 | 7,2; brecha previa de −2,1 a 3,6 |
+| 3 | `synth` | pesos 15: 0,466; 8: 0,258; 21: 0,159; 11: 0,076; 17: 0,042 |
+| 4 | Brecha antes y después | RMSPE previo 0,54; brecha promedio 3,0 |
+| 5 | Pesos con que se simuló Montaña | 15: 0,5; 21: 0,3; 8: 0,2 |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 20 minutos, en papel.**
+
+1. Dos donantes. Ocupación en 2016, 2017 y 2018: A = 40, 41, 42; B = 50, 52, 54. Montaña = 46; 47,6; 49,2. (a) ¿Qué peso en A reproduce exactamente a Montaña? (b) En 2019, A = 43, B = 55 y Montaña = 53. ¿Cuánto vale Montaña sintética? (c) ¿Cuánto es la brecha?
+2. Montaña tiene una ocupación de 60% en todos los años previos y el donante más alto tiene 55%. ¿Puede un control sintético reproducirla? ¿Por qué?
+3. Las brechas previas son −0,5; 0,5; 1,0 y −1,0. ¿Cuánto es el RMSPE?
+4. Uno de los donantes con peso 0,3 lanzó en 2020 un programa parecido. ¿Qué haría?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- Con una sola unidad tratada, el antes y después mezcla el efecto con la tendencia y los choques, y DiD contra el promedio falla si las tendencias previas no son paralelas.
+- El control sintético es un promedio ponderado de unidades sin programa, con pesos no negativos que suman 1, escogido para copiar el pasado de la tratada.
+- Lea tres cosas: los pesos (¿quiénes forman la sintética?), el ajuste previo (¿la copia es buena y en muchos años?) y la brecha después.
+- La brecha es el efecto si el programa no actuó antes de empezar, nada más le pasó solo a la tratada, los donantes no recibieron el programa y la sintética habría reaccionado igual a los choques.
+:::
+
+::: {.boxnote}
+**Para la sesión 23.** Martes 20 de abril, en el salón. ¿Es 3,0 grande o pudo salir por azar? Placebos en el espacio y en el tiempo.
+:::

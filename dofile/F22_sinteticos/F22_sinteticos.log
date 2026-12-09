@@ -1,0 +1,418 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F22_sinteticos.do 
+
+. * Sesion 22. Controles sinteticos. Caso ficticio: en 2019 el departamento Mon
+> tana lanza un subsidio al primer empleo juvenil.
+. * Simula los datos, corre los bloques 1-5 y exporta F22_sinteticos.csv para R
+>  y Python.
+. * Requiere synth (ssc install synth, replace).
+. version 18
+
+. clear all
+
+. set seed 20270418
+
+. * 20 departamentos donantes
+. set obs 20
+Number of observations (_N) was 0, now 20.
+
+. gen id = _n + 1
+
+. gen alfa = 30 + 20*runiform()
+
+. gen mu = -1 + 2*runiform()
+
+. gen kappa = runiform()
+
+. * Montana (id 1) es una mezcla de los tres donantes con mayor mu: 0,5, 0,3 y 
+> 0,2
+. gsort -mu
+
+. gen wv = cond(_n==1, .5, cond(_n==2, .3, cond(_n==3, .2, 0)))
+
+. gen wverdadero = wv
+
+. foreach v in alfa mu kappa {
+  2.     quietly sum `v' [aw=wv]
+  3.     local t_`v' = r(mean)
+  4. }
+
+. set obs 21
+Number of observations (_N) was 20, now 21.
+
+. replace id = 1 in 21
+(1 real change made)
+
+. replace alfa = `t_alfa' in 21
+(1 real change made)
+
+. replace mu = `t_mu' in 21
+(1 real change made)
+
+. replace kappa = `t_kappa' in 21
+(1 real change made)
+
+. drop wv
+
+. replace wverdadero = . in 21
+(0 real changes made)
+
+. * Anios 2008-2024
+. expand 17
+(336 observations created)
+
+. bysort id: gen anio = 2007 + _n
+
+. gen t = anio - 2008
+
+. gen choque = -6*kappa*(anio==2020) - 3*kappa*(anio==2021)
+
+. gen y0 = alfa + .3*t + .6*mu*t + choque + rnormal(0, .5)
+
+. gen efecto = (id==1)*(anio>=2019)*min(anio-2018, 4)
+
+. gen ocup = y0 + efecto
+
+. gen montana = id==1
+
+. gen post = anio>=2019
+
+. label var ocup "Tasa de ocupacion juvenil (%)"
+
+. sort id anio
+
+. tsset id anio
+
+Panel variable: id (strongly balanced)
+ Time variable: anio, 2008 to 2024
+         Delta: 1 unit
+
+. 
+. * Bloque 1. Antes y despues en Montana
+. quietly sum ocup if montana & !post
+
+. scalar antes = r(mean)
+
+. quietly sum ocup if montana & post
+
+. display "Montana: antes " %5.2f antes "  despues " %5.2f r(mean) "  diferenci
+> a " %5.2f r(mean)-antes
+Montana: antes 43.23  despues 52.39  diferencia  9.16
+
+. display "efecto verdadero promedio 2019-2024 = " %5.2f (1+2+3+4+4+4)/6
+efecto verdadero promedio 2019-2024 =  3.00
+
+. 
+. * Bloque 2. Diferencias en diferencias contra el promedio de los 20
+. reg ocup i.montana##i.post, vce(cluster id)
+
+Linear regression                               Number of obs     =        357
+                                                F(1, 20)          =          .
+                                                Prob > F          =          .
+                                                R-squared         =     0.0709
+                                                Root MSE          =     5.5204
+
+                                    (Std. err. adjusted for 21 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+        ocup | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+   1.montana |    .912161   1.063737     0.86   0.401    -1.306756    3.131078
+      1.post |   1.971827   .7116743     2.77   0.012     .4873003    3.456353
+             |
+montana#post |
+        1 1  |   7.188777   .7116743    10.10   0.000      5.70425    8.673303
+             |
+       _cons |   42.32074   1.063737    39.78   0.000     40.10183    44.53966
+------------------------------------------------------------------------------
+
+. preserve
+
+. collapse (mean) ocup, by(montana anio)
+
+. reshape wide ocup, i(anio) j(montana)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               34   ->   17          
+Number of variables                   3   ->   3           
+j variable (2 values)           montana   ->   (dropped)
+xij variables:
+                                   ocup   ->   ocup0 ocup1
+-----------------------------------------------------------------------------
+
+. gen brecha = ocup1 - ocup0
+
+. list anio ocup1 ocup0 brecha, noobs sep(0)
+
+  +----------------------------------------+
+  | anio      ocup1      ocup0      brecha |
+  |----------------------------------------|
+  | 2008   38.71709   40.83494   -2.117847 |
+  | 2009   39.74605   41.04349    -1.29744 |
+  | 2010   41.07952   41.38015   -.3006287 |
+  | 2011   41.92514   41.62971    .2954369 |
+  | 2012   42.61469   41.98154    .6331482 |
+  | 2013    42.8529   42.48965    .3632545 |
+  | 2014   44.67089   42.58578     2.08511 |
+  | 2015     44.488   42.91015     1.57785 |
+  | 2016   44.87138   43.31467    1.556702 |
+  | 2017   47.07312   43.40419     3.66893 |
+  | 2018   47.52316    43.9539    3.569256 |
+  | 2019   48.05022   44.21209    3.838135 |
+  | 2020   48.23227   41.84514    6.387127 |
+  | 2021    52.1378   43.53708    8.600719 |
+  | 2022   53.75068   44.97459    8.776081 |
+  | 2023   55.21604   45.49403    9.722012 |
+  | 2024   56.97404   45.69249    11.28156 |
+  +----------------------------------------+
+
+. twoway (line ocup1 anio, lwidth(thick)) (line ocup0 anio, lpattern(dash) lwid
+> th(medthick)), ///
+>     xline(2018.5) xlabel(2008(2)2024) legend(order(1 "Montaña" 2 "Promedio de
+>  los 20 departamentos") position(6) rows(1)) ///
+>     ytitle("Ocupación juvenil (%)") xtitle("")
+
+. graph export F22_promedio.png, replace width(1400)
+(file F22_promedio.png not found)
+file F22_promedio.png written in PNG format
+
+. restore
+
+. 
+. * Bloque 3. Control sintetico: pesos no negativos que suman 1 y reproducen 20
+> 08-2018
+. local pre
+
+. forvalues a = 2008/2018 {
+  2.     local pre `pre' ocup(`a')
+  3. }
+
+. synth ocup `pre', trunit(1) trperiod(2019) customV(1 1 1 1 1 1 1 1 1 1 1) kee
+> p(F22_synth) replace
+-------------------------------------------------------------------------------
+Synthetic Control Method for Comparative Case Studies
+-------------------------------------------------------------------------------
+
+First Step: Data Setup
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Data Setup successful
+-------------------------------------------------------------------------------
+                Treated Unit: 1
+               Control Units:  2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+                              21
+-------------------------------------------------------------------------------
+          Dependent Variable: ocup
+  MSPE minimized for periods: 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017
+                              2018
+Results obtained for periods: 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017
+                              2018 2019 2020 2021 2022 2023 2024
+-------------------------------------------------------------------------------
+                  Predictors: ocup(2008) ocup(2009) ocup(2010) ocup(2011)
+                              ocup(2012) ocup(2013) ocup(2014) ocup(2015)
+                              ocup(2016) ocup(2017) ocup(2018)
+-------------------------------------------------------------------------------
+Unless period is specified
+predictors are averaged over: 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017
+                              2018
+-------------------------------------------------------------------------------
+
+Second Step: Run Optimization
+-------------------------------------------------------------------------------
+Using user supplied custom V-weights
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Optimization done
+-------------------------------------------------------------------------------
+
+Third Step: Obtain Results
+-------------------------------------------------------------------------------
+Loss: Root Mean Squared Prediction Error
+
+---------------------
+   RMSPE |  .5335679 
+---------------------
+-------------------------------------------------------------------------------
+Unit Weights:
+
+-----------------------
+    Co_No | Unit_Weight
+----------+------------
+        2 |           0
+        3 |           0
+        4 |           0
+        5 |           0
+        6 |           0
+        7 |           0
+        8 |        .258
+        9 |           0
+       10 |           0
+       11 |        .076
+       12 |           0
+       13 |           0
+       14 |           0
+       15 |        .466
+       16 |           0
+       17 |        .042
+       18 |           0
+       19 |           0
+       20 |           0
+       21 |        .159
+-----------------------
+-------------------------------------------------------------------------------
+Predictor Balance:
+
+------------------------------------------------------
+                               |   Treated  Synthetic 
+-------------------------------+----------------------
+                    ocup(2008) |  38.71709   39.25335 
+                    ocup(2009) |  39.74605    40.1826 
+                    ocup(2010) |  41.07952   40.87224 
+                    ocup(2011) |  41.92514   41.77175 
+                    ocup(2012) |  42.61469   42.12483 
+                    ocup(2013) |   42.8529   43.58874 
+                    ocup(2014) |  44.67089   43.88851 
+                    ocup(2015) |    44.488   44.77236 
+                    ocup(2016) |  44.87138   45.60174 
+                    ocup(2017) |  47.07312   46.33822 
+                    ocup(2018) |  47.52316   47.78915 
+------------------------------------------------------
+-------------------------------------------------------------------------------
+
+. matrix W = e(W_weights)
+
+. matrix list W
+
+W[20,2]
+    _Co_Number   _W_Weight
+ 2           2           0
+ 3           3           0
+ 4           4           0
+ 5           5           0
+ 6           6           0
+ 7           7           0
+ 8           8        .258
+ 9           9           0
+10          10           0
+11          11        .076
+12          12           0
+13          13           0
+14          14           0
+15          15        .466
+16          16           0
+17          17        .042
+18          18           0
+19          19           0
+20          20           0
+21          21        .159
+
+. 
+. * Bloque 4. Brecha antes y despues
+. preserve
+
+. use F22_synth, clear
+
+. rename _time anio
+
+. gen brecha = _Y_treated - _Y_synthetic
+(3 missing values generated)
+
+. list anio _Y_treated _Y_synthetic brecha if !missing(anio), noobs sep(0)
+
+  +------------------------------------------+
+  | anio   _Y_trea~d   _Y_synt~c      brecha |
+  |------------------------------------------|
+  | 2008   38.717091   39.253355   -.5362642 |
+  | 2009   39.746048   40.182596   -.4365484 |
+  | 2010   41.079525   40.872243     .207282 |
+  | 2011   41.925144   41.771749    .1533953 |
+  | 2012   42.614689   42.124834     .489855 |
+  | 2013   42.852901   43.588736   -.7358342 |
+  | 2014   44.670895   43.888507    .7823875 |
+  | 2015   44.487999   44.772365   -.2843655 |
+  | 2016   44.871376   45.601738   -.7303621 |
+  | 2017   47.073124   46.338222    .7349016 |
+  | 2018   47.523159   47.789151   -.2659915 |
+  | 2019   48.050224   48.089925   -.0397009 |
+  | 2020   48.232265   46.768676     1.46359 |
+  | 2021   52.137802   48.549223    3.588579 |
+  | 2022   53.750675   49.521034    4.229641 |
+  | 2023   55.216042   51.408463    3.807579 |
+  | 2024   56.974041   52.095669    4.878372 |
+  +------------------------------------------+
+
+. gen pre = anio <= 2018
+
+. quietly sum brecha if pre
+
+. display "RMSPE antes = " %5.3f sqrt(r(mean)^2 + r(Var)*(r(N)-1)/r(N))
+RMSPE antes = 0.536
+
+. quietly sum brecha if !pre
+
+. display "brecha promedio 2019-2024 = " %5.2f r(mean)
+brecha promedio 2019-2024 =  2.99
+
+. twoway (line _Y_treated anio, lwidth(thick)) (line _Y_synthetic anio, lpatter
+> n(dash) lwidth(medthick)), ///
+>     xline(2018.5) xlabel(2008(2)2024) legend(order(1 "Montaña" 2 "Montaña sin
+> tética") position(6) rows(1)) ///
+>     ytitle("Ocupación juvenil (%)") xtitle("")
+
+. graph export F22_sintetico.png, replace width(1400)
+file F22_sintetico.png written in PNG format
+
+. restore
+
+. 
+. * Bloque 5. Pesos con que se construyo Montana (solo se conocen porque simula
+> mos)
+. preserve
+
+. bysort id: keep if _n == 1
+(336 observations deleted)
+
+. list id wverdadero alfa mu kappa if wverdadero > 0 | id == 1, noobs
+
+  +------------------------------------------------+
+  | id   wverda~o       alfa         mu      kappa |
+  |------------------------------------------------|
+  |  1          .   38.88681   .9075085    .371428 |
+  |  8         .2   45.73656   .7461063    .273669 |
+  | 15         .5   35.39167   .9986314   .3442387 |
+  | 21         .3   40.14556   .8632383   .4819161 |
+  +------------------------------------------------+
+
+. restore
+
+. keep id anio ocup montana post efecto
+
+. export delimited F22_sinteticos.csv, replace
+file F22_sinteticos.csv saved
+
+. 
+end of do-file
