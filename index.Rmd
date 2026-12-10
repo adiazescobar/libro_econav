@@ -20,4 +20,30 @@ Este libro acompaña el curso clase a clase. Cada sesión tiene cuatro piezas qu
 **Antes de la primera clase.** Resuelva la [prueba de entrada](prueba-de-entrada.html). No tiene nota.
 :::
 
+## Evaluación {-}
+
+| Peso | Actividad | Cuándo y cómo |
+|---:|---|---|
+| 25 % | Parcial 1 | martes 16 de marzo; sesiones 1 a 12 y laboratorio 2; presencial, sin dispositivos |
+| 25 % | Parcial 2 | martes 4 de mayo; sesiones 13 a 26; presencial, sin dispositivos |
+| 25 % | Examen final | jueves 27 de mayo; acumulativo; presencial, sin dispositivos |
+| 15 % | Cuatro laboratorios (3,75 % cada uno) | 18 de febrero, 11 de marzo, 1 de abril y 20 de mayo; individuales, en sala, con IA permitida |
+| 10 % | Comprobaciones de cierre | al final de cada sesión, individuales, con sus notas; se eliminan las dos más bajas |
+
+La prueba de entrada y los ejercicios en parejas no tienen nota.
+
+## Uso de inteligencia artificial {-}
+
+La regla general es una sola: **quien entrega responde por cada número y cada afirmación**. Un número sin la operación que lo produce no cuenta; «lo dijo la IA» no es una operación.
+
+| Actividad | ¿Se permite IA? |
+|---|---|
+| Parciales y examen final | No (sin dispositivos) |
+| Comprobaciones de cierre | No (sí sus notas) |
+| Laboratorios | Sí: la IA escribe el código de un paso; usted decide qué estimar, verifica el resultado y escribe el juicio |
+| Ejercicios en parejas y predicciones en la app | Según la actividad; se indica al inicio |
+| Estudio fuera de clase | Sí, libre |
+
+Para programar, sí; para decidir, no. Lo que se califica es el diagnóstico: qué compara un número, qué supone y para quién vale.
+
 *Libro en construcción para 2027. La versión anterior del curso sigue disponible en [libro_cortes](https://www.adiazescobar.com/libro_cortes/).*

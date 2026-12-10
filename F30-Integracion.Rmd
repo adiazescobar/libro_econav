@@ -1,5 +1,9 @@
 # Un programa, varias preguntas {#integracion}
 
+::: {.boxnote}
+**Sesión 31, martes 18 de mayo, primera hora.** La segunda hora es [revisar un informe con las cuatro preguntas](#revisar-informe). Los ejercicios en parejas de este capítulo quedan de tarea.
+:::
+
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted reconoce que, con los mismos datos, diseños distintos estiman efectos para poblaciones distintas; relaciona cada número con la decisión que puede informar usando la ficha de la pregunta; y distingue lo que ningún diseño de los disponibles puede responder.
@@ -110,7 +114,7 @@ La profesora corre `F30_integracion.do` bloque por bloque; antes de cada uno, us
 ## Ejercicios en clase {-}
 
 ::: {.boxejercicio}
-**En parejas, 20 minutos, en papel.**
+**De tarea, en parejas, en papel.**
 
 1. La visita sube 24,2 puntos la proporción con beca y el efecto de la beca para esos cumplidores es 24,1. ¿Cuánto sube la matrícula por visitar, en puntos porcentuales?
 2. La regresión discontinua da 29,5 y la variable instrumental 24,1. ¿Se contradicen? ¿Por qué?

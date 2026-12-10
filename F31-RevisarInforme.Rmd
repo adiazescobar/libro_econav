@@ -1,5 +1,9 @@
 # Revisar un informe con las cuatro preguntas {#revisar-informe}
 
+::: {.boxnote}
+**Sesión 31, martes 18 de mayo, segunda hora.** La primera hora es [un programa, varias preguntas](#integracion). En clase se hacen los ejercicios 3 y 5; los demás quedan de tarea.
+:::
+
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted revisa un informe de evaluación con las cuatro preguntas del curso; reconoce en cada afirmación qué pregunta falla; propone el número que sí responde, o dice que no se puede responder con esos datos; y aplica la misma revisión a informes de otros diseños.
@@ -119,7 +123,7 @@ La profesora corre `F31_informe.do` bloque por bloque; antes de cada uno, ustede
 ## Ejercicios en clase {-}
 
 ::: {.boxejercicio}
-**En parejas, 25 minutos, en papel.** Para cada informe, diga qué pregunta (o preguntas) falla, por qué, y qué le pediría a la consultora.
+**En parejas, en papel: en clase los ejercicios 3 y 5 (10 minutos); los demás, de tarea.** Para cada informe, diga qué pregunta (o preguntas) falla, por qué, y qué le pediría a la consultora.
 
 1. *Diferencias en diferencias.* «El programa llegó en 2019 a los municipios más urbanos. Con efectos fijos de municipio y año, el empleo sube 3,8 puntos (EE robusto 0,3). Los 1.200 jóvenes se observan cada año.»
 2. *Regresión discontinua.* «La beca se ofrece con 60 o más. La matrícula salta 30 puntos en 60. Ofrecer la beca a todos los estudiantes del país subiría la matrícula 30 puntos.»
