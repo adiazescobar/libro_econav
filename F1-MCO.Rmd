@@ -1,7 +1,6 @@
 # (PART) Unidad 1: Fundamentos {-}
 
-# La regresión simple y cómo se encuentra MCO {#mco-simple}
-
+# [Sesión 1]{.sesion} La regresión simple y cómo se encuentra MCO {#mco-simple .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted sabe de dónde sale

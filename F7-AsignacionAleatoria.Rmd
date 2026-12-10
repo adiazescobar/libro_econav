@@ -1,7 +1,6 @@
 # (PART) Unidad 2: Asignación aleatoria {-}
 
-# La asignación aleatoria: por qué funciona y cómo se analiza {#asignacion-aleatoria}
-
+# [Sesión 7]{.sesion} La asignación aleatoria: por qué funciona y cómo se analiza {#asignacion-aleatoria .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted escribe el setup y los supuestos de un experimento con asignación aleatoria, muestra con una simulación que la asignación aleatoria iguala entre grupos, en promedio sobre asignaciones, la distribución de lo que nadie midió, explica por qué eso hace que la comparación con-sin sea el ATE, lee una tabla de balance sin sobreinterpretarla y analiza el experimento con una regresión, con y sin controles y estratos. Distingue la unidad de aleatorización individual de la grupal y sabe qué implica cada una para el error estándar, y reconoce los tipos de asignación aleatoria que se usan en la práctica.

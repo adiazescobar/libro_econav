@@ -1,7 +1,6 @@
 # (PART) Unidad 4: Selección en observables y controles sintéticos {-}
 
-# La gente decide entrar: comparar dentro de celdas {#emparejamiento}
-
+# [Sesión 19]{.sesion} La gente decide entrar: comparar dentro de celdas {#emparejamiento .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted sabe qué supone el emparejamiento (que, dentro de cada celda de características observadas, quién entra es como si fuera al azar, y que haya con quién comparar); calcula a mano el efecto en los tratados comparando dentro de celdas; sabe por qué una regresión con las mismas celdas da otro número; y reconoce cuándo las celdas se quedan vacías.

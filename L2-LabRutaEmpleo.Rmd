@@ -1,5 +1,4 @@
-# Laboratorio de la unidad: evaluar Ruta Empleo {#lab-ruta-empleo}
-
+# [Sesión 14 · Laboratorio 2]{.sesion} Laboratorio de la unidad: evaluar Ruta Empleo {#lab-ruta-empleo .unnumbered}
 **Sesión 14 · jueves 11 de marzo de 2027 · sala de cómputo · individual · IA permitida.**
 
 Ruta Empleo es un programa ficticio de acompañamiento para conseguir empleo formal. Se asignaron aleatoriamente 40 de 80 barrios para ofrecerlo; en cada barrio hay 50 jóvenes inscritos. Un año después se intentó encuestar a todos. Hoy usted hace la evaluación completa, con lo que vimos en las sesiones 3, 5 y 7 a 12: errores estándar agrupados, balance, incumplimiento, atrición y los controles que no se deben usar.

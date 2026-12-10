@@ -1,5 +1,4 @@
-# Crecer cerca de una universidad: VI con datos reales {#vi-card}
-
+# [Sesión 26]{.sesion} Crecer cerca de una universidad: VI con datos reales {#vi-card .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted reproduce un estudio clásico de variables instrumentales con datos reales; lee la primera etapa, la forma reducida y VI con un resultado en logaritmos; revisa si el instrumento está balanceado en variables que no debería mover; y discute por qué VI puede dar más que MCO y qué se puede concluir con un intervalo ancho.

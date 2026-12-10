@@ -311,3 +311,16 @@ pre code { white-space: inherit; }
   .scoring-guide .btn-score { width: 100%; }
   .question-box .webex-radiogroup, .question-box .webex-radiogroup label, .question-box input, .question-box select { max-width: 100%; }
 }
+
+/* Etiqueta de sesión escrita a mano en cada capítulo (los capítulos no se numeran) */
+.book .book-body .page-inner section.normal h1 .sesion {
+  display: flex; align-items: center; gap: 0.55em;
+  font: 700 14.7px/1 var(--f-body);
+  letter-spacing: 0;
+  color: var(--coral-ink);
+  margin-bottom: 0.9em;
+}
+.book .book-body .page-inner section.normal h1 .sesion::before {
+  content: ""; width: 24px; height: 3px; border-radius: 2px; background: var(--coral);
+}
+.book .book-summary .sesion { display: none !important; }

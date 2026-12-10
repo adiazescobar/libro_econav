@@ -1,5 +1,4 @@
-# Los supuestos de MCO y qué pasa cuando fallan {#supuestos}
-
+# [Sesión 4]{.sesion} Los supuestos de MCO y qué pasa cuando fallan {#supuestos .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted enumera los cinco supuestos del modelo lineal, demuestra con matrices que MCO es insesgado, deriva su varianza \(\sigma^2(X'X)^{-1}\) y sabe qué supuestos hacen falta para que MCO sea el mejor estimador lineal insesgado. Para cada supuesto que falla, distingue si el resultado es un coeficiente sesgado, errores estándar clásicos equivocados o un modelo que no se puede estimar, y separa esas fallas de una pregunta distinta: sobre qué población concluye el estudio. Reconoce las cuatro formas en que falla la exogeneidad y sabe por qué la correlación entre residuos y regresores no sirve para detectarlas.

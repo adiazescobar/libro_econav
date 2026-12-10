@@ -1,5 +1,4 @@
-# Cuando la regla no se cumple siempre: regresión discontinua difusa {#rd-difusa}
-
+# [Sesión 30]{.sesion} Cuando la regla no se cumple siempre: regresión discontinua difusa {#rd-difusa .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted distingue una regresión discontinua nítida de una difusa; estima los dos saltos (en la proporción tratada y en el resultado) y su cociente; reconoce que el diseño difuso es una variable instrumental local; explica para quiénes vale el efecto; y nombra los supuestos adicionales que necesita.

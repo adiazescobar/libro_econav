@@ -1,5 +1,4 @@
-# Justo arriba y justo abajo: regresión discontinua {#rd}
-
+# [Sesión 28]{.sesion} Justo arriba y justo abajo: regresión discontinua {#rd .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted reconoce un diseño de regresión discontinua (un programa que se asigna por una regla sobre un puntaje); explica por qué comparar justo arriba y justo abajo del umbral identifica un efecto y qué supuesto lo permite; estima el salto con una regresión lineal local; y entiende qué cambia al ensanchar o angostar la ventana.

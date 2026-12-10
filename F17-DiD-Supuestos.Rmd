@@ -1,5 +1,4 @@
-# Cuando tendencias paralelas no es creíble: firmar el sesgo, covariables y triple diferencias {#did-supuestos}
-
+# [Sesión 17]{.sesion} Cuando tendencias paralelas no es creíble: firmar el sesgo, covariables y triple diferencias {#did-supuestos .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted usa los años previos para firmar y acotar el sesgo de un DiD; compara dentro de grupos que sí se mueven igual (tendencias paralelas condicionales) y sabe qué covariables se pueden usar; y calcula una triple diferencia, con el supuesto que la sostiene.

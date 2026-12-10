@@ -1,5 +1,4 @@
-# Un experimento real: Jóvenes en Acción {#jovenes-en-accion}
-
+# [Sesión 9]{.sesion} Un experimento real: Jóvenes en Acción {#jovenes-en-accion .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted lee el diseño de un experimento publicado y llena su ficha; explica por qué, cuando la probabilidad de tratamiento cambia entre estratos, la diferencia de promedios sin estratos está sesgada; muestra qué pondera la regresión con efectos fijos de estrato y cuándo coincide con el ATE; lee una tabla de balance real y el cambio que producen los controles; y decide si los errores estándar deben agruparse.

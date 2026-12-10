@@ -1,5 +1,4 @@
-# No todos usan lo que se les ofrece: ITT, LATE y cumplidores {#incumplimiento}
-
+# [Sesión 10]{.sesion} No todos usan lo que se les ofrece: ITT, LATE y cumplidores {#incumplimiento .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted clasifica a las personas de un experimento en cuatro tipos según cómo responden a la asignación; explica por qué comparar por uso, o solo a quienes cumplieron lo asignado, puede reintroducir sesgo de selección; calcula el ITT, la primera etapa y el cociente de Wald; enuncia los cuatro supuestos con los que ese cociente es el efecto en los cumplidores (LATE); y calcula qué proporción de la muestra es de cada tipo y cómo son en promedio los cumplidores, aunque no se sepa quién es cumplidor.

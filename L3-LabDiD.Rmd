@@ -1,5 +1,4 @@
-# Laboratorio: Ruta Empleo llega en dos olas {#lab-did}
-
+# [Sesión 18 · Laboratorio 3]{.sesion} Laboratorio: Ruta Empleo llega en dos olas {#lab-did .unnumbered}
 **Sesión 18 · jueves 1 de abril de 2027 · sala de cómputo · individual · IA permitida.**
 
 Ruta Empleo, el mismo programa ficticio del [laboratorio de la sesión 14](#lab-ruta-empleo), ya no se asigna aleatoriamente: el Ministerio lo lleva a 40 municipios en 2016 y a otros 40 en 2019; 120 municipios nunca lo reciben. Usted tiene la tasa de empleo formal de los 200 municipios de 2014 a 2021. Hoy hace la evaluación completa con lo de las sesiones 13, 16 y 17: efectos fijos de municipio y año, estudio de eventos, las comparaciones escondidas, Callaway–Sant'Anna y tendencias paralelas condicionales.

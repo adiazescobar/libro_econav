@@ -1,5 +1,4 @@
-# ¿Cuántas personas hacen falta? Poder estadístico {#poder}
-
+# [Sesión 12]{.sesion} ¿Cuántas personas hacen falta? Poder estadístico {#poder .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted explica qué es el poder de un experimento y lo calcula repitiendo un experimento simulado; calcula el tamaño de muestra y el efecto mínimo detectable con el comando `power` de Stata; y dice cuánto aumentan la muestra el incumplimiento, la atrición y la asignación por grupos.

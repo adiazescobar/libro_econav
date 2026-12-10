@@ -1,5 +1,4 @@
-# Leer cada forma de regresión {#formas-funcionales}
-
+# [Sesión 2]{.sesion} Leer cada forma de regresión {#formas-funcionales .unnumbered}
 ## Objetivos y lecturas {-}
 
 En la sesión 1 la regresión era una recta entre dos variables continuas. Las regresiones de las evaluaciones casi nunca se ven así. El resultado es binario, el regresor es una dummy, hay logaritmos, cuadrados o productos de variables. Cada forma cambia lo que significa el coeficiente.

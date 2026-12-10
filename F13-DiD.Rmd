@@ -1,7 +1,6 @@
 # (PART) Unidad 3: Diferencias en diferencias {-}
 
-# Cuando nadie asignó aleatoriamente: diferencias en diferencias {#did}
-
+# [Sesión 13]{.sesion} Cuando nadie asignó aleatoriamente: diferencias en diferencias {#did .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted descompone las comparaciones con-sin y antes-después en el efecto y lo que se le mezcla, calcula diferencias en diferencias (DiD) con una tabla de cuatro promedios y con una regresión, dice qué supuesto la sostiene y qué la rompe, mira los años anteriores al programa y revisa un DiD con la receta de Goodman-Bacon y Marcus: qué amenaza hay y hacia dónde empuja.

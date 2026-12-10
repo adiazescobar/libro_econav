@@ -1,5 +1,4 @@
-# Laboratorio de fundamentos: ¿es cierto lo que dice el informe? {#lab-fundamentos}
-
+# [Sesión 8 · Laboratorio 1]{.sesion} Laboratorio de fundamentos: ¿es cierto lo que dice el informe? {#lab-fundamentos .unnumbered}
 **Jueves 18 de febrero de 2027 · sala de cómputo · individual · IA permitida.**
 
 El martes, en la sesión 7, la app le asignó aleatoriamente a cada uno una lista de seis palabras con su definición o un texto que las usaba sin definirlas, y luego todos respondieron seis preguntas. Hoy trabaja con esos datos, en dos tiempos.

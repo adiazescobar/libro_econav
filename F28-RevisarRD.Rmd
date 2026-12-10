@@ -1,5 +1,4 @@
-# ¿Se puede confiar en el salto? Cómo revisar una regresión discontinua {#rd-revisar}
-
+# [Sesión 29]{.sesion} ¿Se puede confiar en el salto? Cómo revisar una regresión discontinua {#rd-revisar .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted estima una regresión discontinua con `rdrobust` y lee su ventana y su intervalo de confianza; revisa si los estudiantes se amontonan justo sobre el umbral (prueba de densidad); revisa si las características previas saltan en el umbral; y usa umbrales falsos como prueba de que el salto no aparece donde no debería.

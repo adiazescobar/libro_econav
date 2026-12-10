@@ -1,5 +1,4 @@
-# Lo que no se ve: diagnóstico y sensibilidad {#sensibilidad}
-
+# [Sesión 21]{.sesion} Lo que no se ve: diagnóstico y sensibilidad {#sensibilidad .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted sabe usar un resultado previo al programa como placebo; entiende por qué agregar variables al score o usar un estimador doblemente robusto no resuelve una variable omitida; escribe el sesgo como el producto de dos números; y responde la pregunta de sensibilidad: ¿qué tan fuerte tendría que ser lo que no se observa para borrar el efecto?

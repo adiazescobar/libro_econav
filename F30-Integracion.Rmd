@@ -1,7 +1,6 @@
 # (PART) Unidad 6: Integración {-}
 
-# Un programa, varias preguntas {#integracion}
-
+# [Sesión 31 · primera hora]{.sesion} Un programa, varias preguntas {#integracion .unnumbered}
 ::: {.boxnote}
 **Sesión 31, martes 18 de mayo, primera hora.** La segunda hora es [revisar un informe con las cuatro preguntas](#revisar-informe). Los ejercicios en parejas de este capítulo quedan de tarea.
 :::

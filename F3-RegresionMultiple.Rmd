@@ -1,5 +1,4 @@
-# Regresión múltiple y sesgo por variable omitida {#regresion-multiple}
-
+# [Sesión 3]{.sesion} Regresión múltiple y sesgo por variable omitida {#regresion-multiple .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted escribe MCO como \(\hat\beta=(X'X)^{-1}X'y\) y comprueba, con una matriz de \(2\times2\), que es la misma fórmula de la sesión 1. Sabe que en la regresión múltiple cada coeficiente usa solo la parte de su variable que los demás regresores no explican. Deriva el sesgo por variable omitida y predice su signo.

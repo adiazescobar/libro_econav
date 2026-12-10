@@ -1,5 +1,4 @@
-# Repaso: elegir el diseño y revisarlo {#repaso}
-
+# [Sesión 33]{.sesion} Repaso: elegir el diseño y revisarlo {#repaso .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted ubica cada diseño del curso por la comparación que hace, el supuesto que necesita, cómo se revisa, qué promedio de efectos estima y cómo se calcula su error estándar; y diagnostica, con las cuatro preguntas, salidas de un caso que no ha visto, como en el examen final.

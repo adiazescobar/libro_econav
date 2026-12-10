@@ -1,5 +1,4 @@
-# ¿El efecto de quién? Cumplidores e instrumentos débiles {#vi-cumplidores}
-
+# [Sesión 25]{.sesion} ¿El efecto de quién? Cumplidores e instrumentos débiles {#vi-cumplidores .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted explica por qué dos instrumentos válidos para el mismo programa pueden dar estimaciones distintas sin que ninguno esté mal; describe a los cumplidores de cada instrumento con la primera etapa por grupos; interpreta lo que da `ivregress` con dos instrumentos a la vez; y reconoce, con una simulación, qué le pasa a VI cuando la primera etapa es débil.

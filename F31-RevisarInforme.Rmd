@@ -1,5 +1,4 @@
-# Revisar un informe con las cuatro preguntas {#revisar-informe}
-
+# [Sesión 31 · segunda hora]{.sesion} Revisar un informe con las cuatro preguntas {#revisar-informe .unnumbered}
 ::: {.boxnote}
 **Sesión 31, martes 18 de mayo, segunda hora.** La primera hora es [un programa, varias preguntas](#integracion). En clase se hacen los ejercicios 3 y 5; los demás quedan de tarea.
 :::

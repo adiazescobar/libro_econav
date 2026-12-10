@@ -1,5 +1,4 @@
-# Muchos años, entradas en momentos distintos: estudio de eventos y efectos fijos {#did-twfe}
-
+# [Sesión 16]{.sesion} Muchos años, entradas en momentos distintos: estudio de eventos y efectos fijos {#did-twfe .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted escribe y lee la regresión de diferencias en diferencias con efectos fijos de unidad y año; lee un estudio de eventos, antes y después de la entrada al programa; explica por qué esa regresión puede equivocarse cuando las unidades entran en años distintos y el efecto cambia con el tiempo; calcula la alternativa que compara cada grupo solo con quienes no tienen el programa; y dice qué se puede saber, y qué no, con los años que hay.

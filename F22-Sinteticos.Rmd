@@ -1,5 +1,4 @@
-# Una sola unidad tratada: controles sintéticos {#sinteticos}
-
+# [Sesión 22]{.sesion} Una sola unidad tratada: controles sintéticos {#sinteticos .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted sabe por qué, con una sola unidad tratada, ni el antes y después ni las diferencias en diferencias contra el promedio sirven si las tendencias previas no son paralelas; construye un control sintético como un promedio ponderado de unidades no tratadas que reproduce el pasado de la tratada; lee los pesos, el ajuste antes del programa y la brecha después; y sabe qué supuestos sostienen esa brecha como efecto.

@@ -1,5 +1,4 @@
-# Cuando las celdas se vacían: el propensity score {#propensity-score}
-
+# [Sesión 20]{.sesion} Cuando las celdas se vacían: el propensity score {#propensity-score .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted sabe qué es el propensity score y por qué basta comparar a quienes tienen el mismo; revisa el soporte común en un gráfico; estima el efecto en los tratados emparejando y ponderando (IPW); revisa el balance después de ponderar; y reconoce cuándo unos pocos pesos grandes deciden el resultado.

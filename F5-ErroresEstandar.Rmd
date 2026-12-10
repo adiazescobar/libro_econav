@@ -1,5 +1,4 @@
-# Errores estándar: clásicos, robustos y agrupados {#errores-estandar}
-
+# [Sesión 5]{.sesion} Errores estándar: clásicos, robustos y agrupados {#errores-estandar .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted parte de \(\operatorname{Var}(\hat\beta\mid X)=\sigma^2(X'X)^{-1}\) (sesión 4), estima \(\sigma^2\) y demuestra por qué se divide por \(n-K\), calcula a mano el error estándar clásico, el estadístico \(t\) y el intervalo de confianza, y lee esas columnas en una salida de Stata. Explica qué cambia en el error estándar robusto y en el agrupado, cuándo hace falta cada uno y por qué el coeficiente no cambia entre ellos. Interpreta un valor \(p\) y un resultado «no significativo» sin los dos errores más comunes de los informes.

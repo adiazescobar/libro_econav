@@ -1,5 +1,4 @@
-# ¿La muestra es la que usted cree? Atrición {#atricion}
-
+# [Sesión 11]{.sesion} ¿La muestra es la que usted cree? Atrición {#atricion .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted clasifica a las personas de un experimento en cuatro tipos según si se las encuentra en el seguimiento con y sin oferta; explica qué compara la diferencia entre quienes se encontraron y por qué la asignación aleatoria deja de garantizar que sea el efecto; distingue cuándo la atrición sesga y cuándo no; diagnostica la atrición con la tasa de respuesta, el balance entre quienes quedan y la relación entre respuesta y línea de base; calcula las cotas de Manski y de Lee; ordena cuatro métodos (Manski, Lee, reponderar y Heckman) según lo que suponen y lo que entregan; y reconoce el mismo problema cuando se compara el salario solo entre quienes trabajan.

@@ -1,5 +1,4 @@
-# Parámetros causales y sesgo de selección {#parametros-causales}
-
+# [Sesión 6]{.sesion} Parámetros causales y sesgo de selección {#parametros-causales .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted define los resultados potenciales y los parámetros ATE, ATT, ATU y CATE, demuestra que la comparación con-sin es el ATT más un sesgo de selección y la descompone también con el ATE. Sabe qué supuesto hace que la comparación con-sin sea el efecto, escribe la misma idea en una regresión, reconoce el sesgo de selección como un sesgo por variable omitida y predice su dirección. Reproduce todo en Stata con ocho personas, comprueba que copiar esas personas hasta tener 80.000 no corrige el sesgo y que asignar el tratamiento al azar sí lo hace, en promedio. Antes de mirar una estimación, llena la ficha de la pregunta.

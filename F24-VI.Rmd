@@ -1,7 +1,6 @@
 # (PART) Unidad 5: Variables instrumentales y regresión discontinua {-}
 
-# Un empuje externo: variables instrumentales {#vi}
-
+# [Sesión 24]{.sesion} Un empuje externo: variables instrumentales {#vi .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted sabe cuándo una variable que empuja a participar, sin ser asignada aleatoriamente, sirve como instrumento; estima la primera etapa, la forma reducida y su cociente, y obtiene el mismo número con `ivregress`; enuncia qué hay que creer para que ese cociente sea un efecto causal y cuál de esos supuestos no se puede verificar con los datos; y sabe por qué no se hacen las dos etapas a mano.

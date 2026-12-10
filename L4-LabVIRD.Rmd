@@ -1,5 +1,4 @@
-# Laboratorio: la Beca Talento y la universidad cerca {#lab-vi-rd}
-
+# [Sesión 32 · Laboratorio 4]{.sesion} Laboratorio: la Beca Talento y la universidad cerca {#lab-vi-rd .unnumbered}
 **Laboratorio 4 · Sesión 32 · jueves 20 de mayo · sala de cómputo · individual · IA permitida.**
 
 Este laboratorio junta las dos últimas unidades. La Beca Talento (ficticia) se ofrece a quien saca 60 o más en el examen, pero no todos la toman y algunos con menos de 60 tienen otra beca: una [regresión discontinua difusa](#rd-difusa). Además, unos estudiantes viven cerca de una universidad y otros no: un instrumento para estimar cuánto cambia el ingreso por matricularse, como en [Card (1995)](#vi-card). Usted tiene, para cada estudiante, el puntaje, la beca, la matrícula, el colegio, la educación de la madre, si vive en zona urbana, si vive cerca de una universidad y el ingreso a los 28 años.

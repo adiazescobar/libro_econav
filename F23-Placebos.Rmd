@@ -1,5 +1,4 @@
-# ¿Pudo salir por azar? Placebos en controles sintéticos {#placebos-sinteticos}
-
+# [Sesión 23]{.sesion} ¿Pudo salir por azar? Placebos en controles sintéticos {#placebos-sinteticos .unnumbered}
 ## Objetivos y lecturas {-}
 
 Al terminar esta clase usted sabe hacer inferencia con una sola unidad tratada mediante placebos en el espacio; sabe por qué se compara la razón entre el error después y antes del programa, y no solo la brecha; interpreta el valor p de esa comparación y su límite; y revisa la estimación con un placebo en el tiempo y dejando fuera un donante.
