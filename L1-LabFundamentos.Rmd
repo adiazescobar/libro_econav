@@ -47,6 +47,12 @@ Ahora con **los datos de su clase**. Un asistente los analizó y escribió un in
 
 Una afirmación puede tener el número bien y la conclusión mal; en ese caso es incorrecta. Cada estudiante recibe una versión distinta del informe y su propia base, `palabras_vXX.csv`. Cada afirmación vale 1 punto: la mitad por el veredicto, la mitad por la evidencia. «Lo dijo la IA» no es evidencia. Al final, en tres líneas: qué se puede afirmar con estos datos (parámetro, para quién, con qué precisión).
 
+::: {.boxinfo}
+**Últimos 10 minutos, con la IA cerrada.** Cierre el asistente de IA y el navegador; puede mirar su hoja y su log. En ese tiempo escribe la conclusión que sí se sostiene y la declaración de uso de IA: «No utilicé IA» o para qué la usó.
+
+**Puntos extra por no rendirse a la IA** (*cognitive surrender*). Hasta 0,5 adicionales sobre la nota del laboratorio (de 0 a 5) si muestra juicio propio: anota una respuesta de la IA que era incorrecta y cómo la corrigió, o explica un error del informe que la IA no vio. Si además hizo el laboratorio sin IA, hasta 1,0. La nota no pasa de 5,0. Declarar falsamente que no usó IA es fraude.
+:::
+
 ## La base {-}
 
 | Variable | Qué es |

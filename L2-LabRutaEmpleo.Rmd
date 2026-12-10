@@ -51,6 +51,12 @@ Cada estudiante recibe su versión: `ruta_empleo_vXX.csv` y `acta_asignacion_vXX
 
 Todo en puntos porcentuales con un decimal, también la primera etapa. En cada número escriba la operación (comando, fórmula o pasos) de modo que otra persona pueda repetirla. «Lo dijo la IA» no es una operación.
 
+::: {.boxinfo}
+**Últimos 10 minutos, con la IA cerrada.** Cierre el asistente de IA y el navegador; puede mirar su hoja y su log. En ese tiempo escribe la pregunta 7 (su juicio) y la declaración de uso de IA: «No utilicé IA» o para qué la usó.
+
+**Puntos extra por no rendirse a la IA** (*cognitive surrender*). Hasta 0,5 adicionales sobre la nota del laboratorio (de 0 a 5) si muestra juicio propio: detecta y explica el problema introducido en su versión, si lo hay, o anota una respuesta de la IA que era incorrecta y cómo la corrigió. Si además hizo el laboratorio sin IA, hasta 1,0. La nota no pasa de 5,0. Declarar falsamente que no usó IA es fraude.
+:::
+
 ## La base {-}
 
 | Variable | Qué es |
