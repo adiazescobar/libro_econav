@@ -1,0 +1,324 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       SE—Standard Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user network, expiring 17 Dec 2026
+Serial number: 401909309773
+  Licensed to: Ana Maria Diaz Escobar
+               Pontificia Universidad Javeriana
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do F31_informe.do 
+
+. * Sesion 31. Revisar un informe con las cuatro preguntas. Programa Primer Emp
+> leo (ficticio).
+. * Subsidio a empresas que contratan jovenes de 18 a 25 anos. 80 municipios; 4
+> 0, escogidos con
+. * asignacion aleatoria, ofrecen el programa. En esos municipios cada joven de
+> cide si participa.
+. * El "empuje" de cada joven no se observa: cambia quien participa, quien cons
+> igue empleo y cuanto gana.
+. * Participan mas los de menos empuje (les cuesta mas conseguir empleo).
+. * Participar sube 20 puntos la probabilidad de empleo (hasta el tope de 1); n
+> o cambia el salario de nadie.
+. * Requiere leebounds (ssc install leebounds) solo para la ultima linea. Expor
+> ta F31_primer_empleo.csv.
+. version 18
+
+. clear all
+
+. set seed 20270644
+
+. set obs 80
+Number of observations (_N) was 0, now 80.
+
+. gen municipio = _n
+
+. * Asignacion aleatoria de 40 de los 80 municipios
+. gen r = runiform()
+
+. sort r
+
+. gen oferta = _n <= 40
+
+. sort municipio
+
+. drop r
+
+. gen u_m = rnormal(0, .10)
+
+. expand 50
+(3,920 observations created)
+
+. gen id = _n
+
+. gen educ = 9 + floor(5*runiform())
+
+. gen empuje = rnormal()
+
+. gen participa = oferta & (runiform() < invlogit(-.2 - 1.2*empuje))
+
+. * Empleo con y sin participar (el mismo azar U: participar nunca quita el emp
+> leo)
+. gen p0 = min(.95, max(.02, .40 + .15*empuje + .02*(educ - 11) + u_m))
+
+. gen U = runiform()
+
+. gen empleo0 = U < p0
+
+. gen empleo1 = U < p0 + .20
+
+. gen empleo = cond(participa, empleo1, empleo0)
+
+. * Salario en miles de pesos mensuales: igual con o sin programa; se ve solo s
+> i hay empleo
+. gen salario = max(400, round(1300 + 300*empuje + 60*(educ - 11) + rnormal(0, 
+> 200))) if empleo
+(2,162 missing values generated)
+
+. 
+. * Bloque 1. Lo que dice el informe (afirmacion A): participantes frente a no 
+> participantes
+. reg empleo participa, vce(robust)
+
+Linear regression                               Number of obs     =      4,000
+                                                F(1, 3998)        =      53.74
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0133
+                                                Root MSE          =     .49516
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+   participa |    .137817   .0188001     7.33   0.000     .1009583    .1746757
+       _cons |   .4286634   .0088835    48.25   0.000     .4112469      .44608
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 2. La comparacion que permite la asignacion aleatoria: municipios co
+> n y sin oferta
+. reg educ oferta, vce(cluster municipio)
+
+Linear regression                               Number of obs     =      4,000
+                                                F(1, 79)          =       0.57
+                                                Prob > F          =     0.4544
+                                                R-squared         =     0.0001
+                                                Root MSE          =      1.416
+
+                             (Std. err. adjusted for 80 clusters in municipio)
+------------------------------------------------------------------------------
+             |               Robust
+        educ | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      oferta |      .0305   .0405697     0.75   0.454    -.0502519    .1112519
+       _cons |    11.0085    .028394   387.70   0.000     10.95198    11.06502
+------------------------------------------------------------------------------
+
+. reg empleo oferta, vce(robust)
+
+Linear regression                               Number of obs     =      4,000
+                                                F(1, 3998)        =      60.81
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0150
+                                                Root MSE          =     .49473
+
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      oferta |       .122   .0156448     7.80   0.000     .0913274    .1526726
+       _cons |      .3985   .0109503    36.39   0.000     .3770313    .4199687
+------------------------------------------------------------------------------
+
+. reg empleo oferta, vce(cluster municipio)
+
+Linear regression                               Number of obs     =      4,000
+                                                F(1, 79)          =      21.67
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0150
+                                                Root MSE          =     .49473
+
+                             (Std. err. adjusted for 80 clusters in municipio)
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      oferta |       .122   .0262048     4.66   0.000     .0698407    .1741593
+       _cons |      .3985   .0178112    22.37   0.000     .3630478    .4339522
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 3. Participar: ITT dividido por cuanto sube la participacion (afirma
+> cion B)
+. reg participa oferta, vce(cluster municipio)
+
+Linear regression                               Number of obs     =      4,000
+                                                F(1, 79)          =    1894.73
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.2882
+                                                Root MSE          =     .35169
+
+                             (Std. err. adjusted for 80 clusters in municipio)
+------------------------------------------------------------------------------
+             |               Robust
+   participa | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      oferta |      .4475   .0102806    43.53   0.000      .427037     .467963
+       _cons |   8.33e-17          .        .       .            .           .
+------------------------------------------------------------------------------
+
+. ivregress 2sls empleo (participa = oferta), vce(cluster municipio)
+
+Instrumental-variables 2SLS regression            Number of obs   =      4,000
+                                                  Wald chi2(1)    =      22.75
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.0006
+                                                  Root MSE        =     .49821
+
+                             (Std. err. adjusted for 80 clusters in municipio)
+------------------------------------------------------------------------------
+             |               Robust
+      empleo | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+   participa |   .2726257   .0571585     4.77   0.000     .1605971    .3846543
+       _cons |      .3985   .0176973    22.52   0.000      .363814     .433186
+------------------------------------------------------------------------------
+Endogenous: participa
+Exogenous:  oferta
+
+. 
+. * Bloque 4. Salario entre quienes trabajan (afirmacion C)
+. reg salario oferta, vce(robust)
+
+Linear regression                               Number of obs     =      1,838
+                                                F(1, 1836)        =      10.41
+                                                Prob > F          =     0.0013
+                                                R-squared         =     0.0056
+                                                Root MSE          =     359.94
+
+------------------------------------------------------------------------------
+             |               Robust
+     salario | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      oferta |  -54.40351   16.86167    -3.23   0.001    -87.47358   -21.33344
+       _cons |   1414.767   12.49131   113.26   0.000     1390.268    1439.265
+------------------------------------------------------------------------------
+
+. reg salario oferta, vce(cluster municipio)
+
+Linear regression                               Number of obs     =      1,838
+                                                F(1, 79)          =      11.97
+                                                Prob > F          =     0.0009
+                                                R-squared         =     0.0056
+                                                Root MSE          =     359.94
+
+                             (Std. err. adjusted for 80 clusters in municipio)
+------------------------------------------------------------------------------
+             |               Robust
+     salario | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      oferta |  -54.40351   15.72282    -3.46   0.001    -85.69901   -23.10801
+       _cons |   1414.767   11.65382   121.40   0.000      1391.57    1437.963
+------------------------------------------------------------------------------
+
+. 
+. * Bloque 5. Cotas de Lee: suponer que la oferta no saca a nadie del empleo
+. quietly summarize empleo if oferta == 1
+
+. scalar q1 = r(mean)
+
+. quietly summarize empleo if oferta == 0
+
+. scalar q0 = r(mean)
+
+. quietly summarize salario if oferta == 0
+
+. scalar m0 = r(mean)
+
+. scalar p = (q1 - q0)/q1
+
+. display "Proporcion a recortar entre los empleados con oferta: " %6.3f p
+Proporcion a recortar entre los empleados con oferta:  0.234
+
+. _pctile salario if oferta == 1, percentiles(`=100*p' `=100*(1-p)')
+
+. scalar c_baja = r(r1)
+
+. scalar c_alta = r(r2)
+
+. quietly summarize salario if oferta == 1 & salario <= c_alta
+
+. scalar t_inf = r(mean)
+
+. quietly summarize salario if oferta == 1 & salario >= c_baja
+
+. scalar t_sup = r(mean)
+
+. display "Lee: [" %6.0f t_inf - m0 ", " %6.0f t_sup - m0 "]"
+Lee: [  -203,     91]
+
+. 
+. * Bloque 6. Lo que solo se ve en la simulacion
+. summarize empuje if participa
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      empuje |        895   -.5105817     .886184  -3.937227   2.775209
+
+. summarize empuje if oferta & !participa
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      empuje |      1,105    .4721836    .8642192  -2.117673   3.090357
+
+. summarize empleo1 empleo0
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+     empleo1 |      4,000      .61175    .4874129          0          1
+     empleo0 |      4,000        .412    .4922566          0          1
+
+. summarize empleo0 empleo1 if participa
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+     empleo0 |        895    .3541899    .4785345          0          1
+     empleo1 |        895    .5664804    .4958377          0          1
+
+. capture noisily leebounds salario oferta
+
+Lee (2009) treatment effect bounds
+
+Number of obs.                     =   4000
+Number of selected obs.            =   1838
+Trimming porportion                =   0.2344
+
+------------------------------------------------------------------------------
+     salario | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+oferta       |
+       lower |  -203.0828   22.99678    -8.83   0.000    -248.1557   -158.0099
+       upper |   90.96738   22.37203     4.07   0.000       47.119    134.8158
+------------------------------------------------------------------------------
+
+. 
+. export delimited id municipio educ oferta participa empleo salario using F31_
+> primer_empleo.csv, replace
+file F31_primer_empleo.csv saved
+
+. 
+end of do-file

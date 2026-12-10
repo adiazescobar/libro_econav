@@ -129,5 +129,5 @@ La profesora corre `F30_integracion.do` bloque por bloque; antes de cada uno, us
 :::
 
 ::: {.boxnote}
-Sigue: [laboratorio 4, la Beca Talento y la universidad cerca](#lab-vi-rd), que junta variables instrumentales y regresión discontinua.
+Sigue: [revisar un informe con las cuatro preguntas](#revisar-informe).
 :::

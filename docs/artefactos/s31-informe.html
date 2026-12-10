@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Revisar un informe</title>
+<meta name="claude:search" content="Ejercicio interactivo de econometría: un informe ficticio sobre un subsidio al empleo juvenil asignado aleatoriamente por municipio tiene cuatro afirmaciones, cada una con un error distinto; el estudiante escoge cuál de las cuatro preguntas del curso falla (comparación, qué promedio de efectos, muestra, incertidumbre) y ve la corrección.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Sesión 31: revisar un informe con las cuatro preguntas. Cifras del do-file del capítulo. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.42 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#1e8a4c; --verde-bg:#e8f8f5;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.52 0.16 320);
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px;max-width:75ch}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.botones button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:6px 0 4px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;font-size:.85rem}
+.ctrl input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--ink)}
+.ctrl output{font:500 13px var(--mono)}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+p{margin:0 0 8px}
+.box{border:1px solid var(--line);border-radius:8px;padding:.6em .85em;margin:8px 0;background:var(--paper)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.box.mal{border-color:var(--naranja);background:var(--naranja-bg)}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.ley i{display:inline-block;width:16px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.lab{fill:var(--ink);font:500 12px var(--body)}
+.val{fill:var(--ink);font:500 12px var(--mono)}
+.gridl{stroke:var(--grid)}
+table.comp{width:100%;border-collapse:collapse;font-size:.86rem}
+table.comp th{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.comp th:first-child,table.comp td:first-child{text-align:left}
+table.comp td{padding:6px;border-bottom:1px solid var(--grid);text-align:right;font-family:var(--mono)}
+table.comp td:first-child{font-family:var(--body)}
+table.comp tr.tot td{font-weight:600;border-bottom:0}
+.malo{color:var(--naranja)} .bueno{color:var(--verde)}
+.nota{color:var(--muted);font-size:.78rem}
+
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin:8px 0}
+.cifras div{font-size:.82rem;color:var(--muted)}
+.cifras b{display:block;font:500 1.2rem var(--mono);color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 2px}
+@media (max-width:820px){.grid3{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+code{font-family:var(--mono);font-size:.92em}
+.ficha{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;font-size:.88rem;margin:6px 0}
+.ficha dt{color:var(--muted)} .ficha dd{margin:0}
+label.sw{display:inline-flex;gap:6px;align-items:center;font-size:.86rem;margin:2px 0 6px}
+.afs{display:grid;gap:12px;margin:8px 0}
+.af{border:1px solid var(--line);border-radius:10px;padding:.7em .9em}
+.af .q{font-weight:600;margin:0 0 6px}
+.af .q b{font:600 .95rem var(--mono);margin-right:6px}
+.af .botones{margin:2px 0 0}
+.prog{font:500 .86rem var(--mono);color:var(--muted)}
+</style>
+<div class="wrap">
+  <h1>Revisar un informe</h1>
+  <p class="sub">Sesión 31 · Primer Empleo (ficticio): subsidio a las empresas que contratan jóvenes. 40 de 80 municipios, escogidos con asignación aleatoria, ofrecen el programa; en ellos cada joven decide si participa. 4.000 jóvenes simulados. Para cada afirmación del informe, escoja el problema principal: qué pregunta falla.</p>
+  <p class="prog" id="prog" aria-live="polite"></p>
+  <div class="grid2">
+    <div class="afs" id="afs"></div>
+    <div>
+      <figure><h3>Efecto sobre el empleo (puntos porcentuales)</h3>
+        <svg id="g" viewBox="0 0 520 250" role="img" aria-label="Estimaciones del efecto sobre el empleo con intervalos de 95%"></svg>
+        <div class="ley"><span><i style="border-color:var(--ink)"></i>Estimación e IC 95%</span><span id="ley-v" hidden><i style="border-color:var(--verde)"></i>Efecto verdadero de participar: 21,2 en participantes, 20,0 en todos</span></div>
+      </figure>
+      <label class="sw"><input type="checkbox" id="ver"> Mostrar los efectos verdaderos (solo existen en una simulación)</label>
+      <h3>Salario entre quienes trabajan (miles de pesos)</h3>
+      <table class="comp"><thead><tr><th></th><th>Estimación</th></tr></thead><tbody>
+        <tr><td>Con oferta frente a sin oferta, solo ocupados (informe)</td><td>−54</td></tr>
+        <tr id="lee"><td>Cotas de Lee (recorte 23,4%)</td><td>−203 a 91</td></tr>
+        <tr id="sal-v" hidden><td class="bueno">Efecto verdadero</td><td class="bueno">0</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <p class="nota">Intervalos: estimación ± 1,96 EE (robusto o agrupado por municipio, como se indica); VI con EE agrupado. Cifras de <code>F31_informe.do</code>.</p>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+const fmt = (v, k = 1) => (+v).toFixed(k).replace("-", "−").replace(".", ",");
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, cls = "tick", anchor = "middle") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, p); t.textContent = s; return t; };
+const P = ["1. ¿Qué supuesto hace válida la comparación?", "2. ¿Qué promedio de efectos es?", "3. ¿La muestra es la que usted cree?", "4. ¿La incertidumbre es creíble?"];
+const A = [
+  { k: "A", t: "Los participantes tienen una tasa de empleo 13,8 puntos mayor que los no participantes: ese es el efecto del programa.", ok: 0, e: ["ittc"],
+    s: "La diferencia es cierta; llamarla efecto, no. Participar es una decisión. Se inscriben más quienes tienen menos empuje (−0,51 frente a 0,47 en quienes no participan con oferta): sin el programa habrían tenido menos empleo. La comparación lo subestima. La comparación válida es la de municipios con y sin oferta, que se asignaron aleatoriamente." },
+  { k: "B", t: "En los municipios con oferta el empleo es 12,2 puntos mayor. Coincide con A: participar sube el empleo unos 13 puntos.", ok: 1, e: ["ittc", "iv"],
+    s: "12,2 es el efecto de ofrecer el programa sobre todos los jóvenes del municipio (ITT), y solo participa el 44,75%. El efecto de participar es 12,2 / 0,4475 = 27,3 para los participantes (EE 5,7), si la oferta solo actúa a través de participar. Que A y B coincidan es casualidad." },
+  { k: "C", t: "Entre quienes trabajan, el salario es 54 mil pesos menor con oferta (p = 0,001). El subsidio precariza el empleo.", ok: 2, e: [],
+    s: "El programa cambia quién trabaja: con oferta consiguen empleo jóvenes con menos empuje, que habrían ganado menos de todos modos. Suponiendo que el programa no le quita el empleo a nadie, las cotas de Lee del efecto de la oferta sobre el salario de quienes trabajarían con o sin oferta van de −203 a 91: contienen el cero." },
+  { k: "D", t: "Todos los errores estándar son robustos. El efecto sobre el empleo tiene EE de 1,6 (IC 9,1 a 15,3).", ok: 3, e: ["ittr", "ittc"],
+    s: "El programa se asignó por municipio y los jóvenes de un municipio se parecen. Agrupado por municipio, el EE es 2,6 (IC 7,1 a 17,3): 1,7 veces mayor. La información viene de 80 municipios, no de 4.000 personas independientes." } ];
+const E = [
+  { k: "ing", n: "Participantes vs. no participantes", b: 13.8, lo: 10.1, hi: 17.5 },
+  { k: "ittr", n: "ITT, EE robusto", b: 12.2, lo: 9.1, hi: 15.3 },
+  { k: "ittc", n: "ITT, EE agrupado", b: 12.2, lo: 7.1, hi: 17.3 },
+  { k: "iv", n: "Participar (VI), EE agrupado", b: 27.3, lo: 16.1, hi: 38.5 } ];
+const R = A.map(() => null);
+$("afs").innerHTML = A.map((a, i) => `<div class="af"><p class="q"><b>${a.k}</b>${a.t}</p><div class="botones" data-i="${i}">${P.map((p, j) => `<button type="button" data-j="${j}">${p}</button>`).join("")}</div><div class="box" id="r${i}" hidden aria-live="polite"></div></div>`).join("");
+function dibujar() {
+  const ver = $("ver").checked; $("ley-v").hidden = !ver; $("sal-v").hidden = !ver;
+  $("lee").style.fontWeight = R[2] === 2 ? "700" : ""; $("lee").style.color = R[2] === 2 ? "var(--accent)" : "";
+  const foco = new Set(A.flatMap((a, i) => R[i] === a.ok ? a.e : []));
+  const svg = $("g"); svg.textContent = "";
+  const W = 520, H = 250, M = { l: 190, r: 16, t: 26, b: 28 }, sx = v => M.l + v / 40 * (W - M.l - M.r), fila = i => M.t + 18 + i * ((H - M.t - M.b - 18) / 4);
+  for (let v = 0; v <= 40; v += 10) { el("line", { x1: sx(v), x2: sx(v), y1: M.t, y2: H - M.b, class: "gridl" }, svg); txt(svg, sx(v), H - M.b + 16, fmt(v, 0)); }
+  E.forEach((e, i) => { const y = fila(i), on = foco.has(e.k), g = el("g", { opacity: foco.size && !on ? .45 : 1 }, svg);
+    txt(g, M.l - 8, y + 4, e.n, "lab", "end");
+    el("line", { x1: sx(e.lo), x2: sx(e.hi), y1: y, y2: y, stroke: on ? "var(--accent)" : "var(--ink)", "stroke-width": on ? 3 : 2 }, g);
+    el("circle", { cx: sx(e.b), cy: y, r: on ? 6 : 4.5, fill: on ? "var(--accent)" : "var(--ink)" }, g);
+    txt(g, sx(e.b), y - 9, fmt(e.b), "val"); });
+  if (ver) [["participantes 21,2", 21.2, "start", 4], ["todos 20,0", 20.0, "end", -4]].forEach(([n, v, an, dx]) => { el("line", { x1: sx(v), x2: sx(v), y1: M.t - 4, y2: H - M.b, stroke: "var(--verde)", "stroke-dasharray": "2 4" }, svg); txt(svg, sx(v) + dx, M.t - 8, n, "tick", an); });
+  const n = R.filter((r, i) => r === A[i].ok).length;
+  $("prog").textContent = `${n} de 4 afirmaciones revisadas`;
+}
+document.querySelectorAll(".af .botones").forEach(div => div.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const i = +div.dataset.i, j = +b.dataset.j, a = A[i], c = $("r" + i);
+  div.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  R[i] = j; c.hidden = false;
+  if (j === a.ok) { c.className = "box ok"; c.textContent = a.s; }
+  else { c.className = "box mal"; c.textContent = j === 3 && i !== 3 ? "Los errores estándar de esta afirmación no son su problema principal. Pruebe otra pregunta." : "Puede haber algo de eso, pero no es el problema principal. Pruebe otra: ¿qué hace que este número no responda lo que el informe dice?"; }
+  dibujar(); }));
+$("ver").addEventListener("change", dibujar);
+dibujar();
+})();
+</script>
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>
