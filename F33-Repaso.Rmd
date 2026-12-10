@@ -1,0 +1,136 @@
+# Repaso: elegir el diseño y revisarlo {#repaso}
+
+## Objetivos y lecturas {-}
+
+Al terminar esta clase usted ubica cada diseño del curso por la comparación que hace, el supuesto que necesita, cómo se revisa, qué promedio de efectos estima y cómo se calcula su error estándar; y diagnostica, con las cuatro preguntas, salidas de un caso que no ha visto, como en el examen final.
+
+::: {.boxinfo}
+**Lecturas**
+
+- Repase las cuatro preguntas de la [sesión 6](#parametros-causales) y el [informe revisado](#revisar-informe) de la sesión 31.
+- Para el caso de hoy: [estudio de eventos](#did-twfe), [tendencias paralelas](#did-supuestos) y [cómo revisar una regresión discontinua](#rd-revisar).
+:::
+
+::: {.boxnote}
+**Reproducir este capítulo.** Todo sale de [F33_repaso.do](dofile/F33_repaso/F33_repaso.do), que simula los datos y exporta [F33_tutorias.csv](dofile/F33_repaso/F33_tutorias.csv). Las versiones en [R](dofile/F33_repaso/F33_repaso.R) y [Python](dofile/F33_repaso/F33_repaso.py) leen esa base y dan los mismos números.
+:::
+
+## El mapa del curso {-}
+
+Cada diseño responde las cuatro preguntas a su manera. La primera columna dice con quién se compara; las demás, qué hay que creer, cómo se revisa, para quién vale y cómo se calcula el error estándar.
+
+| Diseño | Compara | 1. Supuesto | Cómo se revisa | 2. Qué promedio | 4. Error estándar |
+|---|---|---|---|---|---|
+| [Asignación aleatoria](#asignacion-aleatoria) | asignados con no asignados | independencia (la garantiza la asignación) | balance; atrición ([sesión 11](#atricion)) | ATE de la oferta; con incumplimiento, ITT y, con exclusión y monotonía, LATE de [cumplidores](#incumplimiento) | agrupado al nivel de la asignación |
+| [Diferencias en diferencias](#did) | el cambio de los tratados con el de los no tratados | tendencias paralelas | estudio de eventos; [firmar el sesgo](#did-supuestos) | ATT; con [entradas escalonadas](#did-twfe), cuidado con los pesos | agrupado por unidad |
+| [Emparejamiento](#emparejamiento) y [propensity score](#propensity-score) | tratados con no tratados parecidos en lo observado | independencia dados los controles; soporte común | traslape; balance; [sensibilidad](#sensibilidad) | ATT o ATE, según a quién se empareja | analítico de Abadie e Imbens (el bootstrap no sirve con vecinos fijos); con pesos, el del comando |
+| [Controles sintéticos](#sinteticos) | una unidad con una combinación de otras | la combinación sigue a la tratada sin el programa | ajuste antes; [placebos](#placebos-sinteticos) | efecto en esa unidad | inferencia por placebos |
+| [Variables instrumentales](#vi) | según el instrumento | instrumento independiente; exclusión; monotonía; primera etapa no nula | primera etapa (F); balance del instrumento | LATE de los [cumplidores](#vi-cumplidores) | robusto o agrupado; cuidado con F bajo |
+| [Regresión discontinua](#rd) | justo arriba con justo abajo del corte | continuidad en el corte | [densidad, covariables, umbrales falsos](#rd-revisar) | efecto en el corte; [difusa](#rd-difusa): con exclusión y monotonía, cumplidores en el corte | intervalo robusto de `rdrobust` |
+
+La pregunta 3, ¿la muestra es la que usted cree?, aplica a todos: quiénes salen de la muestra (atrición), quiénes quedan al condicionar en algo que el programa cambia (como el salario de quienes trabajan) y quiénes entran a la estimación (soporte común, ventana de la regresión discontinua).
+
+## El caso: Tutorías Ya {-}
+
+**Tutorías Ya** (ficticio) da tutorías desde 2025 a los colegios que sacaron menos de **50** en la prueba de 2024. Hay 600 colegios con el puntaje promedio de cada año entre 2021 y 2026; 309 reciben tutorías.
+
+La secretaría reporta: «Entre 2024 y 2025, los colegios con tutorías subieron 7,2 puntos más que los demás (EE 0,57, agrupado por colegio). Las tutorías funcionan».
+
+Antes de mirar las salidas: ¿qué le preocupa de ese número?
+
+## Cinco salidas {-}
+
+**Salida 1. Diferencias en diferencias, 2024 frente a 2025.** 7,2 (EE 0,57; IC 6,1 a 8,3). Es lo que reportó la secretaría.
+
+**Salida 2. Estudio de eventos, cada año frente a 2024.**
+
+| Año | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| Diferencia frente a 2024 (EE) | 4,1 (0,59) | 4,5 (0,56) | 3,4 (0,56) | 0 | 7,2 (0,57) | 7,7 (0,55) |
+
+Los coeficientes de antes no son cero: los colegios con tutorías estaban **4 puntos más cerca** de los demás en 2021–2023 que en 2024. Su 2024 fue un mal año.
+
+**Salida 3. Promedios.**
+
+| Año | Sin tutorías | Con tutorías |
+|---|---|---|
+| 2021 | 55,3 | 44,9 |
+| 2022 | 55,0 | 45,1 |
+| 2023 | 55,3 | 44,3 |
+| 2024 | 57,1 | 42,7 |
+| 2025 | 55,0 | 47,8 |
+| 2026 | 55,0 | 48,3 |
+
+El puntaje de un año tiene una parte fija (la calidad del colegio) y una parte de ese año. Quien saca menos de 50 en 2024 tiende a haber tenido mala suerte ese año; al año siguiente la suerte vuelve a lo normal y el puntaje sube **aunque no haya tutorías**. Es la **regresión a la media**. Con los que no reciben tutorías pasa lo contrario: 2024 fue un buen año para ellos. El DiD de 2024 a 2025 le suma al efecto esa recuperación: falla la pregunta 1, porque sin tutorías los dos grupos no habrían cambiado igual.
+
+**Salida 4. Diferencias en diferencias con base 2021–2023.** Si se compara 2025 con los años anteriores a la selección, en lugar de con 2024: 3,2 (EE 0,49; IC 2,2 a 4,1). Funciona aquí porque la suerte de cada año no se arrastra al siguiente; si se arrastrara, también habría que defender la elección de la base.
+
+**Salida 5. Regresión discontinua en 2025.** La regla de 50 es un corte. Con brecha = 50 − puntaje de 2024 (positiva = recibe tutorías), `rdrobust` da **3,3** (IC robusto 0,16 a 6,77; ventana 8,1). La prueba de densidad no muestra amontonamiento (p = 0,85). La recuperación que habría sin tutorías cambia de manera continua con el puntaje de 2024 y no salta en 50: lo que sí salta en 50 son las tutorías. Pero el efecto vale para colegios **cerca de 50** (pregunta 2) y es poco preciso: solo usa unos 190 colegios a cada lado.
+
+| Salida | Número | ¿Qué pregunta falla? |
+|---|---|---|
+| 1. DiD 2024–2025 | 7,2 | 1: regresión a la media; no hay tendencias paralelas desde 2024 |
+| 4. DiD con base 2021–2023 | 3,2 | ninguna aquí, si la suerte no se arrastra entre años |
+| 5. Regresión discontinua | 3,3 | ninguna; vale cerca de 50 (pregunta 2) y es imprecisa |
+
+En los dos DiD el error estándar se agrupa por colegio, porque cada colegio aparece varios años (pregunta 4). La regresión discontinua usa un solo año por colegio, así que no hace falta agrupar.
+
+## Lo que solo se ve en una simulación {-}
+
+Las tutorías suben el puntaje **3 puntos** en todos los colegios que las reciben. La suerte de 2024 fue −2,3 en los colegios con tutorías y +2,1 en los demás; en los otros años, entre −0,7 y 0,3. La calidad del colegio no salta en 50 (−0,08; IC −2,77 a 2,01): en datos reales no se ve, por eso se revisan la densidad y las covariables.
+
+::: {.boxvideo}
+**Pruébelo usted.** Escoja contra qué año compara 2025 y mire cómo cambia el DiD.
+:::
+
+```{=html}
+<iframe class="artefacto" src="artefactos/s33-repaso.html" title="Contra qué año comparar" loading="lazy" style="width:100%;height:700px;border:0"></iframe>
+<p style="font-size:.85em;margin-top:4px"><a href="artefactos/s33-repaso.html" target="_blank">Abrir el artefacto en pantalla completa</a></p>
+<script>
+addEventListener("message", e => {
+  if (!e.data || !e.data.alto) return;
+  document.querySelectorAll("iframe.artefacto").forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.alto + 4) + "px";
+  });
+});
+</script>
+```
+
+## En clase {-}
+
+La profesora corre `F33_repaso.do` bloque por bloque; antes de cada uno, ustedes predicen.
+
+| Bloque | Qué hace | Resultado |
+|---|---|---|
+| 1 | DiD 2024–2025 | 7,2 (EE 0,57) |
+| 2 | Estudio de eventos | antes: 4,1; 4,5; 3,4; después: 7,2; 7,7 |
+| 3 | Promedios por grupo y año | el grupo con tutorías cae en 2024 |
+| 4 | DiD con base 2021–2023 | 3,2 (EE 0,49) |
+| 5 | Regresión discontinua y densidad | 3,3 (IC robusto 0,16 a 6,77); densidad p = 0,85 |
+| 6 | Lo que solo se ve en la simulación | suerte de 2024: −2,3 y +2,1; la calidad no salta en 50 |
+
+## Ejercicios en clase {-}
+
+::: {.boxejercicio}
+**En parejas, 25 minutos, en papel, como en el examen.**
+
+1. Un programa de empleo se ofrece a quienes llevan más de seis meses desempleados. Un año después, los participantes tienen más empleo que antes de entrar. ¿Qué pregunta falla y por qué? ¿Qué tendría que pasar para que se pareciera a Tutorías Ya?
+2. ¿Por qué la regresión discontinua no sufre la regresión a la media en el corte, si los colegios con 49 también tuvieron, en promedio, mala suerte en 2024?
+3. La salida 4 da 3,2 y la 5 da 3,3. ¿Estiman lo mismo? ¿Para quiénes vale cada una?
+4. La secretaría quiere saber si dar tutorías también a los colegios con 50 a 55. ¿Qué número le daría y qué tendría que suponer?
+5. En el mapa del curso, ¿qué diseños comparten la pregunta «¿qué promedio de efectos es?» con la respuesta «cumplidores»? ¿Por qué?
+:::
+
+## Lo esencial {-}
+
+::: {.boxsuccess}
+- Todo diseño se revisa con las mismas cuatro preguntas; lo que cambia es el supuesto y cómo se revisa.
+- Si se escoge a los tratados por un mal resultado reciente, comparar con ese año exagera el efecto: parte de la mejora es regresión a la media.
+- El estudio de eventos lo delata: coeficientes de antes lejos de cero.
+- En la regla de selección, la recuperación sin programa no salta en el corte: la regresión discontinua la deja por fuera. Vale cerca del corte.
+- El error estándar se agrupa por la unidad que se repite o que se asignó.
+:::
+
+::: {.boxnote}
+Sigue: el examen final (sesión 34, jueves 27 de mayo).
+:::

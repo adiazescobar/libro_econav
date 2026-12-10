@@ -62,3 +62,7 @@ Proporciones y efectos sobre la matrícula con tres decimales; efectos sobre el 
 | `urbano` | 1 = vive en zona urbana |
 | `cerca` | 1 = vive cerca de una universidad |
 | `ingreso` | ingreso a los 28 años, en miles de pesos mensuales |
+
+::: {.boxnote}
+Sigue: [repaso: elegir el diseño y revisarlo](#repaso).
+:::

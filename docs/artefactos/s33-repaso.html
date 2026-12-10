@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Contra qué año comparar</title>
+<meta name="claude:search" content="Ejercicio interactivo de econometría: tutorías ficticias asignadas a colegios con bajo puntaje en 2024; el estudiante escoge el año base de una diferencia en diferencias y ve cómo la regresión a la media infla el efecto si se compara con el año de la selección; la regresión discontinua en el corte como contraste.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Mismo sistema visual del libro («Tinta y marcador»). Sesión 33: repaso, contra qué año comparar. Promedios del do-file del capítulo. */
+:root{
+  --paper:oklch(0.995 0.003 275); --ink:oklch(0.21 0.03 275); --muted:oklch(0.45 0.035 275); --line:oklch(0.90 0.02 275); --accent:oklch(0.60 0.20 25);
+  --azul:oklch(0.42 0.14 275); --azul-bg:oklch(0.97 0.015 275); --naranja:oklch(0.62 0.19 25); --naranja-bg:oklch(0.965 0.025 25); --verde:#1e8a4c; --verde-bg:#e8f8f5;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.52 0.16 320);
+  --grid:oklch(0.95 0.01 275); --head:oklch(0.97 0.012 275);
+  --display:"Libre Caslon Display",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:oklch(0.17 0.02 275); --ink:oklch(0.94 0.01 275); --muted:oklch(0.72 0.03 275); --line:oklch(0.32 0.03 275); --accent:oklch(0.70 0.16 25);
+  --azul:oklch(0.76 0.10 275); --azul-bg:oklch(0.27 0.05 275); --naranja:oklch(0.74 0.15 25); --naranja-bg:oklch(0.28 0.05 25); --verde:#4ED08A; --verde-bg:#163126;
+  --gris:oklch(0.62 0.03 275); --morado:oklch(0.72 0.13 320); --grid:oklch(0.24 0.02 275); --head:oklch(0.21 0.02 275); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.012em;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px;max-width:75ch}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.botones button{font:500 .86rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:6px 0 4px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;font-size:.85rem}
+.ctrl input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--ink)}
+.ctrl output{font:500 13px var(--mono)}
+h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+p{margin:0 0 8px}
+.box{border:1px solid var(--line);border-radius:8px;padding:.6em .85em;margin:8px 0;background:var(--paper)}
+.box.ok{border-color:var(--verde);background:var(--verde-bg)}
+.box.mal{border-color:var(--naranja);background:var(--naranja-bg)}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.ley i{display:inline-block;width:16px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+svg{display:block;width:100%;height:auto}
+.tick{fill:var(--muted);font:11px var(--mono)}
+.lab{fill:var(--ink);font:500 12px var(--body)}
+.val{fill:var(--ink);font:500 12px var(--mono)}
+.gridl{stroke:var(--grid)}
+table.comp{width:100%;border-collapse:collapse;font-size:.86rem}
+table.comp th{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.comp th:first-child,table.comp td:first-child{text-align:left}
+table.comp td{padding:6px;border-bottom:1px solid var(--grid);text-align:right;font-family:var(--mono)}
+table.comp td:first-child{font-family:var(--body)}
+table.comp tr.tot td{font-weight:600;border-bottom:0}
+.malo{color:var(--naranja)} .bueno{color:var(--verde)}
+.nota{color:var(--muted);font-size:.78rem}
+
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin:8px 0}
+.cifras div{font-size:.82rem;color:var(--muted)}
+.cifras b{display:block;font:500 1.2rem var(--mono);color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 2px}
+@media (max-width:820px){.grid3{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+code{font-family:var(--mono);font-size:.92em}
+.ficha{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;font-size:.88rem;margin:6px 0}
+.ficha dt{color:var(--muted)} .ficha dd{margin:0}
+label.sw{display:inline-flex;gap:6px;align-items:center;font-size:.86rem;margin:2px 0 6px}
+.afs{display:grid;gap:12px;margin:8px 0}
+.af{border:1px solid var(--line);border-radius:10px;padding:.7em .9em}
+.af .q{font-weight:600;margin:0 0 6px}
+.af .q b{font:600 .95rem var(--mono);margin-right:6px}
+.af .botones{margin:2px 0 0}
+.prog{font:500 .86rem var(--mono);color:var(--muted)}
+</style>
+<div class="wrap">
+  <h1>Contra qué año comparar</h1>
+  <p class="sub">Sesión 33 · Tutorías Ya (ficticio): desde 2025, tutorías para los colegios con menos de 50 en la prueba de 2024. 600 colegios simulados; 309 con tutorías. Escoja los años base y el año después.</p>
+  <div class="grid2">
+    <figure><h3>Puntaje promedio por año</h3>
+      <svg id="g" viewBox="0 0 520 320" role="img" aria-label="Puntaje promedio por año de colegios con y sin tutorías"></svg>
+      <div class="ley"><span><i style="border-color:var(--naranja)"></i>Con tutorías (círculos)</span><span><i style="border-color:var(--azul);border-top-style:dotted"></i>Sin tutorías (cuadrados, línea punteada)</span><span id="ley-c" hidden><i style="border-color:var(--verde);border-top-style:dashed"></i>Con tutorías, sin el efecto: 3 puntos menos (verdadero)</span></div>
+    </figure>
+    <div>
+      <h3>Años base (antes)</h3>
+      <div class="botones" id="base"></div>
+      <h3>Año después</h3>
+      <div class="botones" id="post"></div>
+      <div class="cifras">
+        <div>Diferencia en el año después<b id="d1"></b></div>
+        <div>Diferencia en la base<b id="d0"></b></div>
+        <div>Diferencias en diferencias<b id="did"></b></div>
+      </div>
+      <label class="sw"><input type="checkbox" id="ver"> Mostrar el efecto verdadero (solo existe en una simulación)</label>
+      <div class="box" id="frase" aria-live="polite"></div>
+      <p class="nota">Regresión discontinua en 50 con el puntaje de 2025: 3,3 (IC robusto 0,16 a 6,77); vale para colegios cerca de 50.</p>
+    </div>
+  </div>
+  <details><summary class="nota">Ver los promedios en una tabla</summary><table class="comp" id="tabla"></table></details>
+  <p class="nota">Promedios de <code>F33_repaso.do</code>. La diferencia es con tutorías menos sin tutorías.</p>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+const fmt = (v, k = 1) => (+v).toFixed(k).replace("-", "−").replace(".", ",");
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, cls = "tick", anchor = "middle") => { const t = el("text", { x, y, class: cls, "text-anchor": anchor }, p); t.textContent = s; return t; };
+const Y = [2021, 2022, 2023, 2024, 2025, 2026];
+const S = { 2021: 55.252, 2022: 55.022, 2023: 55.290, 2024: 57.131, 2025: 55.019, 2026: 55.014 };
+const T = { 2021: 44.936, 2022: 45.065, 2023: 44.289, 2024: 42.688, 2025: 47.775, 2026: 48.296 };
+const BASE = new Set([2024]); let POST = 2025;
+$("base").innerHTML = [2021, 2022, 2023, 2024].map(y => `<button type="button" data-y="${y}">${y}</button>`).join("");
+$("post").innerHTML = [2025, 2026].map(y => `<button type="button" data-y="${y}">${y}</button>`).join("");
+function dibujar() {
+  document.querySelectorAll("#base button").forEach(b => b.setAttribute("aria-pressed", BASE.has(+b.dataset.y)));
+  document.querySelectorAll("#post button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.y === POST));
+  const ver = $("ver").checked; $("ley-c").hidden = !ver;
+  const bs = [...BASE], dif = y => T[y] - S[y];
+  const d0 = bs.reduce((a, y) => a + dif(y), 0) / bs.length, d1 = dif(POST), did = d1 - d0;
+  $("d1").textContent = fmt(d1); $("d0").textContent = fmt(d0); $("did").textContent = fmt(did);
+  const svg = $("g"); svg.textContent = "";
+  const W = 520, H = 320, M = { l: 48, r: 16, t: 16, b: 30 }, sx = y => M.l + (y - 2021) / 5 * (W - M.l - M.r), sy = v => M.t + (60 - v) / 22 * (H - M.t - M.b);
+  Y.forEach(y => { txt(svg, sx(y), H - M.b + 16, y); if (BASE.has(y) || y === POST) el("rect", { x: sx(y) - 12, y: M.t, width: 24, height: H - M.t - M.b, fill: "var(--head)" }, svg); });
+  for (let v = 40; v <= 60; v += 5) { el("line", { x1: M.l, x2: W - M.r, y1: sy(v), y2: sy(v), class: "gridl" }, svg); txt(svg, M.l - 16, sy(v) + 4, fmt(v, 0), "tick", "end"); }
+  el("line", { x1: sx(2024.5), x2: sx(2024.5), y1: M.t, y2: H - M.b, stroke: "var(--muted)", "stroke-dasharray": "3 3" }, svg);
+  txt(svg, sx(2024.5) + 4, M.t + 12, "tutorías", "tick", "start");
+  [[S, "var(--azul)", "sin tutorías", "2 3"], [T, "var(--naranja)", "con tutorías", ""]].forEach(([D, c, n, dash]) => {
+    el("polyline", { points: Y.map(y => `${sx(y)},${sy(D[y])}`).join(" "), fill: "none", stroke: c, "stroke-width": 2.5, "stroke-dasharray": dash }, svg);
+    Y.forEach(y => dash ? el("rect", { x: sx(y) - 3.5, y: sy(D[y]) - 3.5, width: 7, height: 7, fill: c }, svg) : el("circle", { cx: sx(y), cy: sy(D[y]), r: 3.5, fill: c }, svg));
+    txt(svg, sx(2021) + 6, sy(D[2021]) + (dash ? -10 : 18), n, "tick", "start"); });
+  $("tabla").innerHTML = "<tr><th>Año</th><th>Sin tutorías</th><th>Con tutorías</th></tr>" + Y.map(y => `<tr><td>${y}</td><td>${fmt(S[y])}</td><td>${fmt(T[y])}</td></tr>`).join("");
+  if (ver) { el("polyline", { points: [2025, 2026].map(y => `${sx(y)},${sy(T[y] - 3)}`).join(" "), fill: "none", stroke: "var(--verde)", "stroke-width": 2, "stroke-dasharray": "5 4" }, svg);
+    txt(svg, sx(2026), sy(T[2026] - 3) + 16, "sin el efecto", "tick", "end"); }
+  const c = $("frase");
+  const solo24 = BASE.size === 1 && BASE.has(2024), con24 = BASE.has(2024);
+  c.className = con24 ? "box mal" : "box ok";
+  c.textContent = solo24 ? `Compara con 2024, el año en que se escogió a los colegios. Los que sacaron menos de 50 tuvieron, en promedio, mala suerte ese año; al año siguiente la suerte vuelve a lo normal y el puntaje sube aunque no haya tutorías. ${fmt(did)} exagera el efecto: es regresión a la media más el efecto.`
+    : con24 ? `La base incluye 2024, el año de la selección: arrastra parte de la regresión a la media. ${fmt(did)} sigue por encima del efecto.`
+    : `La base no incluye 2024: aquí la suerte de un año no se arrastra al siguiente, así que esta comparación no sufre la regresión a la media. ${fmt(did)}.` + (ver ? " El efecto verdadero es 3." : "");
+}
+document.querySelectorAll("#base button").forEach(b => b.addEventListener("click", () => { const y = +b.dataset.y; if (BASE.has(y)) { if (BASE.size > 1) BASE.delete(y); } else BASE.add(y); dibujar(); }));
+document.querySelectorAll("#post button").forEach(b => b.addEventListener("click", () => { POST = +b.dataset.y; dibujar(); }));
+$("ver").addEventListener("change", dibujar);
+dibujar();
+})();
+</script>
+
+<script>
+(() => {
+  const avisar = () => parent.postMessage({artefacto: location.pathname + location.hash,
+    alto: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
+  new ResizeObserver(avisar).observe(document.body);
+  addEventListener("hashchange", avisar); addEventListener("load", avisar);
+})();
+</script>
+</body></html>
