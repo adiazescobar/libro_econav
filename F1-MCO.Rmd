@@ -1,4 +1,4 @@
-# (PART) Fundamentos {-}
+# (PART) Unidad 1: Fundamentos {-}
 
 # La regresión simple y cómo se encuentra MCO {#mco-simple}
 

@@ -1,3 +1,5 @@
+# (PART) Unidad 2: Asignación aleatoria {-}
+
 # La asignación aleatoria: por qué funciona y cómo se analiza {#asignacion-aleatoria}
 
 ## Objetivos y lecturas {-}

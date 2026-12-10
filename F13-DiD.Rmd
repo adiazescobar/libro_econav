@@ -1,3 +1,5 @@
+# (PART) Unidad 3: Diferencias en diferencias {-}
+
 # Cuando nadie asignó aleatoriamente: diferencias en diferencias {#did}
 
 ## Objetivos y lecturas {-}

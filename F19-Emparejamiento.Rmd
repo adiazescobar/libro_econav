@@ -1,3 +1,5 @@
+# (PART) Unidad 4: Selección en observables y controles sintéticos {-}
+
 # La gente decide entrar: comparar dentro de celdas {#emparejamiento}
 
 ## Objetivos y lecturas {-}

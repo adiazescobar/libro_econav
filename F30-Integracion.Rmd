@@ -1,3 +1,5 @@
+# (PART) Unidad 6: Integración {-}
+
 # Un programa, varias preguntas {#integracion}
 
 ::: {.boxnote}
